@@ -3,16 +3,44 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import {MaterialModule} from "./material-module/material.module";
+import { ManageVehicleComponent } from './manage-vehicle/manage-vehicle.component';
+import {AllVehiclesComponent} from "./all-vehicles/all-vehicles.component";
+import {AddVehicleComponent} from "./manage-vehicle/add-vehicle/add-vehicle.component";
+import {EditVehicleComponent} from "./manage-vehicle/edit-vehicle/edit-vehicle.component";
+import {VehicleDetailsComponent} from "./vehicle-details/vehicle-details.component";
+import {VehicleCardComponent} from "./components/vehicle-card/vehicle-card.component";
+import { NavBarComponent } from './components/nav-bar/nav-bar.component';
+import { FooterComponent } from './components/footer/footer.component';
+import {MAT_FORM_FIELD_DEFAULT_OPTIONS} from "@angular/material/form-field";
+import {ReactiveFormsModule} from "@angular/forms";
+import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    ManageVehicleComponent,
+    AllVehiclesComponent,
+    AddVehicleComponent,
+    EditVehicleComponent,
+    VehicleDetailsComponent,
+    VehicleCardComponent,
+    NavBarComponent,
+    FooterComponent,
+    ImageUploadComponent
+
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    MaterialModule,
+    ReactiveFormsModule
   ],
-  providers: [],
+  providers: [
+    {provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: {appearance: 'fill'}}
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
