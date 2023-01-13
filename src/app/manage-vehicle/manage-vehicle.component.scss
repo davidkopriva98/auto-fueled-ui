@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.form-wrapper {
+  flex: 1;
+  padding: 1rem;
+  position: relative;
+}
+
+button {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
