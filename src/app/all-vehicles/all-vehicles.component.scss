@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.vehicles {
+  flex: 1;
+  position: relative;
+
+  button#add {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
