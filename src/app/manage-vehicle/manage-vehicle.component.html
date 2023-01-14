@@ -1,18 +1,19 @@
-<app-nav-bar [title]="title" [showHome]="false" [showBack]="true"></app-nav-bar>
+<app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
 <div class="form-wrapper">
 	<form [formGroup]="vehicleForm">
 		<mat-form-field>
 			<mat-label>Znamka</mat-label>
-			<input matInput placeholder="Maserati" formControlName="make" />
+			<input formControlName="make" matInput placeholder="Maserati" />
 			<mat-error *ngIf="vehicleForm.controls.make.invalid">Znamka je obvezna.</mat-error>
 		</mat-form-field>
 		<mat-form-field>
 			<mat-label>Model</mat-label>
-			<input matInput placeholder="3200GT" formControlName="model" />
+			<input formControlName="model" matInput placeholder="3200GT" />
 			<mat-error *ngIf="vehicleForm.controls.model.invalid">Model je obvezen.</mat-error>
 		</mat-form-field>
 		<app-image-upload [imageFormControl]="vehicleForm.controls.image"></app-image-upload>
-		<button mat-fab color="accent">
+		<div class="empty-space"></div>
+		<button (click)="saveVehicle()" color="accent" mat-fab>
 			<mat-icon>save</mat-icon>
 		</button>
 	</form>
