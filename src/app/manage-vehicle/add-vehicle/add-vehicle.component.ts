@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-add-vehicle',
@@ -7,6 +8,10 @@ import { ManageVehicleComponent } from '../manage-vehicle.component';
 	styleUrls: ['../manage-vehicle.component.scss'],
 })
 export class AddVehicleComponent extends ManageVehicleComponent implements OnInit {
+	constructor(private snackBar: MatSnackBar) {
+		super();
+	}
+
 	override ngOnInit() {
 		this.title = 'Dodaj novo vozilo';
 		super.ngOnInit();
@@ -16,7 +21,7 @@ export class AddVehicleComponent extends ManageVehicleComponent implements OnIni
 		if (this.vehicleForm.valid) {
 			//todo
 		} else {
-			//todo show snackbar
+			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
 		}
 	}
 }
