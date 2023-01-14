@@ -16,6 +16,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
+import { DragAndDropDirective } from './directives/drag-and-drop.directive';
 
 @NgModule({
 	declarations: [
@@ -29,6 +30,7 @@ import { ImageUploadComponent } from './components/image-upload/image-upload.com
 		NavBarComponent,
 		FooterComponent,
 		ImageUploadComponent,
+  DragAndDropDirective,
 	],
 	imports: [BrowserModule, AppRoutingModule, BrowserAnimationsModule, MaterialModule, ReactiveFormsModule],
 	providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } }],
