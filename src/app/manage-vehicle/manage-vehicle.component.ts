@@ -11,8 +11,8 @@ export class ManageVehicleComponent implements OnInit {
 	title?: string;
 
 	vehicleForm = new FormGroup<VehicleForm>({
-		make: new FormControl('', [Validators.required] && { nonNullable: true }),
-		model: new FormControl('', [Validators.required] && { nonNullable: true }),
+		make: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
+		model: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
 		image: new FormControl(null),
 	});
 
