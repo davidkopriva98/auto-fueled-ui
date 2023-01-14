@@ -1,10 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-vehicle-card',
-  templateUrl: './vehicle-card.component.html',
-  styleUrls: ['./vehicle-card.component.scss']
+	selector: 'app-vehicle-card',
+	templateUrl: './vehicle-card.component.html',
+	styleUrls: ['./vehicle-card.component.scss'],
 })
-export class VehicleCardComponent {
-
-}
+export class VehicleCardComponent {}

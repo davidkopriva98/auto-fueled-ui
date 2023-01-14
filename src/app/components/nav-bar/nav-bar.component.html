@@ -1,12 +1,13 @@
 <mat-toolbar color="primary">
-  <ng-container *ngIf="showBack">
-    <button mat-icon-button routerLink="../..">
-      <mat-icon>west</mat-icon>
-    </button>
-  </ng-container><ng-container *ngIf="showHome">
-    <button mat-icon-button>
-      <mat-icon>home</mat-icon>
-    </button>
-  </ng-container>
-  <span>{{title}}</span>
+	<ng-container *ngIf="showBack">
+		<button mat-icon-button routerLink="../..">
+			<mat-icon>west</mat-icon>
+		</button>
+	</ng-container>
+	<ng-container *ngIf="showHome">
+		<button mat-icon-button>
+			<mat-icon>home</mat-icon>
+		</button>
+	</ng-container>
+	<span>{{ title }}</span>
 </mat-toolbar>
