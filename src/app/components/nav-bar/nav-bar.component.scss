@@ -1,3 +1,14 @@
-button {
-	padding-right: 0.25rem;
+:host {
+	overflow: hidden;
+	width: 100%;
+}
+
+.spacer {
+	flex: 1;
+}
+
+#title {
+	text-overflow: ellipsis;
+	overflow: hidden;
+	margin-left: 0.5rem;
 }

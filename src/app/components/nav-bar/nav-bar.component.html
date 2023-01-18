@@ -1,13 +1,19 @@
-<mat-toolbar color="primary">
+<mat-toolbar class="mat-elevation-z6" color="primary">
 	<ng-container *ngIf="showBack">
-		<button mat-icon-button routerLink="../..">
+		<button mat-icon-button routerLink="..">
 			<mat-icon>west</mat-icon>
 		</button>
 	</ng-container>
 	<ng-container *ngIf="showHome">
-		<button mat-icon-button>
+		<button mat-icon-button routerLink="/">
 			<mat-icon>home</mat-icon>
 		</button>
 	</ng-container>
-	<span>{{ title }}</span>
+	<span id="title">{{ title }}</span>
+	<div class="spacer"></div>
+	<ng-container *ngIf="showVehicleOptions">
+		<button (click)="openBottomSheet()" mat-icon-button>
+			<mat-icon>more_vert</mat-icon>
+		</button>
+	</ng-container>
 </mat-toolbar>
