@@ -1,0 +1,10 @@
+<mat-nav-list>
+	<a (click)="clickButton($event)" [routerLink]="['vehicle', data.id, 'edit']" mat-list-item>
+		<span matListItemTitle>Uredi vozilo</span>
+		<span matLine>Spremeni podatke o vozilu</span>
+	</a>
+	<a (click)="deleteVehicle($event)" mat-list-item routerLink="delete">
+		<span matListItemTitle>Izbriši vozilo</span>
+		<span matLine>Za vedno izbriši vse podatke vozila</span>
+	</a>
+</mat-nav-list>
