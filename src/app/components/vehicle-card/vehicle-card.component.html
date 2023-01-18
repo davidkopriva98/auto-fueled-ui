@@ -1,1 +1,8 @@
-<p>vehicle-card works!</p>
+<mat-card matRipple routerLink="vehicle/{{ vehicle!.id }}">
+	<ng-container *ngIf="imageUrl">
+		<img [src]="imageUrl" alt="Car picture." mat-card-image />
+	</ng-container>
+	<mat-card-header>
+		<mat-card-title>{{ vehicle?.make }} {{ vehicle?.model }}</mat-card-title>
+	</mat-card-header>
+</mat-card>
