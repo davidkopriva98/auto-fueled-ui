@@ -17,6 +17,12 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { DragAndDropDirective } from './directives/drag-and-drop.directive';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { HttpClientModule } from '@angular/common/http';
+import { VehicleBottomSheetComponent } from './components/vehicle-bottom-sheet/vehicle-bottom-sheet.component';
+import { AddFuelComponent } from './manage-vehicle-fuel/add-fuel/add-fuel.component';
+import { ManageVehicleFuelComponent } from './manage-vehicle-fuel/manage-vehicle-fuel.component';
+import { VehicleFuelComponent } from './vehicle-fuel/vehicle-fuel.component';
 
 @NgModule({
 	declarations: [
@@ -30,9 +36,21 @@ import { DragAndDropDirective } from './directives/drag-and-drop.directive';
 		NavBarComponent,
 		FooterComponent,
 		ImageUploadComponent,
-  DragAndDropDirective,
+		DragAndDropDirective,
+		PageNotFoundComponent,
+		VehicleBottomSheetComponent,
+		AddFuelComponent,
+		ManageVehicleFuelComponent,
+		VehicleFuelComponent,
 	],
-	imports: [BrowserModule, AppRoutingModule, BrowserAnimationsModule, MaterialModule, ReactiveFormsModule],
+	imports: [
+		BrowserModule,
+		AppRoutingModule,
+		BrowserAnimationsModule,
+		MaterialModule,
+		ReactiveFormsModule,
+		HttpClientModule,
+	],
 	providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } }],
 	bootstrap: [AppComponent],
 })
