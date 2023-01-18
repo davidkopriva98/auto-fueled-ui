@@ -1,1 +1,16 @@
-<p>vehicle-details works!</p>
+<app-nav-bar [showHome]="true" [showVehicleOptions]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
+<div class="content-wrapper">
+	<router-outlet></router-outlet>
+</div>
+<nav [tabPanel]="tabPanel" class="tab-indicator-top" mat-tab-nav-bar>
+	<a [active]="isActive('fuel')" mat-tab-link routerLink="fuel">
+		<mat-icon>local_gas_station</mat-icon>
+	</a>
+	<a [active]="isActive('cost')" disabled mat-tab-link routerLink="cost">
+		<mat-icon>paid</mat-icon>
+	</a>
+	<a [active]="isActive('chart')" disabled mat-tab-link routerLink="chart">
+		<mat-icon>bar_chart</mat-icon>
+	</a>
+</nav>
+<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
