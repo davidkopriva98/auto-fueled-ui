@@ -7,9 +7,8 @@ import { FormControl } from '@angular/forms';
 	styleUrls: ['./image-upload.component.scss'],
 })
 export class ImageUploadComponent {
-	@Input() imageFormControl: FormControl<File | null> | undefined;
-	image: File | null = null;
-	imagePreview: string | ArrayBuffer | null = null;
+	@Input() imageFormControl?: FormControl<string | ArrayBuffer | null>;
+	@Input() imagePreview: string | ArrayBuffer | null = null;
 
 	getImage(event: Event): void {
 		const element = event.currentTarget as HTMLInputElement;
@@ -18,19 +17,20 @@ export class ImageUploadComponent {
 
 	validateImage(files?: FileList): void {
 		if (files) {
-			this.image = files?.item(0)!;
-			this.imageFormControl?.setValue(this.image);
-
 			const reader = new FileReader();
-			reader.onload = (e) => {
-				this.imagePreview = e.target!.result;
+			reader.onload = () => {
+				this.showImage(reader.result);
+				this.imageFormControl?.setValue(this.imagePreview);
 			};
-			reader.readAsDataURL(this.image as Blob);
+			reader.readAsDataURL(files?.item(0)!);
 		}
 	}
 
 	removeImage(): void {
-		this.image = null;
 		this.imageFormControl?.setValue(null);
+	}
+
+	private showImage(base64: string | ArrayBuffer | null): void {
+		this.imagePreview = base64;
 	}
 }

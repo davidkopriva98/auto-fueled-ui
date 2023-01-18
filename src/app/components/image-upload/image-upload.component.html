@@ -1,8 +1,10 @@
 <div (fileDropped)="validateImage($event)" appDragAndDrop class="drag-and-drop">
-	<button (click)="imageUpload.click()" *ngIf="!image" color="accent" mat-raised-button>Izberite sliko vozila</button>
-	<span>{{ image ? image.name : 'ali spustite sliko tukaj' }}</span>
-	<button (click)="removeImage()" *ngIf="image" color="accent" mat-button>Odstrani sliko</button>
-	<ng-container *ngIf="image">
+	<button (click)="imageUpload.click()" *ngIf="!imageFormControl?.value" color="accent" mat-raised-button>
+		Izberite sliko vozila
+	</button>
+	<ng-container *ngIf="!imageFormControl?.value"><span>ali spustite sliko tukaj</span></ng-container>
+	<button (click)="removeImage()" *ngIf="imageFormControl?.value" color="accent" mat-button>Odstrani sliko</button>
+	<ng-container *ngIf="imageFormControl?.value">
 		<img [src]="imagePreview" alt="Predogled naložene slike." />
 	</ng-container>
 	<input #imageUpload (change)="getImage($event)" accept="image/*" id="image-upload" type="file" />
