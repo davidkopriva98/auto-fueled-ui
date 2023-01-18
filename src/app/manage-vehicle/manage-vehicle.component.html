@@ -11,7 +11,7 @@
 			<input formControlName="model" matInput placeholder="3200GT" />
 			<mat-error *ngIf="vehicleForm.controls.model.invalid">Model je obvezen.</mat-error>
 		</mat-form-field>
-		<app-image-upload [imageFormControl]="vehicleForm.controls.image"></app-image-upload>
+		<app-image-upload [imageFormControl]="vehicleForm.controls.image" [imagePreview]="image"></app-image-upload>
 		<div class="empty-space"></div>
 		<button (click)="saveVehicle()" color="accent" mat-fab>
 			<mat-icon>save</mat-icon>
