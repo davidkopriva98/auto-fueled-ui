@@ -1,8 +1,21 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
+import { Vehicle } from '../entities/vehicle';
 
 @Component({
 	selector: 'app-all-vehicles',
 	templateUrl: './all-vehicles.component.html',
 	styleUrls: ['./all-vehicles.component.scss'],
 })
-export class AllVehiclesComponent {}
+export class AllVehiclesComponent implements OnInit {
+	vehicles: Vehicle[] = [];
+
+	constructor(private vehiclesApi: VehicleRestApiService) {}
+	ngOnInit(): void {
+		this.vehiclesApi.getAllVehicles().subscribe({
+			next: (response) => {
+				this.vehicles = response.concat(response).concat(response).concat(response);
+			},
+		});
+	}
+}

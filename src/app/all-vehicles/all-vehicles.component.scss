@@ -1,15 +1,33 @@
 :host {
 	display: flex;
 	flex-direction: column;
+	overflow: hidden;
+}
+app-nav-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 2;
 }
 
 .vehicles {
+	margin-top: 56px;
 	flex: 1;
 	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: #fafafa;
 
 	button#add {
 		position: absolute;
 		bottom: 1rem;
 		right: 1rem;
 	}
+}
+
+.vehicle-list {
+	padding: 2rem 2rem 0;
+	overflow: auto;
 }

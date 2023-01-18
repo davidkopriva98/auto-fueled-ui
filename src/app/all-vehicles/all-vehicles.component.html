@@ -1,7 +1,11 @@
 <app-nav-bar></app-nav-bar>
 <div class="vehicles">
-	<p>all-vehicles works!</p>
-	<button id="add" [routerLink]="['vehicle', 'add']" mat-fab>
+	<div class="vehicle-list">
+		<ng-container *ngFor="let vehicle of vehicles">
+			<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
+		</ng-container>
+	</div>
+	<button [routerLink]="['vehicle', 'add']" id="add" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
 </div>
