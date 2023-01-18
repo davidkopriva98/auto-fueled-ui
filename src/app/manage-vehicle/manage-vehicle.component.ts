@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VehicleForm } from '../entities/vehicle-form';
+import { Vehicle } from '../entities/vehicle';
 
 @Component({
 	selector: 'app-manage-vehicle',
@@ -9,6 +10,7 @@ import { VehicleForm } from '../entities/vehicle-form';
 })
 export class ManageVehicleComponent implements OnInit {
 	title?: string;
+	image: string | ArrayBuffer | null = null;
 
 	vehicleForm = new FormGroup<VehicleForm>({
 		make: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -16,9 +18,19 @@ export class ManageVehicleComponent implements OnInit {
 		image: new FormControl(null),
 	});
 
+	newVehicle?: Vehicle;
+
 	constructor() {}
 
 	ngOnInit(): void {}
 
 	saveVehicle(): void {}
+
+	protected createVehicleEntity(): void {
+		this.newVehicle = {
+			image: this.vehicleForm.controls.image.value,
+			make: this.vehicleForm.controls.make.value,
+			model: this.vehicleForm.controls.model.value,
+		};
+	}
 }
