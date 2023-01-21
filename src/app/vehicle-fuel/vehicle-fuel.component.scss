@@ -1,0 +1,24 @@
+:host {
+	overflow: hidden;
+	margin-top: 56px;
+}
+
+.fuel-consumption {
+	position: relative;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: #fafafa;
+
+	button#add {
+		position: absolute;
+		bottom: 1rem;
+		right: 1rem;
+	}
+}
+
+.fuel-consumption-list {
+	padding: 2rem 2rem 0;
+	overflow: auto;
+}
