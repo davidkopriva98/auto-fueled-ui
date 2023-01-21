@@ -1,0 +1,190 @@
+<app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
+<form (submit)="saveFuel()" [formGroup]="fuelForm" id="form">
+	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+	<div id="time">
+		<mat-form-field>
+			<mat-label>Datum</mat-label>
+			<mtx-datetimepicker
+				#datePicker
+				mode="portrait"
+				multiYearSelector="false"
+				startView="month"
+				timeInput="true"
+				touchUi="true"
+				twelvehour="false"
+				type="date"></mtx-datetimepicker>
+			<input [mtxDatetimepicker]="datePicker" formControlName="date" matInput required />
+			<mtx-datetimepicker-toggle [for]="datePicker" matSuffix></mtx-datetimepicker-toggle>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Ura</mat-label>
+			<mtx-datetimepicker
+				#timePicker
+				mode="portrait"
+				multiYearSelector="false"
+				startView="clock"
+				timeInput="true"
+				touchUi="true"
+				twelvehour="false"
+				type="time"></mtx-datetimepicker>
+			<input [mtxDatetimepicker]="timePicker" formControlName="date" matInput required />
+			<mtx-datetimepicker-toggle [for]="timePicker" matSuffix></mtx-datetimepicker-toggle>
+		</mat-form-field>
+	</div>
+	<app-label-manage title="Kilometri"></app-label-manage>
+	<div id="kilometres">
+		<ng-container *ngIf="enterTripKilometres; else startEndKilometres">
+			<mat-form-field>
+				<mat-label>Trip kilometri</mat-label>
+				<input formControlName="trip" matInput />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+				<mat-icon matIconPrefix>route</mat-icon>
+				<mat-error *ngIf="fuelForm.controls.trip.invalid">Kilometri so obvezni.</mat-error>
+			</mat-form-field>
+		</ng-container>
+		<ng-template #startEndKilometres>
+			<mat-form-field>
+				<mat-label>Začetni kilometri</mat-label>
+				<input formControlName="start" matInput />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+				<mat-icon matIconPrefix>start</mat-icon>
+				<mat-error *ngIf="fuelForm.controls.start.invalid">Kilometri so obvezni.</mat-error>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Končni kilometri</mat-label>
+				<input formControlName="end" matInput />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+				<mat-icon matIconPrefix>sports_score</mat-icon>
+				<mat-error *ngIf="fuelForm.controls.end.invalid">Kilometri so obvezni.</mat-error>
+			</mat-form-field>
+		</ng-template>
+		<button
+			(click)="enterTripKilometres = !enterTripKilometres"
+			[disabled]="disableKilometresModeChange"
+			mat-icon-button>
+			<mat-icon>change_circle</mat-icon>
+		</button>
+	</div>
+
+	<app-label-manage title="Litri"></app-label-manage>
+	<div id="litres">
+		<p>Tankano polno</p>
+		<mat-button-toggle-group [(value)]="fullTank">
+			<mat-button-toggle [value]="true">DA</mat-button-toggle>
+			<mat-button-toggle [value]="false">NE</mat-button-toggle>
+		</mat-button-toggle-group>
+		<p>Prvo tankanje</p>
+		<mat-button-toggle-group formControlName="firstFuel">
+			<mat-button-toggle [value]="true">DA</mat-button-toggle>
+			<mat-button-toggle [value]="false">NE</mat-button-toggle>
+		</mat-button-toggle-group>
+		<mat-form-field>
+			<mat-label>Litri goriva</mat-label>
+			<input formControlName="litres" matInput />
+			<mat-icon matIconPrefix>local_gas_station</mat-icon>
+			<span matSuffix>&nbsp; l &nbsp;</span>
+			<mat-error *ngIf="fuelForm.controls.litres.invalid">Litri so obvezni.</mat-error>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Cena litra goriva</mat-label>
+			<input formControlName="pricePerLitre" matInput />
+			<mat-icon matIconPrefix>payments</mat-icon>
+			<mat-icon matIconSuffix>euro_symbol</mat-icon>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Skupna cena</mat-label>
+			<input formControlName="totalPrice" matInput />
+			<mat-icon matIconPrefix>point_of_sale</mat-icon>
+			<mat-icon matIconSuffix>euro_symbol</mat-icon>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Poraba goriva</mat-label>
+			<input formControlName="consumption" matInput />
+			<mat-icon matIconPrefix>water_drop</mat-icon>
+			<span matSuffix>&nbsp; l/100km &nbsp;</span>
+		</mat-form-field>
+	</div>
+
+	<app-label-manage title="Lokacija"></app-label-manage>
+
+	<div id="location">
+		<div id="lat-lon">
+			<mat-form-field>
+				<mat-label>Dolžina</mat-label>
+				<input formControlName="lat" matInput />
+				<mat-icon matIconPrefix>share_location</mat-icon>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Širina</mat-label>
+				<input formControlName="lon" matInput />
+			</mat-form-field>
+		</div>
+		<div id="details">
+			<mat-form-field>
+				<mat-label>Lokacija</mat-label>
+				<input formControlName="location" matInput />
+				<mat-icon matIconPrefix>where_to_vote</mat-icon>
+			</mat-form-field>
+			<button (click)="getLocation()" [disabled]="disableGpsLocation" mat-icon-button>
+				<ng-container *ngIf="disableGpsLocation; else enableGet">
+					<mat-icon>gps_not_fixed</mat-icon>
+				</ng-container>
+				<ng-template #enableGet>
+					<mat-icon>gps_fixed</mat-icon>
+				</ng-template>
+			</button>
+		</div>
+	</div>
+
+	<app-label-manage title="Podatki o vožnji"></app-label-manage>
+
+	<div id="driving-data">
+		<div class="multi-choice">
+			<p>Lokacija vožnje</p>
+			<mat-button-toggle-group (change)="drivingLocationChanged($event)" [value]="selectedDrivingLocations" multiple>
+				<mat-button-toggle aria-label="City driving" value="city">
+					<img alt="City image" class="button-img" src="/assets/icons/city.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Rural driving" value="rural">
+					<img alt="City image" class="button-img" src="/assets/icons/hills.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Motorway driving" value="motorway">
+					<img alt="City image" class="button-img" src="/assets/icons/motorway.png" />
+				</mat-button-toggle>
+			</mat-button-toggle-group>
+		</div>
+		<div class="multi-choice">
+			<p>Način vožnje</p>
+			<mat-button-toggle-group (change)="drivingModeChanged($event)" [value]="selectedDrivingModes" multiple>
+				<mat-button-toggle aria-label="Normal driving" value="normal">
+					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Eco driving" value="eco">
+					<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Stuck in queues" value="queue">
+					<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Spirited driving" value="spirited">
+					<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
+				</mat-button-toggle>
+			</mat-button-toggle-group>
+		</div>
+	</div>
+
+	<app-label-manage title="Ostali podatki"></app-label-manage>
+	<div id="other">
+		<mat-form-field>
+			<mat-label>Opis</mat-label>
+			<textarea
+				#autosize="cdkTextareaAutosize"
+				cdkAutosizeMaxRows="10"
+				cdkAutosizeMinRows="2"
+				cdkTextareaAutosize
+				formControlName="description"
+				matInput></textarea>
+		</mat-form-field>
+	</div>
+</form>
+
+<button form="form" id="saveButton" mat-fab type="submit"><mat-icon>save</mat-icon></button>
