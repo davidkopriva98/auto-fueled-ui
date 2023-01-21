@@ -7,10 +7,10 @@
 		<ng-container *ngIf="vehicles.length === 0"> Nobeno vozilo se ne obstaja. </ng-container>
 	</div>
 	<ng-container *ngIf="loading">
-		<mtx-loader hasBackdrop="true">
-			<div class="vehicle-list">
-				<ng-container *ngFor="let vehicle of vehicles">
-					<app-vehicle-card [skeleton]="true"></app-vehicle-card>
+		<mtx-loader>
+			<div class="vehicle-list no-overflow">
+				<ng-container *ngFor="let index of skeletonVehicles">
+					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
 				</ng-container>
 			</div>
 		</mtx-loader>

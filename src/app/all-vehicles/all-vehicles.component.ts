@@ -11,6 +11,8 @@ export class AllVehiclesComponent implements OnInit {
 	vehicles: Vehicle[] = [];
 	loading = true;
 
+	skeletonVehicles = new Array(20);
+
 	constructor(private vehiclesApi: VehicleRestApiService) {}
 	ngOnInit(): void {
 		this.vehiclesApi.getAllVehicles().subscribe({

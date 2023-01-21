@@ -27,6 +27,7 @@ import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { LabelManageComponent } from './components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { SkeletonVehicleCardComponent } from './components/skeleton-vehicle-card/skeleton-vehicle-card.component';
 
 @NgModule({
 	declarations: [
@@ -47,6 +48,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 		ManageVehicleFuelComponent,
 		VehicleFuelComponent,
 		LabelManageComponent,
+  SkeletonVehicleCardComponent,
 	],
 	imports: [
 		BrowserModule,

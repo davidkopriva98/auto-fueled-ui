@@ -41,3 +41,7 @@ router-outlet + * {
 	scrollbar-width: thin;
 	scrollbar-color: darkgray transparent;
 }
+
+.no-overflow {
+	overflow: hidden !important;
+}
