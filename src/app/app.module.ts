@@ -23,6 +23,10 @@ import { VehicleBottomSheetComponent } from './components/vehicle-bottom-sheet/v
 import { AddFuelComponent } from './manage-vehicle-fuel/add-fuel/add-fuel.component';
 import { ManageVehicleFuelComponent } from './manage-vehicle-fuel/manage-vehicle-fuel.component';
 import { VehicleFuelComponent } from './vehicle-fuel/vehicle-fuel.component';
+import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
+import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
+import { LabelManageComponent } from './components/label-manage/label-manage.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @NgModule({
 	declarations: [
@@ -42,6 +46,7 @@ import { VehicleFuelComponent } from './vehicle-fuel/vehicle-fuel.component';
 		AddFuelComponent,
 		ManageVehicleFuelComponent,
 		VehicleFuelComponent,
+		LabelManageComponent,
 	],
 	imports: [
 		BrowserModule,
@@ -50,6 +55,9 @@ import { VehicleFuelComponent } from './vehicle-fuel/vehicle-fuel.component';
 		MaterialModule,
 		ReactiveFormsModule,
 		HttpClientModule,
+		MtxDatetimepickerModule,
+		MtxDateFnsDatetimeModule,
+		MtxLoaderModule,
 	],
 	providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } }],
 	bootstrap: [AppComponent],
