@@ -15,8 +15,7 @@ app-nav-bar {
 	margin-top: 56px;
 	flex: 1;
 	position: relative;
-	display: flex;
-	flex-direction: column;
+
 	overflow: hidden;
 	background-color: #fafafa;
 
@@ -28,6 +27,16 @@ app-nav-bar {
 }
 
 .vehicle-list {
-	padding: 2rem 2rem 0;
-	overflow: auto;
+	padding: 2rem;
+	overflow-y: auto;
+	overflow-x: hidden;
+	height: calc(100% - 4rem);
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-row-gap: 1.5rem;
+
+	@media screen and (min-width: 500px) {
+		grid-template-columns: 1fr 1fr;
+		grid-column-gap: 2rem;
+	}
 }

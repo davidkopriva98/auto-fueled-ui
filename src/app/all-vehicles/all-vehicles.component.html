@@ -1,11 +1,22 @@
 <app-nav-bar></app-nav-bar>
 <div class="vehicles">
-	<div class="vehicle-list">
+	<div *ngIf="!loading" class="vehicle-list">
 		<ng-container *ngFor="let vehicle of vehicles">
 			<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
 		</ng-container>
+		<ng-container *ngIf="vehicles.length === 0"> Nobeno vozilo se ne obstaja. </ng-container>
 	</div>
+	<ng-container *ngIf="loading">
+		<mtx-loader hasBackdrop="true">
+			<div class="vehicle-list">
+				<ng-container *ngFor="let vehicle of vehicles">
+					<app-vehicle-card [skeleton]="true"></app-vehicle-card>
+				</ng-container>
+			</div>
+		</mtx-loader>
+	</ng-container>
 	<button [routerLink]="['vehicle', 'add']" id="add" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
 </div>
+<app-footer></app-footer>

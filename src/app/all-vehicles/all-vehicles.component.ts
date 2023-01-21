@@ -9,11 +9,13 @@ import { Vehicle } from '../entities/vehicle';
 })
 export class AllVehiclesComponent implements OnInit {
 	vehicles: Vehicle[] = [];
+	loading = true;
 
 	constructor(private vehiclesApi: VehicleRestApiService) {}
 	ngOnInit(): void {
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
+				this.loading = false;
 				this.vehicles = response.concat(response).concat(response).concat(response);
 			},
 		});
