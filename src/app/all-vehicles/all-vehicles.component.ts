@@ -17,7 +17,9 @@ export class AllVehiclesComponent implements OnInit {
 	ngOnInit(): void {
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
-				this.loading = false;
+				setTimeout(() => {
+					this.loading = false;
+				}, 250);
 				this.vehicles = response.concat(response).concat(response).concat(response);
 			},
 		});
