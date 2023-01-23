@@ -33,43 +33,52 @@
 	</div>
 	<app-label-manage title="Kilometri"></app-label-manage>
 	<div id="kilometres">
-		<ng-container *ngIf="enterTripKilometres; else startEndKilometres">
+		<ng-container *ngIf="enterTripKilometres; else odoKilometres">
 			<mat-form-field>
 				<mat-label>Trip kilometri</mat-label>
-				<input formControlName="trip" matInput />
+				<input (keyup)="calculateKilometres(); calculateConsumption()" formControlName="trip" matInput type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>route</mat-icon>
-				<mat-error *ngIf="fuelForm.controls.trip.invalid">Kilometri so obvezni.</mat-error>
+				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
 			</mat-form-field>
 		</ng-container>
-		<ng-template #startEndKilometres>
-			<mat-form-field>
-				<mat-label>Začetni kilometri</mat-label>
-				<input formControlName="start" matInput />
-				<span matSuffix>&nbsp; km&nbsp;</span>
-				<mat-icon matIconPrefix>start</mat-icon>
-				<mat-error *ngIf="fuelForm.controls.start.invalid">Kilometri so obvezni.</mat-error>
-			</mat-form-field>
+		<ng-template #odoKilometres>
 			<mat-form-field>
 				<mat-label>Končni kilometri</mat-label>
-				<input formControlName="end" matInput />
+				<input (keyup)="calculateKilometres(); calculateConsumption()" formControlName="end" matInput type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>sports_score</mat-icon>
-				<mat-error *ngIf="fuelForm.controls.end.invalid">Kilometri so obvezni.</mat-error>
+				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
 			</mat-form-field>
 		</ng-template>
+	</div>
+
+	<div id="kilometres-buttons">
 		<button
-			(click)="enterTripKilometres = !enterTripKilometres"
-			[disabled]="disableKilometresModeChange"
-			mat-icon-button>
+			(click)="hideStartKilometres = !hideStartKilometres"
+			[disabled]="disableKilometresModeChange || enterTripKilometres"
+			mat-stroked-button
+			type="button">
+			Prikaži več
+		</button>
+		<button (click)="switchKilometreMode()" [disabled]="disableKilometresModeChange" mat-icon-button type="button">
 			<mat-icon>change_circle</mat-icon>
 		</button>
+	</div>
+
+	<div [@slideVertical]="hideStartKilometres ? 'hide' : 'show'" id="advance-kilometres">
+		<mat-form-field>
+			<mat-label>Začetni kilometri</mat-label>
+			<input (keyup)="calculateKilometres(); calculateConsumption()" formControlName="start" matInput type="number" />
+			<span matSuffix>&nbsp; km&nbsp;</span>
+			<mat-icon matIconPrefix>start</mat-icon>
+		</mat-form-field>
 	</div>
 
 	<app-label-manage title="Litri"></app-label-manage>
 	<div id="litres">
 		<p>Tankano polno</p>
-		<mat-button-toggle-group [(value)]="fullTank">
+		<mat-button-toggle-group [(value)]="fullTank" [disabled]="forceFirstFuel">
 			<mat-button-toggle [value]="true">DA</mat-button-toggle>
 			<mat-button-toggle [value]="false">NE</mat-button-toggle>
 		</mat-button-toggle-group>
@@ -80,26 +89,30 @@
 		</mat-button-toggle-group>
 		<mat-form-field>
 			<mat-label>Litri goriva</mat-label>
-			<input formControlName="litres" matInput />
+			<input (keyup)="calculatePrices(); calculateConsumption()" formControlName="litres" matInput type="number" />
 			<mat-icon matIconPrefix>local_gas_station</mat-icon>
 			<span matSuffix>&nbsp; l &nbsp;</span>
-			<mat-error *ngIf="fuelForm.controls.litres.invalid">Litri so obvezni.</mat-error>
+			<mat-error *ngIf="fuelForm.controls.litres.invalid"> Litri so obvezni. </mat-error>
 		</mat-form-field>
 		<mat-form-field>
 			<mat-label>Cena litra goriva</mat-label>
-			<input formControlName="pricePerLitre" matInput />
+			<input
+				(keyup)="calculatePrices(); calculateConsumption()"
+				formControlName="pricePerLitre"
+				matInput
+				type="number" />
 			<mat-icon matIconPrefix>payments</mat-icon>
 			<mat-icon matIconSuffix>euro_symbol</mat-icon>
 		</mat-form-field>
 		<mat-form-field>
 			<mat-label>Skupna cena</mat-label>
-			<input formControlName="totalPrice" matInput />
+			<input (keyup)="calculatePrices(); calculateConsumption()" formControlName="totalPrice" matInput type="number" />
 			<mat-icon matIconPrefix>point_of_sale</mat-icon>
 			<mat-icon matIconSuffix>euro_symbol</mat-icon>
 		</mat-form-field>
 		<mat-form-field>
 			<mat-label>Poraba goriva</mat-label>
-			<input formControlName="consumption" matInput />
+			<input formControlName="consumption" matInput type="number" />
 			<mat-icon matIconPrefix>water_drop</mat-icon>
 			<span matSuffix>&nbsp; l/100km &nbsp;</span>
 		</mat-form-field>
@@ -111,12 +124,12 @@
 		<div id="lat-lon">
 			<mat-form-field>
 				<mat-label>Dolžina</mat-label>
-				<input formControlName="lat" matInput />
+				<input formControlName="lat" matInput type="number" />
 				<mat-icon matIconPrefix>share_location</mat-icon>
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Širina</mat-label>
-				<input formControlName="lon" matInput />
+				<input formControlName="lon" matInput type="number" />
 			</mat-form-field>
 		</div>
 		<div id="details">
@@ -125,7 +138,7 @@
 				<input formControlName="location" matInput />
 				<mat-icon matIconPrefix>where_to_vote</mat-icon>
 			</mat-form-field>
-			<button (click)="getLocation()" [disabled]="disableGpsLocation" mat-icon-button>
+			<button (click)="getLocation()" [disabled]="disableGpsLocation" mat-icon-button type="button">
 				<ng-container *ngIf="disableGpsLocation; else enableGet">
 					<mat-icon>gps_not_fixed</mat-icon>
 				</ng-container>
@@ -141,7 +154,11 @@
 	<div id="driving-data">
 		<div class="multi-choice">
 			<p>Lokacija vožnje</p>
-			<mat-button-toggle-group (change)="drivingLocationChanged($event)" [value]="selectedDrivingLocations" multiple>
+			<mat-button-toggle-group
+				(change)="drivingLocationChanged($event)"
+				[disabled]="forceFirstFuel"
+				[value]="selectedDrivingLocations"
+				multiple>
 				<mat-button-toggle aria-label="City driving" value="city">
 					<img alt="City image" class="button-img" src="/assets/icons/city.png" />
 				</mat-button-toggle>
@@ -155,7 +172,11 @@
 		</div>
 		<div class="multi-choice">
 			<p>Način vožnje</p>
-			<mat-button-toggle-group (change)="drivingModeChanged($event)" [value]="selectedDrivingModes" multiple>
+			<mat-button-toggle-group
+				(change)="drivingModeChanged($event)"
+				[disabled]="forceFirstFuel"
+				[value]="selectedDrivingModes"
+				multiple>
 				<mat-button-toggle aria-label="Normal driving" value="normal">
 					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
 				</mat-button-toggle>

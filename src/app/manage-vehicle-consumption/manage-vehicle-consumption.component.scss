@@ -8,7 +8,6 @@
 form {
 	flex: 1;
 	padding: 1rem;
-	margin: 0.5rem;
 	position: relative;
 	overflow-y: auto;
 	overflow-x: hidden;
@@ -38,13 +37,19 @@ app-label-manage:not(:first-child) {
 	grid-column-gap: 1rem;
 }
 
-#kilometres {
-	display: flex;
-	align-items: baseline;
+#kilometres mat-form-field {
+	flex: 1;
+}
 
-	mat-form-field {
-		margin-right: 1rem;
-	}
+#kilometres-buttons {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#advance-kilometres {
+	padding-top: 0.5rem;
+	//overflow: hidden;
 }
 
 #litres {
