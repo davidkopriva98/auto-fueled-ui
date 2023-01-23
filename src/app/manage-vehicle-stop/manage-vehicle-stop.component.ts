@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { roundTo } from 'round-to';
 import { StopForm } from '../entities/stop-form';
 import { ActivatedRoute } from '@angular/router';
-import { Location } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Stop } from '../entities/stop';
+import { format } from 'date-fns';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -14,7 +14,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class ManageVehicleStopComponent implements OnInit {
 	title?: string;
 	disableGpsLocation = false;
-	fuelForm = new FormGroup<StopForm>({
+	stopForm = new FormGroup<StopForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
 		litres: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		totalPrice: new FormControl(null),
@@ -23,27 +23,20 @@ export class ManageVehicleStopComponent implements OnInit {
 		lat: new FormControl(null),
 		lon: new FormControl(null),
 	});
+	protected stop?: Stop;
+	protected vehicleId?: number;
 
-	private vehicleId?: number;
-
-	constructor(private route: ActivatedRoute, private location: Location, private snackBar: MatSnackBar) {}
+	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 	}
 
-	saveStop(): void {}
-
-	calculatePrices(): void {
-		const litresValue = this.fuelForm.controls.litres.value;
-		const pplValue = this.fuelForm.controls.pricePerLitre.value;
-		const priceValue = this.fuelForm.controls.totalPrice.value;
-
-		if (litresValue && pplValue) {
-			this.fuelForm.controls.totalPrice.setValue(roundTo(litresValue * pplValue, 2));
-		} else if (pplValue && priceValue) {
-			this.fuelForm.controls.litres.setValue(roundTo(priceValue / pplValue, 2));
-		} else if (litresValue && priceValue) {
-			this.fuelForm.controls.pricePerLitre.setValue(roundTo(priceValue / litresValue, 3));
+	saveStop(): void {
+		console.log(this.stopForm, this.stopForm.valid);
+		if (this.stopForm.valid) {
+			this.prepareStopEntity();
+		} else {
+			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
 		}
 	}
 
@@ -55,8 +48,8 @@ export class ManageVehicleStopComponent implements OnInit {
 					const longitude = position.coords.longitude;
 					const latitude = position.coords.latitude;
 					console.log(`${latitude} and ${longitude}`);
-					this.fuelForm.controls.lat.setValue(latitude);
-					this.fuelForm.controls.lon.setValue(longitude);
+					this.stopForm.controls.lat.setValue(latitude);
+					this.stopForm.controls.lon.setValue(longitude);
 				},
 				(error) => {
 					this.disableGpsLocation = true;
@@ -67,5 +60,18 @@ export class ManageVehicleStopComponent implements OnInit {
 			this.disableGpsLocation = true;
 			console.warn('No support for geolocation');
 		}
+	}
+
+	private prepareStopEntity(): void {
+		console.log('preparing stop');
+		this.stop = {
+			date: format(this.stopForm.controls.date.value, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+			latitude: this.stopForm.controls.lat.value ?? undefined,
+			litres: this.stopForm.controls.litres.value!,
+			location: this.stopForm.controls.location.value ?? undefined,
+			longitude: this.stopForm.controls.lon.value ?? undefined,
+			pricePerLitre: this.stopForm.controls.pricePerLitre.value ?? undefined,
+			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,
+		};
 	}
 }
