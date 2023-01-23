@@ -1,0 +1,10 @@
+<mat-nav-list>
+	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'full']" mat-list-item>
+		<span matListItemTitle>Tankano polno</span>
+		<span matLine>Rezervoar je poln.</span>
+	</a>
+	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'partial']" mat-list-item>
+		<span matListItemTitle>Delno tankanje</span>
+		<span matLine>Rezervoar ni poln.</span>
+	</a>
+</mat-nav-list>
