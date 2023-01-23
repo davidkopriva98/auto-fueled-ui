@@ -1,0 +1,48 @@
+mat-card {
+	display: grid;
+	grid-template-rows: repeat(2, 1fr) auto repeat(2, 1fr);
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-areas:
+		'date empty1 odo'
+		'hour empty2 trip'
+		'divider divider divider'
+		'consumption empty3 ppl'
+		'litres empty4 price';
+	padding: 1rem;
+}
+
+#date {
+	grid-area: date;
+}
+
+#hour {
+	grid-area: hour;
+}
+
+#odo {
+	grid-area: odo;
+}
+
+#trip {
+	grid-area: trip;
+}
+
+#consumption {
+	grid-area: consumption;
+}
+
+#litres {
+	grid-area: litres;
+}
+
+#ppl {
+	grid-area: ppl;
+}
+
+#price {
+	grid-area: price;
+}
+
+#divider {
+	grid-area: divider;
+}

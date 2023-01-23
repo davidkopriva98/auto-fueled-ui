@@ -1,0 +1,11 @@
+<mat-card class="custom-mat-card">
+	<div id="date">{{ fuel?.date | date : 'dd. MMM, YYYY' }}</div>
+	<div id="hour">{{ fuel?.date | date : 'HH:mm' }}</div>
+	<div id="odo">{{ fuel?.endKilometres }} km</div>
+	<div id="trip">+ {{ fuel?.tripKilometres }} km</div>
+	<div id="consumption">{{ fuel?.consumption }} l</div>
+	<div id="litres">{{ fuel?.litres }} l</div>
+	<div id="ppl">{{ fuel?.pricePerLitre }} l</div>
+	<div id="price">{{ fuel?.totalPrice }} l</div>
+	<mat-divider id="divider"></mat-divider>
+</mat-card>
