@@ -45,3 +45,39 @@ router-outlet + * {
 .no-overflow {
 	overflow: hidden !important;
 }
+
+//Fix missing overflow for label in mat-form-field
+label.mdc-floating-label:not(.mdc-floating-label--float-above) {
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+//Fix img inside mat toggle button group not disabled
+mat-button-toggle-group[aria-disabled='true'] {
+	img {
+		filter: grayscale(100%);
+	}
+}
+
+//mat-card hover
+.custom-mat-card {
+	cursor: pointer;
+	user-select: none;
+	transition: 300ms background-color ease-in-out;
+
+	&:hover {
+		background-color: rgba(0, 0, 0, 0.04);
+	}
+}
+
+// hide input arrows
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+	-moz-appearance: textfield;
+}
