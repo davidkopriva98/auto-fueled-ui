@@ -1,0 +1,90 @@
+<app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
+<form (submit)="saveStop()" [formGroup]="fuelForm" id="form">
+	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+	<div id="time">
+		<mat-form-field>
+			<mat-label>Datum</mat-label>
+			<mtx-datetimepicker
+				#datePicker
+				mode="portrait"
+				multiYearSelector="false"
+				startView="month"
+				timeInput="true"
+				touchUi="true"
+				twelvehour="false"
+				type="date"></mtx-datetimepicker>
+			<input [mtxDatetimepicker]="datePicker" formControlName="date" matInput required />
+			<mtx-datetimepicker-toggle [for]="datePicker" matSuffix></mtx-datetimepicker-toggle>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Ura</mat-label>
+			<mtx-datetimepicker
+				#timePicker
+				mode="portrait"
+				multiYearSelector="false"
+				startView="clock"
+				timeInput="true"
+				touchUi="true"
+				twelvehour="false"
+				type="time"></mtx-datetimepicker>
+			<input [mtxDatetimepicker]="timePicker" formControlName="date" matInput required />
+			<mtx-datetimepicker-toggle [for]="timePicker" matSuffix></mtx-datetimepicker-toggle>
+		</mat-form-field>
+	</div>
+
+	<app-label-manage title="Litri"></app-label-manage>
+	<div id="litres">
+		<mat-form-field>
+			<mat-label>Litri goriva</mat-label>
+			<input (keyup)="calculatePrices()" formControlName="litres" matInput type="number" />
+			<mat-icon matIconPrefix>local_gas_station</mat-icon>
+			<span matSuffix>&nbsp; l &nbsp;</span>
+			<mat-error *ngIf="fuelForm.controls.litres.invalid"> Litri so obvezni. </mat-error>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Cena litra goriva</mat-label>
+			<input (keyup)="calculatePrices()" formControlName="pricePerLitre" matInput type="number" />
+			<mat-icon matIconPrefix>payments</mat-icon>
+			<mat-icon matIconSuffix>euro_symbol</mat-icon>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Skupna cena</mat-label>
+			<input (keyup)="calculatePrices()" formControlName="totalPrice" matInput type="number" />
+			<mat-icon matIconPrefix>point_of_sale</mat-icon>
+			<mat-icon matIconSuffix>euro_symbol</mat-icon>
+		</mat-form-field>
+	</div>
+
+	<app-label-manage title="Lokacija"></app-label-manage>
+
+	<div id="location">
+		<div id="lat-lon">
+			<mat-form-field>
+				<mat-label>Dolžina</mat-label>
+				<input formControlName="lat" matInput type="number" />
+				<mat-icon matIconPrefix>share_location</mat-icon>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Širina</mat-label>
+				<input formControlName="lon" matInput type="number" />
+			</mat-form-field>
+		</div>
+		<div id="details">
+			<mat-form-field>
+				<mat-label>Lokacija</mat-label>
+				<input formControlName="location" matInput />
+				<mat-icon matIconPrefix>where_to_vote</mat-icon>
+			</mat-form-field>
+			<button (click)="getLocation()" [disabled]="disableGpsLocation" mat-icon-button type="button">
+				<ng-container *ngIf="disableGpsLocation; else enableGet">
+					<mat-icon>gps_not_fixed</mat-icon>
+				</ng-container>
+				<ng-template #enableGet>
+					<mat-icon>gps_fixed</mat-icon>
+				</ng-template>
+			</button>
+		</div>
+	</div>
+</form>
+
+<button form="form" id="saveButton" mat-fab type="submit"><mat-icon>save</mat-icon></button>
