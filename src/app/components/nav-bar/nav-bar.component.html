@@ -1,6 +1,6 @@
 <mat-toolbar class="mat-elevation-z6" color="primary">
 	<ng-container *ngIf="showBack">
-		<button mat-icon-button routerLink="..">
+		<button (click)="goBack()" mat-icon-button>
 			<mat-icon>west</mat-icon>
 		</button>
 	</ng-container>

@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { VehicleBottomSheetComponent } from '../vehicle-bottom-sheet/vehicle-bottom-sheet.component';
+import { ManageVehicleBottomSheetComponent } from '../manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'app-nav-bar',
@@ -14,9 +15,13 @@ export class NavBarComponent {
 	@Input() showVehicleOptions = false;
 	@Input() vehicleId?: number;
 
-	constructor(private _bottomSheet: MatBottomSheet) {}
+	constructor(private bottomSheet: MatBottomSheet, private location: Location) {}
+
+	goBack(): void {
+		this.location.back();
+	}
 
 	openBottomSheet(): void {
-		this._bottomSheet.open(VehicleBottomSheetComponent, { data: { id: this.vehicleId } });
+		this.bottomSheet.open(ManageVehicleBottomSheetComponent, { data: { id: this.vehicleId } });
 	}
 }
