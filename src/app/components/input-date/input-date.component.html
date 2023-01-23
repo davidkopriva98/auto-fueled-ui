@@ -1,0 +1,30 @@
+<div id="time">
+	<mat-form-field>
+		<mat-label>Datum</mat-label>
+		<mtx-datetimepicker
+			#datePicker
+			mode="portrait"
+			multiYearSelector="false"
+			startView="month"
+			timeInput="true"
+			touchUi="true"
+			twelvehour="false"
+			type="date"></mtx-datetimepicker>
+		<input [formControl]="dateFormControl!" [mtxDatetimepicker]="datePicker" matInput required />
+		<mtx-datetimepicker-toggle [for]="datePicker" matSuffix></mtx-datetimepicker-toggle>
+	</mat-form-field>
+	<mat-form-field>
+		<mat-label>Ura</mat-label>
+		<mtx-datetimepicker
+			#timePicker
+			mode="portrait"
+			multiYearSelector="false"
+			startView="clock"
+			timeInput="true"
+			touchUi="true"
+			twelvehour="false"
+			type="time"></mtx-datetimepicker>
+		<input [formControl]="dateFormControl!" [mtxDatetimepicker]="timePicker" matInput required />
+		<mtx-datetimepicker-toggle [for]="timePicker" matSuffix></mtx-datetimepicker-toggle>
+	</mat-form-field>
+</div>
