@@ -1,42 +1,17 @@
 <app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
 <form (submit)="saveFuel()" [formGroup]="fuelForm" id="form">
 	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-	<div id="time">
-		<mat-form-field>
-			<mat-label>Datum</mat-label>
-			<mtx-datetimepicker
-				#datePicker
-				mode="portrait"
-				multiYearSelector="false"
-				startView="month"
-				timeInput="true"
-				touchUi="true"
-				twelvehour="false"
-				type="date"></mtx-datetimepicker>
-			<input [mtxDatetimepicker]="datePicker" formControlName="date" matInput required />
-			<mtx-datetimepicker-toggle [for]="datePicker" matSuffix></mtx-datetimepicker-toggle>
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>Ura</mat-label>
-			<mtx-datetimepicker
-				#timePicker
-				mode="portrait"
-				multiYearSelector="false"
-				startView="clock"
-				timeInput="true"
-				touchUi="true"
-				twelvehour="false"
-				type="time"></mtx-datetimepicker>
-			<input [mtxDatetimepicker]="timePicker" formControlName="date" matInput required />
-			<mtx-datetimepicker-toggle [for]="timePicker" matSuffix></mtx-datetimepicker-toggle>
-		</mat-form-field>
-	</div>
+	<app-input-date [dateFormControl]="fuelForm.controls.date"></app-input-date>
 	<app-label-manage title="Kilometri"></app-label-manage>
 	<div id="kilometres">
 		<ng-container *ngIf="enterTripKilometres; else odoKilometres">
 			<mat-form-field>
 				<mat-label>Trip kilometri</mat-label>
-				<input (keyup)="calculateKilometres(); calculateConsumption()" formControlName="trip" matInput type="number" />
+				<input
+					(keyup)="calculateKilometres(); triggerCalculate.next(undefined)"
+					formControlName="trip"
+					matInput
+					type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>route</mat-icon>
 				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
@@ -45,7 +20,11 @@
 		<ng-template #odoKilometres>
 			<mat-form-field>
 				<mat-label>Končni kilometri</mat-label>
-				<input (keyup)="calculateKilometres(); calculateConsumption()" formControlName="end" matInput type="number" />
+				<input
+					(keyup)="calculateKilometres(); triggerCalculate.next(undefined)"
+					formControlName="end"
+					matInput
+					type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>sports_score</mat-icon>
 				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
@@ -69,85 +48,33 @@
 	<div [@slideVertical]="hideStartKilometres ? 'hide' : 'show'" id="advance-kilometres">
 		<mat-form-field>
 			<mat-label>Začetni kilometri</mat-label>
-			<input (keyup)="calculateKilometres(); calculateConsumption()" formControlName="start" matInput type="number" />
+			<input
+				(keyup)="calculateKilometres(); triggerCalculate.next(undefined)"
+				formControlName="start"
+				matInput
+				type="number" />
 			<span matSuffix>&nbsp; km&nbsp;</span>
 			<mat-icon matIconPrefix>start</mat-icon>
 		</mat-form-field>
 	</div>
 
 	<app-label-manage title="Litri"></app-label-manage>
-	<div id="litres">
-		<p>Tankano polno</p>
-		<mat-button-toggle-group [(value)]="fullTank" [disabled]="forceFirstFuel">
-			<mat-button-toggle [value]="true">DA</mat-button-toggle>
-			<mat-button-toggle [value]="false">NE</mat-button-toggle>
-		</mat-button-toggle-group>
-		<p>Prvo tankanje</p>
-		<mat-button-toggle-group formControlName="firstFuel">
-			<mat-button-toggle [value]="true">DA</mat-button-toggle>
-			<mat-button-toggle [value]="false">NE</mat-button-toggle>
-		</mat-button-toggle-group>
-		<mat-form-field>
-			<mat-label>Litri goriva</mat-label>
-			<input (keyup)="calculatePrices(); calculateConsumption()" formControlName="litres" matInput type="number" />
-			<mat-icon matIconPrefix>local_gas_station</mat-icon>
-			<span matSuffix>&nbsp; l &nbsp;</span>
-			<mat-error *ngIf="fuelForm.controls.litres.invalid"> Litri so obvezni. </mat-error>
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>Cena litra goriva</mat-label>
-			<input
-				(keyup)="calculatePrices(); calculateConsumption()"
-				formControlName="pricePerLitre"
-				matInput
-				type="number" />
-			<mat-icon matIconPrefix>payments</mat-icon>
-			<mat-icon matIconSuffix>euro_symbol</mat-icon>
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>Skupna cena</mat-label>
-			<input (keyup)="calculatePrices(); calculateConsumption()" formControlName="totalPrice" matInput type="number" />
-			<mat-icon matIconPrefix>point_of_sale</mat-icon>
-			<mat-icon matIconSuffix>euro_symbol</mat-icon>
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>Poraba goriva</mat-label>
-			<input formControlName="consumption" matInput type="number" />
-			<mat-icon matIconPrefix>water_drop</mat-icon>
-			<span matSuffix>&nbsp; l/100km &nbsp;</span>
-		</mat-form-field>
-	</div>
+	<app-input-litres
+		[consumptionFormControl]="fuelForm.controls.consumption"
+		[litresFormControl]="fuelForm.controls.litres"
+		[pricePerLitreFormControl]="fuelForm.controls.pricePerLitre"
+		[showConsumption]="true"
+		[totalCostFormControl]="fuelForm.controls.totalPrice"
+		[triggerCalculate]="triggerCalculate"
+		[tripFormControl]="fuelForm.controls.trip"></app-input-litres>
 
 	<app-label-manage title="Lokacija"></app-label-manage>
 
-	<div id="location">
-		<div id="lat-lon">
-			<mat-form-field>
-				<mat-label>Dolžina</mat-label>
-				<input formControlName="lat" matInput type="number" />
-				<mat-icon matIconPrefix>share_location</mat-icon>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Širina</mat-label>
-				<input formControlName="lon" matInput type="number" />
-			</mat-form-field>
-		</div>
-		<div id="details">
-			<mat-form-field>
-				<mat-label>Lokacija</mat-label>
-				<input formControlName="location" matInput />
-				<mat-icon matIconPrefix>where_to_vote</mat-icon>
-			</mat-form-field>
-			<button (click)="getLocation()" [disabled]="disableGpsLocation" mat-icon-button type="button">
-				<ng-container *ngIf="disableGpsLocation; else enableGet">
-					<mat-icon>gps_not_fixed</mat-icon>
-				</ng-container>
-				<ng-template #enableGet>
-					<mat-icon>gps_fixed</mat-icon>
-				</ng-template>
-			</button>
-		</div>
-	</div>
+	<app-input-location
+		(gpsDisabled)="disableGpsLocation = $event"
+		[latitudeFormControl]="fuelForm.controls.lat"
+		[locationFormControl]="fuelForm.controls.location"
+		[longitudeFormControl]="fuelForm.controls.lon"></app-input-location>
 
 	<app-label-manage title="Podatki o vožnji"></app-label-manage>
 

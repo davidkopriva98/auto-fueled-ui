@@ -13,7 +13,6 @@ import { format } from 'date-fns';
 })
 export class ManageVehicleStopComponent implements OnInit {
 	title?: string;
-	disableGpsLocation = false;
 	stopForm = new FormGroup<StopForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
 		litres: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
@@ -37,28 +36,6 @@ export class ManageVehicleStopComponent implements OnInit {
 			this.prepareStopEntity();
 		} else {
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
-		}
-	}
-
-	getLocation(): void {
-		if (navigator.geolocation) {
-			this.disableGpsLocation = false;
-			navigator.geolocation.getCurrentPosition(
-				(position) => {
-					const longitude = position.coords.longitude;
-					const latitude = position.coords.latitude;
-					console.log(`${latitude} and ${longitude}`);
-					this.stopForm.controls.lat.setValue(latitude);
-					this.stopForm.controls.lon.setValue(longitude);
-				},
-				(error) => {
-					this.disableGpsLocation = true;
-					console.warn('Error geolocation', error);
-				}
-			);
-		} else {
-			this.disableGpsLocation = true;
-			console.warn('No support for geolocation');
 		}
 	}
 

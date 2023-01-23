@@ -12,34 +12,10 @@
 
 	<app-label-manage title="Lokacija"></app-label-manage>
 
-	<div id="location">
-		<div id="lat-lon">
-			<mat-form-field>
-				<mat-label>Dolžina</mat-label>
-				<input formControlName="lat" matInput type="number" />
-				<mat-icon matIconPrefix>share_location</mat-icon>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Širina</mat-label>
-				<input formControlName="lon" matInput type="number" />
-			</mat-form-field>
-		</div>
-		<div id="details">
-			<mat-form-field>
-				<mat-label>Lokacija</mat-label>
-				<input formControlName="location" matInput />
-				<mat-icon matIconPrefix>where_to_vote</mat-icon>
-			</mat-form-field>
-			<button (click)="getLocation()" [disabled]="disableGpsLocation" mat-icon-button type="button">
-				<ng-container *ngIf="disableGpsLocation; else enableGet">
-					<mat-icon>gps_not_fixed</mat-icon>
-				</ng-container>
-				<ng-template #enableGet>
-					<mat-icon>gps_fixed</mat-icon>
-				</ng-template>
-			</button>
-		</div>
-	</div>
+	<app-input-location
+		[latitudeFormControl]="stopForm.controls.lat"
+		[locationFormControl]="stopForm.controls.location"
+		[longitudeFormControl]="stopForm.controls.lon"></app-input-location>
 </form>
 
 <button form="form" id="saveButton" mat-fab type="submit"><mat-icon>save</mat-icon></button>

@@ -5,12 +5,14 @@ import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
 import { Fuel } from '../entities/fuel';
-import { roundTo } from 'round-to';
 import { format } from 'date-fns';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Location } from '@angular/common';
+import { BehaviorSubject } from 'rxjs';
+import { StopRestApiService } from '../services/stop-rest-api.service';
+import { Stop } from '../entities/stop';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
@@ -57,11 +59,14 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	selectedDrivingLocations: string[] = [];
 	selectedDrivingModes: string[] = ['normal'];
 	previousFuel?: Fuel;
+	triggerCalculate = new BehaviorSubject(undefined);
+	protected danglingStops: Stop[] = [];
 	private vehicleId?: number;
 	private fuel?: Fuel;
 
 	constructor(
-		private fuelRestApi: ConsumptionRestApiService,
+		private consumptionRestApi: ConsumptionRestApiService,
+		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private location: Location,
 		private snackBar: MatSnackBar
@@ -69,7 +74,13 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		if (this.vehicleId) {
-			this.fuelRestApi.getLatestFuelByVehicleId(this.vehicleId).subscribe({
+			this.stopRestApi.getDanglingStop(this.vehicleId).subscribe({
+				next: (response) => {
+					this.danglingStops = response;
+				},
+			});
+
+			this.consumptionRestApi.getLatestFuelByVehicleId(this.vehicleId).subscribe({
 				next: (response) => {
 					this.previousFuel = response;
 					//previous data exists.
@@ -128,7 +139,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		if (this.fuelForm.valid) {
 			this.createFuelEntity();
 			console.log(this.fuel);
-			this.fuelRestApi.saveNewFuel(this.vehicleId!, this.fuel!).subscribe({
+			this.consumptionRestApi.saveNewFuel(this.vehicleId!, this.fuel!).subscribe({
 				next: (response) => {
 					console.log(response);
 					this.location.back();
@@ -138,15 +149,6 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 					console.warn(err);
 				},
 			});
-		}
-	}
-
-	calculateConsumption(): void {
-		const litre = this.fuelForm.controls.litres.value;
-		const trip = this.fuelForm.controls.trip.value;
-		console.log('calculate consumption', this.fullTank, !this.fuelForm.controls.firstFuel.value, litre, trip);
-		if (this.fullTank && !this.fuelForm.controls.firstFuel.value && litre && trip) {
-			this.fuelForm.controls.consumption.setValue(roundTo((litre / trip) * 100, 2));
 		}
 	}
 
@@ -169,20 +171,6 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 
 	switchKilometreMode(): void {
 		this.enterTripKilometres = !this.enterTripKilometres;
-	}
-
-	calculatePrices(): void {
-		const litresValue = this.fuelForm.controls.litres.value;
-		const pplValue = this.fuelForm.controls.pricePerLitre.value;
-		const priceValue = this.fuelForm.controls.totalPrice.value;
-
-		if (litresValue && pplValue) {
-			this.fuelForm.controls.totalPrice.setValue(roundTo(litresValue * pplValue, 2));
-		} else if (pplValue && priceValue) {
-			this.fuelForm.controls.litres.setValue(roundTo(priceValue / pplValue, 2));
-		} else if (litresValue && priceValue) {
-			this.fuelForm.controls.pricePerLitre.setValue(roundTo(priceValue / litresValue, 3));
-		}
 	}
 
 	private createFuelEntity(): void {
