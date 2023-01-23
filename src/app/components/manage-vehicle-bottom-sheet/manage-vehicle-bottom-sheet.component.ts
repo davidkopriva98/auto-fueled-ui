@@ -3,14 +3,14 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
-	selector: 'app-vehicle-bottom-sheet',
-	templateUrl: './vehicle-bottom-sheet.component.html',
-	styleUrls: ['./vehicle-bottom-sheet.component.scss'],
+	selector: 'app-manage-vehicle-bottom-sheet',
+	templateUrl: './manage-vehicle-bottom-sheet.component.html',
+	styleUrls: ['./manage-vehicle-bottom-sheet.component.scss'],
 })
-export class VehicleBottomSheetComponent {
+export class ManageVehicleBottomSheetComponent {
 	constructor(
 		private route: ActivatedRoute,
-		private _bottomSheetRef: MatBottomSheetRef<VehicleBottomSheetComponent>,
+		private _bottomSheetRef: MatBottomSheetRef<ManageVehicleBottomSheetComponent>,
 		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { id: number }
 	) {}
 

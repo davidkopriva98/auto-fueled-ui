@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VehicleBottomSheetComponent } from './vehicle-bottom-sheet.component';
+import { ManageVehicleBottomSheetComponent } from './manage-vehicle-bottom-sheet.component';
 
 describe('VehicleBottomSheetComponent', () => {
-  let component: VehicleBottomSheetComponent;
-  let fixture: ComponentFixture<VehicleBottomSheetComponent>;
+  let component: ManageVehicleBottomSheetComponent;
+  let fixture: ComponentFixture<ManageVehicleBottomSheetComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VehicleBottomSheetComponent ]
+      declarations: [ ManageVehicleBottomSheetComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(VehicleBottomSheetComponent);
+    fixture = TestBed.createComponent(ManageVehicleBottomSheetComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
