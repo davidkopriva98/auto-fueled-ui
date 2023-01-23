@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddFuelComponent } from './add-fuel.component';
+import { AddStopComponent } from './add-stop.component';
 
-describe('AddFuelComponent', () => {
-  let component: AddFuelComponent;
-  let fixture: ComponentFixture<AddFuelComponent>;
+describe('AddStopComponent', () => {
+  let component: AddStopComponent;
+  let fixture: ComponentFixture<AddStopComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AddFuelComponent ]
+      declarations: [ AddStopComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(AddFuelComponent);
+    fixture = TestBed.createComponent(AddStopComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
