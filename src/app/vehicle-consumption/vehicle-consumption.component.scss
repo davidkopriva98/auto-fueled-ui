@@ -1,0 +1,36 @@
+:host {
+	overflow: hidden;
+	margin-top: 56px;
+}
+
+.fuel-consumption {
+	position: relative;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: #fafafa;
+
+	button#add {
+		position: absolute;
+		bottom: 1rem;
+		right: 1rem;
+	}
+}
+
+.fuel-consumption-list {
+	padding: 2rem;
+	overflow-y: auto;
+	overflow-x: hidden;
+	max-height: calc(100% - 4rem);
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-row-gap: 1.5rem;
+	align-items: start;
+	grid-auto-rows: auto;
+
+	@media screen and (min-width: 750px) {
+		grid-template-columns: 1fr 1fr;
+		grid-column-gap: 2rem;
+	}
+}

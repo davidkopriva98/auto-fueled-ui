@@ -1,0 +1,21 @@
+<div class="fuel-consumption">
+	<div *ngIf="!loadingConsumptions && !loadingStops" class="fuel-consumption-list">
+		<ng-container *ngFor="let fuel of consumptions">
+			<app-consumption-card [consumption]="fuel"></app-consumption-card>
+		</ng-container>
+		<ng-container *ngIf="consumptions.length === 0"> Noben polni vnos porabe goriva ne obstaja. </ng-container>
+	</div>
+	<ng-container *ngIf="loadingConsumptions || loadingStops">
+		<mtx-loader>
+			<div class="fuel-consumption-list no-overflow">
+				<ng-container *ngFor="let index of skeletonFuels">
+					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+				</ng-container>
+			</div>
+		</mtx-loader>
+	</ng-container>
+
+	<button (click)="openBottomSheet()" id="add" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+</div>
