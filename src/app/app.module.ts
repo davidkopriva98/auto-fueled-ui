@@ -35,6 +35,7 @@ import { InputDateComponent } from './components/input-date/input-date.component
 import { InputLitresComponent } from './components/input-litres/input-litres.component';
 import { InputLocationComponent } from './components/input-location/input-location.component';
 import { StopInsetComponent } from './components/stop-inset/stop-inset.component';
+import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 
 @NgModule({
 	declarations: [
@@ -64,6 +65,7 @@ import { StopInsetComponent } from './components/stop-inset/stop-inset.component
 		InputLitresComponent,
   InputLocationComponent,
   StopInsetComponent,
+  ConsumptionDetailsComponent,
 	],
 	imports: [
 		BrowserModule,
