@@ -1,0 +1,22 @@
+<div class="stop-inset">
+	<div class="image-value" id="litre">
+		<mat-icon>local_gas_station</mat-icon>
+		&nbsp;
+		<div class="key-value">
+			{{ stop?.litres | number : '1.2' }}
+			<span class="unit">&nbsp;l</span>
+		</div>
+	</div>
+	<div class="image-value" id="ppl">
+		<div class="key-value">
+			{{ stop?.pricePerLitre | number : '1.3' }}
+			<span class="unit">&nbsp;€/l</span>
+		</div>
+	</div>
+	<div class="image-value" id="cost">
+		<div class="key-value">
+			{{ stop?.totalPrice | number : '1.2' }}
+			<span class="unit">&nbsp;€</span>
+		</div>
+	</div>
+</div>

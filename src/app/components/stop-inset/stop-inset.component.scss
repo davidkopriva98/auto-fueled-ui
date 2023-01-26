@@ -1,0 +1,41 @@
+:host {
+	width: 100%;
+}
+
+.stop-inset {
+	padding: 0.5rem;
+	border-radius: 6px;
+	background-color: lavender;
+	display: grid;
+	grid-template-rows: repeat(2, 1fr);
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-areas:
+		'litre cost'
+		'litre ppl';
+	justify-items: end;
+	transition: 300ms background-color ease-in-out;
+
+	&:hover {
+		background-color: lavenderblush;
+	}
+}
+
+#litre {
+	grid-area: litre;
+	align-self: center;
+	justify-self: start;
+}
+
+#ppl {
+	grid-area: ppl;
+}
+
+#cost {
+	grid-area: cost;
+	font-weight: 500;
+}
+
+.image-value {
+	display: flex;
+	align-items: center;
+}
