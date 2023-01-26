@@ -57,18 +57,11 @@ mat-slide-toggle {
 	padding-left: 0.5rem;
 }
 
-#location {
+.sum {
 	display: flex;
-	flex-direction: column;
-
-	#details {
-		display: flex;
-		align-items: baseline;
-
-		button {
-			margin-left: 1rem;
-		}
-	}
+	flex-direction: row;
+	justify-content: space-between;
+	padding: 0 0.5rem;
 }
 
 #driving-data {
