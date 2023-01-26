@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Fuel } from '../../entities/fuel';
+import { Consumption } from '../../entities/consumption';
 
 @Component({
 	selector: 'app-consumption-card',
@@ -7,5 +7,5 @@ import { Fuel } from '../../entities/fuel';
 	styleUrls: ['./consumption-card.component.scss'],
 })
 export class ConsumptionCardComponent {
-	@Input() fuel?: Fuel;
+	@Input() consumption?: Consumption;
 }
