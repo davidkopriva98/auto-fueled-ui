@@ -1,6 +1,6 @@
 import { FormControl } from '@angular/forms';
 
-export interface FuelForm {
+export interface ConsumptionAndStopForm {
 	trip: FormControl<number | null>;
 	start: FormControl<number | null>;
 	end: FormControl<number | null>;
@@ -11,7 +11,6 @@ export interface FuelForm {
 	lat: FormControl<number | null>;
 	lon: FormControl<number | null>;
 	location: FormControl<string | null>;
-	consumption: FormControl<number | null>;
 	cityDriving: FormControl<boolean>;
 	ruralDriving: FormControl<boolean>;
 	motorwayDriving: FormControl<boolean>;
@@ -19,6 +18,5 @@ export interface FuelForm {
 	ecoDriving: FormControl<boolean>;
 	spiritedDriving: FormControl<boolean>;
 	normalDriving: FormControl<boolean>;
-	firstFuel: FormControl<boolean>;
 	description: FormControl<string | null>;
 }
