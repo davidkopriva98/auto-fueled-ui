@@ -47,6 +47,7 @@ export class StopRestApiService {
 				'connect',
 				'/',
 				'consumption',
+				'/',
 				consumptionId.toString()
 			),
 			{ stopIds: ids }
