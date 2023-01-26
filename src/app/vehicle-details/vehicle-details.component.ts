@@ -20,7 +20,7 @@ export class VehicleDetailsComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.route.params.subscribe((param: Params) => {
-			this.vehicleApi.getVehicle(param['id']).subscribe({
+			this.vehicleApi.getVehicle(param['vehicleId']).subscribe({
 				next: (response) => {
 					this.vehicle = response;
 					this.title = `${this.vehicle.make} ${this.vehicle.model}`;
