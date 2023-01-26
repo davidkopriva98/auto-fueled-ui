@@ -8,6 +8,7 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
 import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
 import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
 import { AddStopComponent } from './manage-vehicle-stop/add-stop/add-stop.component';
+import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 
 const routes: Routes = [
 	{ path: '', pathMatch: 'full', component: AllVehiclesComponent },
@@ -23,6 +24,7 @@ const routes: Routes = [
 	},
 	{ path: 'vehicle/:vehicleId/fuel/add/full', component: AddConsumptionComponent },
 	{ path: 'vehicle/:vehicleId/fuel/add/partial', component: AddStopComponent },
+	{ path: 'vehicle/:vehicleId/fuel/:consumptionId', component: ConsumptionDetailsComponent },
 	{ path: '**', component: PageNotFoundComponent },
 ];
 
