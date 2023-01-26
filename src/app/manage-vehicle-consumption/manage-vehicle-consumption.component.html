@@ -1,17 +1,13 @@
 <app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
-<form (submit)="saveFuel()" [formGroup]="fuelForm" id="form">
+<form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
 	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-	<app-input-date [dateFormControl]="fuelForm.controls.date"></app-input-date>
+	<app-input-date [dateFormControl]="consumptionStopForm.controls.date"></app-input-date>
 	<app-label-manage title="Kilometri"></app-label-manage>
 	<div id="kilometres">
 		<ng-container *ngIf="enterTripKilometres; else odoKilometres">
 			<mat-form-field>
 				<mat-label>Trip kilometri</mat-label>
-				<input
-					(keyup)="calculateKilometres(); triggerCalculate.next(undefined)"
-					formControlName="trip"
-					matInput
-					type="number" />
+				<input (keyup)="calculateKilometres()" formControlName="trip" matInput type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>route</mat-icon>
 				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
@@ -20,11 +16,7 @@
 		<ng-template #odoKilometres>
 			<mat-form-field>
 				<mat-label>Končni kilometri</mat-label>
-				<input
-					(keyup)="calculateKilometres(); triggerCalculate.next(undefined)"
-					formControlName="end"
-					matInput
-					type="number" />
+				<input (keyup)="calculateKilometres()" formControlName="end" matInput type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>sports_score</mat-icon>
 				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
@@ -35,12 +27,12 @@
 	<div id="kilometres-buttons">
 		<button
 			(click)="hideStartKilometres = !hideStartKilometres"
-			[disabled]="disableKilometresModeChange || enterTripKilometres"
+			[disabled]="firstFullFueling || enterTripKilometres"
 			mat-stroked-button
 			type="button">
 			Prikaži več
 		</button>
-		<button (click)="switchKilometreMode()" [disabled]="disableKilometresModeChange" mat-icon-button type="button">
+		<button (click)="switchKilometreMode()" [disabled]="firstFullFueling" mat-icon-button type="button">
 			<mat-icon>change_circle</mat-icon>
 		</button>
 	</div>
@@ -48,11 +40,7 @@
 	<div [@slideVertical]="hideStartKilometres ? 'hide' : 'show'" id="advance-kilometres">
 		<mat-form-field>
 			<mat-label>Začetni kilometri</mat-label>
-			<input
-				(keyup)="calculateKilometres(); triggerCalculate.next(undefined)"
-				formControlName="start"
-				matInput
-				type="number" />
+			<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
 			<span matSuffix>&nbsp; km&nbsp;</span>
 			<mat-icon matIconPrefix>start</mat-icon>
 		</mat-form-field>
@@ -60,21 +48,27 @@
 
 	<app-label-manage title="Litri"></app-label-manage>
 	<app-input-litres
-		[consumptionFormControl]="fuelForm.controls.consumption"
-		[litresFormControl]="fuelForm.controls.litres"
-		[pricePerLitreFormControl]="fuelForm.controls.pricePerLitre"
+		(calculateConsumption)="calculateConsumption()"
+		[consumptionFormControl]="consumptionFormControl"
+		[litresFormControl]="consumptionStopForm.controls.litres"
+		[pricePerLitreFormControl]="consumptionStopForm.controls.pricePerLitre"
 		[showConsumption]="true"
-		[totalCostFormControl]="fuelForm.controls.totalPrice"
-		[triggerCalculate]="triggerCalculate"
-		[tripFormControl]="fuelForm.controls.trip"></app-input-litres>
+		[totalCostFormControl]="consumptionStopForm.controls.totalPrice"
+		[tripFormControl]="consumptionStopForm.controls.trip"></app-input-litres>
+
+	<ng-container *ngIf="danglingStops.length > 0">
+		<div class="sum">
+			<p>Skupaj litrov od prejšnjih tankanj:</p>
+			<span>{{ sumLitres }} l</span>
+		</div>
+	</ng-container>
 
 	<app-label-manage title="Lokacija"></app-label-manage>
 
 	<app-input-location
-		(gpsDisabled)="disableGpsLocation = $event"
-		[latitudeFormControl]="fuelForm.controls.lat"
-		[locationFormControl]="fuelForm.controls.location"
-		[longitudeFormControl]="fuelForm.controls.lon"></app-input-location>
+		[latitudeFormControl]="consumptionStopForm.controls.lat"
+		[locationFormControl]="consumptionStopForm.controls.location"
+		[longitudeFormControl]="consumptionStopForm.controls.lon"></app-input-location>
 
 	<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
