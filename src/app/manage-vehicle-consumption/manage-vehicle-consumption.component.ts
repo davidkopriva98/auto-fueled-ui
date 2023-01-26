@@ -1,18 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { FuelForm } from '../entities/fuel-form';
+import { ConsumptionAndStopForm } from '../entities/consumption-and-stop-form';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
-import { Fuel } from '../entities/fuel';
+import { Consumption } from '../entities/consumption';
 import { format } from 'date-fns';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Location } from '@angular/common';
-import { BehaviorSubject } from 'rxjs';
 import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
+import { roundTo } from 'round-to';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
@@ -31,10 +31,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	enterTripKilometres = false;
 	forceFirstFuel = false;
 	hideStartKilometres = true;
-	disableKilometresModeChange = false;
-	disableGpsLocation = false;
-	fullTank = true;
-	fuelForm = new FormGroup<FuelForm>({
+	firstFullFueling = false;
+	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
 		end: new FormControl(null),
@@ -45,7 +43,6 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		location: new FormControl(null),
 		lat: new FormControl(null),
 		lon: new FormControl(null),
-		consumption: new FormControl({ value: null, disabled: true }),
 		motorwayDriving: new FormControl(false, { nonNullable: true }),
 		cityDriving: new FormControl(false, { nonNullable: true }),
 		ruralDriving: new FormControl(false, { nonNullable: true }),
@@ -54,15 +51,19 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
 		normalDriving: new FormControl(true, { nonNullable: true }),
 		description: new FormControl(null),
-		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
+
+	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
+
 	selectedDrivingLocations: string[] = [];
 	selectedDrivingModes: string[] = ['normal'];
-	previousFuel?: Fuel;
-	triggerCalculate = new BehaviorSubject(undefined);
+	previousFuel?: Consumption;
 	protected danglingStops: Stop[] = [];
+	protected sumLitres?: number;
 	private vehicleId?: number;
-	private fuel?: Fuel;
+	private consumption?: Consumption;
+	private stop?: Stop;
+	private sumDanglingLitres = 0;
 
 	constructor(
 		private consumptionRestApi: ConsumptionRestApiService,
@@ -77,6 +78,12 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			this.stopRestApi.getDanglingStop(this.vehicleId).subscribe({
 				next: (response) => {
 					this.danglingStops = response;
+					if (response.length > 0) {
+						this.sumDanglingLitres = response.map((stop) => stop.litres).reduce((sum, current) => sum + current);
+					} else {
+						this.sumDanglingLitres = 0;
+					}
+					this.sumLitres = this.sumDanglingLitres;
 				},
 			});
 
@@ -84,7 +91,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 				next: (response) => {
 					this.previousFuel = response;
 					//previous data exists.
-					this.fuelForm.controls.start.setValue(response.endKilometres ?? null);
+					this.consumptionStopForm.controls.start.setValue(response.endKilometres ?? null);
 				},
 				error: (err) => {
 					//no data exists
@@ -96,53 +103,33 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		}
 	}
 
-	getLocation(): void {
-		if (navigator.geolocation) {
-			this.disableGpsLocation = false;
-			navigator.geolocation.getCurrentPosition(
-				(position) => {
-					const longitude = position.coords.longitude;
-					const latitude = position.coords.latitude;
-					console.log(`${latitude} and ${longitude}`);
-					this.fuelForm.controls.lat.setValue(latitude);
-					this.fuelForm.controls.lon.setValue(longitude);
-				},
-				(error) => {
-					this.disableGpsLocation = true;
-					console.warn('Error geolocation', error);
-				}
-			);
-		} else {
-			this.disableGpsLocation = true;
-			console.warn('No support for geolocation');
-		}
-	}
-
 	drivingLocationChanged(event: MatButtonToggleChange): void {
 		this.selectedDrivingLocations = event.value;
 
-		this.fuelForm.controls.cityDriving.setValue(this.selectedDrivingLocations.includes('city'));
-		this.fuelForm.controls.ruralDriving.setValue(this.selectedDrivingLocations.includes('rural'));
-		this.fuelForm.controls.motorwayDriving.setValue(this.selectedDrivingLocations.includes('motorway'));
+		this.consumptionStopForm.controls.cityDriving.setValue(this.selectedDrivingLocations.includes('city'));
+		this.consumptionStopForm.controls.ruralDriving.setValue(this.selectedDrivingLocations.includes('rural'));
+		this.consumptionStopForm.controls.motorwayDriving.setValue(this.selectedDrivingLocations.includes('motorway'));
 	}
 
 	drivingModeChanged(event: MatButtonToggleChange): void {
 		this.selectedDrivingModes = event.value;
 
-		this.fuelForm.controls.ecoDriving.setValue(this.selectedDrivingLocations.includes('eco'));
-		this.fuelForm.controls.stuckInQueues.setValue(this.selectedDrivingLocations.includes('queue'));
-		this.fuelForm.controls.spiritedDriving.setValue(this.selectedDrivingLocations.includes('spirited'));
+		this.consumptionStopForm.controls.ecoDriving.setValue(this.selectedDrivingLocations.includes('eco'));
+		this.consumptionStopForm.controls.stuckInQueues.setValue(this.selectedDrivingLocations.includes('queue'));
+		this.consumptionStopForm.controls.spiritedDriving.setValue(this.selectedDrivingLocations.includes('spirited'));
 	}
 
-	saveFuel(): void {
-		console.log(this.fuelForm.valid);
-		if (this.fuelForm.valid) {
-			this.createFuelEntity();
-			console.log(this.fuel);
-			this.consumptionRestApi.saveNewFuel(this.vehicleId!, this.fuel!).subscribe({
+	saveConsumption(): void {
+		console.log(this.consumptionStopForm.valid);
+		if (this.consumptionStopForm.valid) {
+			this.createStopEntity();
+			this.createConsumptionEntity();
+			console.log(this.stop);
+			console.log(this.consumption);
+			this.consumptionRestApi.saveNewConsumption(this.vehicleId!, this.consumption!).subscribe({
 				next: (response) => {
-					console.log(response);
-					this.location.back();
+					this.stop!.partOfConsumptionId = response.id;
+					this.saveStop(response.id!);
 				},
 				error: (err: HttpErrorResponse) => {
 					this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
@@ -152,20 +139,68 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		}
 	}
 
+	saveStop(consumptionId: number): void {
+		if (this.stop) {
+			this.stopRestApi.saveStop(this.vehicleId!, this.stop).subscribe({
+				next: (response) => {
+					console.log('stop saved', response);
+					if (this.danglingStops.length > 0) {
+						this.updateStops(consumptionId);
+					} else {
+						this.location.back();
+					}
+				},
+				error: (err) => {
+					console.warn('stop not saved', err);
+				},
+			});
+		}
+	}
+
+	updateStops(consumptionId: number): void {
+		if (this.danglingStops.length > 0) {
+			this.stopRestApi
+				.updateMultipleStops(
+					this.vehicleId!,
+					consumptionId,
+					this.danglingStops.map((stop) => stop.id!)
+				)
+				.subscribe({
+					next: (response) => {
+						console.log('stops updated', response);
+						this.location.back();
+					},
+					error: (err) => {
+						console.warn('stops not updated', err);
+					},
+				});
+		}
+	}
+
+	calculateConsumption(): void {
+		const litres = this.consumptionStopForm.controls.litres.value;
+		this.sumLitres = roundTo((litres ?? 0) + this.sumDanglingLitres, 2);
+		const trip = this.consumptionStopForm.controls.trip.value;
+		if (litres && trip && !this.firstFullFueling) {
+			this.consumptionFormControl.setValue(roundTo((this.sumLitres / trip) * 100, 2));
+		}
+	}
+
 	calculateKilometres(): void {
 		if (!this.forceFirstFuel) {
-			const start = this.fuelForm.controls.start.value!;
+			const start = this.consumptionStopForm.controls.start.value!;
 			if (this.enterTripKilometres) {
-				const trip = this.fuelForm.controls.trip.value;
+				const trip = this.consumptionStopForm.controls.trip.value;
 				if (trip) {
-					this.fuelForm.controls.end.setValue(start + trip);
+					this.consumptionStopForm.controls.end.setValue(start + trip);
 				}
 			} else {
-				const end = this.fuelForm.controls.end.value;
+				const end = this.consumptionStopForm.controls.end.value;
 				if (start && end) {
-					this.fuelForm.controls.trip.setValue(end - start);
+					this.consumptionStopForm.controls.trip.setValue(end - start);
 				}
 			}
+			this.calculateConsumption();
 		}
 	}
 
@@ -173,28 +208,48 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		this.enterTripKilometres = !this.enterTripKilometres;
 	}
 
-	private createFuelEntity(): void {
-		this.fuel = {
-			cityDriving: this.fuelForm.controls.cityDriving.value,
-			consumption: this.fuelForm.controls.consumption.value ?? undefined,
-			date: format(this.fuelForm.controls.date.value, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
-			description: this.fuelForm.controls.description.value ?? undefined,
-			ecoDriving: this.fuelForm.controls.ecoDriving.value,
-			endKilometres: this.fuelForm.controls.end.value ?? undefined,
-			firstFuel: this.fuelForm.controls.firstFuel.value,
-			litres: this.fuelForm.controls.litres.value!,
-			location: this.fuelForm.controls.location.value ?? undefined,
-			motorwayDriving: this.fuelForm.controls.motorwayDriving.value,
-			normalDriving: this.fuelForm.controls.normalDriving.value,
-			pricePerLitre: this.fuelForm.controls.pricePerLitre.value ?? undefined,
-			ruralDriving: this.fuelForm.controls.ruralDriving.value,
-			spiritedDriving: this.fuelForm.controls.spiritedDriving.value,
-			startKilometres: this.fuelForm.controls.start.value ?? undefined,
-			stuckInQueues: this.fuelForm.controls.stuckInQueues.value,
-			totalPrice: this.fuelForm.controls.totalPrice.value ?? undefined,
-			tripKilometres: this.fuelForm.controls.trip.value ?? undefined,
-			latitude: this.fuelForm.controls.lat.value ?? undefined,
-			longitude: this.fuelForm.controls.lon.value ?? undefined,
+	private createStopEntity(): void {
+		this.stop = {
+			date: format(this.consumptionStopForm.controls.date.value, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+			latitude: this.consumptionStopForm.controls.lat.value ?? undefined,
+			longitude: this.consumptionStopForm.controls.lon.value ?? undefined,
+			location: this.consumptionStopForm.controls.location.value ?? undefined,
+			litres: this.consumptionStopForm.controls.litres.value!,
+			partOfConsumptionId: 0,
+			pricePerLitre: this.consumptionStopForm.controls.pricePerLitre.value ?? undefined,
+			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
+		};
+	}
+	private createConsumptionEntity(): void {
+		let sumLitres = this.stop!.litres;
+		let sumTotalPrice = this.stop!.totalPrice ?? 0;
+
+		const danglingStopsLitreMap = this.danglingStops.map((stop) => stop.litres);
+		const danglingStopsCostMap = this.danglingStops.map((stop) => stop.totalPrice ?? 0);
+		if (danglingStopsLitreMap.length > 0) {
+			sumLitres += danglingStopsLitreMap.reduce((sum, current) => sum + current);
+		}
+		if (danglingStopsLitreMap.length > 0) {
+			sumTotalPrice += danglingStopsCostMap.reduce((sum, current) => sum + current);
+		}
+
+		this.consumption = {
+			cityDriving: this.consumptionStopForm.controls.cityDriving.value,
+			consumption: this.consumptionFormControl.value ?? undefined,
+			date: format(this.consumptionStopForm.controls.date.value, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+			description: this.consumptionStopForm.controls.description.value ?? undefined,
+			ecoDriving: this.consumptionStopForm.controls.ecoDriving.value,
+			endKilometres: this.consumptionStopForm.controls.end.value ?? undefined,
+			sumLitres: sumLitres,
+			motorwayDriving: this.consumptionStopForm.controls.motorwayDriving.value,
+			normalDriving: this.consumptionStopForm.controls.normalDriving.value,
+			ruralDriving: this.consumptionStopForm.controls.ruralDriving.value,
+			spiritedDriving: this.consumptionStopForm.controls.spiritedDriving.value,
+			startKilometres: this.consumptionStopForm.controls.start.value ?? undefined,
+			stuckInQueues: this.consumptionStopForm.controls.stuckInQueues.value,
+			sumTotalPrice: sumTotalPrice,
+			tripKilometres: this.consumptionStopForm.controls.trip.value ?? undefined,
+			firstFuel: this.firstFullFueling,
 		};
 	}
 
@@ -202,10 +257,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		this.forceFirstFuel = true;
 		this.hideStartKilometres = true;
 		this.enterTripKilometres = false;
-		this.disableKilometresModeChange = true;
-		this.fuelForm.controls.firstFuel.setValue(true);
-		this.fuelForm.controls.normalDriving.setValue(false);
+		this.firstFullFueling = true;
+		this.consumptionStopForm.controls.normalDriving.setValue(false);
 		this.selectedDrivingModes = [];
-		this.fuelForm.controls.firstFuel.disable();
 	}
 }
