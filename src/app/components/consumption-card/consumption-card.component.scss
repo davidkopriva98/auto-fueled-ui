@@ -1,48 +1,102 @@
 mat-card {
 	display: grid;
-	grid-template-rows: repeat(2, 1fr) auto repeat(2, 1fr);
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: 1fr auto minmax(1fr, auto) auto 1fr;
+	grid-template-columns: repeat(2, 1fr) 1/2fr;
 	grid-template-areas:
-		'date empty1 odo'
-		'hour empty2 trip'
-		'divider divider divider'
-		'consumption empty3 ppl'
-		'litres empty4 price';
+		'datetime empty1 km'
+		'divider1 divider1 divider1'
+		'stops stops stops'
+		'divider2 divider2 divider2'
+		'consumption data data';
 	padding: 1rem;
 }
 
-#date {
-	grid-area: date;
+#datetime {
+	grid-area: datetime;
+	display: grid;
+	grid-template-rows: repeat(2, 1fr);
+	grid-template-columns: 1/2fr 1fr;
+	grid-template-areas:
+		'icon date'
+		'icon time';
+
+	#date {
+		grid-area: date;
+		justify-self: center;
+	}
+
+	#time {
+		grid-area: time;
+		justify-self: center;
+	}
+
+	#icon {
+		grid-area: icon;
+		align-self: center;
+		justify-self: start;
+		padding-left: 0.5rem;
+	}
 }
 
-#hour {
-	grid-area: hour;
-}
+#km {
+	grid-area: km;
+	justify-self: end;
+	margin-right: 0.5rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: end;
 
-#odo {
-	grid-area: odo;
-}
-
-#trip {
-	grid-area: trip;
+	#odo {
+		font-weight: 500;
+	}
 }
 
 #consumption {
 	grid-area: consumption;
+	display: flex;
+	align-items: center;
+	font-size: larger;
 }
 
-#litres {
-	grid-area: litres;
+#stops {
+	grid-area: stops;
+	display: grid;
+	padding: 0 0.5rem 0;
+	grid-row-gap: 0.5rem;
 }
 
-#ppl {
-	grid-area: ppl;
+mat-divider {
+	margin: 1rem 0;
+
+	&#divider1 {
+		grid-area: divider1;
+	}
+	&#divider2 {
+		grid-area: divider2;
+	}
 }
 
-#price {
-	grid-area: price;
+#empty1 {
+	grid-area: empty1;
+
+	#alert {
+		border-radius: 6px;
+		background-color: lightgoldenrodyellow;
+		padding: 0.5rem;
+		display: flex;
+		justify-content: center;
+	}
 }
 
-#divider {
-	grid-area: divider;
+#data {
+	grid-area: data;
+	display: flex;
+	justify-content: end;
+
+	img {
+		max-width: 32px;
+		max-height: 32px;
+		padding-right: 1rem;
+	}
 }
