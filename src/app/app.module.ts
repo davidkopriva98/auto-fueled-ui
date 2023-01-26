@@ -13,21 +13,28 @@ import { VehicleDetailsComponent } from './vehicle-details/vehicle-details.compo
 import { VehicleCardComponent } from './components/vehicle-card/vehicle-card.component';
 import { NavBarComponent } from './components/nav-bar/nav-bar.component';
 import { FooterComponent } from './components/footer/footer.component';
-import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ImageUploadComponent } from './components/image-upload/image-upload.component';
 import { DragAndDropDirective } from './directives/drag-and-drop.directive';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { HttpClientModule } from '@angular/common/http';
-import { VehicleBottomSheetComponent } from './components/vehicle-bottom-sheet/vehicle-bottom-sheet.component';
-import { AddFuelComponent } from './manage-vehicle-fuel/add-fuel/add-fuel.component';
-import { ManageVehicleFuelComponent } from './manage-vehicle-fuel/manage-vehicle-fuel.component';
-import { VehicleFuelComponent } from './vehicle-fuel/vehicle-fuel.component';
+import { ManageVehicleBottomSheetComponent } from './components/manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
+import { ManageVehicleConsumptionComponent } from './manage-vehicle-consumption/manage-vehicle-consumption.component';
+import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { LabelManageComponent } from './components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { SkeletonVehicleCardComponent } from './components/skeleton-vehicle-card/skeleton-vehicle-card.component';
+import { ConsumptionCardComponent } from './components/consumption-card/consumption-card.component';
+import { AddStopConsumptionBottomSheetComponent } from './components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import { ManageVehicleStopComponent } from './manage-vehicle-stop/manage-vehicle-stop.component';
+import { AddStopComponent } from './manage-vehicle-stop/add-stop/add-stop.component';
+import { InputDateComponent } from './components/input-date/input-date.component';
+import { InputLitresComponent } from './components/input-litres/input-litres.component';
+import { InputLocationComponent } from './components/input-location/input-location.component';
+import { StopInsetComponent } from './components/stop-inset/stop-inset.component';
 
 @NgModule({
 	declarations: [
@@ -43,12 +50,20 @@ import { SkeletonVehicleCardComponent } from './components/skeleton-vehicle-card
 		ImageUploadComponent,
 		DragAndDropDirective,
 		PageNotFoundComponent,
-		VehicleBottomSheetComponent,
-		AddFuelComponent,
-		ManageVehicleFuelComponent,
-		VehicleFuelComponent,
+		ManageVehicleBottomSheetComponent,
+		AddConsumptionComponent,
+		ManageVehicleConsumptionComponent,
+		VehicleConsumptionComponent,
 		LabelManageComponent,
-  SkeletonVehicleCardComponent,
+		SkeletonVehicleCardComponent,
+		ConsumptionCardComponent,
+		AddStopConsumptionBottomSheetComponent,
+		ManageVehicleStopComponent,
+		AddStopComponent,
+		InputDateComponent,
+		InputLitresComponent,
+  InputLocationComponent,
+  StopInsetComponent,
 	],
 	imports: [
 		BrowserModule,
@@ -61,7 +76,7 @@ import { SkeletonVehicleCardComponent } from './components/skeleton-vehicle-card
 		MtxDateFnsDatetimeModule,
 		MtxLoaderModule,
 	],
-	providers: [{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } }],
+	providers: [],
 	bootstrap: [AppComponent],
 })
 export class AppModule {}
