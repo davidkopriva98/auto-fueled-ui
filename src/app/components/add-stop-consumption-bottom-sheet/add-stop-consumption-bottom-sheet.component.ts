@@ -9,6 +9,6 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 export class AddStopConsumptionBottomSheetComponent {
 	constructor(
 		public bottomSheetRef: MatBottomSheetRef<AddStopConsumptionBottomSheetComponent>,
-		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { id: number }
+		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { id: number; danglingStopsLitres: number }
 	) {}
 }
