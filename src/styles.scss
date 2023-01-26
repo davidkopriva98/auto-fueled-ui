@@ -81,3 +81,19 @@ input::-webkit-inner-spin-button {
 input[type='number'] {
 	-moz-appearance: textfield;
 }
+
+//prevent selecting text on bottom sheet
+.mat-mdc-list-item {
+	user-select: none;
+}
+
+div.key-value {
+	display: flex;
+	align-items: baseline;
+
+	span.unit {
+		color: dimgrey;
+		font-size: 12px;
+		line-height: 12px;
+	}
+}
