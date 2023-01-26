@@ -2,7 +2,7 @@
 	<mat-form-field>
 		<mat-label>Litri goriva</mat-label>
 		<input
-			(keyup)="calculatePrices(); calculateConsumption()"
+			(keyup)="calculatePrices(); calculateConsumption.emit()"
 			[formControl]="litresFormControl!"
 			matInput
 			type="number" />
@@ -13,7 +13,7 @@
 	<mat-form-field>
 		<mat-label>Cena litra goriva</mat-label>
 		<input
-			(keyup)="calculatePrices(); calculateConsumption()"
+			(keyup)="calculatePrices(); calculateConsumption.emit()"
 			[formControl]="pricePerLitreFormControl!"
 			matInput
 			type="number" />
@@ -23,7 +23,7 @@
 	<mat-form-field>
 		<mat-label>Skupna cena</mat-label>
 		<input
-			(keyup)="calculatePrices(); calculateConsumption()"
+			(keyup)="calculatePrices(); calculateConsumption.emit()"
 			[formControl]="totalCostFormControl!"
 			matInput
 			type="number" />

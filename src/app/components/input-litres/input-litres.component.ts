@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
 import { roundTo } from 'round-to';
 import { FormControl } from '@angular/forms';
-import { BehaviorSubject, Subscription } from 'rxjs';
 
 @Component({
 	selector: 'app-input-litres',
@@ -9,38 +8,16 @@ import { BehaviorSubject, Subscription } from 'rxjs';
 	styleUrls: ['./input-litres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class InputLitresComponent implements OnInit, OnDestroy {
+export class InputLitresComponent {
 	@Input() showConsumption = true;
 	@Input() litresFormControl?: FormControl<number | null>;
 	@Input() pricePerLitreFormControl?: FormControl<number | null>;
 	@Input() totalCostFormControl?: FormControl<number | null>;
 	@Input() consumptionFormControl?: FormControl<number | null>;
 	@Input() tripFormControl?: FormControl<number | null>;
-	@Input() triggerCalculate?: BehaviorSubject<undefined>;
-	private triggerSubscription?: Subscription;
+	@Output() calculateConsumption = new EventEmitter<undefined>();
 
 	constructor() {}
-
-	ngOnInit(): void {
-		if (this.triggerCalculate) {
-			this.triggerSubscription = this.triggerCalculate.subscribe(() => this.calculateConsumption());
-		}
-	}
-
-	ngOnDestroy(): void {
-		if (this.triggerSubscription) {
-			this.triggerSubscription.unsubscribe();
-			this.triggerSubscription = undefined;
-		}
-	}
-
-	calculateConsumption(): void {
-		const litre = this.litresFormControl?.value;
-		const trip = this.tripFormControl?.value;
-		if (litre && trip) {
-			this.consumptionFormControl?.setValue(roundTo((litre / trip) * 100, 2));
-		}
-	}
 
 	calculatePrices(): void {
 		const litre = this.litresFormControl?.value;
