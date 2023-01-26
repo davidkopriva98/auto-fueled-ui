@@ -20,7 +20,7 @@ export class AllVehiclesComponent implements OnInit {
 				setTimeout(() => {
 					this.loading = false;
 				}, 250);
-				this.vehicles = response.concat(response).concat(response).concat(response);
+				this.vehicles = response;
 			},
 		});
 	}
