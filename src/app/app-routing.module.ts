@@ -5,27 +5,29 @@ import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle
 import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
 import { VehicleDetailsComponent } from './vehicle-details/vehicle-details.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { VehicleFuelComponent } from './vehicle-fuel/vehicle-fuel.component';
-import { AddFuelComponent } from './manage-vehicle-fuel/add-fuel/add-fuel.component';
+import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
+import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
+import { AddStopComponent } from './manage-vehicle-stop/add-stop/add-stop.component';
 
 const routes: Routes = [
 	{ path: '', pathMatch: 'full', component: AllVehiclesComponent },
 	{ path: 'vehicle/add', component: AddVehicleComponent },
-	{ path: 'vehicle/:id/edit', component: EditVehicleComponent },
+	{ path: 'vehicle/:vehicleId/edit', component: EditVehicleComponent },
 	{
-		path: 'vehicle/:id',
+		path: 'vehicle/:vehicleId',
 		component: VehicleDetailsComponent,
 		children: [
 			{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
-			{ path: 'fuel', pathMatch: 'full', component: VehicleFuelComponent },
+			{ path: 'fuel', pathMatch: 'full', component: VehicleConsumptionComponent },
 		],
 	},
-	{ path: 'vehicle/:id/fuel/add', component: AddFuelComponent },
+	{ path: 'vehicle/:vehicleId/fuel/add/full', component: AddConsumptionComponent },
+	{ path: 'vehicle/:vehicleId/fuel/add/partial', component: AddStopComponent },
 	{ path: '**', component: PageNotFoundComponent },
 ];
 
 @NgModule({
-	imports: [RouterModule.forRoot(routes)],
+	imports: [RouterModule.forRoot(routes, { paramsInheritanceStrategy: 'always' })],
 	exports: [RouterModule],
 })
 export class AppRoutingModule {}
