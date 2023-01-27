@@ -10,6 +10,12 @@ import { Consumption } from '../entities/consumption';
 export class ConsumptionRestApiService {
 	constructor(private http: HttpClient) {}
 
+	getConsumptionsById(vehicleId: number, consumptionId: number): Observable<Consumption> {
+		return this.http.get<Consumption>(
+			`${Constants.API_HOST_ADDRESS}/vehicle/${vehicleId}/consumption/${consumptionId}`
+		);
+	}
+
 	getAllConsumptionsByVehicleId(vehicleId: number): Observable<Consumption[]> {
 		return this.http.get<Consumption[]>(
 			Constants.API_HOST_ADDRESS.concat('/', 'vehicle', '/', vehicleId.toString(), '/', 'consumption')
