@@ -1,1 +1,90 @@
-<app-nav-bar [showBack]="true" [showVehicleOptions]="true" [title]="title"></app-nav-bar>
+<app-nav-bar [showBack]="true" [showVehicleOptions]="false" [title]="title"></app-nav-bar>
+<div id="consumption-details">
+	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+	<div class="section" id="datetime">
+		<div class="icon-value" id="date">
+			<mat-icon>today</mat-icon>
+			<span>{{ consumptionEntity?.date | date }}</span>
+		</div>
+		<div class="icon-value" id="time">
+			<mat-icon>schedule</mat-icon>
+			<span>{{ consumptionEntity?.date | date : 'HH:mm' }}</span>
+		</div>
+	</div>
+	<app-label-manage title="Kilometri"></app-label-manage>
+	<div class="section" id="kilometres">
+		<div class="icon-key-value">
+			<mat-icon>sports_score</mat-icon>
+			<div class="key-value">
+				<span class="key">Končni kilometri:</span>
+				<span class="value">{{ consumptionEntity?.endKilometres }}</span>
+				<span class="unit">&nbsp;km</span>
+			</div>
+		</div>
+		<div class="icon-key-value">
+			<mat-icon>route</mat-icon>
+			<div class="key-value">
+				<span class="key">Prevoženi kilometri:</span>
+				<span class="value">{{ consumptionEntity?.tripKilometres }}</span>
+				<span class="unit">&nbsp;km</span>
+			</div>
+		</div>
+		<div class="icon-key-value">
+			<mat-icon>start</mat-icon>
+			<div class="key-value">
+				<span class="key">Začetni kilometri:</span>
+				<span class="value">{{ consumptionEntity?.startKilometres }}</span>
+				<span class="unit">&nbsp;km</span>
+			</div>
+		</div>
+	</div>
+	<app-label-manage title="Poraba"></app-label-manage>
+	<div class="section" id="consumption">
+		<div class="icon-key-value">
+			<!-- TODO change icon colour based on previous consumption -->
+			<mat-icon>water_drop</mat-icon>
+			<div class="key-value">
+				<span class="key">Poraba goriva:</span>
+				<span class="value">{{ consumptionEntity?.consumption | number : '1.2' }}</span>
+				<span class="unit">&nbsp;l/100km</span>
+			</div>
+		</div>
+	</div>
+	<app-label-manage title="Podatki o vožnji"></app-label-manage>
+	<div class="section" id="driving-data">
+		<p>Lokacija vožnje</p>
+		<mat-button-toggle-group [(value)]="selectedDrivingLocations" multiple>
+			<mat-button-toggle aria-label="City driving" value="city">
+				<img alt="City image" class="button-img" src="/assets/icons/city.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Rural driving" value="rural">
+				<img alt="City image" class="button-img" src="/assets/icons/hills.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Motorway driving" value="motorway">
+				<img alt="City image" class="button-img" src="/assets/icons/motorway.png" />
+			</mat-button-toggle>
+		</mat-button-toggle-group>
+		<p>Način vožnje</p>
+		<mat-button-toggle-group [(value)]="selectedDrivingModes" multiple>
+			<mat-button-toggle aria-label="Normal driving" value="normal">
+				<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Eco driving" value="eco">
+				<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Stuck in queues" value="queue">
+				<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Spirited driving" value="spirited">
+				<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
+			</mat-button-toggle>
+		</mat-button-toggle-group>
+		<div id="overlay"></div>
+	</div>
+	<app-label-manage title="Litri"></app-label-manage>
+	<div class="section" id="litres">
+		<ng-container *ngFor="let stop of consumptionEntity?.stopDtos">
+			<app-stop-inset [detailView]="true" [stop]="stop"></app-stop-inset>
+		</ng-container>
+	</div>
+</div>
