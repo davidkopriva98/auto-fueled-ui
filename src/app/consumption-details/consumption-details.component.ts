@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
+import { Consumption } from '../entities/consumption';
+import { Location } from '@angular/common';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-consumption-details',
@@ -9,11 +13,55 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class ConsumptionDetailsComponent implements OnInit {
 	title = 'Podrobnosti porabe';
+	consumptionEntity?: Consumption;
+	selectedDrivingModes: string[] = [];
+	selectedDrivingLocations: string[] = [];
 	private consumptionId?: number;
+	private vehicleId?: number;
 
-	constructor(private consumptionRestApi: ConsumptionRestApiService, private route: ActivatedRoute) {}
+	constructor(
+		private consumptionRestApi: ConsumptionRestApiService,
+		private route: ActivatedRoute,
+		private location: Location,
+		private snackBar: MatSnackBar
+	) {}
 
 	ngOnInit(): void {
+		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		this.consumptionId = this.route.snapshot.params['consumptionId'];
+		this.consumptionRestApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
+			next: (response) => {
+				this.consumptionEntity = response;
+				this.showDrivingData();
+			},
+			error: (err: HttpErrorResponse) => {
+				this.snackBar.open(`Napaka pri nalaganju podatkov (${err.status}).`, 'OK');
+				this.location.back();
+			},
+		});
+	}
+
+	private showDrivingData(): void {
+		if (this.consumptionEntity?.motorwayDriving) {
+			this.selectedDrivingLocations.push('motorway');
+		}
+		if (this.consumptionEntity?.cityDriving) {
+			this.selectedDrivingLocations.push('city');
+		}
+		if (this.consumptionEntity?.ruralDriving) {
+			this.selectedDrivingLocations.push('rural');
+		}
+		if (this.consumptionEntity?.normalDriving) {
+			this.selectedDrivingModes.push('normal');
+		}
+		if (this.consumptionEntity?.ecoDriving) {
+			this.selectedDrivingModes.push('eco');
+		}
+		if (this.consumptionEntity?.stuckInQueues) {
+			this.selectedDrivingModes.push('queue');
+		}
+		if (this.consumptionEntity?.spiritedDriving) {
+			this.selectedDrivingModes.push('spirited');
+		}
 	}
 }
