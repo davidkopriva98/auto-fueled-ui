@@ -1,4 +1,4 @@
-<mat-card class="custom-mat-card">
+<mat-card [routerLink]="[consumption!.id]" class="custom-mat-card">
 	<div id="datetime">
 		<mat-icon id="icon">today</mat-icon>
 		<div id="date">{{ consumption?.date | date : 'dd. MMM, YYYY' }}</div>
