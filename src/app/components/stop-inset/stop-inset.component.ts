@@ -8,4 +8,5 @@ import { Stop } from '../../entities/stop';
 })
 export class StopInsetComponent {
 	@Input() stop?: Stop;
+	@Input() detailView = false;
 }
