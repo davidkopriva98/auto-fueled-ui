@@ -90,7 +90,11 @@ input[type='number'] {
 div.key-value {
 	display: flex;
 	align-items: baseline;
+}
 
+.key-value,
+.icon-value,
+.icon-key-value {
 	span.unit {
 		color: dimgrey;
 		font-size: 12px;
