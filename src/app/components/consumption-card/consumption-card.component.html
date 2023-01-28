@@ -15,7 +15,7 @@
 		</div>
 	</div>
 	<div *ngIf="consumption?.firstFuel" id="empty1">
-		<div id="alert">Prvo polno tankanje goriva!</div>
+		<app-alert text="Prvo polno tankanje goriva!"></app-alert>
 	</div>
 	<mat-divider id="divider1"></mat-divider>
 	<div id="stops">
@@ -26,7 +26,7 @@
 	<ng-container *ngIf="!consumption?.firstFuel">
 		<mat-divider id="divider2"></mat-divider>
 		<div *ngIf="!consumption?.firstFuel" id="consumption">
-			<mat-icon>water_drop</mat-icon>
+			<mat-icon [ngClass]="consumptionColour">water_drop</mat-icon>
 			&nbsp;
 			<div class="key-value">
 				{{ consumption?.consumption | number : '1.2' }}

@@ -8,4 +8,14 @@ import { Consumption } from '../../entities/consumption';
 })
 export class ConsumptionCardComponent {
 	@Input() consumption?: Consumption;
+	@Input() prevConsumption?: number;
+
+	get consumptionColour() {
+		console.log(this.consumption?.consumption, this.prevConsumption);
+		return {
+			same: this.prevConsumption !== null && this.consumption?.consumption === this.prevConsumption,
+			worse: this.prevConsumption !== null && this.consumption?.consumption! > this.prevConsumption!,
+			better: this.prevConsumption !== null && this.consumption?.consumption! < this.prevConsumption!,
+		};
+	}
 }
