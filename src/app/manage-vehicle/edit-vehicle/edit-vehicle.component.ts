@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'app-edit-vehicle',
@@ -16,7 +17,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 		private snackBar: MatSnackBar,
 		private vehicleApi: VehicleRestApiService,
 		private route: ActivatedRoute,
-		private router: Router
+		private location: Location
 	) {
 		super();
 	}
@@ -43,7 +44,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 			this.newVehicle!.id = this.vehicleId;
 			this.vehicleApi.createVehicle(this.newVehicle!).subscribe({
 				next: () => {
-					void this.router.navigate(['..']);
+					this.location.back();
 				},
 				error: (err) => {
 					this.snackBar.open('Napaka pri shranjevanje.', 'OK');
