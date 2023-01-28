@@ -69,7 +69,8 @@
 	<app-input-location
 		[latitudeFormControl]="consumptionStopForm.controls.lat"
 		[locationFormControl]="consumptionStopForm.controls.location"
-		[longitudeFormControl]="consumptionStopForm.controls.lon"></app-input-location>
+		[longitudeFormControl]="consumptionStopForm.controls.lon"
+		[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"></app-input-location>
 
 	<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
@@ -119,13 +120,16 @@
 	<div id="other">
 		<mat-form-field>
 			<mat-label>Opis</mat-label>
+			<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
 			<textarea
 				#autosize="cdkTextareaAutosize"
+				#input
 				cdkAutosizeMaxRows="10"
 				cdkAutosizeMinRows="2"
 				cdkTextareaAutosize
 				formControlName="description"
-				matInput></textarea>
+				matInput
+				maxlength="255"></textarea>
 		</mat-form-field>
 	</div>
 </form>

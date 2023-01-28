@@ -13,6 +13,7 @@ import { Location } from '@angular/common';
 import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
 import { roundTo } from 'round-to';
+import { PetrolStation } from '../entities/petrol-station';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
@@ -51,6 +52,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
 		normalDriving: new FormControl(true, { nonNullable: true }),
 		description: new FormControl(null),
+		petrolStation: new FormControl<PetrolStation | null>(null),
 	});
 
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
@@ -213,6 +215,10 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	}
 
 	private createStopEntity(): void {
+		let petrolStation: PetrolStation | undefined;
+		if (this.consumptionStopForm.controls.petrolStation.value) {
+			petrolStation = { id: this.consumptionStopForm.controls.petrolStation.value?.id };
+		}
 		this.stop = {
 			date: format(this.consumptionStopForm.controls.date.value, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			latitude: this.consumptionStopForm.controls.lat.value ?? undefined,
@@ -222,6 +228,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			partOfConsumptionId: 0,
 			pricePerLitre: this.consumptionStopForm.controls.pricePerLitre.value ?? undefined,
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
+			petrolStationDto: petrolStation,
 		};
 	}
 	private createConsumptionEntity(): void {
