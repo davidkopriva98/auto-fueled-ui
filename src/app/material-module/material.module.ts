@@ -14,6 +14,7 @@ import { sl } from 'date-fns/locale';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 @NgModule({
 	exports: [
@@ -32,6 +33,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 		MatDividerModule,
 		MatSlideToggleModule,
 		MatButtonToggleModule,
+		MatAutocompleteModule,
 	],
 	providers: [
 		{
