@@ -1,0 +1,61 @@
+import { Component, OnInit } from '@angular/core';
+import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
+import { Location } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+
+@Component({
+	selector: 'app-edit-petrol-station',
+	templateUrl: '../manage-petrol-station.component.html',
+	styleUrls: ['../manage-petrol-station.component.scss'],
+})
+export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
+	private petrolStationId?: number;
+
+	constructor(
+		private snackBar: MatSnackBar,
+		private petrolStationApi: PetrolStationRestApiService,
+		private location: Location,
+		private route: ActivatedRoute
+	) {
+		super();
+	}
+
+	ngOnInit() {
+		this.title = 'Uredi bencinsko črpalko';
+
+		this.petrolStationId = this.route.snapshot.params['petrolStationId'];
+
+		this.petrolStationApi.getPetrolStation(this.petrolStationId!).subscribe({
+			next: (response) => {
+				this.title = `Uredi ${response.brand} črpalko`;
+				this.petrolStationForm.controls.brand.setValue(response.brand!);
+				if (response.image) {
+					this.image = response.image;
+					this.petrolStationForm.controls.image.setValue(response.image!);
+				}
+			},
+			error: (err) => {
+				//TODO
+			},
+		});
+	}
+
+	override savePetrolStation() {
+		if (this.petrolStationForm.valid) {
+			super.createPetrolStation();
+			this.petrolStationApi.updatePetrolStation(this.petrolStationId!, this.newPetrolStation!).subscribe({
+				next: () => {
+					this.location.back();
+				},
+				error: (err) => {
+					this.snackBar.open('Napaka pri shranjevanju.', 'OK');
+					console.error('Error while saving petrol station', err);
+				},
+			});
+		} else {
+			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
+		}
+	}
+}

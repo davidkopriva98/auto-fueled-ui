@@ -1,0 +1,12 @@
+@use 'src/app/style/manage-vehicle-petrol-station';
+
+:host {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+}
+
+form {
+	grid-template-rows: auto 1fr 1fr;
+}
