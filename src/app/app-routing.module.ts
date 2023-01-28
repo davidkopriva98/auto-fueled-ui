@@ -25,6 +25,10 @@ const routes: Routes = [
 	{ path: 'vehicle/:vehicleId/fuel/add/full', component: AddConsumptionComponent },
 	{ path: 'vehicle/:vehicleId/fuel/add/partial', component: AddStopComponent },
 	{ path: 'vehicle/:vehicleId/fuel/:consumptionId', component: ConsumptionDetailsComponent },
+	{
+		path: 'petrol-station',
+		loadChildren: () => import('./petrol-stations/petrol-stations.module').then((m) => m.PetrolStationsModule),
+	},
 	{ path: '**', component: PageNotFoundComponent },
 ];
 
