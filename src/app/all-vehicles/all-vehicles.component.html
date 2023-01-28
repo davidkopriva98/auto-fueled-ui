@@ -1,6 +1,6 @@
 <app-nav-bar></app-nav-bar>
-<div class="vehicles">
-	<div *ngIf="!loading" class="vehicle-list">
+<div class="main-view">
+	<div *ngIf="!loading" class="list">
 		<ng-container *ngFor="let vehicle of vehicles">
 			<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
 		</ng-container>
@@ -8,7 +8,7 @@
 	</div>
 	<ng-container *ngIf="loading">
 		<mtx-loader>
-			<div class="vehicle-list no-overflow">
+			<div class="list no-overflow">
 				<ng-container *ngFor="let index of skeletonVehicles">
 					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
 				</ng-container>
