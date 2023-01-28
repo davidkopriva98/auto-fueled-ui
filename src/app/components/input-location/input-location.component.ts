@@ -22,9 +22,6 @@ export class InputLocationComponent implements OnInit {
 	constructor(private petrolStationApi: PetrolStationRestApiService) {}
 
 	ngOnInit(): void {
-		//todo tmp
-		this.petrolStationFormControl = new FormControl<PetrolStation | null>(null);
-
 		this.petrolStationApi.getAllPetrolStations().subscribe({
 			next: (response) => {
 				this.petrolStations = response;
