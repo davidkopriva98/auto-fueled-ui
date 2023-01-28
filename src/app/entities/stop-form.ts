@@ -1,4 +1,5 @@
 import { FormControl } from '@angular/forms';
+import { PetrolStation } from './petrol-station';
 
 export interface StopForm {
 	date: FormControl<Date>;
@@ -8,4 +9,5 @@ export interface StopForm {
 	lat: FormControl<number | null>;
 	lon: FormControl<number | null>;
 	location: FormControl<string | null>;
+	petrolStation: FormControl<PetrolStation | null>;
 }

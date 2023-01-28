@@ -1,3 +1,5 @@
+import { PetrolStation } from './petrol-station';
+
 export interface Stop {
 	id?: number;
 	date: string;
@@ -9,4 +11,5 @@ export interface Stop {
 	latitude?: number;
 	longitude?: number;
 	partOfConsumptionId?: number;
+	petrolStationDto?: PetrolStation;
 }
