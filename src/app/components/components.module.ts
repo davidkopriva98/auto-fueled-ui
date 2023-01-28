@@ -1,0 +1,67 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AddStopConsumptionBottomSheetComponent } from './add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import { ConsumptionCardComponent } from './consumption-card/consumption-card.component';
+import { FooterComponent } from './footer/footer.component';
+import { ImageUploadComponent } from './image-upload/image-upload.component';
+import { InputDateComponent } from './input-date/input-date.component';
+import { InputLitresComponent } from './input-litres/input-litres.component';
+import { InputLocationComponent } from './input-location/input-location.component';
+import { LabelManageComponent } from './label-manage/label-manage.component';
+import { ManageVehicleBottomSheetComponent } from './manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { NavBarComponent } from './nav-bar/nav-bar.component';
+import { SkeletonVehicleCardComponent } from './skeleton-vehicle-card/skeleton-vehicle-card.component';
+import { StopInsetComponent } from './stop-inset/stop-inset.component';
+import { VehicleCardComponent } from './vehicle-card/vehicle-card.component';
+import { MaterialModule } from '../material-module/material.module';
+import { RouterLink } from '@angular/router';
+import { DragAndDropDirective } from '../directives/drag-and-drop.directive';
+import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
+import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { ReactiveFormsModule } from '@angular/forms';
+
+@NgModule({
+	declarations: [
+		AddStopConsumptionBottomSheetComponent,
+		ConsumptionCardComponent,
+		FooterComponent,
+		ImageUploadComponent,
+		InputDateComponent,
+		InputLitresComponent,
+		InputLocationComponent,
+		LabelManageComponent,
+		ManageVehicleBottomSheetComponent,
+		NavBarComponent,
+		SkeletonVehicleCardComponent,
+		StopInsetComponent,
+		VehicleCardComponent,
+		DragAndDropDirective,
+	],
+	exports: [
+		AddStopConsumptionBottomSheetComponent,
+		ConsumptionCardComponent,
+		FooterComponent,
+		ImageUploadComponent,
+		InputDateComponent,
+		InputLitresComponent,
+		InputLocationComponent,
+		LabelManageComponent,
+		ManageVehicleBottomSheetComponent,
+		NavBarComponent,
+		SkeletonVehicleCardComponent,
+		StopInsetComponent,
+		DragAndDropDirective,
+		VehicleCardComponent,
+	],
+	imports: [
+		CommonModule,
+		MaterialModule,
+		RouterLink,
+		MtxDatetimepickerModule,
+		MtxDateFnsDatetimeModule,
+		MtxLoaderModule,
+		ReactiveFormsModule,
+	],
+})
+export class ComponentsModule {}
