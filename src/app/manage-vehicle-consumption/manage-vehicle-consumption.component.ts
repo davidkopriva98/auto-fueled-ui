@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionAndStopForm } from '../entities/consumption-and-stop-form';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
@@ -58,6 +58,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	selectedDrivingLocations: string[] = [];
 	selectedDrivingModes: string[] = ['normal'];
 	previousFuel?: Consumption;
+	triggerErrors = new EventEmitter<unknown>();
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
 	private vehicleId?: number;
@@ -136,6 +137,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 					console.warn(err);
 				},
 			});
+		} else {
+			this.triggerErrors.emit();
+			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
 		}
 	}
 

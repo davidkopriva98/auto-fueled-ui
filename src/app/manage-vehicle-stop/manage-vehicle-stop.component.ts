@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { StopForm } from '../entities/stop-form';
 import { ActivatedRoute } from '@angular/router';
@@ -22,6 +22,8 @@ export class ManageVehicleStopComponent implements OnInit {
 		lat: new FormControl(null),
 		lon: new FormControl(null),
 	});
+
+	triggerErrors = new EventEmitter<unknown>();
 	protected stop?: Stop;
 	protected vehicleId?: number;
 
@@ -35,6 +37,7 @@ export class ManageVehicleStopComponent implements OnInit {
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
 		} else {
+			this.triggerErrors.emit();
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
 		}
 	}
