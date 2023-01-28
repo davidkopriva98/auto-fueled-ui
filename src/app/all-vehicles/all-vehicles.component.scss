@@ -1,42 +1,7 @@
+@use 'src/app/style/all-list';
+
 :host {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
-}
-app-nav-bar {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	z-index: 2;
-}
-
-.vehicles {
-	margin-top: 56px;
-	flex: 1;
-	position: relative;
-
-	overflow: hidden;
-	background-color: #fafafa;
-
-	button#add {
-		position: absolute;
-		bottom: 1rem;
-		right: 1rem;
-	}
-}
-
-.vehicle-list {
-	padding: 2rem;
-	overflow-y: auto;
-	overflow-x: hidden;
-	height: calc(100% - 4rem);
-	display: grid;
-	grid-template-columns: 1fr;
-	grid-row-gap: 1.5rem;
-
-	@media screen and (min-width: 750px) {
-		grid-template-columns: 1fr 1fr;
-		grid-column-gap: 2rem;
-	}
 }
