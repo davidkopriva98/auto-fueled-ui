@@ -16,6 +16,8 @@ export class ConsumptionDetailsComponent implements OnInit {
 	consumptionEntity?: Consumption;
 	selectedDrivingModes: string[] = [];
 	selectedDrivingLocations: string[] = [];
+	sumLitres?: number;
+	sumCosts?: number;
 	private consumptionId?: number;
 	private vehicleId?: number;
 
@@ -32,6 +34,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 		this.consumptionRestApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
 			next: (response) => {
 				this.consumptionEntity = response;
+				this.calculateSums();
 				this.showDrivingData();
 			},
 			error: (err: HttpErrorResponse) => {
@@ -39,6 +42,15 @@ export class ConsumptionDetailsComponent implements OnInit {
 				this.location.back();
 			},
 		});
+	}
+
+	private calculateSums(): void {
+		this.sumLitres = this.consumptionEntity?.stopDtos
+			?.map((stop) => stop.litres)
+			.reduce((previousValue, currentValue) => previousValue + currentValue);
+		this.sumCosts = this.consumptionEntity?.stopDtos
+			?.map((stop) => stop.totalPrice ?? 0)
+			.reduce((previousValue, currentValue) => previousValue + currentValue);
 	}
 
 	private showDrivingData(): void {
