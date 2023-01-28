@@ -24,7 +24,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 
 	override ngOnInit() {
 		this.route.params.subscribe((param: Params) => {
-			this.vehicleApi.getVehicle(param['id']).subscribe({
+			this.vehicleApi.getVehicle(param['vehicleId']).subscribe({
 				next: (response) => {
 					this.vehicleId = response.id;
 					this.title = `Uredi vozilo ${response.make} ${response.model}`;
