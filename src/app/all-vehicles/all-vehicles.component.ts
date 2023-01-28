@@ -22,6 +22,10 @@ export class AllVehiclesComponent implements OnInit {
 				}, 250);
 				this.vehicles = response;
 			},
+			error: (err) => {
+				//TODO
+				this.loading = false;
+			},
 		});
 	}
 }
