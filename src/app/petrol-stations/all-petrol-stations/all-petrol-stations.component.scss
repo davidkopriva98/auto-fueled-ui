@@ -1,0 +1,7 @@
+@use 'src/app/style/all-list';
+
+:host {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
