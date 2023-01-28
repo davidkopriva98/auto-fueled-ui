@@ -20,6 +20,7 @@ import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ReactiveFormsModule } from '@angular/forms';
+import { AlertComponent } from './alert/alert.component';
 
 @NgModule({
 	declarations: [
@@ -37,6 +38,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 		StopInsetComponent,
 		VehicleCardComponent,
 		DragAndDropDirective,
+		AlertComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -53,6 +55,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 		StopInsetComponent,
 		DragAndDropDirective,
 		VehicleCardComponent,
+		AlertComponent,
 	],
 	imports: [
 		CommonModule,
