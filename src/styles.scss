@@ -101,3 +101,29 @@ div.key-value {
 		line-height: 12px;
 	}
 }
+
+.better {
+	color: lightgreen;
+}
+
+.worse {
+	color: indianred;
+}
+
+.same {
+	color: #ffecb5;
+}
+
+//shadow for nav bar
+app-nav-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 2;
+}
+
+app-nav-bar + div,
+app-nav-bar + form {
+	margin-top: 64px;
+}

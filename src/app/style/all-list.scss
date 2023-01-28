@@ -1,18 +1,4 @@
-:host {
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-}
-app-nav-bar {
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	z-index: 2;
-}
-
 .main-view {
-	margin-top: 56px;
 	flex: 1;
 	position: relative;
 
