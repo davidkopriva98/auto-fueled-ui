@@ -1,4 +1,5 @@
 import { FormControl } from '@angular/forms';
+import { PetrolStation } from './petrol-station';
 
 export interface ConsumptionAndStopForm {
 	trip: FormControl<number | null>;
@@ -19,4 +20,5 @@ export interface ConsumptionAndStopForm {
 	spiritedDriving: FormControl<boolean>;
 	normalDriving: FormControl<boolean>;
 	description: FormControl<string | null>;
+	petrolStation: FormControl<PetrolStation | null>;
 }
