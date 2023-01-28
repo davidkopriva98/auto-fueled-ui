@@ -1,0 +1,27 @@
+.form-wrapper {
+	flex: 1;
+	padding: 1rem;
+	position: relative;
+	overflow: hidden;
+}
+
+app-image-upload {
+	flex-grow: 1;
+	overflow: hidden;
+}
+
+.empty-space {
+	flex: 1;
+}
+
+button {
+	position: absolute;
+	bottom: 1rem;
+	right: 1rem;
+}
+
+form {
+	display: grid;
+	grid-template-columns: auto;
+	height: 100%;
+}
