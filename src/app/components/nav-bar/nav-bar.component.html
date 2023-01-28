@@ -5,9 +5,9 @@
 		</button>
 	</ng-container>
 	<ng-container *ngIf="showHome">
-		<button mat-icon-button routerLink="/">
+		<a mat-icon-button routerLink="/">
 			<mat-icon>home</mat-icon>
-		</button>
+		</a>
 	</ng-container>
 	<span id="title">{{ title }}</span>
 	<div class="spacer"></div>
@@ -15,5 +15,10 @@
 		<button (click)="openBottomSheet()" mat-icon-button>
 			<mat-icon>more_vert</mat-icon>
 		</button>
+	</ng-container>
+	<ng-container *ngIf="showPetrolStations">
+		<a mat-icon-button routerLink="/petrol-station">
+			<mat-icon>local_gas_station</mat-icon>
+		</a>
 	</ng-container>
 </mat-toolbar>

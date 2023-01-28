@@ -13,6 +13,7 @@ export class NavBarComponent {
 	@Input() showHome = false;
 	@Input() showBack = false;
 	@Input() showVehicleOptions = false;
+	@Input() showPetrolStations = false;
 	@Input() vehicleId?: number;
 
 	constructor(private bottomSheet: MatBottomSheet, private location: Location) {}
