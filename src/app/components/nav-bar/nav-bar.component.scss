@@ -11,3 +11,14 @@
 	overflow: hidden;
 	margin-left: 0.5rem;
 }
+
+h1 {
+	font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
+
+	margin-bottom: 0;
+
+	&#colour {
+		color: #ffd740;
+	}
+
+}
