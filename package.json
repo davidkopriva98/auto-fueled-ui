@@ -1,5 +1,5 @@
 {
-  "name": "fuel-stats",
+  "name": "auto-fueled-ui",
   "version": "2023.0.0",
   "scripts": {
     "ng": "ng",
