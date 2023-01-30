@@ -1,4 +1,4 @@
-<mat-card class="custom-mat-card" matRipple routerLink="vehicle/{{ vehicle!.id }}">
+<mat-card class="custom-mat-card" matRipple routerLink="{{ vehicle!.id }}">
 	<ng-container *ngIf="imageUrl">
 		<img [src]="imageUrl" alt="Car picture." mat-card-image />
 	</ng-container>

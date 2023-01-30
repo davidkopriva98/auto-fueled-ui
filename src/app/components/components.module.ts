@@ -21,6 +21,7 @@ import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AlertComponent } from './alert/alert.component';
+import { AuthButtonComponent } from './auth-button/auth-button.component';
 
 @NgModule({
 	declarations: [
@@ -39,6 +40,7 @@ import { AlertComponent } from './alert/alert.component';
 		VehicleCardComponent,
 		DragAndDropDirective,
 		AlertComponent,
+  AuthButtonComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,

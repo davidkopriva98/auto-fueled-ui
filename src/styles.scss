@@ -127,3 +127,18 @@ app-nav-bar + div,
 app-nav-bar + form {
 	margin-top: 64px;
 }
+
+.image-with-text {
+	display: flex;
+	flex: 1;
+	position: relative;
+	overflow: hidden;
+	background-color: #fafafa;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+
+	img {
+		max-width: 45%;
+	}
+}
