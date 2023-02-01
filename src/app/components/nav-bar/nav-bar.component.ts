@@ -1,7 +1,7 @@
-import {Component, Input} from '@angular/core';
-import {MatBottomSheet} from '@angular/material/bottom-sheet';
-import {ManageVehicleBottomSheetComponent} from '../manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
-import {Location} from '@angular/common';
+import { Component, Input } from '@angular/core';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { ManageVehicleBottomSheetComponent } from '../manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'app-nav-bar',

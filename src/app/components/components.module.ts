@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { AddStopConsumptionBottomSheetComponent } from './add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { ConsumptionCardComponent } from './consumption-card/consumption-card.component';
 import { FooterComponent } from './footer/footer.component';
@@ -22,6 +22,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AlertComponent } from './alert/alert.component';
 import { AuthButtonComponent } from './auth-button/auth-button.component';
+import { VehicleStatsComponent } from './vehicle-stats/vehicle-stats.component';
 
 @NgModule({
 	declarations: [
@@ -40,7 +41,8 @@ import { AuthButtonComponent } from './auth-button/auth-button.component';
 		VehicleCardComponent,
 		DragAndDropDirective,
 		AlertComponent,
-  AuthButtonComponent,
+		AuthButtonComponent,
+		VehicleStatsComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -58,6 +60,7 @@ import { AuthButtonComponent } from './auth-button/auth-button.component';
 		DragAndDropDirective,
 		VehicleCardComponent,
 		AlertComponent,
+		VehicleStatsComponent,
 	],
 	imports: [
 		CommonModule,
@@ -67,6 +70,7 @@ import { AuthButtonComponent } from './auth-button/auth-button.component';
 		MtxDateFnsDatetimeModule,
 		MtxLoaderModule,
 		ReactiveFormsModule,
+		NgOptimizedImage,
 	],
 })
 export class ComponentsModule {}

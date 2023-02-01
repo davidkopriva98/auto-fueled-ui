@@ -19,7 +19,7 @@ import { EditPetrolStationComponent } from './manage-petrol-station/edit-petrol-
 		PetrolStationCardComponent,
 		SkeletonPetrolStationCardComponent,
 		AddPetrolStationComponent,
-  EditPetrolStationComponent,
+		EditPetrolStationComponent,
 	],
 	imports: [
 		CommonModule,
