@@ -25,6 +25,7 @@ import {MtxDateFnsDatetimeModule} from '@ng-matero/extensions-date-fns-adapter';
 import {MtxLoaderModule} from '@ng-matero/extensions/loader';
 import {AuthHttpInterceptor, AuthModule} from "@auth0/auth0-angular";
 import {LoggedOut} from './logged-out/logged-out.component';
+import {NgOptimizedImage} from "@angular/common";
 
 @NgModule({
 	declarations: [
@@ -76,7 +77,8 @@ import {LoggedOut} from './logged-out/logged-out.component';
 					}
 				]
 			}
-		})
+		}),
+		NgOptimizedImage
 	],
 	exports: [],
 	providers: [
