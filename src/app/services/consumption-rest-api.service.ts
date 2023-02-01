@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Constants } from '../config/constants';
 import { Consumption } from '../entities/consumption';
+import { ConsumptionStatistics } from '../entities/consumption-statistics';
 
 @Injectable({
 	providedIn: 'root',
@@ -13,6 +14,12 @@ export class ConsumptionRestApiService {
 	getConsumptionsById(vehicleId: number, consumptionId: number): Observable<Consumption> {
 		return this.http.get<Consumption>(
 			`${Constants.API_HOST_ADDRESS}/vehicle/${vehicleId}/consumption/${consumptionId}`
+		);
+	}
+
+	getConsumptionStatistics(vehicleId: number): Observable<ConsumptionStatistics> {
+		return this.http.get<ConsumptionStatistics>(
+			`${Constants.API_HOST_ADDRESS}/vehicle/${vehicleId}/consumption/statistics`
 		);
 	}
 
