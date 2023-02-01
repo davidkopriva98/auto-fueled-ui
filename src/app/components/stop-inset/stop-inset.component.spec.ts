@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { StopInsetComponent } from './stop-inset.component';
 
 describe('StopInsetComponent', () => {
-  let component: StopInsetComponent;
-  let fixture: ComponentFixture<StopInsetComponent>;
+	let component: StopInsetComponent;
+	let fixture: ComponentFixture<StopInsetComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ StopInsetComponent ]
-    })
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			declarations: [StopInsetComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(StopInsetComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(StopInsetComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });
