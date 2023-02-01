@@ -1,5 +1,16 @@
 <app-nav-bar [showHome]="true" [showVehicleOptions]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
-<div class="content-wrapper">
+<div id="vehicle-stats-w-button">
+	<app-vehicle-stats
+		*ngIf="vehicle && showStats"
+		@slideInOut
+		[vehicle]="vehicle"
+		class="mat-elevation-z6"></app-vehicle-stats>
+
+	<button (click)="showStats = !showStats" id="details-emerge" mat-mini-fab>
+		<mat-icon [@rotate]="showStats ? 'true' : 'false'">expand_more</mat-icon>
+	</button>
+</div>
+<div class="content-wrapper apply-margin">
 	<router-outlet></router-outlet>
 </div>
 <nav [tabPanel]="tabPanel" class="tab-indicator-top" mat-tab-nav-bar>
