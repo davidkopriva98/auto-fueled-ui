@@ -8,18 +8,22 @@
 	background-color: lavender;
 	display: grid;
 	grid-template-rows: repeat(2, 1fr) repeat(3, auto);
-	grid-template-columns: auto repeat(2, 1fr);
+	grid-template-columns: 0.75fr 1fr 0.5fr 1fr;
 	grid-template-areas:
-		'logo litre cost'
-		'logo litre ppl'
-		'divider divider divider'
-		'location location empty'
-		'latlon latlon empty';
+		'logo litre country cost'
+		'logo litre country ppl'
+		'divider divider divider divider'
+		'location location location empty'
+		'latlon latlon latlon empty';
 	justify-items: end;
 	transition: 300ms background-color ease-in-out;
 
 	&:hover {
 		background-color: #e9edf6;
+	}
+
+	& > div {
+		overflow: hidden;
 	}
 }
 
@@ -27,9 +31,11 @@
 	grid-area: logo;
 	display: flex;
 	align-items: center;
+	justify-self: flex-start;
 
 	img {
 		max-height: 36px;
+		max-width: 100%;
 		margin-right: 1rem;
 	}
 }
@@ -68,4 +74,17 @@
 #latlon {
 	grid-area: latlon;
 	justify-self: start;
+}
+
+#country {
+	grid-area: country;
+	align-items: center;
+	display: flex;
+
+	div {
+		background-color: white;
+		border: 1px solid black;
+		border-radius: 50%;
+		padding: 0.5vw 3vw;
+	}
 }

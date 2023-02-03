@@ -24,6 +24,11 @@
 			</div>
 		</div>
 	</ng-container>
+	<ng-container *ngIf="stop?.countryCode">
+		<div id="country">
+			<div>{{ stop!.countryCode | uppercase }}</div>
+		</div>
+	</ng-container>
 	<ng-container *ngIf="detailView && (stop!.location || stop!.latitude || stop!.longitude)">
 		<div id="divider">
 			<mat-divider></mat-divider>
