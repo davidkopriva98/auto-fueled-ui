@@ -3,7 +3,7 @@
 		<span matListItemTitle>Uredi vozilo</span>
 		<span matLine>Spremeni podatke o vozilu</span>
 	</a>
-	<a (click)="deleteVehicle($event)" mat-list-item routerLink="delete">
+	<a (click)="deleteVehicle($event)" [routerLink]="true ? null : 'delete'" disabled mat-list-item>
 		<span matListItemTitle>Izbriši vozilo</span>
 		<span matLine>Za vedno izbriši vse podatke vozila</span>
 	</a>
