@@ -53,6 +53,10 @@ export class VehicleConsumptionComponent implements OnInit {
 		});
 	}
 
+	getConsumptionByIndex(index: number): number | undefined {
+		return this.consumptions[index + 1]?.consumption;
+	}
+
 	openBottomSheet(): void {
 		const allLitres = this.danglingStops.map((stop) => stop.litres);
 		let sumLitres = 0;
