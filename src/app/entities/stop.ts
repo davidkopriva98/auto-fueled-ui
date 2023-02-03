@@ -12,4 +12,5 @@ export interface Stop {
 	longitude?: number;
 	partOfConsumptionId?: number;
 	petrolStationDto?: PetrolStation;
+	countryCode?: string;
 }
