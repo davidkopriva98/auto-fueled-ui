@@ -1,14 +1,20 @@
 mat-card {
 	display: grid;
-	grid-template-rows: 1fr auto minmax(1fr, auto) auto 1fr;
+	grid-template-rows: auto 1fr auto minmax(1fr, auto) auto 1fr;
 	grid-template-columns: repeat(2, 1fr) 1/2fr;
 	grid-template-areas:
+		'banner banner banner'
 		'datetime empty1 km'
 		'divider1 divider1 divider1'
 		'stops stops stops'
 		'divider2 divider2 divider2'
 		'consumption data data';
 	padding: 1rem;
+	row-gap: 1rem;
+}
+
+#banner {
+	grid-area: banner;
 }
 
 #datetime {
@@ -45,7 +51,7 @@ mat-card {
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	align-items: end;
+	align-items: flex-end;
 
 	#odo {
 		font-weight: 500;
@@ -62,13 +68,11 @@ mat-card {
 #stops {
 	grid-area: stops;
 	display: grid;
-	padding: 0 0.5rem 0;
+	padding: 0;
 	grid-row-gap: 0.5rem;
 }
 
 mat-divider {
-	margin: 1rem 0;
-
 	&#divider1 {
 		grid-area: divider1;
 	}
@@ -77,14 +81,10 @@ mat-divider {
 	}
 }
 
-#empty1 {
-	grid-area: empty1;
-}
-
 #data {
 	grid-area: data;
 	display: flex;
-	justify-content: end;
+	justify-content: flex-end;
 
 	img {
 		max-width: 32px;
