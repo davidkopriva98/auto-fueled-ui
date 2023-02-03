@@ -1,15 +1,13 @@
 <div id="location">
-	<div id="lat-lon">
-		<mat-form-field>
-			<mat-label>Dolžina</mat-label>
-			<input [formControl]="latitudeFormControl!" matInput type="number" />
-			<mat-icon matIconPrefix>share_location</mat-icon>
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>Širina</mat-label>
-			<input [formControl]="longitudeFormControl!" matInput type="number" />
-		</mat-form-field>
-	</div>
+	<mat-form-field>
+		<mat-label>Dolžina</mat-label>
+		<input [formControl]="latitudeFormControl!" matInput type="number" />
+		<mat-icon matIconPrefix>share_location</mat-icon>
+	</mat-form-field>
+	<mat-form-field>
+		<mat-label>Širina</mat-label>
+		<input [formControl]="longitudeFormControl!" matInput type="number" />
+	</mat-form-field>
 	<div id="details">
 		<mat-form-field>
 			<mat-label>Lokacija</mat-label>
@@ -25,28 +23,42 @@
 			</ng-template>
 		</button>
 	</div>
-	<div class="petrol-station">
-		<mat-form-field>
-			<mat-label>Bencinska postaja</mat-label>
-			<input [formControl]="petrolStationFormControl!" [matAutocomplete]="auto" matInput type="text" />
-			<img
-				*ngIf="petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value.image"
-				[src]="petrolStationFormControl!.value!.image"
-				alt="Petrol station logo"
-				id="petrol-station-logo"
-				matIconPrefix />
-			<button
-				(click)="petrolStationFormControl!.setValue(null); $event.stopPropagation()"
-				mat-icon-button
-				matSuffix
-				type="button">
-				<mat-icon fontSet="material-icons-outlined">cancel</mat-icon>
-			</button>
-			<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPetrolStationBrand" autoActiveFirstOption>
-				<mat-option *ngFor="let petrolStation of filteredPetrolStations | async" [value]="petrolStation">
-					{{ petrolStation.brand }}
-				</mat-option>
-			</mat-autocomplete>
-		</mat-form-field>
-	</div>
+	<mat-form-field>
+		<mat-label>Bencinska postaja</mat-label>
+		<input [formControl]="petrolStationFormControl!" [matAutocomplete]="auto" matInput type="text" />
+		<img
+			*ngIf="petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value.image"
+			[src]="petrolStationFormControl!.value!.image"
+			alt="Petrol station logo"
+			id="petrol-station-logo"
+			matIconPrefix />
+		<button
+			(click)="petrolStationFormControl!.setValue(null); $event.stopPropagation()"
+			mat-icon-button
+			matSuffix
+			type="button">
+			<mat-icon fontSet="material-icons-outlined">cancel</mat-icon>
+		</button>
+		<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPetrolStationBrand" autoActiveFirstOption>
+			<mat-option *ngFor="let petrolStation of filteredPetrolStations | async" [value]="petrolStation">
+				{{ petrolStation.brand }}
+			</mat-option>
+		</mat-autocomplete>
+	</mat-form-field>
+	<mat-form-field>
+		<mat-label>Država</mat-label>
+		<input [formControl]="countryCodeFormControl!" [matAutocomplete]="auto1" matInput type="text" />
+		<button
+			(click)="countryCodeFormControl!.setValue(null); $event.stopPropagation()"
+			mat-icon-button
+			matSuffix
+			type="button">
+			<mat-icon fontSet="material-icons-outlined">cancel</mat-icon>
+		</button>
+		<mat-autocomplete #auto1="matAutocomplete" [displayWith]="displayCountry" autoActiveFirstOption>
+			<mat-option *ngFor="let country of filteredCountriesOfficial | async" [value]="country">
+				{{ country.country }}
+			</mat-option>
+		</mat-autocomplete>
+	</mat-form-field>
 </div>

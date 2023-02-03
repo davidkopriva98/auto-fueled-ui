@@ -14,6 +14,7 @@
 	<app-label-manage title="Lokacija"></app-label-manage>
 
 	<app-input-location
+		[countryCodeFormControl]="stopForm.controls.countryCode"
 		[latitudeFormControl]="stopForm.controls.lat"
 		[locationFormControl]="stopForm.controls.location"
 		[longitudeFormControl]="stopForm.controls.lon"

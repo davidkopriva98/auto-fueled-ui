@@ -3,6 +3,11 @@ import { FormControl } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
 import { PetrolStation } from '../../entities/petrol-station';
 import { map, Observable, startWith } from 'rxjs';
+import * as countries from 'i18n-iso-countries';
+import countryDataEn from 'i18n-iso-countries/langs/en.json';
+import countryDataSl from 'i18n-iso-countries/langs/sl.json';
+import { NominatimRestApiService } from '../../services/nominatim-rest-api.service';
+import { Country } from '../../entities/country';
 
 @Component({
 	selector: 'app-input-location',
@@ -14,12 +19,21 @@ export class InputLocationComponent implements OnInit {
 	@Input() longitudeFormControl?: FormControl<number | null>;
 	@Input() locationFormControl?: FormControl<string | null>;
 	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
+	@Input() countryCodeFormControl?: FormControl<Country | null>;
 	@Output() gpsDisabled = new EventEmitter<boolean>();
 	petrolStations: PetrolStation[] = [];
 	filteredPetrolStations?: Observable<PetrolStation[]>;
+	countriesOfficial: Country[] = [];
+	filteredCountriesOfficial?: Observable<Country[]>;
 	protected isGpsDisabled = false;
 
-	constructor(private petrolStationApi: PetrolStationRestApiService) {}
+	constructor(private petrolStationApi: PetrolStationRestApiService, private nominatimApi: NominatimRestApiService) {
+		countries.registerLocale(countryDataSl);
+		countries.registerLocale(countryDataEn);
+		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
+			this.countriesOfficial.push({ country_code: key, country: value });
+		}
+	}
 
 	ngOnInit(): void {
 		this.petrolStationApi.getAllPetrolStations().subscribe({
@@ -35,6 +49,26 @@ export class InputLocationComponent implements OnInit {
 				);
 			},
 		});
+		this.filteredCountriesOfficial = this.countryCodeFormControl?.valueChanges.pipe(
+			startWith(''),
+			map((value) => {
+				const name = value?.toString();
+				return name ? this.countryAutocompleteFilter(name as string) : this.countriesOfficial.slice();
+			})
+		);
+	}
+
+	getCountryFromLocation(lat: number, lon: number): void {
+		this.nominatimApi.getCountryFromLatLon(lat, lon).subscribe({
+			next: (response) => {
+				this.countryCodeFormControl?.setValue({
+					country_code: response.address.country_code,
+					country: response.address.country,
+				});
+			},
+			error: (err) => {},
+			//TODO
+		});
 	}
 
 	getLocation(): void {
@@ -47,6 +81,7 @@ export class InputLocationComponent implements OnInit {
 					const latitude = position.coords.latitude;
 					this.latitudeFormControl!.setValue(latitude);
 					this.longitudeFormControl!.setValue(longitude);
+					this.getCountryFromLocation(latitude, longitude);
 				},
 				(error) => {
 					this.gpsDisabled.emit(true);
@@ -64,6 +99,9 @@ export class InputLocationComponent implements OnInit {
 	displayPetrolStationBrand(user: PetrolStation): string {
 		return user && user.brand ? user.brand : '';
 	}
+	displayCountry(country: Country): string {
+		return country && country.country ? country.country : '';
+	}
 
 	private petrolStationAutocompleteFilter(value?: string): PetrolStation[] {
 		if (value === undefined) {
@@ -71,5 +109,13 @@ export class InputLocationComponent implements OnInit {
 		}
 		const filterValue = value.toLowerCase();
 		return this.petrolStations.filter((option) => option.brand!.toLowerCase().includes(filterValue));
+	}
+
+	private countryAutocompleteFilter(value?: string): Country[] {
+		if (value === undefined) {
+			return this.countriesOfficial;
+		}
+		const filterValue = value.toLocaleLowerCase();
+		return this.countriesOfficial.filter((option) => option.country!.toLocaleLowerCase().includes(filterValue));
 	}
 }

@@ -14,6 +14,7 @@ import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
 import { roundTo } from 'round-to';
 import { PetrolStation } from '../entities/petrol-station';
+import { Country } from '../entities/country';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
@@ -53,6 +54,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		normalDriving: new FormControl(true, { nonNullable: true }),
 		description: new FormControl(null),
 		petrolStation: new FormControl<PetrolStation | null>(null),
+		countryCode: new FormControl<Country | null>(null),
 	});
 
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
@@ -229,6 +231,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			pricePerLitre: this.consumptionStopForm.controls.pricePerLitre.value ?? undefined,
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
+			countryCode: this.consumptionStopForm.controls.countryCode.value?.country_code ?? undefined,
 		};
 	}
 	private createConsumptionEntity(): void {

@@ -6,6 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Stop } from '../entities/stop';
 import { format } from 'date-fns';
 import { PetrolStation } from '../entities/petrol-station';
+import { Country } from '../entities/country';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -23,6 +24,7 @@ export class ManageVehicleStopComponent implements OnInit {
 		lat: new FormControl(null),
 		lon: new FormControl(null),
 		petrolStation: new FormControl<PetrolStation | null>(null),
+		countryCode: new FormControl<Country | null>(null),
 	});
 
 	triggerErrors = new EventEmitter<unknown>();
@@ -58,6 +60,7 @@ export class ManageVehicleStopComponent implements OnInit {
 			pricePerLitre: this.stopForm.controls.pricePerLitre.value ?? undefined,
 			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
+			countryCode: this.stopForm.controls.countryCode.value?.country_code ?? undefined,
 		};
 	}
 }
