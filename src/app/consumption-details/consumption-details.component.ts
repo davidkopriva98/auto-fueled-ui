@@ -18,6 +18,9 @@ export class ConsumptionDetailsComponent implements OnInit {
 	selectedDrivingLocations: string[] = [];
 	sumLitres?: number;
 	sumCosts?: number;
+
+	loading = true;
+
 	private consumptionId?: number;
 	private vehicleId?: number;
 
@@ -36,6 +39,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 				this.consumptionEntity = response;
 				this.calculateSums();
 				this.showDrivingData();
+				setTimeout(() => (this.loading = false), 300);
 			},
 			error: (err: HttpErrorResponse) => {
 				this.snackBar.open(`Napaka pri nalaganju podatkov (${err.status}).`, 'OK');
