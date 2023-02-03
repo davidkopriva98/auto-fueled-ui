@@ -124,8 +124,12 @@ app-nav-bar {
 }
 
 app-nav-bar + div,
+app-nav-bar ~ div.apply-margin,
 app-nav-bar + form {
-	margin-top: 64px;
+	@media (min-width: 600px) {
+		margin-top: 64px;
+	}
+	margin-top: 56px;
 }
 
 .image-with-text {
@@ -141,5 +145,26 @@ app-nav-bar + form {
 	img {
 		max-width: 30vw;
 		max-height: 30vw;
+	}
+}
+
+//icon with label and value
+.icon-value,
+.icon-key-value {
+	display: flex;
+	align-items: center;
+	mat-icon {
+		margin-right: 1rem;
+	}
+}
+
+.icon-value span {
+	align-self: center;
+}
+
+.icon-key-value {
+	.key,
+	.key-value {
+		flex: 1;
 	}
 }
