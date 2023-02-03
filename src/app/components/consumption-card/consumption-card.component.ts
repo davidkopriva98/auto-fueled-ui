@@ -11,7 +11,6 @@ export class ConsumptionCardComponent {
 	@Input() prevConsumption?: number;
 
 	get consumptionColour() {
-		console.log(this.consumption?.consumption, this.prevConsumption);
 		return {
 			same: this.prevConsumption !== null && this.consumption?.consumption === this.prevConsumption,
 			worse: this.prevConsumption !== null && this.consumption?.consumption! > this.prevConsumption!,
