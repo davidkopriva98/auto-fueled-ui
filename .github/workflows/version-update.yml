@@ -23,7 +23,7 @@ jobs:
           args: ask-for-version
         env:
           ASK_FOR_VERSION_LABEL: New version
-          ASK_FOR_VERSION_MESSAGE: Please enter the new version number (e.g. 1.0.0):
+          ASK_FOR_VERSION_MESSAGE: Please enter the new version number (e.g. 1.0.0)
 
       - name: Set new version
         run: echo ::set-env name=NEW_VERSION::${{ steps.ask_for_version.outputs.result }}
