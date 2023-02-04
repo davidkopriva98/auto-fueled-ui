@@ -5,9 +5,6 @@ on:
     branches:
       - development
 
-env:
-  NEW_VERSION: ${{ env.NEW_VERSION }}
-
 jobs:
   update-version:
     runs-on: ubuntu-latest
