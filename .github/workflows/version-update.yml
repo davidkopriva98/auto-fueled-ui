@@ -1,7 +1,7 @@
 name: Update package.json version
 
 on:
-  pull_request:
+  push:
     branches:
       - development
 
