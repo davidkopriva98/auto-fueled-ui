@@ -1,0 +1,15 @@
+<app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
+<div class="form-wrapper">
+	<form [formGroup]="petrolStationForm">
+		<mat-form-field>
+			<mat-label>Podjetje</mat-label>
+			<input formControlName="brand" matInput placeholder="Petrol" />
+			<mat-error *ngIf="petrolStationForm.controls.brand.invalid">Podjetje je obvezno.</mat-error>
+		</mat-form-field>
+		<app-image-upload [imageFormControl]="petrolStationForm.controls.image" [imagePreview]="image"></app-image-upload>
+		<div class="empty-space"></div>
+		<button (click)="savePetrolStation()" color="accent" mat-fab>
+			<mat-icon>save</mat-icon>
+		</button>
+	</form>
+</div>

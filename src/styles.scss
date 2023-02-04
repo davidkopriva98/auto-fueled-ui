@@ -1,8 +1,145 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'styles/scrollbar.override';
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+	height: 100%;
+}
+body {
+	margin: 0;
+	font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
 
 router-outlet + * {
-  flex: 1;
+	flex: 1;
+}
+
+.tab-indicator-top .mdc-tab-indicator {
+	height: 5%;
+}
+
+.no-overflow {
+	overflow: hidden !important;
+}
+
+//Fix missing overflow for label in mat-form-field
+label.mdc-floating-label:not(.mdc-floating-label--float-above) {
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+//Fix img inside mat toggle button group not disabled
+mat-button-toggle-group[aria-disabled='true'] {
+	img {
+		filter: grayscale(100%);
+	}
+}
+
+//mat-card hover
+.custom-mat-card {
+	cursor: pointer;
+	user-select: none;
+	transition: 300ms background-color ease-in-out;
+
+	&:hover {
+		background-color: rgba(0, 0, 0, 0.04);
+	}
+}
+
+// hide input arrows
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+/* Firefox */
+input[type='number'] {
+	-moz-appearance: textfield;
+}
+
+//prevent selecting text on bottom sheet
+.mat-mdc-list-item {
+	user-select: none;
+}
+
+div.key-value {
+	display: flex;
+	align-items: baseline;
+}
+
+.key-value,
+.icon-value,
+.icon-key-value {
+	span.unit {
+		color: dimgrey;
+		font-size: 12px;
+		line-height: 12px;
+	}
+}
+
+.better {
+	color: lightgreen;
+}
+
+.worse {
+	color: indianred;
+}
+
+.same {
+	color: #ffecb5;
+}
+
+//shadow for nav bar
+app-nav-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 2;
+}
+
+app-nav-bar + div,
+app-nav-bar ~ div.apply-margin,
+app-nav-bar + form {
+	@media (min-width: 600px) {
+		margin-top: 64px;
+	}
+	margin-top: 56px;
+}
+
+.image-with-text {
+	display: flex;
+	flex: 1;
+	position: relative;
+	overflow: hidden;
+	background-color: #fafafa;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+
+	img {
+		max-width: 30vw;
+		max-height: 30vw;
+	}
+}
+
+//icon with label and value
+.icon-value,
+.icon-key-value {
+	display: flex;
+	align-items: center;
+	mat-icon {
+		margin-right: 1rem;
+	}
+}
+
+.icon-value span {
+	align-self: center;
+}
+
+.icon-key-value {
+	.key,
+	.key-value {
+		flex: 1;
+	}
 }

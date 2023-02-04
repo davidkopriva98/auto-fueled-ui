@@ -1,6 +1,28 @@
-<app-nav-bar></app-nav-bar>
-<div class="vehicles">
-  <p>all-vehicles works!</p>
-  <button id="add" [routerLink]="['vehicle','add']" mat-fab><mat-icon>add</mat-icon></button>
+<app-nav-bar [showApplicationName]="true" [showPetrolStations]="true"></app-nav-bar>
+<div class="main-view">
+	<div *ngIf="!loading && vehicles.length > 0" class="list">
+		<ng-container *ngFor="let vehicle of vehicles">
+			<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
+		</ng-container>
+	</div>
+	<ng-container *ngIf="loading">
+		<mtx-loader>
+			<div class="list no-overflow">
+				<ng-container *ngFor="let index of skeletonVehicles">
+					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+				</ng-container>
+			</div>
+		</mtx-loader>
+	</ng-container>
+	<ng-container *ngIf="vehicles.length === 0 && !loading">
+		<div class="image-with-text">
+			<img alt="No vehicle found" height="512" ngSrc="assets/car.png" priority width="512" />
+			<h2>Nobeno vozilo še ni dodano.</h2>
+			<h3>Dodaj novo vozilo.</h3>
+		</div>
+	</ng-container>
+	<button [routerLink]="['add']" id="add" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
 </div>
-
+<app-footer></app-footer>

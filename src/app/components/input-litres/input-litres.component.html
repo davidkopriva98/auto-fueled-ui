@@ -1,0 +1,39 @@
+<div id="litres">
+	<mat-form-field>
+		<mat-label>Litri goriva</mat-label>
+		<input
+			(keyup)="calculatePrices(); calculateConsumption.emit()"
+			[formControl]="litresFormControl!"
+			matInput
+			type="number" />
+		<mat-icon matIconPrefix>local_gas_station</mat-icon>
+		<span matSuffix>&nbsp; l &nbsp;</span>
+		<mat-error *ngIf="litresFormControl?.invalid"> Litri so obvezni. </mat-error>
+	</mat-form-field>
+	<mat-form-field>
+		<mat-label>Cena litra goriva</mat-label>
+		<input
+			(keyup)="calculatePrices(); calculateConsumption.emit()"
+			[formControl]="pricePerLitreFormControl!"
+			matInput
+			type="number" />
+		<mat-icon matIconPrefix>payments</mat-icon>
+		<mat-icon matIconSuffix>euro_symbol</mat-icon>
+	</mat-form-field>
+	<mat-form-field>
+		<mat-label>Skupna cena</mat-label>
+		<input
+			(keyup)="calculatePrices(); calculateConsumption.emit()"
+			[formControl]="totalCostFormControl!"
+			matInput
+			type="number" />
+		<mat-icon matIconPrefix>point_of_sale</mat-icon>
+		<mat-icon matIconSuffix>euro_symbol</mat-icon>
+	</mat-form-field>
+	<mat-form-field *ngIf="showConsumption">
+		<mat-label>Poraba goriva</mat-label>
+		<input [formControl]="consumptionFormControl!" matInput type="number" />
+		<mat-icon matIconPrefix>water_drop</mat-icon>
+		<span matSuffix>&nbsp; l/100km &nbsp;</span>
+	</mat-form-field>
+</div>

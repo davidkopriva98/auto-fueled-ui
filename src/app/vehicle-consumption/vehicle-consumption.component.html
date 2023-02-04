@@ -1,0 +1,28 @@
+<div class="fuel-consumption">
+	<div *ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0" class="fuel-consumption-list">
+		<ng-container *ngFor="let fuel of consumptions; index as index">
+			<app-consumption-card
+				[consumption]="fuel"
+				[prevConsumption]="getConsumptionByIndex(index)"></app-consumption-card>
+		</ng-container>
+	</div>
+	<ng-container *ngIf="loadingConsumptions || loadingStops">
+		<mtx-loader>
+			<div class="fuel-consumption-list no-overflow">
+				<ng-container *ngFor="let index of skeletonFuels">
+					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+				</ng-container>
+			</div>
+		</mtx-loader>
+	</ng-container>
+	<ng-container *ngIf="!loadingConsumptions && !loadingStops && consumptions.length === 0">
+		<div class="image-with-text">
+			<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority width="512" />
+			<h2>Nobeno tankanje goriva še ni dodano.</h2>
+			<h3>Dodaj novo tankanje.</h3>
+		</div>
+	</ng-container>
+	<button (click)="openBottomSheet()" id="add" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+</div>

@@ -1,5 +1,6 @@
 export interface Vehicle {
-  year: number,
-  make: string,
-  model: string
+	id?: number;
+	make: string;
+	model: string;
+	image: string | ArrayBuffer | null;
 }

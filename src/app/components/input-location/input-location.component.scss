@@ -1,0 +1,34 @@
+#location {
+	display: grid;
+	@media screen and (max-width: 500px) {
+		grid-template-columns: 1fr;
+	}
+	@media screen and (min-width: 500px) {
+		grid-template-columns: 1fr 1fr;
+	}
+	grid-auto-rows: 1fr;
+	grid-column-gap: 1rem;
+	grid-row-gap: 0.5rem;
+
+	#details {
+		@media screen and (min-width: 500px) {
+			grid-column: 1/3;
+		}
+		display: flex;
+		align-items: baseline;
+
+		button {
+			margin-left: 1rem;
+		}
+	}
+}
+
+mat-form-field {
+	width: 100%;
+}
+
+#petrol-station-logo {
+	max-width: 62px;
+	max-height: 36px;
+	padding: 6px;
+}

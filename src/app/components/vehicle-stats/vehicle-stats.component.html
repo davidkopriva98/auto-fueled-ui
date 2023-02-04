@@ -1,0 +1,29 @@
+<div class="main">
+	<ng-container *ngIf="vehicle!.image"><img [src]="vehicle!.image" alt="Image of the vehicle" /></ng-container>
+	<div class="data">
+		<div class="icon-key-value">
+			<mat-icon>water_drop</mat-icon>
+			<div class="key-value">
+				<span class="key">Povprečna poraba goriva:</span>
+				<span class="value">{{ statistics?.average | number : '1.2' }}</span>
+				<span class="unit">&nbsp;l/100km</span>
+			</div>
+		</div>
+		<div class="icon-key-value">
+			<mat-icon>circle</mat-icon>
+			<div class="key-value">
+				<span class="key">Najvišja poraba goriva:</span>
+				<span class="value">{{ statistics?.max | number : '1.2' }}</span>
+				<span class="unit">&nbsp;l/100km</span>
+			</div>
+		</div>
+		<div class="icon-key-value">
+			<mat-icon fontSet="material-icons-outlined">circle</mat-icon>
+			<div class="key-value">
+				<span class="key">Najnižja poraba goriva:</span>
+				<span class="value">{{ statistics?.min | number : '1.2' }}</span>
+				<span class="unit">&nbsp;l/100km</span>
+			</div>
+		</div>
+	</div>
+</div>

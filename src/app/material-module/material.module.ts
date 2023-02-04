@@ -1,20 +1,47 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {MatToolbarModule} from "@angular/material/toolbar";
-import {MatButtonModule} from "@angular/material/button";
-import {MatIconModule} from "@angular/material/icon";
-import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatInputModule} from "@angular/material/input";
-
-
+import { MatToolbarModule } from '@angular/material/toolbar';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS, MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatCardModule } from '@angular/material/card';
+import { MAT_DATE_LOCALE, MatLineModule, MatRippleModule } from '@angular/material/core';
+import { MatListModule } from '@angular/material/list';
+import { MAT_BOTTOM_SHEET_DEFAULT_OPTIONS, MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { sl } from 'date-fns/locale';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 @NgModule({
-  exports: [
-    MatToolbarModule,
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatInputModule
-  ]
+	exports: [
+		MatToolbarModule,
+		MatTabsModule,
+		MatButtonModule,
+		MatIconModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSnackBarModule,
+		MatCardModule,
+		MatRippleModule,
+		MatListModule,
+		MatBottomSheetModule,
+		MatLineModule,
+		MatDividerModule,
+		MatSlideToggleModule,
+		MatButtonToggleModule,
+		MatAutocompleteModule,
+	],
+	providers: [
+		{
+			provide: MAT_DATE_LOCALE,
+			useValue: sl,
+		},
+		{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } },
+		{ provide: MAT_BOTTOM_SHEET_DEFAULT_OPTIONS, useValue: { restoreFocus: false, autoFocus: false } },
+	],
 })
-export class MaterialModule { }
+export class MaterialModule {}
