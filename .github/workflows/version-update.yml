@@ -9,33 +9,27 @@ env:
   NEW_VERSION: ${{ env.NEW_VERSION }}
 
 jobs:
-  update_version:
-    runs-on: ubuntu-20.04
+  update-version:
+    runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+    - name: Checkout code
+      uses: actions/checkout@v2
 
-      - name: Ask for new version
-        id: ask_for_version
-        uses: actions/bin/filter@master
-        with:
-          args: ask-for-version
-        env:
-          ASK_FOR_VERSION_LABEL: New version
-          ASK_FOR_VERSION_MESSAGE: Please enter the new version number (e.g. 1.0.0)
+    - name: Get pull request description
+      id: pr-description
+      uses: peter-evans/github-description-actions@v1
 
-      - name: Set new version
-        run: echo ::set-env name=NEW_VERSION::${{ steps.ask_for_version.outputs.result }}
+    - name: Set environment variable
+      run: echo "::set-env name=NEW_VERSION::${{ steps.pr-description.outputs.description }}"
 
-      - name: Update package.json
-        run: |
-          echo "Updating version to $NEW_VERSION"
-          echo $'{\n "version": "$NEW_VERSION"\n}' > package.json
+    - name: Update version in package.json
+      run: |
+        sed -i "s/\"version\": \".*\"/\"version\": \"${{ env.NEW_VERSION }}\"/g" package.json
+        cat package.json
 
-      - name: Commit and push changes
-        uses: endBug/add-and-commit@v4
-        with:
-          args: -m "Update version to $NEW_VERSION"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Commit and push changes
+      uses: stefanzweifel/git-auto-commit-action@v4
+      with:
+        commit_message: "Bump version to ${{ env.NEW_VERSION }}"
+        push: true
