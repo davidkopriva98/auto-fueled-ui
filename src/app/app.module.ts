@@ -66,7 +66,7 @@ import { NgOptimizedImage } from '@angular/common';
 			httpInterceptor: {
 				allowedList: [
 					{
-						uri: 'http://localhost/api/*',
+						uri: 'http://localhost:7224/api/*',
 						allowAnonymous: false,
 						tokenOptions: {
 							authorizationParams: {
