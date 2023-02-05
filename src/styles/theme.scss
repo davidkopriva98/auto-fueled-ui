@@ -1,0 +1,25 @@
+@use '@angular/material' as mat;
+@use '@ng-matero/extensions' as mtx;
+
+$main-palette: mat.define-palette(mat.$deep-purple-palette, 500);
+$accent-palette: mat.define-palette(mat.$amber-palette, A200, A100, A400);
+
+$my-theme: mat.define-light-theme(
+	(
+		color: (
+			primary: $main-palette,
+			accent: $accent-palette,
+		),
+		typography: mat.define-typography-config(),
+		density: -1,
+	)
+);
+
+@include mat.core();
+@include mat.all-component-themes($my-theme);
+@include mat.typography-hierarchy($my-theme);
+@include mtx.all-component-themes($my-theme);
+
+.autofueled {
+	//TODO put colours for later use
+}
