@@ -13,29 +13,60 @@ import { AuthGuard } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
 
 const routes: Routes = [
-	{ path: 'logged-out', component: LoggedOut },
+	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
 	{ path: '', pathMatch: 'full', redirectTo: 'vehicle' },
-	{ path: 'vehicle', component: AllVehiclesComponent, canActivate: [AuthGuard] },
-	{ path: 'vehicle/add', component: AddVehicleComponent, canActivate: [AuthGuard] },
-	{ path: 'vehicle/:vehicleId/edit', component: EditVehicleComponent, canActivate: [AuthGuard] },
+	{ path: 'vehicle', component: AllVehiclesComponent, canActivate: [AuthGuard], title: 'Vozila - Autofueled' },
+	{
+		path: 'vehicle/add',
+		component: AddVehicleComponent,
+		canActivate: [AuthGuard],
+		title: 'Dodajanje vozila - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/edit',
+		component: EditVehicleComponent,
+		canActivate: [AuthGuard],
+		title: 'Urejanje vozila - Autofueled',
+	},
 	{
 		path: 'vehicle/:vehicleId',
 		component: VehicleDetailsComponent,
 		canActivate: [AuthGuard],
 		children: [
 			{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
-			{ path: 'fuel', pathMatch: 'full', component: VehicleConsumptionComponent, canActivate: [AuthGuard] },
+			{
+				path: 'fuel',
+				pathMatch: 'full',
+				component: VehicleConsumptionComponent,
+				canActivate: [AuthGuard],
+				title: 'Poraba - Autofueled',
+			},
 		],
 	},
-	{ path: 'vehicle/:vehicleId/fuel/add/full', component: AddConsumptionComponent, canActivate: [AuthGuard] },
-	{ path: 'vehicle/:vehicleId/fuel/add/partial', component: AddStopComponent, canActivate: [AuthGuard] },
-	{ path: 'vehicle/:vehicleId/fuel/:consumptionId', component: ConsumptionDetailsComponent, canActivate: [AuthGuard] },
+	{
+		path: 'vehicle/:vehicleId/fuel/add/full',
+		component: AddConsumptionComponent,
+		canActivate: [AuthGuard],
+		title: 'Dodajanje porabe - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/fuel/add/partial',
+		component: AddStopComponent,
+		canActivate: [AuthGuard],
+		title: 'Dodajanje tankanja - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/fuel/:consumptionId',
+		component: ConsumptionDetailsComponent,
+		canActivate: [AuthGuard],
+		title: 'Podrobnosti porabe - Autofueled',
+	},
 	{
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.module').then((m) => m.PetrolStationsModule),
 		canActivate: [AuthGuard],
 	},
-	{ path: '**', component: PageNotFoundComponent },
+	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];
 
 @NgModule({
