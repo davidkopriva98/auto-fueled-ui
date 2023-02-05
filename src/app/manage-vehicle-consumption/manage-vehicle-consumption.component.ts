@@ -90,13 +90,21 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 					}
 					this.sumLitres = this.sumDanglingLitres;
 				},
+				error: (err: HttpErrorResponse) => {
+					console.error('Error while getting dangling stops.', err);
+					this.snackBar.open(`Napaka pri pridobivanju podatkov (${err.status})`, 'OK');
+					this.location.back();
+				},
 			});
 
-			this.consumptionRestApi.getLatestFuelByVehicleId(this.vehicleId).subscribe({
+			this.consumptionRestApi.getLatestConsumptionByVehicleId(this.vehicleId).subscribe({
 				next: (response) => {
 					this.previousFuel = response;
 					//previous data exists.
 					this.consumptionStopForm.controls.start.setValue(response.endKilometres ?? null);
+					if (response.endKilometres) {
+						this.consumptionStopForm.controls.end.addValidators(Validators.min(response.endKilometres));
+					}
 				},
 				error: (err) => {
 					//no data exists
@@ -104,7 +112,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 				},
 			});
 		} else {
-			//TODO
+			console.error('Vehicle id not defined in URL.');
+			this.snackBar.open(`Napačen URL naslov.`, 'OK');
+			this.location.back();
 		}
 	}
 
@@ -125,12 +135,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	}
 
 	saveConsumption(): void {
-		console.log(this.consumptionStopForm.valid);
 		if (this.consumptionStopForm.valid) {
 			this.createStopEntity();
 			this.createConsumptionEntity();
-			console.log(this.stop);
-			console.log(this.consumption);
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId!, this.consumption!).subscribe({
 				next: (response) => {
 					this.stop!.partOfConsumptionId = response.id;
@@ -151,7 +158,6 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		if (this.stop) {
 			this.stopRestApi.saveStop(this.vehicleId!, this.stop).subscribe({
 				next: (response) => {
-					console.log('stop saved', response);
 					if (this.danglingStops.length > 0) {
 						this.updateStops(consumptionId);
 					} else {
@@ -159,7 +165,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 					}
 				},
 				error: (err) => {
-					console.warn('stop not saved', err);
+					this.snackBar.open(`Napaka pri shranjevanju (${err.status}). Kontaktiraj podporo.`, 'OK');
+					console.error('Error while saving stop.', err);
 				},
 			});
 		}
@@ -175,11 +182,11 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 				)
 				.subscribe({
 					next: (response) => {
-						console.log('stops updated', response);
 						this.location.back();
 					},
 					error: (err) => {
-						console.warn('stops not updated', err);
+						this.snackBar.open(`Napaka pri posodabljanju (${err.status})`, 'OK');
+						console.error('Error while updating stops.', err);
 					},
 				});
 		}
