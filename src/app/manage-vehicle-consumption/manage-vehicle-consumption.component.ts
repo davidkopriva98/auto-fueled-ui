@@ -51,7 +51,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		stuckInQueues: new FormControl(false, { nonNullable: true }),
 		ecoDriving: new FormControl(false, { nonNullable: true }),
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
-		normalDriving: new FormControl(true, { nonNullable: true }),
+		normalDriving: new FormControl(false, { nonNullable: true }),
 		description: new FormControl(null),
 		petrolStation: new FormControl<PetrolStation | null>(null),
 		countryCode: new FormControl<Country | null>(null),
@@ -60,7 +60,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
 
 	selectedDrivingLocations: string[] = [];
-	selectedDrivingModes: string[] = ['normal'];
+	selectedDrivingModes: string[] = [];
 	previousFuel?: Consumption;
 	triggerErrors = new EventEmitter<unknown>();
 	protected danglingStops: Stop[] = [];
@@ -214,6 +214,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 
 	switchKilometreMode(): void {
 		this.enterTripKilometres = !this.enterTripKilometres;
+		if (this.enterTripKilometres) {
+			this.hideStartKilometres = true;
+		}
 	}
 
 	private createStopEntity(): void {
