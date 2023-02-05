@@ -61,7 +61,7 @@ import { NgOptimizedImage } from '@angular/common';
 			authorizationParams: {
 				redirect_uri: window.location.origin,
 				audience: 'https://dev-q80phasdefrqqaqh.eu.auth0.com/api/v2/',
-				scope: 'read:current_user',
+				scope: 'email',
 			},
 			httpInterceptor: {
 				allowedList: [
@@ -71,7 +71,7 @@ import { NgOptimizedImage } from '@angular/common';
 						tokenOptions: {
 							authorizationParams: {
 								audience: 'https://dev-q80phasdefrqqaqh.eu.auth0.com/api/v2/',
-								scope: 'read:current_user',
+								scope: 'email',
 							},
 						},
 					},
