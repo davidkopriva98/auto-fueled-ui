@@ -8,6 +8,7 @@ import countryDataEn from 'i18n-iso-countries/langs/en.json';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
 import { NominatimRestApiService } from '../../services/nominatim-rest-api.service';
 import { Country } from '../../entities/country';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-input-location',
@@ -27,7 +28,11 @@ export class InputLocationComponent implements OnInit {
 	filteredCountriesOfficial?: Observable<Country[]>;
 	protected isGpsDisabled = false;
 
-	constructor(private petrolStationApi: PetrolStationRestApiService, private nominatimApi: NominatimRestApiService) {
+	constructor(
+		private petrolStationApi: PetrolStationRestApiService,
+		private nominatimApi: NominatimRestApiService,
+		private snackbar: MatSnackBar
+	) {
 		countries.registerLocale(countryDataSl);
 		countries.registerLocale(countryDataEn);
 		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
@@ -66,8 +71,10 @@ export class InputLocationComponent implements OnInit {
 					country: response.address.country,
 				});
 			},
-			error: (err) => {},
-			//TODO
+			error: (err) => {
+				console.error('Could not get country from GPS.', err);
+				this.snackbar.open('Avtomatsko pridobivanje države ni uspelo.', 'OK');
+			},
 		});
 	}
 
@@ -87,12 +94,14 @@ export class InputLocationComponent implements OnInit {
 					this.gpsDisabled.emit(true);
 					this.isGpsDisabled = true;
 					console.warn('Error geolocation', error);
+					this.snackbar.open('Pridobivanje GPS lokacije ni uspelo.', 'OK');
 				}
 			);
 		} else {
 			this.gpsDisabled.emit(true);
 			this.isGpsDisabled = true;
 			console.warn('No support for geolocation');
+			this.snackbar.open('Ni podpore za GPS.', 'OK');
 		}
 	}
 
