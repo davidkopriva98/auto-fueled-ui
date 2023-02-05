@@ -15,6 +15,7 @@ import { Stop } from '../entities/stop';
 import { roundTo } from 'round-to';
 import { PetrolStation } from '../entities/petrol-station';
 import { Country } from '../entities/country';
+import { UserService } from '../services/user.service';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
@@ -75,7 +76,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private location: Location,
-		private snackBar: MatSnackBar
+		private snackBar: MatSnackBar,
+		private user: UserService
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
@@ -242,6 +244,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.consumptionStopForm.controls.countryCode.value?.country_code ?? undefined,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 	private createConsumptionEntity(): void {
@@ -274,6 +278,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.consumptionStopForm.controls.trip.value ?? undefined,
 			firstFuel: this.firstFullFueling,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 

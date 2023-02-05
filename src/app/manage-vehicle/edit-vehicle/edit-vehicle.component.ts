@@ -4,6 +4,8 @@ import { ActivatedRoute, Params } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Location } from '@angular/common';
+import { UserService } from '../../services/user.service';
+import { Vehicle } from '../../entities/vehicle';
 
 @Component({
 	selector: 'app-edit-vehicle',
@@ -12,14 +14,16 @@ import { Location } from '@angular/common';
 })
 export class EditVehicleComponent extends ManageVehicleComponent implements OnInit {
 	vehicleId?: number;
+	oldVehicle?: Vehicle;
 
 	constructor(
 		private snackBar: MatSnackBar,
 		private vehicleApi: VehicleRestApiService,
 		private route: ActivatedRoute,
-		private location: Location
+		private location: Location,
+		user: UserService
 	) {
-		super();
+		super(user);
 	}
 
 	override ngOnInit() {
@@ -27,6 +31,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 			this.vehicleApi.getVehicle(param['vehicleId']).subscribe({
 				next: (response) => {
 					this.vehicleId = response.id;
+					this.oldVehicle = response;
 					this.title = `Uredi vozilo ${response.make} ${response.model}`;
 					this.vehicleForm.controls.image.setValue(response.image);
 					this.vehicleForm.controls.make.setValue(response.make);
@@ -42,6 +47,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 		if (this.vehicleForm.valid) {
 			super.createVehicleEntity();
 			this.newVehicle!.id = this.vehicleId;
+			this.newVehicle!.createdBy = this.oldVehicle!.createdBy;
 			this.vehicleApi.createVehicle(this.newVehicle!).subscribe({
 				next: () => {
 					this.location.back();

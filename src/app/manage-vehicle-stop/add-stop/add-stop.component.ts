@@ -5,6 +5,7 @@ import { Location } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { UserService } from '../../services/user.service';
 
 @Component({
 	selector: 'app-add-stop',
@@ -16,9 +17,10 @@ export class AddStopComponent extends ManageVehicleStopComponent implements OnIn
 		public override route: ActivatedRoute,
 		private location: Location,
 		public override snackBar: MatSnackBar,
-		private stopApi: StopRestApiService
+		private stopApi: StopRestApiService,
+		user: UserService
 	) {
-		super(route, snackBar);
+		super(route, snackBar, user);
 	}
 
 	override ngOnInit(): void {

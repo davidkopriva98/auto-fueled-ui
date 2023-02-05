@@ -3,6 +3,7 @@ import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Router } from '@angular/router';
+import { UserService } from '../../services/user.service';
 
 @Component({
 	selector: 'app-add-vehicle',
@@ -10,8 +11,13 @@ import { Router } from '@angular/router';
 	styleUrls: ['../manage-vehicle.component.scss'],
 })
 export class AddVehicleComponent extends ManageVehicleComponent implements OnInit {
-	constructor(private snackBar: MatSnackBar, private vehicleApi: VehicleRestApiService, private router: Router) {
-		super();
+	constructor(
+		private snackBar: MatSnackBar,
+		private vehicleApi: VehicleRestApiService,
+		private router: Router,
+		user: UserService
+	) {
+		super(user);
 	}
 
 	override ngOnInit() {

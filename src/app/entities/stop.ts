@@ -13,4 +13,9 @@ export interface Stop {
 	partOfConsumptionId?: number;
 	petrolStationDto?: PetrolStation;
 	countryCode?: string;
+
+	createdBy?: string;
+	modifiedBy: string;
+	readonly createdAt?: string;
+	readonly modifiedAt?: string;
 }
