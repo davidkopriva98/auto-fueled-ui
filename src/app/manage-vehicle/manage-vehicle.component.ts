@@ -30,8 +30,8 @@ export class ManageVehicleComponent implements OnInit {
 	protected createVehicleEntity(): void {
 		this.newVehicle = {
 			image: this.vehicleForm.controls.image.value,
-			make: this.vehicleForm.controls.make.value,
-			model: this.vehicleForm.controls.model.value,
+			make: this.vehicleForm.controls.make.value.trim(),
+			model: this.vehicleForm.controls.model.value.trim(),
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,
 		};
