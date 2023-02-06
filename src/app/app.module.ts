@@ -66,7 +66,7 @@ import { NgOptimizedImage } from '@angular/common';
 			httpInterceptor: {
 				allowedList: [
 					{
-						uri: 'http://localhost:7224/api/*',
+						uri: 'https://miki-zajcek-autofueled.duckdns.org/api/*',
 						allowAnonymous: false,
 						tokenOptions: {
 							authorizationParams: {
