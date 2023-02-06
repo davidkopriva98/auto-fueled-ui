@@ -84,3 +84,10 @@ app-label-manage:not(:first-child) {
 		grid-column-gap: 2rem;
 	}
 }
+
+#footer {
+	margin-top: 1rem;
+	display: flex;
+	flex-direction: column;
+	row-gap: 0.5rem;
+}

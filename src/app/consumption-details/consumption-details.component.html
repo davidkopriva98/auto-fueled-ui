@@ -120,5 +120,14 @@
 			<app-label-manage title="Ostalo"></app-label-manage>
 			<span>{{ consumptionEntity!.description }}</span>
 		</ng-container>
+		<div id="footer">
+			<span>
+				Zadnjič spremenil {{ consumptionEntity?.modifiedBy }}, dne
+				{{ consumptionEntity?.modifiedAt | date : 'dd.MM.YY HH:mm' }}.
+			</span>
+			<span>
+				Ustvaril {{ consumptionEntity?.createdBy }}, dne {{ consumptionEntity?.createdAt | date : 'dd.MM.YY HH:mm' }}.
+			</span>
+		</div>
 	</div>
 </ng-template>
