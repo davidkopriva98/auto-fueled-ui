@@ -33,7 +33,7 @@ export class AddVehicleComponent extends ManageVehicleComponent implements OnIni
 					void this.router.navigate(['..']);
 				},
 				error: (err) => {
-					this.snackBar.open('Napaka pri shranjevanje.', 'OK');
+					this.snackBar.open('Napaka pri shranjevanju.', 'OK');
 					console.error('Error while saving vehicle', err);
 				},
 			});

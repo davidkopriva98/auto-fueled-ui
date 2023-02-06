@@ -53,7 +53,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 					this.location.back();
 				},
 				error: (err) => {
-					this.snackBar.open('Napaka pri shranjevanje.', 'OK');
+					this.snackBar.open('Napaka pri shranjevanju.', 'OK');
 					console.error('Error while saving vehicle', err);
 				},
 			});
