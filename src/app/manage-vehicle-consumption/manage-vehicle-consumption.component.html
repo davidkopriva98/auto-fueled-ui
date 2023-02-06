@@ -20,6 +20,7 @@
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>sports_score</mat-icon>
 				<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+				<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
 			</mat-form-field>
 		</ng-template>
 	</div>

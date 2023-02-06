@@ -29,7 +29,7 @@ export class ConsumptionRestApiService {
 		);
 	}
 
-	getLatestFuelByVehicleId(vehicleId: number): Observable<Consumption> {
+	getLatestConsumptionByVehicleId(vehicleId: number): Observable<Consumption> {
 		return this.http.get<Consumption>(
 			Constants.API_HOST_ADDRESS.concat('/', 'vehicle', '/', vehicleId.toString(), '/', 'consumption', '/', 'latest')
 		);

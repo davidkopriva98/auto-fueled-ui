@@ -1,5 +1,5 @@
 <app-nav-bar [showHome]="true" [showVehicleOptions]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
-<div id="vehicle-stats-w-button">
+<div *ngIf="isActive('fuel')" id="vehicle-stats-w-button">
 	<app-vehicle-stats
 		*ngIf="vehicle && showStats"
 		@slideInOut

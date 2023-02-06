@@ -7,6 +7,7 @@ import { Stop } from '../entities/stop';
 import { format } from 'date-fns';
 import { PetrolStation } from '../entities/petrol-station';
 import { Country } from '../entities/country';
+import { UserService } from '../services/user.service';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -31,7 +32,7 @@ export class ManageVehicleStopComponent implements OnInit {
 	protected stop?: Stop;
 	protected vehicleId?: number;
 
-	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar) {}
+	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar, private user: UserService) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 	}
@@ -61,6 +62,8 @@ export class ManageVehicleStopComponent implements OnInit {
 			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.stopForm.controls.countryCode.value?.country_code ?? undefined,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 }

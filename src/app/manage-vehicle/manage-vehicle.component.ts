@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { VehicleForm } from '../entities/vehicle-form';
 import { Vehicle } from '../entities/vehicle';
+import { UserService } from '../services/user.service';
 
 @Component({
 	selector: 'app-manage-vehicle',
@@ -20,7 +21,7 @@ export class ManageVehicleComponent implements OnInit {
 
 	newVehicle?: Vehicle;
 
-	constructor() {}
+	constructor(private user: UserService) {}
 
 	ngOnInit(): void {}
 
@@ -31,6 +32,8 @@ export class ManageVehicleComponent implements OnInit {
 			image: this.vehicleForm.controls.image.value,
 			make: this.vehicleForm.controls.make.value,
 			model: this.vehicleForm.controls.model.value,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 }

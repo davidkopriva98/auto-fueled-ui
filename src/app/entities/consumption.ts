@@ -19,4 +19,9 @@ export interface Consumption {
 	firstFuel?: boolean;
 	description?: string;
 	stopDtos?: Stop[];
+
+	createdBy?: string;
+	modifiedBy: string;
+	readonly createdAt?: string;
+	readonly modifiedAt?: string;
 }

@@ -3,4 +3,9 @@ export interface Vehicle {
 	make: string;
 	model: string;
 	image: string | ArrayBuffer | null;
+
+	createdBy: string;
+	modifiedBy: string;
+	readonly createdAt?: string;
+	readonly modifiedAt?: string;
 }

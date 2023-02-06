@@ -3,6 +3,7 @@ import { ManagePetrolStationComponent } from '../manage-petrol-station.component
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-add-petrol-station',
@@ -29,8 +30,8 @@ export class AddPetrolStationComponent extends ManagePetrolStationComponent impl
 				next: () => {
 					this.location.back();
 				},
-				error: (err) => {
-					this.snackBar.open('Napaka pri shranjevanju.', 'OK');
+				error: (err: HttpErrorResponse) => {
+					this.snackBar.open(`Napaka pri shranjevanju (${err.status}).`, 'OK');
 					console.error('Error while saving petrol station', err);
 				},
 			});

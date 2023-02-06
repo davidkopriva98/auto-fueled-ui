@@ -15,6 +15,7 @@ import { Stop } from '../entities/stop';
 import { roundTo } from 'round-to';
 import { PetrolStation } from '../entities/petrol-station';
 import { Country } from '../entities/country';
+import { UserService } from '../services/user.service';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
@@ -51,7 +52,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		stuckInQueues: new FormControl(false, { nonNullable: true }),
 		ecoDriving: new FormControl(false, { nonNullable: true }),
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
-		normalDriving: new FormControl(true, { nonNullable: true }),
+		normalDriving: new FormControl(false, { nonNullable: true }),
 		description: new FormControl(null),
 		petrolStation: new FormControl<PetrolStation | null>(null),
 		countryCode: new FormControl<Country | null>(null),
@@ -60,7 +61,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
 
 	selectedDrivingLocations: string[] = [];
-	selectedDrivingModes: string[] = ['normal'];
+	selectedDrivingModes: string[] = [];
 	previousFuel?: Consumption;
 	triggerErrors = new EventEmitter<unknown>();
 	protected danglingStops: Stop[] = [];
@@ -75,7 +76,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private location: Location,
-		private snackBar: MatSnackBar
+		private snackBar: MatSnackBar,
+		private user: UserService
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
@@ -90,13 +92,21 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 					}
 					this.sumLitres = this.sumDanglingLitres;
 				},
+				error: (err: HttpErrorResponse) => {
+					console.error('Error while getting dangling stops.', err);
+					this.snackBar.open(`Napaka pri pridobivanju podatkov (${err.status})`, 'OK');
+					this.location.back();
+				},
 			});
 
-			this.consumptionRestApi.getLatestFuelByVehicleId(this.vehicleId).subscribe({
+			this.consumptionRestApi.getLatestConsumptionByVehicleId(this.vehicleId).subscribe({
 				next: (response) => {
 					this.previousFuel = response;
 					//previous data exists.
 					this.consumptionStopForm.controls.start.setValue(response.endKilometres ?? null);
+					if (response.endKilometres) {
+						this.consumptionStopForm.controls.end.addValidators(Validators.min(response.endKilometres));
+					}
 				},
 				error: (err) => {
 					//no data exists
@@ -104,7 +114,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 				},
 			});
 		} else {
-			//TODO
+			console.error('Vehicle id not defined in URL.');
+			this.snackBar.open(`Napačen URL naslov.`, 'OK');
+			this.location.back();
 		}
 	}
 
@@ -125,12 +137,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	}
 
 	saveConsumption(): void {
-		console.log(this.consumptionStopForm.valid);
 		if (this.consumptionStopForm.valid) {
 			this.createStopEntity();
 			this.createConsumptionEntity();
-			console.log(this.stop);
-			console.log(this.consumption);
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId!, this.consumption!).subscribe({
 				next: (response) => {
 					this.stop!.partOfConsumptionId = response.id;
@@ -151,7 +160,6 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		if (this.stop) {
 			this.stopRestApi.saveStop(this.vehicleId!, this.stop).subscribe({
 				next: (response) => {
-					console.log('stop saved', response);
 					if (this.danglingStops.length > 0) {
 						this.updateStops(consumptionId);
 					} else {
@@ -159,7 +167,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 					}
 				},
 				error: (err) => {
-					console.warn('stop not saved', err);
+					this.snackBar.open(`Napaka pri shranjevanju (${err.status}). Kontaktiraj podporo.`, 'OK');
+					console.error('Error while saving stop.', err);
 				},
 			});
 		}
@@ -175,11 +184,11 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 				)
 				.subscribe({
 					next: (response) => {
-						console.log('stops updated', response);
 						this.location.back();
 					},
 					error: (err) => {
-						console.warn('stops not updated', err);
+						this.snackBar.open(`Napaka pri posodabljanju (${err.status})`, 'OK');
+						console.error('Error while updating stops.', err);
 					},
 				});
 		}
@@ -214,6 +223,9 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 
 	switchKilometreMode(): void {
 		this.enterTripKilometres = !this.enterTripKilometres;
+		if (this.enterTripKilometres) {
+			this.hideStartKilometres = true;
+		}
 	}
 
 	private createStopEntity(): void {
@@ -232,6 +244,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.consumptionStopForm.controls.countryCode.value?.country_code ?? undefined,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 	private createConsumptionEntity(): void {
@@ -264,6 +278,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.consumptionStopForm.controls.trip.value ?? undefined,
 			firstFuel: this.firstFullFueling,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 
