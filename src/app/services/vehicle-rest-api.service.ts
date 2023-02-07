@@ -20,4 +20,7 @@ export class VehicleRestApiService {
 	createVehicle(vehicle: Vehicle): Observable<Vehicle> {
 		return this.http.post<Vehicle>(`${environment.apiUrl}/vehicle`, vehicle);
 	}
+	updateVehicle(vehicle: Vehicle): Observable<Vehicle> {
+		return this.http.put<Vehicle>(`${environment.apiUrl}/vehicle/${vehicle.id}`, vehicle);
+	}
 }
