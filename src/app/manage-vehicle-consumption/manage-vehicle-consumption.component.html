@@ -1,7 +1,7 @@
 <app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
 <form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
 	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-	<app-input-date [dateFormControl]="consumptionStopForm.controls.date"></app-input-date>
+	<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date"></app-input-date>
 	<app-label-manage title="Kilometri"></app-label-manage>
 	<div id="kilometres">
 		<ng-container *ngIf="enterTripKilometres; else odoKilometres">

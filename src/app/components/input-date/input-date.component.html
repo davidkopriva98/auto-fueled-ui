@@ -1,8 +1,9 @@
 <div id="time">
-	<mat-form-field>
+	<mat-form-field (click)="datePicker.open()">
 		<mat-label>Datum</mat-label>
 		<mtx-datetimepicker
 			#datePicker
+			(closed)="dateChanged()"
 			mode="portrait"
 			multiYearSelector="false"
 			startView="month"
@@ -10,13 +11,14 @@
 			touchUi="true"
 			twelvehour="false"
 			type="date"></mtx-datetimepicker>
-		<input [formControl]="dateFormControl!" [mtxDatetimepicker]="datePicker" matInput required />
+		<input [formControl]="dateFormControl" [mtxDatetimepicker]="datePicker" matInput required />
 		<mtx-datetimepicker-toggle [for]="datePicker" matSuffix></mtx-datetimepicker-toggle>
 	</mat-form-field>
-	<mat-form-field>
+	<mat-form-field (click)="timePicker.open()">
 		<mat-label>Ura</mat-label>
 		<mtx-datetimepicker
 			#timePicker
+			(closed)="timeChanged()"
 			mode="portrait"
 			multiYearSelector="false"
 			startView="clock"
@@ -24,7 +26,7 @@
 			touchUi="true"
 			twelvehour="false"
 			type="time"></mtx-datetimepicker>
-		<input [formControl]="dateFormControl!" [mtxDatetimepicker]="timePicker" matInput required />
+		<input [formControl]="timeFormControl" [mtxDatetimepicker]="timePicker" matInput required />
 		<mtx-datetimepicker-toggle [for]="timePicker" matSuffix></mtx-datetimepicker-toggle>
 	</mat-form-field>
 </div>

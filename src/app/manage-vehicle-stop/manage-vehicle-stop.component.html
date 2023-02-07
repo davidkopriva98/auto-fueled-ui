@@ -1,7 +1,7 @@
 <app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
 <form (submit)="saveStop()" [formGroup]="stopForm" id="form">
 	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-	<app-input-date [dateFormControl]="stopForm.controls.date"></app-input-date>
+	<app-input-date [datetimeFormControl]="stopForm.controls.date"></app-input-date>
 
 	<app-label-manage title="Litri"></app-label-manage>
 	<app-input-litres
