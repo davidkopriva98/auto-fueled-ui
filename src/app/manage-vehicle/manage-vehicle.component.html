@@ -11,6 +11,14 @@
 			<input formControlName="model" matInput placeholder="3200GT" />
 			<mat-error *ngIf="vehicleForm.controls.model.invalid">Model je obvezen.</mat-error>
 		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Vrsta goriva</mat-label>
+			<mat-select formControlName="fuelType">
+				<mat-option *ngFor="let fuel of fuels" [value]="fuel.code">
+					{{ fuel.name }}
+				</mat-option>
+			</mat-select>
+		</mat-form-field>
 		<app-image-upload [imageFormControl]="vehicleForm.controls.image" [imagePreview]="image"></app-image-upload>
 		<div class="empty-space"></div>
 		<button (click)="saveVehicle()" color="accent" mat-fab>
