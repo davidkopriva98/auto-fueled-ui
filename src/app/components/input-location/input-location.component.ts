@@ -26,6 +26,7 @@ export class InputLocationComponent implements OnInit {
 	filteredPetrolStations?: Observable<PetrolStation[]>;
 	countriesOfficial: Country[] = [];
 	filteredCountriesOfficial?: Observable<Country[]>;
+	loadingCountry = false;
 	protected isGpsDisabled = false;
 
 	constructor(
@@ -64,15 +65,18 @@ export class InputLocationComponent implements OnInit {
 	}
 
 	getCountryFromLocation(lat: number, lon: number): void {
+		this.loadingCountry = true;
 		this.nominatimApi.getCountryFromLatLon(lat, lon).subscribe({
 			next: (response) => {
 				this.countryCodeFormControl?.setValue({
 					country_code: response.address.country_code,
 					country: response.address.country,
 				});
+				this.loadingCountry = false;
 			},
 			error: (err) => {
 				console.error('Could not get country from GPS.', err);
+				this.loadingCountry = false;
 				this.snackbar.open('Avtomatsko pridobivanje države ni uspelo.', 'OK');
 			},
 		});
@@ -110,6 +114,12 @@ export class InputLocationComponent implements OnInit {
 	}
 	displayCountry(country: Country): string {
 		return country && country.country ? country.country : '';
+	}
+
+	coordinatesChange(): void {
+		if (this.latitudeFormControl!.value && this.longitudeFormControl!.value) {
+			this.getCountryFromLocation(this.latitudeFormControl!.value, this.longitudeFormControl!.value);
+		}
 	}
 
 	private petrolStationAutocompleteFilter(value?: string): PetrolStation[] {

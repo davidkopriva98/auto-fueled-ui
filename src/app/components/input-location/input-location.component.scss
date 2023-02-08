@@ -25,6 +25,10 @@
 
 mat-form-field {
 	width: 100%;
+
+	.mat-mdc-progress-spinner {
+		margin-right: 12px;
+	}
 }
 
 #petrol-station-logo {
