@@ -19,10 +19,12 @@ import { DragAndDropDirective } from '../directives/drag-and-drop.directive';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AlertComponent } from './alert/alert.component';
 import { AuthButtonComponent } from './auth-button/auth-button.component';
 import { VehicleStatsComponent } from './vehicle-stats/vehicle-stats.component';
+import { SelectFuelPriceBottomSheetComponent } from './select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
+import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/select-fuel-station-dialog.component';
 
 @NgModule({
 	declarations: [
@@ -43,6 +45,8 @@ import { VehicleStatsComponent } from './vehicle-stats/vehicle-stats.component';
 		AlertComponent,
 		AuthButtonComponent,
 		VehicleStatsComponent,
+		SelectFuelPriceBottomSheetComponent,
+		SelectFuelStationDialogComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -71,6 +75,7 @@ import { VehicleStatsComponent } from './vehicle-stats/vehicle-stats.component';
 		MtxLoaderModule,
 		ReactiveFormsModule,
 		NgOptimizedImage,
+		FormsModule,
 	],
 })
 export class ComponentsModule {}

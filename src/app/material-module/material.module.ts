@@ -16,6 +16,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatSelectModule } from '@angular/material/select';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @NgModule({
 	exports: [
@@ -36,6 +39,9 @@ import { MatSelectModule } from '@angular/material/select';
 		MatButtonToggleModule,
 		MatAutocompleteModule,
 		MatSelectModule,
+		MatDialogModule,
+		MatRadioModule,
+		MatProgressSpinnerModule,
 	],
 	providers: [
 		{
