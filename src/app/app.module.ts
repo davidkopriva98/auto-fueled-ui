@@ -16,8 +16,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
 import { ManageVehicleConsumptionComponent } from './manage-vehicle-consumption/manage-vehicle-consumption.component';
 import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
-import { ManageVehicleStopComponent } from './manage-vehicle-stop/manage-vehicle-stop.component';
-import { AddStopComponent } from './manage-vehicle-stop/add-stop/add-stop.component';
+import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { ComponentsModule } from './components/components.module';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
@@ -39,8 +38,7 @@ import { NgOptimizedImage } from '@angular/common';
 		AddConsumptionComponent,
 		ManageVehicleConsumptionComponent,
 		VehicleConsumptionComponent,
-		ManageVehicleStopComponent,
-		AddStopComponent,
+		AddVehicleStopComponent,
 		ConsumptionDetailsComponent,
 		LoggedOut,
 	],

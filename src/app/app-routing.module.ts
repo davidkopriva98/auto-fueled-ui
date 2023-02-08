@@ -7,10 +7,10 @@ import { VehicleDetailsComponent } from './vehicle-details/vehicle-details.compo
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
 import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
-import { AddStopComponent } from './manage-vehicle-stop/add-stop/add-stop.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
+import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.component';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -51,7 +51,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel/add/partial',
-		component: AddStopComponent,
+		component: AddVehicleStopComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje tankanja - Autofueled',
 	},

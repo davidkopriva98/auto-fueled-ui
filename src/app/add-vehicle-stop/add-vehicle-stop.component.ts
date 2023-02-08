@@ -18,13 +18,15 @@ import { SelectFuelPriceBottomSheetComponent } from '../components/select-fuel-p
 import { FuelPrice } from '../entities/fuel-price';
 import { MatDialog } from '@angular/material/dialog';
 import { SelectFuelStationDialogComponent } from '../components/select-fuel-station-dialog/select-fuel-station-dialog.component';
+import { StopRestApiService } from '../services/stop-rest-api.service';
+import { Location } from '@angular/common';
 
 @Component({
-	selector: 'app-manage-vehicle-stop',
-	templateUrl: './manage-vehicle-stop.component.html',
-	styleUrls: ['./manage-vehicle-stop.component.scss'],
+	selector: 'app-add-vehicle-stop',
+	templateUrl: './add-vehicle-stop.component.html',
+	styleUrls: ['./add-vehicle-stop.component.scss'],
 })
-export class ManageVehicleStopComponent implements OnInit {
+export class AddVehicleStopComponent implements OnInit {
 	title?: string;
 	stopForm = new FormGroup<StopForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
@@ -48,11 +50,14 @@ export class ManageVehicleStopComponent implements OnInit {
 		public snackBar: MatSnackBar,
 		private user: UserService,
 		private fuelPricesApi: NearestFuelPricesRestApiService,
+		private stopApi: StopRestApiService,
+		private location: Location,
 		private vehicleApi: VehicleRestApiService,
 		private bottomSheet: MatBottomSheet,
 		private dialog: MatDialog
 	) {}
 	ngOnInit(): void {
+		this.title = 'Vnesi novo točenje';
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		this.getVehicle();
 	}
@@ -85,6 +90,18 @@ export class ManageVehicleStopComponent implements OnInit {
 		console.log(this.stopForm, this.stopForm.valid);
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
+			if (this.stop) {
+				this.stopApi.saveStop(this.vehicleId!, this.stop!).subscribe({
+					next: (response) => {
+						console.log(response);
+						this.location.back();
+					},
+					error: (err: HttpErrorResponse) => {
+						this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
+						console.warn(err);
+					},
+				});
+			}
 		} else {
 			this.triggerErrors.emit();
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');

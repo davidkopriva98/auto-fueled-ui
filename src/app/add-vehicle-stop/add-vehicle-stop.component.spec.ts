@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ManageVehicleStopComponent } from './manage-vehicle-stop.component';
+import { AddVehicleStopComponent } from './add-vehicle-stop.component';
 
 describe('ManageVehicleStopComponent', () => {
-	let component: ManageVehicleStopComponent;
-	let fixture: ComponentFixture<ManageVehicleStopComponent>;
+	let component: AddVehicleStopComponent;
+	let fixture: ComponentFixture<AddVehicleStopComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [ManageVehicleStopComponent],
+			declarations: [AddVehicleStopComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(ManageVehicleStopComponent);
+		fixture = TestBed.createComponent(AddVehicleStopComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
