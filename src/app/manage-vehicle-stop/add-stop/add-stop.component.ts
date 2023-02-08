@@ -6,6 +6,10 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UserService } from '../../services/user.service';
+import { NearestFuelPricesRestApiService } from '../../services/nearest-fuel-prices-rest-api.service';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
 	selector: 'app-add-stop',
@@ -18,9 +22,13 @@ export class AddStopComponent extends ManageVehicleStopComponent implements OnIn
 		private location: Location,
 		public override snackBar: MatSnackBar,
 		private stopApi: StopRestApiService,
-		user: UserService
+		user: UserService,
+		fuelPricesApi: NearestFuelPricesRestApiService,
+		vehicleApi: VehicleRestApiService,
+		bottomSheet: MatBottomSheet,
+		dialog: MatDialog
 	) {
-		super(route, snackBar, user);
+		super(route, snackBar, user, fuelPricesApi, vehicleApi, bottomSheet, dialog);
 	}
 
 	override ngOnInit(): void {
