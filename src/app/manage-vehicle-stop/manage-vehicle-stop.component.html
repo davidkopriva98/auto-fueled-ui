@@ -5,6 +5,7 @@
 
 	<app-label-manage title="Litri"></app-label-manage>
 	<app-input-litres
+		(retrievePricePerLitre)="fetchPricePerLitre()"
 		[litresFormControl]="stopForm.controls.litres"
 		[pricePerLitreFormControl]="stopForm.controls.pricePerLitre"
 		[showConsumption]="false"

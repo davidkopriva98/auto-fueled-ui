@@ -4,10 +4,20 @@ import { StopForm } from '../entities/stop-form';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Stop } from '../entities/stop';
-import { format } from 'date-fns';
+import { format, isSameHour } from 'date-fns';
 import { PetrolStation } from '../entities/petrol-station';
 import { Country } from '../entities/country';
 import { UserService } from '../services/user.service';
+import { NearestFuelPricesRestApiService } from '../services/nearest-fuel-prices-rest-api.service';
+import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
+import { Vehicle } from '../entities/vehicle';
+import { HttpErrorResponse } from '@angular/common/http';
+import { NearestFuelPrices } from '../entities/nearest-fuel-prices';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { SelectFuelPriceBottomSheetComponent } from '../components/select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
+import { FuelPrice } from '../entities/fuel-price';
+import { MatDialog } from '@angular/material/dialog';
+import { SelectFuelStationDialogComponent } from '../components/select-fuel-station-dialog/select-fuel-station-dialog.component';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -31,10 +41,44 @@ export class ManageVehicleStopComponent implements OnInit {
 	triggerErrors = new EventEmitter<unknown>();
 	protected stop?: Stop;
 	protected vehicleId?: number;
+	protected vehicle?: Vehicle;
 
-	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar, private user: UserService) {}
+	constructor(
+		public route: ActivatedRoute,
+		public snackBar: MatSnackBar,
+		private user: UserService,
+		private fuelPricesApi: NearestFuelPricesRestApiService,
+		private vehicleApi: VehicleRestApiService,
+		private bottomSheet: MatBottomSheet,
+		private dialog: MatDialog
+	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
+		this.getVehicle();
+	}
+
+	fetchPricePerLitre(): void {
+		if (
+			this.stopForm.controls.lat.value &&
+			this.stopForm.controls.lon.value &&
+			isSameHour(this.stopForm.controls.date.value, new Date()) &&
+			this.vehicle &&
+			this.vehicle.fuelType
+		) {
+			this.fuelPricesApi
+				.getNearestFuelPrice(this.stopForm.controls.lat.value, this.stopForm.controls.lon.value)
+				.subscribe({
+					next: (response) => {
+						this.selectFuelPrice(response);
+					},
+					error: (err: HttpErrorResponse) => {
+						console.error('Error while getting fuel prices', err);
+						this.snackBar.open(`Napaka med pridobivanjem cene ${err.status}`, 'OK');
+					},
+				});
+		} else {
+			this.snackBar.open('Avtomatsko pridobivanje cene ni možno.', 'OK');
+		}
 	}
 
 	saveStop(): void {
@@ -45,6 +89,85 @@ export class ManageVehicleStopComponent implements OnInit {
 			this.triggerErrors.emit();
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
 		}
+	}
+
+	private selectFuelPrice(fuelPrices: NearestFuelPrices[]): void {
+		if (fuelPrices.length === 1) {
+			this.showCorrectFuelPrice(fuelPrices[0]);
+		} else if (fuelPrices.length > 1) {
+			const dialogRef = this.dialog.open(SelectFuelStationDialogComponent, {
+				data: { nearestStations: fuelPrices },
+			});
+
+			dialogRef.afterClosed().subscribe((result) => {
+				if (result != undefined) {
+					this.showCorrectFuelPrice(result);
+				}
+			});
+		}
+	}
+
+	private showCorrectFuelPrice(prices: NearestFuelPrices): void {
+		const fuelPriceList: FuelPrice[] = [];
+		if (this.vehicle!.fuelType === 'petrol') {
+			fuelPriceList.push(...this.getPetrolFuelPrices(prices));
+		} else if (this.vehicle!.fuelType === 'diesel') {
+			fuelPriceList.push(...this.getDieselFuelPrices(prices));
+		} else {
+			fuelPriceList.push(...this.getPetrolFuelPrices(prices));
+			fuelPriceList.push(...this.getDieselFuelPrices(prices));
+			fuelPriceList.push(...this.getLpgFuelPrices(prices));
+		}
+		this.bottomSheet
+			.open(SelectFuelPriceBottomSheetComponent, { data: { prices: fuelPriceList } })
+			.afterDismissed()
+			.subscribe((response) => {
+				if (response != undefined) {
+					this.stopForm.controls.pricePerLitre.setValue(response);
+				}
+			});
+	}
+
+	private getPetrolFuelPrices(prices: NearestFuelPrices): FuelPrice[] {
+		const fuelPrices: FuelPrice[] = [];
+		if (prices.petrol95) {
+			fuelPrices.push({ price: prices.petrol95, name: 'Bencin 95' });
+		}
+		if (prices.petrol98) {
+			fuelPrices.push({ price: prices.petrol98, name: 'Bencin 98' });
+		}
+		if (prices.petrol100) {
+			fuelPrices.push({ price: prices.petrol100, name: 'Bencin 100' });
+		}
+		return fuelPrices;
+	}
+	private getDieselFuelPrices(prices: NearestFuelPrices): FuelPrice[] {
+		const fuelPrices: FuelPrice[] = [];
+		if (prices.dizel) {
+			fuelPrices.push({ price: prices.dizel, name: 'Dizel' });
+		}
+		if (prices.dizelPremium) {
+			fuelPrices.push({ price: prices.dizelPremium, name: 'Dizel Premium' });
+		}
+		return fuelPrices;
+	}
+	private getLpgFuelPrices(prices: NearestFuelPrices): FuelPrice[] {
+		const fuelPrices: FuelPrice[] = [];
+		if (prices.lpg) {
+			fuelPrices.push({ price: prices.lpg, name: 'LPG' });
+		}
+		return fuelPrices;
+	}
+
+	private getVehicle(): void {
+		this.vehicleApi.getVehicle(this.vehicleId!).subscribe({
+			next: (vehicleResponse) => {
+				this.vehicle = vehicleResponse;
+			},
+			error: (err) => {
+				console.error(`Error while getting vehicle ${this.vehicleId}.`, err);
+			},
+		});
 	}
 
 	private prepareStopEntity(): void {
