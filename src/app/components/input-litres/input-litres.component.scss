@@ -22,3 +22,13 @@
 		flex: 1;
 	}
 }
+
+#ppl {
+	display: flex;
+	align-items: baseline;
+
+	mat-form-field {
+		margin-right: 0.5rem;
+		flex: 1;
+	}
+}
