@@ -5,7 +5,7 @@ export interface ConsumptionForm {
 	start: FormControl<number | null>;
 	end: FormControl<number | null>;
 	consumption: FormControl<number | null>;
-	date: FormControl<Date>;
+	date: FormControl<Date | null>;
 	cityDriving: FormControl<boolean>;
 	ruralDriving: FormControl<boolean>;
 	motorwayDriving: FormControl<boolean>;
