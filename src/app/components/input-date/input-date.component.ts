@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { getDate, getHours, getMinutes, getMonth, getYear, set } from 'date-fns';
 import { BehaviorSubject, Subscription } from 'rxjs';
@@ -10,12 +10,14 @@ import { BehaviorSubject, Subscription } from 'rxjs';
 })
 export class InputDateComponent implements OnInit, OnDestroy {
 	@Input() datetimeFormControl?: FormControl<Date | null>;
+	@Input() dateIsSet?: EventEmitter<unknown>;
 	@Input() disabled?: BehaviorSubject<boolean>;
 
 	dateFormControl: FormControl<Date> = new FormControl<Date>(new Date(), { nonNullable: true });
 	timeFormControl: FormControl<Date> = new FormControl<Date>(new Date(), { nonNullable: true });
 
 	private disabledSubscription?: Subscription;
+	private dateSubscription?: Subscription;
 
 	ngOnInit(): void {
 		this.disabledSubscription = this.disabled?.subscribe((value) => {
@@ -27,14 +29,20 @@ export class InputDateComponent implements OnInit, OnDestroy {
 				this.timeFormControl.enable();
 			}
 		});
-		this.dateFormControl.setValue(this.datetimeFormControl?.value!);
-		this.timeFormControl.setValue(this.datetimeFormControl?.value!);
+		this.dateSubscription = this.dateIsSet?.subscribe(() => {
+			this.dateFormControl.setValue(this.datetimeFormControl?.value!);
+			this.timeFormControl.setValue(this.datetimeFormControl?.value!);
+		});
 	}
 
 	ngOnDestroy(): void {
 		if (this.disabledSubscription) {
 			this.disabledSubscription.unsubscribe();
 			this.disabledSubscription = undefined;
+		}
+		if (this.dateSubscription) {
+			this.dateSubscription.unsubscribe();
+			this.dateSubscription = undefined;
 		}
 	}
 
