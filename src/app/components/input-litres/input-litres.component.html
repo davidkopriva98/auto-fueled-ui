@@ -21,7 +21,7 @@
 			<mat-icon matIconPrefix>payments</mat-icon>
 			<mat-icon matIconSuffix>euro_symbol</mat-icon>
 		</mat-form-field>
-		<button (click)="retrievePricePerLitre.emit()" mat-icon-button type="button">
+		<button (click)="retrievePricePerLitre.emit()" [disabled]="disableOnlinePrice" mat-icon-button type="button">
 			<mat-icon fontSet="material-icons-outlined">cloud_download</mat-icon>
 		</button>
 	</div>
