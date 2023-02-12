@@ -1,10 +1,13 @@
 <app-nav-bar [showBack]="true" [showHome]="false" title="Uredi porabo"></app-nav-bar>
-<form (submit)="updateConsumption()" [formGroup]="consumptionForm" id="form">
+<form (submit)="startUpdatingConsumption()" [formGroup]="consumptionForm" id="form">
 	<div>
 		<mat-slide-toggle class="spaced-label" color="accent" formControlName="firstFuel">
 			Prvo polno tankanje
 		</mat-slide-toggle>
 	</div>
+
+	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+	<app-input-date [datetimeFormControl]="consumptionForm.controls.date"></app-input-date>
 
 	<app-label-manage title="Kilometri"></app-label-manage>
 	<div id="kilometres">

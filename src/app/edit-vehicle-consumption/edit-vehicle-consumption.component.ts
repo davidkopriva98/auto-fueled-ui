@@ -7,6 +7,12 @@ import { Location } from '@angular/common';
 import { ConsumptionForm } from '../entities/consumption-form';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { CalculateConsumptionService } from '../services/calculate-consumption.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { format } from 'date-fns';
+import { CreateConsumption } from '../entities/create-consumption';
+import { UserService } from '../services/user.service';
+import { StopRestApiService } from '../services/stop-rest-api.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-edit-vehicle-consumptionApi',
@@ -42,9 +48,12 @@ export class EditVehicleConsumptionComponent implements OnInit {
 
 	constructor(
 		private consumptionApi: ConsumptionRestApiService,
+		private stopApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private location: Location,
-		private calculateConsumption: CalculateConsumptionService
+		private calculateConsumption: CalculateConsumptionService,
+		private snackbar: MatSnackBar,
+		private user: UserService
 	) {}
 
 	ngOnInit() {
@@ -98,68 +107,131 @@ export class EditVehicleConsumptionComponent implements OnInit {
 		}
 	}
 
-	updateConsumption(): void {
-		//TODO
+	startUpdatingConsumption(): void {
+		if (this.consumptionForm.valid) {
+			const newConsumption = this.createConsumptionEntity();
+
+			if (newConsumption.date !== this.originalConsumption!.date) {
+				//update also the latest stop
+				const originalStop = this.originalConsumption!.stopDtos.find(
+					(stop) => stop.date === this.originalConsumption!.date
+				);
+				if (originalStop) {
+					originalStop.date = newConsumption.date;
+					this.stopApi.updateStop(this.vehicleId!, originalStop.id!, originalStop).subscribe({
+						next: () => {
+							this.updateConsumption(newConsumption);
+						},
+						error: (err: HttpErrorResponse) => {
+							console.error('Error while updating date of stop', err);
+							this.snackbar.open(`Napaka (${err.status}) med posodabljanjem tankanja`, 'OK');
+						},
+					});
+				} else {
+					this.updateConsumption(newConsumption);
+				}
+			} else {
+				this.updateConsumption(newConsumption);
+			}
+		} else {
+			this.snackbar.open('Nekatera polja vsebujejo napako.', 'OK');
+		}
+	}
+
+	private updateConsumption(consumption: CreateConsumption): void {
+		this.consumptionApi.updateConsumption(this.vehicleId!, consumption).subscribe({
+			next: () => {
+				this.location.back();
+			},
+			error: (err: HttpErrorResponse) => {
+				console.error('Error while updating consumption', err);
+				this.snackbar.open(`Napaka (${err.status}) med posodabljanjem porabe.`, 'OK');
+			},
+		});
+	}
+
+	private createConsumptionEntity(): CreateConsumption {
+		return {
+			cityDriving: this.consumptionForm.value.cityDriving,
+			consumption: this.consumptionForm.value.consumption ?? undefined,
+			date: format(this.consumptionForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+			description: this.consumptionForm.value.description ?? undefined,
+			ecoDriving: this.consumptionForm.value.ecoDriving,
+			endKilometres: this.consumptionForm.value.end ?? undefined,
+			sumLitres: this.originalConsumption!.sumLitres,
+			motorwayDriving: this.consumptionForm.value.motorwayDriving,
+			normalDriving: this.consumptionForm.value.normalDriving,
+			ruralDriving: this.consumptionForm.value.ruralDriving,
+			spiritedDriving: this.consumptionForm.value.spiritedDriving,
+			startKilometres: this.consumptionForm.value.start ?? undefined,
+			stuckInQueues: this.consumptionForm.value.stuckInQueues,
+			sumTotalPrice: this.originalConsumption!.sumTotalPrice,
+			tripKilometres: this.consumptionForm.value.trip ?? undefined,
+			firstFuel: this.consumptionForm.value.firstFuel,
+			createdBy: this.originalConsumption!.createdBy,
+			modifiedBy: this.user.email!,
+		};
+	}
+
+	private fillFormGroup(): void {
+		if (this.isFirstFuel) {
+			this.consumptionForm.controls.trip.disable();
+			this.consumptionForm.controls.start.disable();
+			this.consumptionForm.controls.firstFuel.disable();
+		}
+
+		this.consumptionForm.setValue({
+			trip: this.originalConsumption!.tripKilometres ?? null,
+			date: new Date(this.originalConsumption!.date),
+			end: this.originalConsumption!.endKilometres,
+			consumption: this.originalConsumption!.consumption ?? null,
+			cityDriving: this.originalConsumption!.cityDriving!,
+			description: this.originalConsumption!.description!,
+			ecoDriving: this.originalConsumption!.ecoDriving!,
+			motorwayDriving: this.originalConsumption!.motorwayDriving!,
+			normalDriving: this.originalConsumption!.normalDriving!,
+			ruralDriving: this.originalConsumption!.ruralDriving!,
+			spiritedDriving: this.originalConsumption!.spiritedDriving!,
+			start: this.originalConsumption!.startKilometres ?? null,
+			stuckInQueues: this.originalConsumption!.stuckInQueues!,
+			firstFuel: this.originalConsumption!.firstFuel,
+		});
+
+		if (this.originalConsumption!.cityDriving) {
+			this.selectedDrivingLocations.push('city');
+		}
+		if (this.originalConsumption!.motorwayDriving) {
+			this.selectedDrivingLocations.push('motorway');
+		}
+		if (this.originalConsumption!.ruralDriving) {
+			this.selectedDrivingLocations.push('rural');
+		}
+
+		if (this.originalConsumption!.ecoDriving) {
+			this.selectedDrivingModes.push('eco');
+		}
+		if (this.originalConsumption!.normalDriving) {
+			this.selectedDrivingModes.push('normal');
+		}
+		if (this.originalConsumption!.stuckInQueues) {
+			this.selectedDrivingModes.push('queue');
+		}
+		if (this.originalConsumption!.spiritedDriving) {
+			this.selectedDrivingModes.push('spirited');
+		}
 	}
 
 	private getConsumption(): void {
 		this.consumptionApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
 			next: (response) => {
 				this.originalConsumption = response;
-
 				this.isFirstFuel = response.firstFuel!;
-				if (this.isFirstFuel) {
-					this.consumptionForm.controls.trip.disable();
-					this.consumptionForm.controls.start.disable();
-					this.consumptionForm.controls.firstFuel.disable();
-				}
-
-				this.consumptionForm.setValue({
-					trip: this.originalConsumption.tripKilometres ?? null,
-					date: new Date(this.originalConsumption.date),
-					end: this.originalConsumption.endKilometres,
-					consumption: this.originalConsumption.consumption ?? null,
-					cityDriving: this.originalConsumption.cityDriving!,
-					description: this.originalConsumption.description!,
-					ecoDriving: this.originalConsumption.ecoDriving!,
-					motorwayDriving: this.originalConsumption.motorwayDriving!,
-					normalDriving: this.originalConsumption.normalDriving!,
-					ruralDriving: this.originalConsumption.ruralDriving!,
-					spiritedDriving: this.originalConsumption.spiritedDriving!,
-					start: this.originalConsumption.startKilometres ?? null,
-					stuckInQueues: this.originalConsumption.stuckInQueues!,
-					firstFuel: this.originalConsumption.firstFuel,
-				});
-
-				if (this.originalConsumption.cityDriving) {
-					this.selectedDrivingLocations.push('city');
-				}
-				if (this.originalConsumption.motorwayDriving) {
-					this.selectedDrivingLocations.push('motorway');
-				}
-				if (this.originalConsumption.ruralDriving) {
-					this.selectedDrivingLocations.push('rural');
-				}
-
-				if (this.originalConsumption.ecoDriving) {
-					this.selectedDrivingModes.push('eco');
-				}
-				if (this.originalConsumption.normalDriving) {
-					this.selectedDrivingModes.push('normal');
-				}
-				if (this.originalConsumption.stuckInQueues) {
-					this.selectedDrivingModes.push('queue');
-				}
-				if (this.originalConsumption.spiritedDriving) {
-					this.selectedDrivingModes.push('spirited');
-				}
-
-				console.log(this.selectedDrivingLocations);
-
+				this.fillFormGroup();
 				this.getLatestConsumption();
 			},
 			error: (err) => {
 				this.location.back();
+				this.snackbar.open(`Napaka med pridobivanjem porabe (${err.status})`, 'OK');
 				console.error('Error while getting consumption', err);
 			},
 		});
@@ -168,7 +240,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	private getLatestConsumption(): void {
 		this.consumptionApi.getLatestConsumptionByVehicleId(this.vehicleId!).subscribe({
 			next: (latestConsumption) => {
-				this.isLatestConsumption = latestConsumption.id === this.consumptionId;
+				this.isLatestConsumption = latestConsumption.id == this.consumptionId;
 				if (!this.isLatestConsumption) {
 					this.consumptionForm.controls.end.disable();
 					this.consumptionForm.controls.trip.disable();
@@ -178,6 +250,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 			},
 			error: (err) => {
 				console.error('Error while retrieving latest consumption.', err);
+				this.snackbar.open(`Napaka med pridobivanjem porabe (${err.status})`, 'OK');
 				this.location.back();
 			},
 		});
