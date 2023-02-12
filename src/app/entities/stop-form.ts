@@ -3,7 +3,7 @@ import { PetrolStation } from './petrol-station';
 import { Country } from './country';
 
 export interface StopForm {
-	date: FormControl<Date>;
+	date: FormControl<Date | null>;
 	litres: FormControl<number | null>;
 	pricePerLitre: FormControl<number | null>;
 	totalPrice: FormControl<number | null>;
