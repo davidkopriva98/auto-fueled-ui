@@ -14,14 +14,21 @@
 			</div>
 		</mtx-loader>
 	</ng-container>
-	<ng-container *ngIf="vehicles.length === 0 && !loading">
+	<ng-container *ngIf="vehicles.length === 0 && !loading && !displayError">
 		<div class="image-with-text">
 			<img alt="No vehicle found" height="512" ngSrc="assets/car.png" priority width="512" />
 			<h2>Nobeno vozilo še ni dodano.</h2>
 			<h3>Dodaj novo vozilo.</h3>
 		</div>
 	</ng-container>
-	<button [routerLink]="['add']" id="add" mat-fab>
+	<ng-container *ngIf="!loading && displayError">
+		<div class="image-with-text">
+			<img alt="Crying robot" height="512" ngSrc="assets/not-found.png" priority width="512" />
+			<h2>Napaka {{ displayError }}.</h2>
+			<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
+		</div>
+	</ng-container>
+	<button id="add" mat-fab routerLink="add">
 		<mat-icon>add</mat-icon>
 	</button>
 </div>
