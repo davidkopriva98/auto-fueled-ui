@@ -22,7 +22,7 @@ export class VehicleStatsComponent implements OnInit {
 					this.statistics = stats;
 				},
 				error: (err) => {
-					//TODO
+					console.error('Error while fetching stats', err);
 				},
 			});
 		}
