@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
 import { ActivatedRoute, Params } from '@angular/router';
@@ -25,6 +25,8 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	isFirstFuel = true;
 	loading = true;
 
+	notifyFormIsSet = new EventEmitter<unknown>();
+
 	selectedDrivingLocations: string[] = [];
 	selectedDrivingModes: string[] = [];
 	consumptionForm = new FormGroup<ConsumptionForm>({
@@ -32,7 +34,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 		start: new FormControl(null),
 		end: new FormControl(null),
 		consumption: new FormControl({ value: null, disabled: true }),
-		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
+		date: new FormControl(null, { validators: [Validators.required] }),
 		motorwayDriving: new FormControl(false, { nonNullable: true }),
 		cityDriving: new FormControl(false, { nonNullable: true }),
 		ruralDriving: new FormControl(false, { nonNullable: true }),
@@ -110,7 +112,6 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	startUpdatingConsumption(): void {
 		if (this.consumptionForm.valid) {
 			const newConsumption = this.createConsumptionEntity();
-
 			if (newConsumption.date !== this.originalConsumption!.date) {
 				//update also the latest stop
 				const originalStop = this.originalConsumption!.stopDtos.find(
@@ -151,9 +152,9 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	}
 
 	private createConsumptionEntity(): CreateConsumption {
-		return {
+		const consumption: CreateConsumption = {
 			cityDriving: this.consumptionForm.value.cityDriving,
-			consumption: this.consumptionForm.value.consumption ?? undefined,
+			consumption: this.consumptionForm.controls.consumption.value ?? undefined,
 			date: format(this.consumptionForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.consumptionForm.value.description ?? undefined,
 			ecoDriving: this.consumptionForm.value.ecoDriving,
@@ -171,6 +172,8 @@ export class EditVehicleConsumptionComponent implements OnInit {
 			createdBy: this.originalConsumption!.createdBy,
 			modifiedBy: this.user.email!,
 		};
+		consumption.id = this.consumptionId;
+		return consumption;
 	}
 
 	private fillFormGroup(): void {
@@ -184,7 +187,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 			trip: this.originalConsumption!.tripKilometres ?? null,
 			date: new Date(this.originalConsumption!.date),
 			end: this.originalConsumption!.endKilometres,
-			consumption: this.originalConsumption!.consumption ?? null,
+			consumption: this.originalConsumption!.consumption === undefined ? null : this.originalConsumption!.consumption,
 			cityDriving: this.originalConsumption!.cityDriving!,
 			description: this.originalConsumption!.description!,
 			ecoDriving: this.originalConsumption!.ecoDriving!,
@@ -219,6 +222,8 @@ export class EditVehicleConsumptionComponent implements OnInit {
 		if (this.originalConsumption!.spiritedDriving) {
 			this.selectedDrivingModes.push('spirited');
 		}
+
+		this.notifyFormIsSet.emit();
 	}
 
 	private getConsumption(): void {

@@ -7,7 +7,7 @@
 	</div>
 
 	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-	<app-input-date [datetimeFormControl]="consumptionForm.controls.date"></app-input-date>
+	<app-input-date [dateIsSet]="notifyFormIsSet" [datetimeFormControl]="consumptionForm.controls.date"></app-input-date>
 
 	<app-label-manage title="Kilometri"></app-label-manage>
 	<div id="kilometres">
