@@ -4,23 +4,20 @@
 </ng-container>
 <ng-template #consumption>
 	<div id="editing">
-		<div id="part-one">
-			<ng-container *ngFor="let stop of consumptionEntity!.stopDtos">
-				<mat-card>
-					<mat-card-content>
-						<app-edit-stop
-							(litreAndCost)="sums($event)"
-							(lock)="handleLockStatus($event, stop.id!)"
-							[requestLitres]="requestLitres"
-							[stop]="stop"></app-edit-stop>
-					</mat-card-content>
-				</mat-card>
-			</ng-container>
-			<button (click)="next()" extended id="next" mat-fab>
-				<mat-icon>save</mat-icon>
-				Naprej
-			</button>
-		</div>
-		<div id="part-two"></div>
+		<ng-container *ngFor="let stop of consumptionEntity!.stopDtos">
+			<mat-card>
+				<mat-card-content>
+					<app-edit-stop
+						(litreAndCost)="sums($event)"
+						(lock)="handleLockStatus($event, stop.id!)"
+						[requestLitres]="requestLitres"
+						[stop]="stop"></app-edit-stop>
+				</mat-card-content>
+			</mat-card>
+		</ng-container>
+		<button (click)="next()" extended id="next" mat-fab>
+			<mat-icon>save</mat-icon>
+			Naprej
+		</button>
 	</div>
 </ng-template>

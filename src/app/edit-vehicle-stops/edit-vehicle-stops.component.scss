@@ -1,22 +1,10 @@
 :host {
 	display: flex;
-	flex-direction: column;
 	height: 100vh;
 	overflow: hidden;
 }
 
 #editing {
-	display: flex;
-	flex-direction: column;
-	overflow: hidden;
-}
-
-#part-two {
-	display: none;
-	padding: 1rem;
-}
-
-#part-one {
 	display: flex;
 	flex-direction: column;
 	row-gap: 1rem;
