@@ -29,23 +29,27 @@
 	}
 
 	&__details:not(.no-image) {
-		grid-template-rows: repeat(2, 1fr) repeat(3, auto);
+		grid-template-rows: repeat(2, auto) repeat(2, 1fr) repeat(3, auto);
 		grid-template-columns: 0.75fr 1fr 0.5fr 1fr;
 		grid-template-areas:
+			'date date date date'
+			'divider1 divider1 divider1 divider1'
 			'logo litre country cost'
 			'logo litre country ppl'
-			'divider divider divider divider'
+			'divider2 divider2 divider2 divider2'
 			'location location location empty'
 			'latlon latlon latlon empty';
 	}
 
 	&__details.no-image {
-		grid-template-rows: repeat(2, 1fr) repeat(3, auto);
+		grid-template-rows: repeat(2, auto) repeat(2, 1fr) repeat(3, auto);
 		grid-template-columns: 1fr 0.5fr 1fr;
 		grid-template-areas:
+			'date date date'
+			'divider1 divider1 divider1'
 			'litre country cost'
 			'litre country ppl'
-			'divider divider divider'
+			'divider2 divider2 divider2'
 			'location location location'
 			'latlon latlon latlon';
 	}
@@ -93,8 +97,13 @@
 	align-items: center;
 }
 
-#divider {
-	grid-area: divider;
+#divider1 {
+	grid-area: divider1;
+	width: 100%;
+	margin: 0.5rem 0;
+}
+#divider2 {
+	grid-area: divider2;
 	width: 100%;
 	margin: 0.5rem 0;
 }
@@ -120,4 +129,9 @@
 		border-radius: 50%;
 		padding: 0.4em 1.3em;
 	}
+}
+
+#datetime {
+	grid-area: date;
+	justify-self: flex-start;
 }

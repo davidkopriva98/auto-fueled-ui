@@ -5,6 +5,17 @@
 		'stop-inset__quick': !detailView
 	}"
 	class="stop-inset">
+	<ng-container *ngIf="detailView">
+		<div class="image-value" id="datetime">
+			<mat-icon fontSet="material-icons-outlined">today</mat-icon>
+			&nbsp;
+			{{ stop!.date | date : 'dd. MMM, YYYY HH:mm' }}
+		</div>
+		<div id="divider1">
+			<mat-divider></mat-divider>
+		</div>
+	</ng-container>
+
 	<div *ngIf="stop!.petrolStationDto && stop!.petrolStationDto.image" id="logo">
 		<img [src]="stop!.petrolStationDto!.image!" alt="Petrol station logo" />
 	</div>
@@ -36,7 +47,7 @@
 		</div>
 	</ng-container>
 	<ng-container *ngIf="detailView && (stop!.location || stop!.latitude || stop!.longitude)">
-		<div id="divider">
+		<div id="divider2">
 			<mat-divider></mat-divider>
 		</div>
 		<div *ngIf="stop!.location" class="image-value" id="location">
