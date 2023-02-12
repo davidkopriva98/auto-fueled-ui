@@ -3,6 +3,7 @@ export interface Vehicle {
 	make: string;
 	model: string;
 	image: string | ArrayBuffer | null;
+	fuelType?: string;
 
 	createdBy: string;
 	modifiedBy: string;

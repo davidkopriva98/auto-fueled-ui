@@ -1,4 +1,8 @@
-<app-nav-bar [showBack]="true" [showVehicleOptions]="false" [title]="title"></app-nav-bar>
+<app-nav-bar
+	[consumptionId]="consumptionEntity?.id"
+	[showBack]="true"
+	[showVehicleOptions]="false"
+	[title]="title"></app-nav-bar>
 <ng-container *ngIf="loading; else consumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>

@@ -1,0 +1,109 @@
+<app-nav-bar [showBack]="true" [showHome]="false" title="Uredi porabo"></app-nav-bar>
+<form (submit)="startUpdatingConsumption()" [formGroup]="consumptionForm" id="form">
+	<div>
+		<mat-slide-toggle class="spaced-label" color="accent" formControlName="firstFuel">
+			Prvo polno tankanje
+		</mat-slide-toggle>
+	</div>
+
+	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+	<app-input-date [dateIsSet]="notifyFormIsSet" [datetimeFormControl]="consumptionForm.controls.date"></app-input-date>
+
+	<app-label-manage title="Kilometri"></app-label-manage>
+	<div id="kilometres">
+		<mat-form-field>
+			<mat-label>Končni kilometri</mat-label>
+			<input (keyup)="calculateKilometres('end')" formControlName="end" matInput type="number" />
+			<span matSuffix>&nbsp; km&nbsp;</span>
+			<mat-icon matIconPrefix>sports_score</mat-icon>
+			<mat-error *ngIf="consumptionForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Trip kilometri</mat-label>
+			<input (keyup)="calculateKilometres('trip')" formControlName="trip" matInput type="number" />
+			<span matSuffix>&nbsp; km&nbsp;</span>
+			<mat-icon matIconPrefix>route</mat-icon>
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Začetni kilometri</mat-label>
+			<input (keyup)="calculateKilometres('start')" formControlName="start" matInput type="number" />
+			<span matSuffix>&nbsp; km&nbsp;</span>
+			<mat-icon matIconPrefix>start</mat-icon>
+		</mat-form-field>
+	</div>
+
+	<app-label-manage title="Poraba"></app-label-manage>
+	<mat-form-field>
+		<mat-label>Poraba goriva</mat-label>
+		<input formControlName="consumption" matInput type="number" />
+		<mat-icon matIconPrefix>water_drop</mat-icon>
+		<span matSuffix>&nbsp; l/100km &nbsp;</span>
+	</mat-form-field>
+	<div class="sum">
+		<p>Skupaj litrov:</p>
+		<span>{{ originalConsumption?.sumLitres }} l</span>
+	</div>
+
+	<app-label-manage title="Podatki o vožnji"></app-label-manage>
+
+	<div id="driving-data">
+		<div class="multi-choice">
+			<p>Lokacija vožnje</p>
+			<mat-button-toggle-group
+				(change)="drivingLocationChanged($event)"
+				[(value)]="selectedDrivingLocations"
+				[disabled]="isFirstFuel"
+				multiple>
+				<mat-button-toggle aria-label="City driving" value="city">
+					<img alt="City image" class="button-img" src="/assets/icons/city.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Rural driving" value="rural">
+					<img alt="City image" class="button-img" src="/assets/icons/hills.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Motorway driving" value="motorway">
+					<img alt="City image" class="button-img" src="/assets/icons/motorway.png" />
+				</mat-button-toggle>
+			</mat-button-toggle-group>
+		</div>
+		<div class="multi-choice">
+			<p>Način vožnje</p>
+			<mat-button-toggle-group
+				(change)="drivingModeChanged($event)"
+				[(value)]="selectedDrivingModes"
+				[disabled]="isFirstFuel"
+				multiple>
+				<mat-button-toggle aria-label="Normal driving" value="normal">
+					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Eco driving" value="eco">
+					<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Stuck in queues" value="queue">
+					<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Spirited driving" value="spirited">
+					<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
+				</mat-button-toggle>
+			</mat-button-toggle-group>
+		</div>
+	</div>
+
+	<app-label-manage title="Ostali podatki"></app-label-manage>
+	<div id="other">
+		<mat-form-field>
+			<mat-label>Opis</mat-label>
+			<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+			<textarea
+				#autosize="cdkTextareaAutosize"
+				#input
+				cdkAutosizeMaxRows="10"
+				cdkAutosizeMinRows="2"
+				cdkTextareaAutosize
+				formControlName="description"
+				matInput
+				maxlength="255"></textarea>
+		</mat-form-field>
+	</div>
+</form>
+
+<button form="form" id="saveButton" mat-fab type="submit"><mat-icon>save</mat-icon></button>

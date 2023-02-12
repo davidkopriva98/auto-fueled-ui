@@ -13,10 +13,20 @@ div#consumption-details {
 	overflow-x: hidden;
 	display: flex;
 	flex-direction: column;
+
+	& > *:not(:last-child) {
+		margin-bottom: 0;
+		margin-top: 0;
+	}
+
+	& > :nth-last-child(2) {
+		margin-bottom: auto;
+		margin-top: 0;
+	}
 }
 
 app-label-manage:not(:first-child) {
-	margin-top: 1rem;
+	margin-top: 1rem !important;
 }
 
 .section {
@@ -90,4 +100,5 @@ app-label-manage:not(:first-child) {
 	display: flex;
 	flex-direction: column;
 	row-gap: 0.5rem;
+	padding: 0 1rem;
 }

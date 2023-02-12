@@ -36,7 +36,7 @@ export class AddPetrolStationComponent extends ManagePetrolStationComponent impl
 				},
 			});
 		} else {
-			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
+			this.snackBar.open('Nepopolni podatki.', 'OK');
 		}
 	}
 }

@@ -1,0 +1,86 @@
+:host {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+}
+
+form {
+	flex: 1;
+	padding: 1rem;
+	position: relative;
+	overflow-y: auto;
+	overflow-x: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+mat-form-field {
+	width: 100%;
+}
+
+app-label-manage:not(:first-child) {
+	margin-top: 1rem;
+}
+
+#saveButton {
+	position: absolute;
+	bottom: 1.5rem;
+	right: 1.5rem;
+}
+
+#kilometres mat-form-field {
+	flex: 1;
+}
+
+#kilometres-buttons {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#advance-kilometres {
+	padding-top: 0.5rem;
+}
+
+#driving-data {
+	display: grid;
+	grid-row-gap: 1rem;
+
+	p {
+		margin: 0;
+	}
+}
+
+.multi-choice {
+	@media screen and (min-width: 800px) {
+		justify-content: space-evenly;
+		align-items: center;
+	}
+	@media screen and (max-width: 799px) {
+		flex-direction: column;
+	}
+
+	display: flex;
+
+	mat-button-toggle {
+		flex: 1;
+	}
+}
+
+.button-img {
+	padding: 0.5rem;
+	max-width: 30%;
+	max-height: 30%;
+}
+
+#other {
+	padding-bottom: 5rem;
+}
+
+.sum {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	padding: 0 0.5rem;
+}

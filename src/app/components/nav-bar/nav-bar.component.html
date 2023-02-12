@@ -25,5 +25,10 @@
 			<mat-icon>local_gas_station</mat-icon>
 		</a>
 	</ng-container>
+	<ng-container *ngIf="consumptionId">
+		<a mat-icon-button routerLink="edit/stops">
+			<mat-icon>edit</mat-icon>
+		</a>
+	</ng-container>
 	<app-auth-button></app-auth-button>
 </mat-toolbar>

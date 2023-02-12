@@ -13,11 +13,9 @@ import { VehicleDetailsComponent } from './vehicle-details/vehicle-details.compo
 import { ReactiveFormsModule } from '@angular/forms';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
-import { ManageVehicleConsumptionComponent } from './manage-vehicle-consumption/manage-vehicle-consumption.component';
+import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
 import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
-import { ManageVehicleStopComponent } from './manage-vehicle-stop/manage-vehicle-stop.component';
-import { AddStopComponent } from './manage-vehicle-stop/add-stop/add-stop.component';
+import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { ComponentsModule } from './components/components.module';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
@@ -26,6 +24,9 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { AuthHttpInterceptor, AuthModule } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
 import { NgOptimizedImage } from '@angular/common';
+import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-stops.component';
+import { EditStopComponent } from './edit-vehicle-stops/edit-stop/edit-stop.component';
+import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
 
 @NgModule({
 	declarations: [
@@ -36,13 +37,14 @@ import { NgOptimizedImage } from '@angular/common';
 		EditVehicleComponent,
 		VehicleDetailsComponent,
 		PageNotFoundComponent,
-		AddConsumptionComponent,
-		ManageVehicleConsumptionComponent,
+		AddVehicleConsumptionComponent,
 		VehicleConsumptionComponent,
-		ManageVehicleStopComponent,
-		AddStopComponent,
+		AddVehicleStopComponent,
 		ConsumptionDetailsComponent,
 		LoggedOut,
+		EditVehicleStopsComponent,
+		EditStopComponent,
+		EditVehicleConsumptionComponent,
 	],
 	imports: [
 		BrowserModule,

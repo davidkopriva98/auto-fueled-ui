@@ -1,27 +1,27 @@
 import { Stop } from './stop';
 
 export interface Consumption {
-	id?: number;
+	id: number;
 	tripKilometres?: number;
 	startKilometres?: number;
-	endKilometres?: number;
+	endKilometres: number;
 	date: string;
 	sumLitres: number;
 	sumTotalPrice?: number;
 	consumption?: number;
-	cityDriving?: boolean;
-	ruralDriving?: boolean;
-	motorwayDriving?: boolean;
-	stuckInQueues?: boolean;
-	ecoDriving?: boolean;
-	spiritedDriving?: boolean;
-	normalDriving?: boolean;
-	firstFuel?: boolean;
+	cityDriving: boolean;
+	ruralDriving: boolean;
+	motorwayDriving: boolean;
+	stuckInQueues: boolean;
+	ecoDriving: boolean;
+	spiritedDriving: boolean;
+	normalDriving: boolean;
+	firstFuel: boolean;
 	description?: string;
-	stopDtos?: Stop[];
+	stopDtos: Stop[];
 
-	createdBy?: string;
+	createdBy: string;
 	modifiedBy: string;
-	readonly createdAt?: string;
-	readonly modifiedAt?: string;
+	readonly createdAt: string;
+	readonly modifiedAt: string;
 }

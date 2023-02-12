@@ -26,7 +26,9 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 	@Input() consumptionFormControl?: FormControl<number | null>;
 	@Input() tripFormControl?: FormControl<number | null>;
 	@Input() triggerErrors?: EventEmitter<unknown>;
+	@Input() disableOnlinePrice = false;
 	@Output() calculateConsumption = new EventEmitter<undefined>();
+	@Output() retrievePricePerLitre = new EventEmitter<undefined>();
 
 	private eventSubscription?: Subscription;
 

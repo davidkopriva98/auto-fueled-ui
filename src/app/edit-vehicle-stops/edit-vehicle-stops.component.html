@@ -1,0 +1,23 @@
+<app-nav-bar [showBack]="true" [showVehicleOptions]="false" [title]="'Urejanje porabe - litri'"></app-nav-bar>
+<ng-container *ngIf="loading; else consumption">
+	<mtx-loader> </mtx-loader>
+</ng-container>
+<ng-template #consumption>
+	<div id="editing">
+		<ng-container *ngFor="let stop of consumptionEntity!.stopDtos">
+			<mat-card>
+				<mat-card-content>
+					<app-edit-stop
+						(litreAndCost)="sums($event)"
+						(lock)="handleLockStatus($event, stop.id!)"
+						[requestLitres]="requestLitres"
+						[stop]="stop"></app-edit-stop>
+				</mat-card-content>
+			</mat-card>
+		</ng-container>
+		<button (click)="next()" extended id="next" mat-fab>
+			<mat-icon>save</mat-icon>
+			Naprej
+		</button>
+	</div>
+</ng-template>

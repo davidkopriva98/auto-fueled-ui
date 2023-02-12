@@ -36,6 +36,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 					this.vehicleForm.controls.image.setValue(response.image);
 					this.vehicleForm.controls.make.setValue(response.make);
 					this.vehicleForm.controls.model.setValue(response.model);
+					this.vehicleForm.controls.fuelType.setValue(response.fuelType ?? null);
 					this.image = response.image;
 				},
 			});
@@ -48,7 +49,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 			super.createVehicleEntity();
 			this.newVehicle!.id = this.vehicleId;
 			this.newVehicle!.createdBy = this.oldVehicle!.createdBy;
-			this.vehicleApi.createVehicle(this.newVehicle!).subscribe({
+			this.vehicleApi.updateVehicle(this.newVehicle!).subscribe({
 				next: () => {
 					this.location.back();
 				},
@@ -58,7 +59,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 				},
 			});
 		} else {
-			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
+			this.snackBar.open('Nepopolni podatki.', 'OK');
 		}
 	}
 }

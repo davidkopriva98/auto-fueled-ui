@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-all-petrol-stations',
@@ -10,11 +13,14 @@ import { PetrolStationRestApiService } from '../../services/petrol-station-rest-
 export class AllPetrolStationsComponent implements OnInit {
 	petrolStations: PetrolStation[] = [];
 	loading = true;
-	title = 'Bencinske postaje';
 
 	skeletonPetrolStation = new Array(20);
 
-	constructor(private petrolStationApi: PetrolStationRestApiService) {}
+	constructor(
+		private petrolStationApi: PetrolStationRestApiService,
+		private snackbar: MatSnackBar,
+		private location: Location
+	) {}
 
 	ngOnInit(): void {
 		this.petrolStationApi.getAllPetrolStations().subscribe({
@@ -24,9 +30,10 @@ export class AllPetrolStationsComponent implements OnInit {
 					this.loading = false;
 				}, 250);
 			},
-			error: (err) => {
-				//TODO
-				this.loading = false;
+			error: (err: HttpErrorResponse) => {
+				console.error('Error while fetching petrol stations', err);
+				this.snackbar.open(`Napaka (${err.status}) med pridobivanjem bencinskih postaj.`, 'OK');
+				this.location.back();
 			},
 		});
 	}

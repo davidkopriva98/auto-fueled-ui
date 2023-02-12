@@ -16,6 +16,7 @@ export class NavBarComponent {
 	@Input() showPetrolStations = false;
 	@Input() showApplicationName = false;
 	@Input() vehicleId?: number;
+	@Input() consumptionId?: number;
 
 	constructor(private bottomSheet: MatBottomSheet, private location: Location) {}
 
