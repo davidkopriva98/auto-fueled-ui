@@ -90,7 +90,7 @@ export class EditVehicleStopsComponent implements OnInit {
 
 			//code continues in sumLitres
 		} else {
-			this.snackbar.open('Najprej shrani vse spremembe.', 'OK', { duration: 4000 });
+			this.snackbar.open('Najprej shrani vse spremembe.', 'OK');
 		}
 	}
 

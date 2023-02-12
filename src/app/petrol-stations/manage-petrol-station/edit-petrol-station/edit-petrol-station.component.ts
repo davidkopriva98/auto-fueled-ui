@@ -55,7 +55,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 				},
 			});
 		} else {
-			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
+			this.snackBar.open('Nepopolni podatki.', 'OK');
 		}
 	}
 }

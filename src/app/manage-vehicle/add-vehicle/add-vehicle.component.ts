@@ -38,7 +38,7 @@ export class AddVehicleComponent extends ManageVehicleComponent implements OnIni
 				},
 			});
 		} else {
-			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
+			this.snackBar.open('Nepopolni podatki.', 'OK');
 		}
 	}
 }

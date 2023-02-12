@@ -59,7 +59,7 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 				},
 			});
 		} else {
-			this.snackBar.open('Nepopolni podatki.', 'OK', { duration: 2500 });
+			this.snackBar.open('Nepopolni podatki.', 'OK');
 		}
 	}
 }
