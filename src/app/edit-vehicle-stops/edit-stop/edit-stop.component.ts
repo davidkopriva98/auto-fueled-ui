@@ -11,6 +11,8 @@ import { BehaviorSubject, Subscription } from 'rxjs';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { format } from 'date-fns';
 import { UserService } from '../../services/user.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-edit-stop',
@@ -36,7 +38,7 @@ export class EditStopComponent implements OnInit, OnDestroy {
 	});
 	private subscription?: Subscription;
 
-	constructor(private stopApi: StopRestApiService, private user: UserService) {}
+	constructor(private stopApi: StopRestApiService, private user: UserService, private snackbar: MatSnackBar) {}
 
 	ngOnInit(): void {
 		countries.registerLocale(countryDataSl);
@@ -69,23 +71,23 @@ export class EditStopComponent implements OnInit, OnDestroy {
 	}
 
 	save(): void {
-		console.log(this.stopForm.valid);
 		if (this.stopForm.valid) {
 			const newStop = this.createStopEntity();
 			this.stopApi.updateStop(this.stop!.vehicleId!, this.stop!.id!, newStop).subscribe({
 				next: (response) => {
-					//TODO notify main that has change for consumption calculation
 					this.stop = response;
 					this.lock.next(true);
 					this.stopForm.disable();
 					this.populateForm();
 				},
-				error: (err) => {
-					//TODO
+				error: (err: HttpErrorResponse) => {
+					console.error('Error while saving stop.', err);
+					this.snackbar.open(`Napaka (${err.status}) med shranjevanjem tankanja.`, 'OK');
 				},
 			});
 		} else {
-			//TODO
+			this.triggerErrors.emit();
+			this.snackbar.open('Nekatera polja vsebujejo napako.', 'OK');
 		}
 	}
 
