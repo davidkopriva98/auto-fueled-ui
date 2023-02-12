@@ -5,6 +5,7 @@ import { Consumption } from '../entities/consumption';
 import { Location } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { CalculateConsumptionService } from '../services/calculate-consumption.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-edit-vehicle-stops',
@@ -66,11 +67,11 @@ export class EditVehicleStopsComponent implements OnInit {
 				}
 
 				this.consumptionApi.updateConsumption(this.vehicleId!, this.consumptionEntity!).subscribe({
-					next: (response) => {
+					next: () => {
 						this.navigateToNextStep();
 					},
-					error: (err) => {
-						//TODO
+					error: (err: HttpErrorResponse) => {
+						this.snackbar.open(`Posodabljanje porabe je naletelo na napako (${err.status})`, 'OK');
 						console.error('Updating consumption failed.', err);
 					},
 				});
@@ -113,8 +114,9 @@ export class EditVehicleStopsComponent implements OnInit {
 				});
 				this.loading = false;
 			},
-			error: (err) => {
+			error: (err: HttpErrorResponse) => {
 				console.error('Error while retrieving consumption.', err);
+				this.snackbar.open(`Napaka med pridobivanjem tankanj (${err.status})`, 'OK');
 				this.location.back();
 			},
 		});
