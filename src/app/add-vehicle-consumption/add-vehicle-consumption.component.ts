@@ -16,11 +16,13 @@ import { roundTo } from 'round-to';
 import { PetrolStation } from '../entities/petrol-station';
 import { Country } from '../entities/country';
 import { UserService } from '../services/user.service';
+import { CreateConsumption } from '../entities/create-consumption';
+import { CalculateConsumptionService } from '../services/calculate-consumption.service';
 
 @Component({
 	selector: 'app-manage-vehicle-fuellll',
-	templateUrl: './manage-vehicle-consumption.component.html',
-	styleUrls: ['./manage-vehicle-consumption.component.scss'],
+	templateUrl: './add-vehicle-consumption.component.html',
+	styleUrls: ['./add-vehicle-consumption.component.scss'],
 	animations: [
 		trigger('slideVertical', [
 			state('*', style({ height: 0, visibility: 'hidden', overflow: 'hidden' })),
@@ -29,8 +31,7 @@ import { UserService } from '../services/user.service';
 		]),
 	],
 })
-export class ManageVehicleConsumptionComponent implements OnInit {
-	title?: string;
+export class AddVehicleConsumptionComponent implements OnInit {
 	enterTripKilometres = false;
 	forceFirstFuel = false;
 	hideStartKilometres = true;
@@ -67,7 +68,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
 	private vehicleId?: number;
-	private consumption?: Consumption;
+	private consumption?: CreateConsumption;
 	private stop?: Stop;
 	private sumDanglingLitres = 0;
 
@@ -77,7 +78,8 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		private route: ActivatedRoute,
 		private location: Location,
 		private snackBar: MatSnackBar,
-		private user: UserService
+		private user: UserService,
+		private calcConsumptionService: CalculateConsumptionService
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
@@ -131,6 +133,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 	drivingModeChanged(event: MatButtonToggleChange): void {
 		this.selectedDrivingModes = event.value;
 
+		this.consumptionStopForm.controls.normalDriving.setValue(this.selectedDrivingLocations.includes('normal'));
 		this.consumptionStopForm.controls.ecoDriving.setValue(this.selectedDrivingLocations.includes('eco'));
 		this.consumptionStopForm.controls.stuckInQueues.setValue(this.selectedDrivingLocations.includes('queue'));
 		this.consumptionStopForm.controls.spiritedDriving.setValue(this.selectedDrivingLocations.includes('spirited'));
@@ -199,7 +202,7 @@ export class ManageVehicleConsumptionComponent implements OnInit {
 		this.sumLitres = roundTo((litres ?? 0) + this.sumDanglingLitres, 2);
 		const trip = this.consumptionStopForm.controls.trip.value;
 		if (litres && trip && !this.firstFullFueling) {
-			this.consumptionFormControl.setValue(roundTo((this.sumLitres / trip) * 100, 2));
+			this.consumptionFormControl.setValue(this.calcConsumptionService.calculate(trip, this.sumLitres));
 		}
 	}
 

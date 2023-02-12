@@ -1,4 +1,4 @@
-<app-nav-bar [showBack]="true" [showHome]="false" [title]="title"></app-nav-bar>
+<app-nav-bar [showBack]="true" [showHome]="false" title="Vnesi novo točenje"></app-nav-bar>
 <form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
 	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
 	<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date"></app-input-date>
