@@ -6,11 +6,13 @@ import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
 import { VehicleDetailsComponent } from './vehicle-details/vehicle-details.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
-import { AddConsumptionComponent } from './manage-vehicle-consumption/add-consumption/add-consumption.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
 import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.component';
+import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-stops.component';
+import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
+import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -45,7 +47,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel/add/full',
-		component: AddConsumptionComponent,
+		component: AddVehicleConsumptionComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje porabe - Autofueled',
 	},
@@ -54,6 +56,18 @@ const routes: Routes = [
 		component: AddVehicleStopComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje tankanja - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/fuel/:consumptionId/edit/stops',
+		component: EditVehicleStopsComponent,
+		canActivate: [AuthGuard],
+		title: 'Urejanje tankanja - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/fuel/:consumptionId/edit/consumption',
+		component: EditVehicleConsumptionComponent,
+		canActivate: [AuthGuard],
+		title: 'Urejanje tankanja - Autofueled',
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel/:consumptionId',
