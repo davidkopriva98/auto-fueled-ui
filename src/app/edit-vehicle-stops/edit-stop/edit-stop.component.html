@@ -1,0 +1,29 @@
+<div class="edit-save-buttons">
+	<button (click)="enableEdit()" *ngIf="lock.getValue()" color="accent" mat-raised-button>Uredi</button>
+	<button (click)="cancel()" *ngIf="!lock.getValue()" mat-button>Prekliči</button>
+	<button (click)="save()" *ngIf="!lock.getValue()" color="accent" mat-raised-button>Shrani</button>
+</div>
+<div *ngIf="lock.getValue()" class="backdrop"></div>
+<form>
+	<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+	<app-input-date [datetimeFormControl]="stopForm.controls.date" [disabled]="lock"></app-input-date>
+
+	<app-label-manage title="Litri"></app-label-manage>
+	<app-input-litres
+		(retrievePricePerLitre)="fetchPricePerLitre()"
+		[disableOnlinePrice]="true"
+		[litresFormControl]="stopForm.controls.litres"
+		[pricePerLitreFormControl]="stopForm.controls.pricePerLitre"
+		[showConsumption]="false"
+		[totalCostFormControl]="stopForm.controls.totalPrice"
+		[triggerErrors]="triggerErrors"></app-input-litres>
+
+	<app-label-manage title="Lokacija"></app-label-manage>
+
+	<app-input-location
+		[countryCodeFormControl]="stopForm.controls.countryCode"
+		[latitudeFormControl]="stopForm.controls.lat"
+		[locationFormControl]="stopForm.controls.location"
+		[longitudeFormControl]="stopForm.controls.lon"
+		[petrolStationFormControl]="stopForm.controls.petrolStation"></app-input-location>
+</form>
