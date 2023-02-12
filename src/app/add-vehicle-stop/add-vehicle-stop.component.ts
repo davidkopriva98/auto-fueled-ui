@@ -66,7 +66,7 @@ export class AddVehicleStopComponent implements OnInit {
 		if (
 			this.stopForm.controls.lat.value &&
 			this.stopForm.controls.lon.value &&
-			isSameHour(this.stopForm.controls.date.value, new Date()) &&
+			isSameHour(this.stopForm.controls.date.value!, new Date()) &&
 			this.vehicle &&
 			this.vehicle.fuelType
 		) {
@@ -193,7 +193,7 @@ export class AddVehicleStopComponent implements OnInit {
 			petrolStation = { id: this.stopForm.controls.petrolStation.value?.id };
 		}
 		this.stop = {
-			date: format(this.stopForm.controls.date.value, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+			date: format(this.stopForm.controls.date.value!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			latitude: this.stopForm.controls.lat.value ?? undefined,
 			litres: this.stopForm.controls.litres.value!,
 			location: this.stopForm.controls.location.value ?? undefined,
