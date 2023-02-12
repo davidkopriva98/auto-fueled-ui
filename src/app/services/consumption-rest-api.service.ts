@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { Consumption } from '../entities/consumption';
 import { ConsumptionStatistics } from '../entities/consumption-statistics';
 import { environment } from '../../environments/environment';
+import { CreateConsumption } from '../entities/create-consumption';
 
 @Injectable({
 	providedIn: 'root',
@@ -27,7 +28,14 @@ export class ConsumptionRestApiService {
 		return this.http.get<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/latest`);
 	}
 
-	saveNewConsumption(vehicleId: number, fuel: Consumption): Observable<Consumption> {
-		return this.http.post<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, fuel);
+	saveNewConsumption(vehicleId: number, consumption: CreateConsumption): Observable<Consumption> {
+		return this.http.post<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, consumption);
+	}
+
+	updateConsumption(vehicleId: number, consumption: CreateConsumption): Observable<Consumption> {
+		return this.http.put<Consumption>(
+			`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumption.id}`,
+			consumption
+		);
 	}
 }
