@@ -1,6 +1,9 @@
 <div
-	[class.__details]="detailView"
 	[class.no-image]="!stop!.petrolStationDto || !stop!.petrolStationDto.image"
+	[ngClass]="{
+		'stop-inset__details': detailView,
+		'stop-inset__quick': !detailView
+	}"
 	class="stop-inset">
 	<div *ngIf="stop!.petrolStationDto && stop!.petrolStationDto.image" id="logo">
 		<img [src]="stop!.petrolStationDto!.image!" alt="Petrol station logo" />

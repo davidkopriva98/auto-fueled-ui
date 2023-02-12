@@ -9,20 +9,26 @@
 	display: grid;
 	justify-items: end;
 	transition: 300ms background-color ease-in-out;
-	grid-template-rows: repeat(2, 1fr);
-	grid-template-columns: 0.75fr 1fr 0.5fr 1fr;
-	grid-template-areas:
-		'logo litre country cost'
-		'logo litre country ppl';
 
-	&.no-image {
+	&__quick {
+		grid-template-rows: repeat(2, 1fr);
+	}
+
+	&__quick:not(.no-image) {
+		grid-template-columns: 0.75fr 1fr 0.5fr 1fr;
+		grid-template-areas:
+			'logo litre country cost'
+			'logo litre country ppl';
+	}
+
+	&__quick.no-image {
 		grid-template-columns: 1fr 0.5fr 1fr;
 		grid-template-areas:
 			'litre country cost'
 			'litre country ppl';
 	}
 
-	&__details {
+	&__details:not(.no-image) {
 		grid-template-rows: repeat(2, 1fr) repeat(3, auto);
 		grid-template-columns: 0.75fr 1fr 0.5fr 1fr;
 		grid-template-areas:
@@ -31,6 +37,17 @@
 			'divider divider divider divider'
 			'location location location empty'
 			'latlon latlon latlon empty';
+	}
+
+	&__details.no-image {
+		grid-template-rows: repeat(2, 1fr) repeat(3, auto);
+		grid-template-columns: 1fr 0.5fr 1fr;
+		grid-template-areas:
+			'litre country cost'
+			'litre country ppl'
+			'divider divider divider'
+			'location location location'
+			'latlon latlon latlon';
 	}
 
 	&:hover {
