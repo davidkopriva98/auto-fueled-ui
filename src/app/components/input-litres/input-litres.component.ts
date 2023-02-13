@@ -49,17 +49,45 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	calculatePrices(): void {
+	calculatePrices(changed: 'ppl' | 'l' | 'p'): void {
 		const litre = this.litresFormControl?.value;
 		const ppl = this.pricePerLitreFormControl?.value;
 		const totalPrice = this.totalCostFormControl?.value;
 
-		if (litre && ppl) {
-			this.totalCostFormControl?.setValue(roundTo(litre * ppl, 2));
-		} else if (ppl && totalPrice) {
-			this.litresFormControl?.setValue(roundTo(totalPrice / ppl, 2));
-		} else if (litre && totalPrice) {
-			this.pricePerLitreFormControl?.setValue(roundTo(totalPrice / litre, 3));
+		switch (changed) {
+			case 'ppl':
+				if (litre && ppl) {
+					this.calculatePrice(ppl, litre);
+				} else if (ppl && totalPrice) {
+					this.calculateLitres(totalPrice, ppl);
+				}
+				break;
+			case 'l':
+				if (litre && ppl) {
+					this.calculatePrice(ppl, litre);
+				} else if (litre && totalPrice) {
+					this.calculatePricePerLitre(litre, totalPrice);
+				}
+				break;
+			case 'p':
+				if (litre && totalPrice) {
+					this.calculatePricePerLitre(litre, totalPrice);
+				} else if (ppl && totalPrice) {
+					this.calculateLitres(totalPrice, ppl);
+				}
+				break;
 		}
+	}
+
+	private calculatePrice(litre: number, ppl: number): void {
+		this.totalCostFormControl?.setValue(roundTo(litre * ppl, 2));
+	}
+
+	private calculateLitres(totalPrice: number, ppl: number): void {
+		this.litresFormControl?.setValue(roundTo(totalPrice / ppl, 2));
+	}
+
+	private calculatePricePerLitre(litre: number, totalPrice: number): void {
+		this.pricePerLitreFormControl?.setValue(roundTo(totalPrice / litre, 3));
 	}
 }
