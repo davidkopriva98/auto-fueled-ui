@@ -74,11 +74,11 @@ mat-slide-toggle {
 }
 
 .multi-choice {
-	@media screen and (min-width: 800px) {
+	@media screen and (min-width: 960px) {
 		justify-content: space-evenly;
 		align-items: center;
 	}
-	@media screen and (max-width: 799px) {
+	@media screen and (max-width: 959.98px) {
 		flex-direction: column;
 	}
 

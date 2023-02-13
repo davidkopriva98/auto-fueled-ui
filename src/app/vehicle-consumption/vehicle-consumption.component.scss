@@ -27,7 +27,7 @@
 	align-items: start;
 	grid-auto-rows: auto;
 
-	@media screen and (min-width: 900px) {
+	@media screen and (min-width: 960px) {
 		grid-template-columns: 1fr 1fr;
 		grid-column-gap: 2rem;
 	}

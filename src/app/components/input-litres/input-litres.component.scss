@@ -1,10 +1,10 @@
 #litres {
 	display: grid;
 
-	@media screen and (max-width: 500px) {
+	@media screen and (max-width: 599.98px) {
 		grid-template-columns: 1fr;
 	}
-	@media screen and (min-width: 500px) {
+	@media screen and (min-width: 600px) {
 		grid-template-columns: 1fr 1fr;
 	}
 
