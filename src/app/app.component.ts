@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@auth0/auth0-angular';
 import { UserService } from './services/user.service';
+import { CookieManagerService } from './services/cookie-manager.service';
 
 @Component({
 	selector: 'app-root',
@@ -10,7 +11,11 @@ import { UserService } from './services/user.service';
 export class AppComponent implements OnInit {
 	title = 'auto-fueled-ui';
 
-	constructor(private authService: AuthService, private userService: UserService) {}
+	constructor(
+		private authService: AuthService,
+		private userService: UserService,
+		private cookieService: CookieManagerService
+	) {}
 
 	ngOnInit(): void {
 		this.authService.user$.subscribe((value) => {
@@ -18,5 +23,6 @@ export class AppComponent implements OnInit {
 				this.userService.email = value.email;
 			}
 		});
+		this.cookieService.init();
 	}
 }
