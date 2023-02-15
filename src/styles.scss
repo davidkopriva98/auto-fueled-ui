@@ -99,7 +99,7 @@ app-nav-bar {
 }
 
 app-nav-bar + div,
-app-nav-bar ~ div.apply-margin,
+app-nav-bar ~ .apply-margin,
 app-nav-bar + form {
 	@media (min-width: 600px) {
 		margin-top: 60px;
@@ -146,4 +146,12 @@ app-nav-bar + form {
 
 .mat-mdc-slide-toggle.spaced-label .mdc-form-field > label {
 	padding-left: 2rem;
+}
+
+.main-drawer {
+	padding: 1rem;
+	& > .mat-drawer-inner-container {
+		display: flex;
+		flex-direction: column;
+	}
 }

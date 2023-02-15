@@ -1,35 +1,45 @@
-<app-nav-bar [showApplicationName]="true" [showPetrolStations]="true"></app-nav-bar>
-<div class="main-view">
-	<div *ngIf="!loading && vehicles.length > 0" class="list">
-		<ng-container *ngFor="let vehicle of vehicles">
-			<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
-		</ng-container>
-	</div>
-	<ng-container *ngIf="loading">
-		<mtx-loader>
-			<div class="list no-overflow">
-				<ng-container *ngFor="let index of skeletonVehicles">
-					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+<app-nav-bar [drawer]="drawer" [showApplicationName]="true"></app-nav-bar>
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer class="main-drawer" mode="over">
+		<a mat-button routerLink="/petrol-station">
+			<mat-icon>local_gas_station</mat-icon>
+			Bencinske postaje
+		</a>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="main-view">
+			<div *ngIf="!loading && vehicles.length > 0" class="list">
+				<ng-container *ngFor="let vehicle of vehicles">
+					<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
 				</ng-container>
 			</div>
-		</mtx-loader>
-	</ng-container>
-	<ng-container *ngIf="vehicles.length === 0 && !loading && !displayError">
-		<div class="image-with-text">
-			<img alt="No vehicle found" height="512" ngSrc="assets/car.png" priority width="512" />
-			<h2>Nobeno vozilo še ni dodano.</h2>
-			<h3>Dodaj novo vozilo.</h3>
+			<ng-container *ngIf="loading">
+				<mtx-loader>
+					<div class="list no-overflow">
+						<ng-container *ngFor="let index of skeletonVehicles">
+							<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+						</ng-container>
+					</div>
+				</mtx-loader>
+			</ng-container>
+			<ng-container *ngIf="vehicles.length === 0 && !loading && !displayError">
+				<div class="image-with-text">
+					<img alt="No vehicle found" height="512" ngSrc="assets/car.png" priority width="512" />
+					<h2>Nobeno vozilo še ni dodano.</h2>
+					<h3>Dodaj novo vozilo.</h3>
+				</div>
+			</ng-container>
+			<ng-container *ngIf="!loading && displayError">
+				<div class="image-with-text">
+					<img alt="Crying robot" height="512" ngSrc="assets/not-found.png" priority width="512" />
+					<h2>Napaka {{ displayError }}.</h2>
+					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
+				</div>
+			</ng-container>
+			<button id="add" mat-fab routerLink="add">
+				<mat-icon>add</mat-icon>
+			</button>
 		</div>
-	</ng-container>
-	<ng-container *ngIf="!loading && displayError">
-		<div class="image-with-text">
-			<img alt="Crying robot" height="512" ngSrc="assets/not-found.png" priority width="512" />
-			<h2>Napaka {{ displayError }}.</h2>
-			<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
-		</div>
-	</ng-container>
-	<button id="add" mat-fab routerLink="add">
-		<mat-icon>add</mat-icon>
-	</button>
-</div>
-<app-footer></app-footer>
+		<app-footer></app-footer>
+	</mat-drawer-content>
+</mat-drawer-container>

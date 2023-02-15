@@ -10,3 +10,12 @@
 .image-with-text {
 	height: 100%;
 }
+
+.mat-drawer-content {
+	display: flex;
+	flex-direction: column;
+}
+
+.mat-drawer-container {
+	flex: 1;
+}

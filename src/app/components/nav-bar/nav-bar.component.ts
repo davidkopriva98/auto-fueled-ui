@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { ManageVehicleBottomSheetComponent } from '../manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
 import { Location } from '@angular/common';
+import { MatDrawer } from '@angular/material/sidenav';
 
 @Component({
 	selector: 'app-nav-bar',
@@ -13,10 +14,10 @@ export class NavBarComponent {
 	@Input() showHome = false;
 	@Input() showBack = false;
 	@Input() showVehicleOptions = false;
-	@Input() showPetrolStations = false;
 	@Input() showApplicationName = false;
 	@Input() vehicleId?: number;
 	@Input() consumptionId?: number;
+	@Input() drawer?: MatDrawer;
 
 	constructor(private bottomSheet: MatBottomSheet, private location: Location) {}
 

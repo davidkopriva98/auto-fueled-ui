@@ -9,6 +9,11 @@
 			<mat-icon>home</mat-icon>
 		</a>
 	</ng-container>
+	<ng-container *ngIf="drawer">
+		<button (click)="drawer.open()" mat-icon-button>
+			<mat-icon>menu</mat-icon>
+		</button>
+	</ng-container>
 	<ng-container *ngIf="showApplicationName">
 		<h1 id="colour">auto</h1>
 		<h1>fueled</h1>
@@ -19,11 +24,6 @@
 		<button (click)="openBottomSheet()" mat-icon-button>
 			<mat-icon>more_vert</mat-icon>
 		</button>
-	</ng-container>
-	<ng-container *ngIf="showPetrolStations">
-		<a mat-icon-button routerLink="/petrol-station">
-			<mat-icon>local_gas_station</mat-icon>
-		</a>
 	</ng-container>
 	<ng-container *ngIf="consumptionId">
 		<a mat-icon-button routerLink="edit/stops">
