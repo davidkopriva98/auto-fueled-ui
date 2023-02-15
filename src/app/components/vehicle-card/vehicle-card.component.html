@@ -3,6 +3,14 @@
 		<img [src]="imageUrl" alt="Car picture." mat-card-image />
 	</ng-container>
 	<mat-card-header>
-		<mat-card-title>{{ vehicle?.make }} {{ vehicle?.model }}</mat-card-title>
+		<mat-card-title>
+			<span>{{ vehicle?.make }} {{ vehicle?.model }}</span>
+		</mat-card-title>
+		<button (click)="$event.stopPropagation(); toggleFavourite()" id="favourite-button" mat-icon-button type="button">
+			<mat-icon>
+				<ng-container *ngIf="isFavourite; else notFavourite"> star </ng-container>
+				<ng-template #notFavourite> star_border </ng-template>
+			</mat-icon>
+		</button>
 	</mat-card-header>
 </mat-card>
