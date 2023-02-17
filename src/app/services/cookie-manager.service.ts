@@ -20,7 +20,11 @@ export class CookieManagerService {
 
 	removeVehicleFromFavourite(id: number): void {
 		this._favouriteVehicles.delete(id);
-		this.cookie.set('favouriteVehicles', [...this.favouriteVehicles].join(';'), 60);
+		if (this._favouriteVehicles.size === 0) {
+			this.cookie.delete('favouriteVehicles');
+		} else {
+			this.cookie.set('favouriteVehicles', [...this.favouriteVehicles].join(';'), 60);
+		}
 	}
 
 	init(): void {
