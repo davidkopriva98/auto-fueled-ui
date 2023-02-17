@@ -8,9 +8,15 @@
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="main-view">
-			<div *ngIf="!loading && vehicles.length > 0" class="list">
-				<ng-container *ngFor="let vehicle of vehicles">
-					<app-vehicle-card [vehicle]="vehicle"></app-vehicle-card>
+			<div *ngIf="!loading" class="list">
+				<ng-container *ngFor="let vehicle of priorityVehicles">
+					<app-vehicle-card (changedFavourite)="moveVehicle($event)" [vehicle]="vehicle"></app-vehicle-card>
+				</ng-container>
+				<ng-container *ngIf="normalVehicles.length > 0 && priorityVehicles.length > 0">
+					<mat-divider></mat-divider>
+				</ng-container>
+				<ng-container *ngFor="let vehicle of normalVehicles">
+					<app-vehicle-card (changedFavourite)="moveVehicle($event)" [vehicle]="vehicle"></app-vehicle-card>
 				</ng-container>
 			</div>
 			<ng-container *ngIf="loading">
@@ -22,7 +28,7 @@
 					</div>
 				</mtx-loader>
 			</ng-container>
-			<ng-container *ngIf="vehicles.length === 0 && !loading && !displayError">
+			<ng-container *ngIf="priorityVehicles.length === 0 && normalVehicles.length === 0 && !loading && !displayError">
 				<div class="image-with-text">
 					<img alt="No vehicle found" height="512" ngSrc="assets/car.png" priority width="512" />
 					<h2>Nobeno vozilo še ni dodano.</h2>
