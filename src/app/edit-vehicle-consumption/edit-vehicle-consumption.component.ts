@@ -103,8 +103,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	startUpdatingConsumption(): void {
 		if (this.consumptionForm.valid) {
 			const newConsumption = this.createConsumptionEntity();
-			console.log(newConsumption);
-			/*if (newConsumption.date !== this.originalConsumption!.date) {
+			if (newConsumption.date !== this.originalConsumption!.date) {
 				//update also the latest stop
 				const originalStop = this.originalConsumption!.stopDtos.find(
 					(stop) => stop.date === this.originalConsumption!.date
@@ -125,7 +124,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 				}
 			} else {
 				this.updateConsumption(newConsumption);
-			}*/
+			}
 		} else {
 			this.snackbar.open('Nekatera polja vsebujejo napako.', 'OK');
 		}
