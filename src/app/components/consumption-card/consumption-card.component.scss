@@ -1,28 +1,29 @@
 mat-card {
+	padding: 1rem;
+}
+
+#banner {
+	padding-bottom: 0.5rem;
+}
+
+.consumption-data {
 	display: grid;
 	grid-auto-rows: auto;
-	grid-template-columns: repeat(2, 1fr) 0.5fr;
+	grid-template-columns: 1fr 0.5fr;
 	grid-template-areas:
-		'banner banner banner'
-		'datetime empty1 km'
-		'divider1 divider1 divider1'
-		'stops stops stops'
-		'divider2 divider2 divider2'
-		'consumption data data';
-	padding: 1rem;
+		'datetime km'
+		'divider1 divider1'
+		'stops stops'
+		'divider2 divider2'
+		'consumption data';
 	row-gap: 1rem;
 
 	&.__first-consumption {
 		grid-template-areas:
-			'banner banner banner'
-			'datetime empty1 km'
-			'divider1 divider1 divider1'
-			'stops stops stops';
+			'datetime km'
+			'divider1 divider1'
+			'stops stops';
 	}
-}
-
-#banner {
-	grid-area: banner;
 }
 
 #datetime {
