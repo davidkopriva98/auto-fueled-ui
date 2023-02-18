@@ -1,5 +1,8 @@
 <div class="fuel-consumption">
-	<div *ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0" class="fuel-consumption-list">
+	<div
+		*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
+		class="fuel-consumption-list"
+		id="fuel-consumptions">
 		<ng-container *ngFor="let fuel of consumptions; index as index">
 			<app-consumption-card
 				[consumption]="fuel"

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Consumption } from '../entities/consumption';
 import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
@@ -6,13 +6,15 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
+import { DefaultSortService } from '../services/default-sort.service';
+import { Subscription } from 'rxjs';
 
 @Component({
 	selector: 'app-vehicle-consumption',
 	templateUrl: './vehicle-consumption.component.html',
 	styleUrls: ['./vehicle-consumption.component.scss'],
 })
-export class VehicleConsumptionComponent implements OnInit {
+export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	loadingConsumptions = true;
 	loadingStops = true;
 	consumptions: Consumption[] = [];
@@ -20,12 +22,14 @@ export class VehicleConsumptionComponent implements OnInit {
 	skeletonFuels = new Array(20);
 
 	private vehicleId?: number;
+	private subscription?: Subscription;
 
 	constructor(
 		private consumptionRestApi: ConsumptionRestApiService,
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
-		private bottomSheet: MatBottomSheet
+		private bottomSheet: MatBottomSheet,
+		private defaultSort: DefaultSortService
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
@@ -39,18 +43,17 @@ export class VehicleConsumptionComponent implements OnInit {
 				console.warn(err);
 			},
 		});
-		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!).subscribe({
-			next: (response) => {
-				setTimeout(() => {
-					this.loadingConsumptions = false;
-				}, 250);
-				this.consumptions = response;
-			},
-			error: (err) => {
-				console.warn(err);
-				this.loadingConsumptions = false;
-			},
+
+		this.subscription = this.defaultSort.defaultSort.subscribe((sort) => {
+			this.fetchConsumptions(sort);
 		});
+	}
+
+	ngOnDestroy(): void {
+		if (this.subscription) {
+			this.subscription.unsubscribe();
+			this.subscription = undefined;
+		}
 	}
 
 	getConsumptionByIndex(index: number): number | undefined {
@@ -66,6 +69,52 @@ export class VehicleConsumptionComponent implements OnInit {
 
 		this.bottomSheet.open(AddStopConsumptionBottomSheetComponent, {
 			data: { id: this.vehicleId, danglingStopsLitres: sumLitres },
+		});
+	}
+
+	private fetchConsumptions(sort: string): void {
+		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!, sort).subscribe({
+			next: (response) => {
+				setTimeout(() => {
+					this.loadingConsumptions = false;
+					if (sort === 'ASCENDING') {
+						this.scrollBottom();
+					} else {
+						this.scrollTop();
+					}
+				}, 250);
+				this.consumptions = response;
+			},
+			error: (err) => {
+				console.warn(err);
+				this.loadingConsumptions = false;
+			},
+		});
+	}
+
+	private scrollTop(): void {
+		setTimeout(() => {
+			const wrapper = document.getElementById('fuel-consumptions');
+			if (wrapper != null) {
+				wrapper.scroll({
+					top: 0,
+					left: 0,
+					behavior: 'smooth',
+				});
+			}
+		});
+	}
+
+	private scrollBottom(): void {
+		setTimeout(() => {
+			const wrapper = document.getElementById('fuel-consumptions');
+			if (wrapper != null) {
+				wrapper.scroll({
+					top: wrapper.scrollHeight,
+					left: 0,
+					behavior: 'smooth',
+				});
+			}
 		});
 	}
 }

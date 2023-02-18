@@ -1,4 +1,10 @@
 <mat-nav-list>
+	<a (click)="changeDefaultSort($event)" mat-list-item>
+		<span matListItemTitle>Spremeni sortiranje</span>
+		<span matLine
+			>Trenutno je izbrano {{ defaultSort.defaultSort.getValue() === 'ASCENDING' ? 'naraščajoče' : 'padajoče' }}.</span
+		>
+	</a>
 	<a (click)="clickButton($event)" [routerLink]="['vehicle', data.id, 'edit']" mat-list-item>
 		<span matListItemTitle>Uredi vozilo</span>
 		<span matLine>Spremeni podatke o vozilu</span>
