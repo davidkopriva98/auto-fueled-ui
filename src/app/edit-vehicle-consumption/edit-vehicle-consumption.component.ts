@@ -103,7 +103,8 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	startUpdatingConsumption(): void {
 		if (this.consumptionForm.valid) {
 			const newConsumption = this.createConsumptionEntity();
-			if (newConsumption.date !== this.originalConsumption!.date) {
+			console.log(newConsumption);
+			/*if (newConsumption.date !== this.originalConsumption!.date) {
 				//update also the latest stop
 				const originalStop = this.originalConsumption!.stopDtos.find(
 					(stop) => stop.date === this.originalConsumption!.date
@@ -124,7 +125,7 @@ export class EditVehicleConsumptionComponent implements OnInit {
 				}
 			} else {
 				this.updateConsumption(newConsumption);
-			}
+			}*/
 		} else {
 			this.snackbar.open('Nekatera polja vsebujejo napako.', 'OK');
 		}
@@ -163,16 +164,16 @@ export class EditVehicleConsumptionComponent implements OnInit {
 			date: format(this.consumptionForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.consumptionForm.value.description ?? undefined,
 			ecoDriving: this.consumptionForm.value.ecoDriving,
-			endKilometres: this.consumptionForm.value.end ?? undefined,
+			endKilometres: this.consumptionForm.controls.end.value ?? undefined,
 			sumLitres: this.originalConsumption!.sumLitres,
 			motorwayDriving: motorway,
 			normalDriving: this.consumptionForm.value.normalDriving ?? undefined,
 			ruralDriving: rural,
 			spiritedDriving: this.consumptionForm.value.spiritedDriving,
-			startKilometres: this.consumptionForm.value.start ?? undefined,
+			startKilometres: this.consumptionForm.controls.start.value ?? undefined,
 			stuckInQueues: this.consumptionForm.value.stuckInQueues,
 			sumTotalPrice: this.originalConsumption!.sumTotalPrice,
-			tripKilometres: this.consumptionForm.value.trip ?? undefined,
+			tripKilometres: this.consumptionForm.controls.trip.value ?? undefined,
 			firstFuel: this.consumptionForm.value.firstFuel,
 			createdBy: this.originalConsumption!.createdBy,
 			modifiedBy: this.user.email!,
