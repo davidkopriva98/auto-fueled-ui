@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Consumption } from '../entities/consumption';
 import { ConsumptionStatistics } from '../entities/consumption-statistics';
@@ -20,8 +20,9 @@ export class ConsumptionRestApiService {
 		return this.http.get<ConsumptionStatistics>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/statistics`);
 	}
 
-	getAllConsumptionsByVehicleId(vehicleId: number): Observable<Consumption[]> {
-		return this.http.get<Consumption[]>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`);
+	getAllConsumptionsByVehicleId(vehicleId: number, sort: string): Observable<Consumption[]> {
+		let params = new HttpParams().append('sortDirection', sort);
+		return this.http.get<Consumption[]>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, { params: params });
 	}
 
 	getLatestConsumptionByVehicleId(vehicleId: number): Observable<Consumption> {
