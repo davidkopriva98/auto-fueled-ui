@@ -36,6 +36,7 @@ export class EditStopComponent implements OnInit, OnDestroy {
 		petrolStation: new FormControl<PetrolStation | null>(null),
 		countryCode: new FormControl<Country | null>(null),
 	});
+	notifyFormIsSet = new EventEmitter<unknown>();
 	private subscription?: Subscription;
 
 	constructor(private stopApi: StopRestApiService, private user: UserService, private snackbar: MatSnackBar) {}
@@ -134,5 +135,7 @@ export class EditStopComponent implements OnInit, OnDestroy {
 			petrolStation: this.stop!.petrolStationDto ?? null,
 			countryCode: country,
 		});
+
+		setTimeout(() => this.notifyFormIsSet.emit(), 250);
 	}
 }
