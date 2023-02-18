@@ -65,19 +65,24 @@
 		</ng-container>
 		<ng-container *ngIf="!consumptionEntity?.firstFuel">
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
+
+			<p>Lokacija vožnje</p>
+			<div id="locations">
+				<div *ngIf="consumptionEntity!.cityDriving">
+					<img alt="City image" class="button-img" src="/assets/icons/city.png" />
+					<span>{{ consumptionEntity!.cityDriving }}%</span>
+				</div>
+				<div *ngIf="consumptionEntity!.ruralDriving">
+					<img alt="Rural image" class="button-img" src="/assets/icons/hills.png" />
+					<span>{{ consumptionEntity!.ruralDriving }}%</span>
+				</div>
+				<div *ngIf="consumptionEntity!.motorwayDriving">
+					<img alt="Motorway image" class="button-img" src="/assets/icons/motorway.png" />
+					<span>{{ consumptionEntity!.motorwayDriving }}%</span>
+				</div>
+			</div>
+
 			<div class="section" id="driving-data">
-				<p>Lokacija vožnje</p>
-				<mat-button-toggle-group [(value)]="selectedDrivingLocations" multiple>
-					<mat-button-toggle aria-label="City driving" value="city">
-						<img alt="City image" class="button-img" src="/assets/icons/city.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Rural driving" value="rural">
-						<img alt="City image" class="button-img" src="/assets/icons/hills.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Motorway driving" value="motorway">
-						<img alt="City image" class="button-img" src="/assets/icons/motorway.png" />
-					</mat-button-toggle>
-				</mat-button-toggle-group>
 				<p>Način vožnje</p>
 				<mat-button-toggle-group [(value)]="selectedDrivingModes" multiple>
 					<mat-button-toggle aria-label="Normal driving" value="normal">

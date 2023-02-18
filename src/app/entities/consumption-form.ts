@@ -6,9 +6,9 @@ export interface ConsumptionForm {
 	end: FormControl<number | null>;
 	consumption: FormControl<number | null>;
 	date: FormControl<Date | null>;
-	cityDriving: FormControl<boolean>;
-	ruralDriving: FormControl<boolean>;
-	motorwayDriving: FormControl<boolean>;
+	cityDriving: FormControl<number | null>;
+	ruralDriving: FormControl<number | null>;
+	motorwayDriving: FormControl<number | null>;
 	stuckInQueues: FormControl<boolean>;
 	ecoDriving: FormControl<boolean>;
 	spiritedDriving: FormControl<boolean>;

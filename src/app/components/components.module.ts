@@ -25,6 +25,7 @@ import { AuthButtonComponent } from './auth-button/auth-button.component';
 import { VehicleStatsComponent } from './vehicle-stats/vehicle-stats.component';
 import { SelectFuelPriceBottomSheetComponent } from './select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
 import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/select-fuel-station-dialog.component';
+import { InputDrivingLocationComponent } from './input-driving-location/input-driving-location.component';
 
 @NgModule({
 	declarations: [
@@ -47,6 +48,7 @@ import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/s
 		VehicleStatsComponent,
 		SelectFuelPriceBottomSheetComponent,
 		SelectFuelStationDialogComponent,
+		InputDrivingLocationComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -65,6 +67,7 @@ import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/s
 		VehicleCardComponent,
 		AlertComponent,
 		VehicleStatsComponent,
+		InputDrivingLocationComponent,
 	],
 	imports: [
 		CommonModule,

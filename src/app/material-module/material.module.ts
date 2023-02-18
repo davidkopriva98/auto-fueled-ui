@@ -20,6 +20,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSliderModule } from '@angular/material/slider';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
 	exports: [
@@ -44,6 +46,8 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 		MatRadioModule,
 		MatProgressSpinnerModule,
 		MatSidenavModule,
+		MatSliderModule,
+		MatCheckboxModule,
 	],
 	providers: [
 		{

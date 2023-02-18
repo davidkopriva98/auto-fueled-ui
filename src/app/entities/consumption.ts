@@ -9,9 +9,9 @@ export interface Consumption {
 	sumLitres: number;
 	sumTotalPrice?: number;
 	consumption?: number;
-	cityDriving: boolean;
-	ruralDriving: boolean;
-	motorwayDriving: boolean;
+	cityDriving?: number;
+	ruralDriving?: number;
+	motorwayDriving?: number;
 	stuckInQueues: boolean;
 	ecoDriving: boolean;
 	spiritedDriving: boolean;
