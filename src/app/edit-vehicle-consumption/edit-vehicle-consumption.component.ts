@@ -27,7 +27,6 @@ export class EditVehicleConsumptionComponent implements OnInit {
 
 	notifyFormIsSet = new EventEmitter<unknown>();
 
-	selectedDrivingLocations: string[] = [];
 	selectedDrivingModes: string[] = [];
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
@@ -35,9 +34,9 @@ export class EditVehicleConsumptionComponent implements OnInit {
 		end: new FormControl(null),
 		consumption: new FormControl({ value: null, disabled: true }),
 		date: new FormControl(null, { validators: [Validators.required] }),
-		motorwayDriving: new FormControl(false, { nonNullable: true }),
-		cityDriving: new FormControl(false, { nonNullable: true }),
-		ruralDriving: new FormControl(false, { nonNullable: true }),
+		motorwayDriving: new FormControl(null),
+		cityDriving: new FormControl(null),
+		ruralDriving: new FormControl(null),
 		stuckInQueues: new FormControl(false, { nonNullable: true }),
 		ecoDriving: new FormControl(false, { nonNullable: true }),
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
@@ -67,21 +66,13 @@ export class EditVehicleConsumptionComponent implements OnInit {
 		});
 	}
 
-	drivingLocationChanged(event: MatButtonToggleChange): void {
-		this.selectedDrivingLocations = event.value;
-
-		this.consumptionForm.controls.cityDriving.setValue(this.selectedDrivingLocations.includes('city'));
-		this.consumptionForm.controls.ruralDriving.setValue(this.selectedDrivingLocations.includes('rural'));
-		this.consumptionForm.controls.motorwayDriving.setValue(this.selectedDrivingLocations.includes('motorway'));
-	}
-
 	drivingModeChanged(event: MatButtonToggleChange): void {
 		this.selectedDrivingModes = event.value;
 
-		this.consumptionForm.controls.normalDriving.setValue(this.selectedDrivingLocations.includes('normal'));
-		this.consumptionForm.controls.ecoDriving.setValue(this.selectedDrivingLocations.includes('eco'));
-		this.consumptionForm.controls.stuckInQueues.setValue(this.selectedDrivingLocations.includes('queue'));
-		this.consumptionForm.controls.spiritedDriving.setValue(this.selectedDrivingLocations.includes('spirited'));
+		this.consumptionForm.controls.normalDriving.setValue(this.selectedDrivingModes.includes('normal'));
+		this.consumptionForm.controls.ecoDriving.setValue(this.selectedDrivingModes.includes('eco'));
+		this.consumptionForm.controls.stuckInQueues.setValue(this.selectedDrivingModes.includes('queue'));
+		this.consumptionForm.controls.spiritedDriving.setValue(this.selectedDrivingModes.includes('spirited'));
 	}
 
 	calculateKilometres(whichChanged: 'start' | 'end' | 'trip'): void {
@@ -152,17 +143,31 @@ export class EditVehicleConsumptionComponent implements OnInit {
 	}
 
 	private createConsumptionEntity(): CreateConsumption {
+		let city = undefined;
+		let rural = undefined;
+		let motorway = undefined;
+
+		if (this.consumptionForm.value.cityDriving) {
+			city = Math.round((this.consumptionForm.value.cityDriving * 100) / this.consumptionForm.value.trip!);
+		}
+		if (this.consumptionForm.value.ruralDriving) {
+			rural = Math.round((this.consumptionForm.value.ruralDriving * 100) / this.consumptionForm.value.trip!);
+		}
+		if (this.consumptionForm.value.motorwayDriving) {
+			motorway = Math.round((this.consumptionForm.value.motorwayDriving * 100) / this.consumptionForm.value.trip!);
+		}
+
 		const consumption: CreateConsumption = {
-			cityDriving: this.consumptionForm.value.cityDriving,
+			cityDriving: city,
 			consumption: this.consumptionForm.controls.consumption.value ?? undefined,
 			date: format(this.consumptionForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.consumptionForm.value.description ?? undefined,
 			ecoDriving: this.consumptionForm.value.ecoDriving,
 			endKilometres: this.consumptionForm.value.end ?? undefined,
 			sumLitres: this.originalConsumption!.sumLitres,
-			motorwayDriving: this.consumptionForm.value.motorwayDriving,
-			normalDriving: this.consumptionForm.value.normalDriving,
-			ruralDriving: this.consumptionForm.value.ruralDriving,
+			motorwayDriving: motorway,
+			normalDriving: this.consumptionForm.value.normalDriving ?? undefined,
+			ruralDriving: rural,
 			spiritedDriving: this.consumptionForm.value.spiritedDriving,
 			startKilometres: this.consumptionForm.value.start ?? undefined,
 			stuckInQueues: this.consumptionForm.value.stuckInQueues,
@@ -183,32 +188,38 @@ export class EditVehicleConsumptionComponent implements OnInit {
 			this.consumptionForm.controls.firstFuel.disable();
 		}
 
+		let city = null;
+		let rural = null;
+		let motorway = null;
+
+		if (this.originalConsumption!.cityDriving && this.originalConsumption!.tripKilometres) {
+			city = Math.round((this.originalConsumption!.cityDriving * this.originalConsumption!.tripKilometres) / 100);
+		}
+		if (this.originalConsumption!.ruralDriving && this.originalConsumption!.tripKilometres) {
+			rural = Math.round((this.originalConsumption!.ruralDriving * this.originalConsumption!.tripKilometres) / 100);
+		}
+		if (this.originalConsumption!.motorwayDriving && this.originalConsumption!.tripKilometres) {
+			motorway = Math.round(
+				(this.originalConsumption!.motorwayDriving * this.originalConsumption!.tripKilometres) / 100
+			);
+		}
+
 		this.consumptionForm.setValue({
 			trip: this.originalConsumption!.tripKilometres ?? null,
 			date: new Date(this.originalConsumption!.date),
 			end: this.originalConsumption!.endKilometres,
 			consumption: this.originalConsumption!.consumption === undefined ? null : this.originalConsumption!.consumption,
-			cityDriving: this.originalConsumption!.cityDriving!,
+			cityDriving: city,
 			description: this.originalConsumption!.description!,
 			ecoDriving: this.originalConsumption!.ecoDriving!,
-			motorwayDriving: this.originalConsumption!.motorwayDriving!,
+			motorwayDriving: motorway,
 			normalDriving: this.originalConsumption!.normalDriving!,
-			ruralDriving: this.originalConsumption!.ruralDriving!,
+			ruralDriving: rural,
 			spiritedDriving: this.originalConsumption!.spiritedDriving!,
 			start: this.originalConsumption!.startKilometres ?? null,
 			stuckInQueues: this.originalConsumption!.stuckInQueues!,
 			firstFuel: this.originalConsumption!.firstFuel,
 		});
-
-		if (this.originalConsumption!.cityDriving) {
-			this.selectedDrivingLocations.push('city');
-		}
-		if (this.originalConsumption!.motorwayDriving) {
-			this.selectedDrivingLocations.push('motorway');
-		}
-		if (this.originalConsumption!.ruralDriving) {
-			this.selectedDrivingLocations.push('rural');
-		}
 
 		if (this.originalConsumption!.ecoDriving) {
 			this.selectedDrivingModes.push('eco');

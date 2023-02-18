@@ -13,6 +13,7 @@ form {
 	overflow-x: hidden;
 	display: flex;
 	flex-direction: column;
+	transition: all 0.5s ease-in-out;
 }
 
 mat-form-field {
@@ -65,15 +66,6 @@ mat-slide-toggle {
 }
 
 #driving-data {
-	display: grid;
-	grid-row-gap: 1rem;
-
-	p {
-		margin: 0;
-	}
-}
-
-.multi-choice {
 	@media screen and (min-width: 960px) {
 		justify-content: space-evenly;
 		align-items: center;
@@ -87,12 +79,15 @@ mat-slide-toggle {
 	mat-button-toggle {
 		flex: 1;
 	}
+	p {
+		margin: 0;
+	}
 }
 
 .button-img {
 	padding: 0.5rem;
-	max-width: 30%;
-	max-height: 30%;
+	max-width: 35px;
+	max-height: 35px;
 }
 
 #other {

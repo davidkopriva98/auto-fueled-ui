@@ -44,15 +44,6 @@ app-label-manage:not(:first-child) {
 }
 
 #driving-data {
-	display: grid;
-	grid-row-gap: 1rem;
-
-	p {
-		margin: 0;
-	}
-}
-
-.multi-choice {
 	@media screen and (min-width: 960px) {
 		justify-content: space-evenly;
 		align-items: center;
@@ -65,6 +56,10 @@ app-label-manage:not(:first-child) {
 
 	mat-button-toggle {
 		flex: 1;
+	}
+
+	p {
+		margin: 0;
 	}
 }
 

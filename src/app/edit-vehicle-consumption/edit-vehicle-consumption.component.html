@@ -46,46 +46,32 @@
 
 	<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
+	<app-input-driving-location
+		[cityFormControl]="consumptionForm.controls.cityDriving"
+		[motorwayFormControl]="consumptionForm.controls.motorwayDriving"
+		[ruralFormControl]="consumptionForm.controls.ruralDriving"
+		[tripDistance]="consumptionForm.value.trip"></app-input-driving-location>
+
 	<div id="driving-data">
-		<div class="multi-choice">
-			<p>Lokacija vožnje</p>
-			<mat-button-toggle-group
-				(change)="drivingLocationChanged($event)"
-				[(value)]="selectedDrivingLocations"
-				[disabled]="isFirstFuel"
-				multiple>
-				<mat-button-toggle aria-label="City driving" value="city">
-					<img alt="City image" class="button-img" src="/assets/icons/city.png" />
-				</mat-button-toggle>
-				<mat-button-toggle aria-label="Rural driving" value="rural">
-					<img alt="City image" class="button-img" src="/assets/icons/hills.png" />
-				</mat-button-toggle>
-				<mat-button-toggle aria-label="Motorway driving" value="motorway">
-					<img alt="City image" class="button-img" src="/assets/icons/motorway.png" />
-				</mat-button-toggle>
-			</mat-button-toggle-group>
-		</div>
-		<div class="multi-choice">
-			<p>Način vožnje</p>
-			<mat-button-toggle-group
-				(change)="drivingModeChanged($event)"
-				[(value)]="selectedDrivingModes"
-				[disabled]="isFirstFuel"
-				multiple>
-				<mat-button-toggle aria-label="Normal driving" value="normal">
-					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
-				</mat-button-toggle>
-				<mat-button-toggle aria-label="Eco driving" value="eco">
-					<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
-				</mat-button-toggle>
-				<mat-button-toggle aria-label="Stuck in queues" value="queue">
-					<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
-				</mat-button-toggle>
-				<mat-button-toggle aria-label="Spirited driving" value="spirited">
-					<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
-				</mat-button-toggle>
-			</mat-button-toggle-group>
-		</div>
+		<p>Način vožnje</p>
+		<mat-button-toggle-group
+			(change)="drivingModeChanged($event)"
+			[(value)]="selectedDrivingModes"
+			[disabled]="isFirstFuel"
+			multiple>
+			<mat-button-toggle aria-label="Normal driving" value="normal">
+				<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Eco driving" value="eco">
+				<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Stuck in queues" value="queue">
+				<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
+			</mat-button-toggle>
+			<mat-button-toggle aria-label="Spirited driving" value="spirited">
+				<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
+			</mat-button-toggle>
+		</mat-button-toggle-group>
 	</div>
 
 	<app-label-manage title="Ostali podatki"></app-label-manage>
