@@ -5,8 +5,8 @@
 	<div [class.__first-consumption]="consumption?.firstFuel" class="consumption-data">
 		<div id="datetime">
 			<mat-icon id="icon">today</mat-icon>
-			<div id="date">{{ consumption?.date | date : 'dd. MMM, YYYY' }}</div>
-			<div id="time">{{ consumption?.date | date : 'HH:mm' }}</div>
+			<div id="date">{{ consumption!.date | dateFns : 'd. MMM, yyyy' }}</div>
+			<div id="time">{{ consumption!.date | dateFns : 'HH:mm' }}</div>
 		</div>
 		<div id="km">
 			<div id="odo">{{ consumption?.endKilometres }} <span class="unit">km</span></div>

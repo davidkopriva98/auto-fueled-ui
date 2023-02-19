@@ -26,6 +26,7 @@ import { VehicleStatsComponent } from './vehicle-stats/vehicle-stats.component';
 import { SelectFuelPriceBottomSheetComponent } from './select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
 import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/select-fuel-station-dialog.component';
 import { InputDrivingLocationComponent } from './input-driving-location/input-driving-location.component';
+import { PipesModule } from '../pipes/pipes.module';
 
 @NgModule({
 	declarations: [
@@ -79,6 +80,7 @@ import { InputDrivingLocationComponent } from './input-driving-location/input-dr
 		ReactiveFormsModule,
 		NgOptimizedImage,
 		FormsModule,
+		PipesModule,
 	],
 })
 export class ComponentsModule {}

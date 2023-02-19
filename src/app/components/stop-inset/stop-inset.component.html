@@ -9,7 +9,7 @@
 		<div class="image-value" id="datetime">
 			<mat-icon fontSet="material-icons-outlined">today</mat-icon>
 			&nbsp;
-			{{ stop!.date | date : 'dd. MMM, YYYY HH:mm' }}
+			{{ stop!.date | dateFns : 'd. MMM, yyyy HH:mm' }}
 		</div>
 		<div id="divider1">
 			<mat-divider></mat-divider>

@@ -27,6 +27,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-stops.component';
 import { EditStopComponent } from './edit-vehicle-stops/edit-stop/edit-stop.component';
 import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
+import { PipesModule } from './pipes/pipes.module';
 
 @NgModule({
 	declarations: [
@@ -91,6 +92,7 @@ import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit
 			},
 		}),
 		NgOptimizedImage,
+		PipesModule,
 	],
 	exports: [],
 	providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptor, multi: true }],

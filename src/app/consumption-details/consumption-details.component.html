@@ -15,11 +15,11 @@
 		<div class="section" id="datetime">
 			<div class="icon-value" id="date">
 				<mat-icon>today</mat-icon>
-				<span>{{ consumptionEntity?.date | date }}</span>
+				<span>{{ consumptionEntity!.date | dateFns : 'd. MMM, yyyy' }}</span>
 			</div>
 			<div class="icon-value" id="time">
 				<mat-icon>schedule</mat-icon>
-				<span>{{ consumptionEntity?.date | date : 'HH:mm' }}</span>
+				<span>{{ consumptionEntity!.date | dateFns : 'HH:mm' }}</span>
 			</div>
 		</div>
 		<app-label-manage title="Kilometri"></app-label-manage>
@@ -132,10 +132,10 @@
 		<div id="footer">
 			<span>
 				Zadnjič spremenil {{ consumptionEntity?.modifiedBy }}, dne
-				{{ consumptionEntity?.modifiedAt | date : 'dd.MM.YY HH:mm' }}.
+				{{ consumptionEntity!.modifiedAt | dateFns : 'd.M.yy HH:mm' }}.
 			</span>
 			<span>
-				Ustvaril {{ consumptionEntity?.createdBy }}, dne {{ consumptionEntity?.createdAt | date : 'dd.MM.YY HH:mm' }}.
+				Ustvaril {{ consumptionEntity?.createdBy }}, dne {{ consumptionEntity!.createdAt | dateFns : 'd.M.yy HH:mm' }}.
 			</span>
 		</div>
 	</div>
