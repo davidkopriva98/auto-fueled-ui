@@ -6,7 +6,8 @@
 		<ng-container *ngFor="let fuel of consumptions; index as index">
 			<app-consumption-card
 				[consumption]="fuel"
-				[prevConsumption]="getConsumptionByIndex(index)"></app-consumption-card>
+				[prevConsumption]="getConsumptionByIndex(index)"
+				[sortDescending]="sortDescending"></app-consumption-card>
 		</ng-container>
 	</div>
 	<ng-container *ngIf="loadingConsumptions || loadingStops">

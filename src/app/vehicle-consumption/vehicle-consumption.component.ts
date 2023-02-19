@@ -20,6 +20,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	consumptions: Consumption[] = [];
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
+	sortDescending = true;
 
 	private vehicleId?: number;
 	private subscription?: Subscription;
@@ -45,6 +46,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		});
 
 		this.subscription = this.defaultSort.defaultSort.subscribe((sort) => {
+			this.sortDescending = sort === 'DESCENDING';
 			this.fetchConsumptions(sort);
 		});
 	}

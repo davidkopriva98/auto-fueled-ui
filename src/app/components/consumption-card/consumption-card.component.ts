@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Consumption } from '../../entities/consumption';
 
 @Component({
@@ -6,9 +6,10 @@ import { Consumption } from '../../entities/consumption';
 	templateUrl: './consumption-card.component.html',
 	styleUrls: ['./consumption-card.component.scss'],
 })
-export class ConsumptionCardComponent {
+export class ConsumptionCardComponent implements OnInit {
 	@Input() consumption?: Consumption;
 	@Input() prevConsumption?: number;
+	@Input() sortDescending = true;
 
 	get consumptionColour() {
 		return {
@@ -16,5 +17,19 @@ export class ConsumptionCardComponent {
 			worse: this.prevConsumption !== null && this.consumption?.consumption! > this.prevConsumption!,
 			better: this.prevConsumption !== null && this.consumption?.consumption! < this.prevConsumption!,
 		};
+	}
+
+	ngOnInit() {
+		if (this.consumption) {
+			const stops = this.consumption.stopDtos;
+			stops.sort((a, b) => {
+				if (this.sortDescending) {
+					return Date.parse(b.date) - Date.parse(a.date);
+				} else {
+					return Date.parse(a.date) - Date.parse(b.date);
+				}
+			});
+			this.consumption.stopDtos = stops;
+		}
 	}
 }
