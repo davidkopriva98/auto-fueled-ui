@@ -37,8 +37,8 @@
 			'logo litre country cost'
 			'logo litre country ppl'
 			'divider2 divider2 divider2 divider2'
-			'location location location empty'
-			'latlon latlon latlon empty';
+			'location location location location'
+			'latlon latlon latlon latlon';
 	}
 
 	&__details.no-image {
@@ -122,6 +122,7 @@
 	grid-area: country;
 	align-items: center;
 	display: flex;
+	user-select: none;
 
 	div {
 		background-color: white;

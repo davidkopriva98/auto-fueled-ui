@@ -196,7 +196,7 @@ export class AddVehicleStopComponent implements OnInit {
 			date: format(this.stopForm.controls.date.value!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			latitude: this.stopForm.controls.lat.value ?? undefined,
 			litres: this.stopForm.controls.litres.value!,
-			location: this.stopForm.controls.location.value ?? undefined,
+			location: this.stopForm.controls.location.value?.trim() ?? undefined,
 			longitude: this.stopForm.controls.lon.value ?? undefined,
 			pricePerLitre: this.stopForm.controls.pricePerLitre.value ?? undefined,
 			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,

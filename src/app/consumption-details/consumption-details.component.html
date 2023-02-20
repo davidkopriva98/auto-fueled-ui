@@ -63,43 +63,49 @@
 				</div>
 			</div>
 		</ng-container>
-		<ng-container *ngIf="!consumptionEntity?.firstFuel">
+		<ng-container *ngIf="!consumptionEntity?.firstFuel && (showLocation() || showDrivingStyle())">
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
-			<p>Lokacija vožnje</p>
-			<div id="locations">
-				<div *ngIf="consumptionEntity!.cityDriving">
-					<img alt="City image" class="button-img" src="/assets/icons/city.png" />
-					<span>{{ consumptionEntity!.cityDriving }}%</span>
+			<ng-container *ngIf="showLocation()">
+				<div class="section">
+					<p>Lokacija vožnje</p>
+					<div id="locations">
+						<div *ngIf="consumptionEntity!.cityDriving">
+							<img alt="City image" class="button-img" src="/assets/icons/city.png" />
+							<span>{{ consumptionEntity!.cityDriving }}%</span>
+						</div>
+						<div *ngIf="consumptionEntity!.ruralDriving">
+							<img alt="Rural image" class="button-img" src="/assets/icons/hills.png" />
+							<span>{{ consumptionEntity!.ruralDriving }}%</span>
+						</div>
+						<div *ngIf="consumptionEntity!.motorwayDriving">
+							<img alt="Motorway image" class="button-img" src="/assets/icons/motorway.png" />
+							<span>{{ consumptionEntity!.motorwayDriving }}%</span>
+						</div>
+					</div>
 				</div>
-				<div *ngIf="consumptionEntity!.ruralDriving">
-					<img alt="Rural image" class="button-img" src="/assets/icons/hills.png" />
-					<span>{{ consumptionEntity!.ruralDriving }}%</span>
-				</div>
-				<div *ngIf="consumptionEntity!.motorwayDriving">
-					<img alt="Motorway image" class="button-img" src="/assets/icons/motorway.png" />
-					<span>{{ consumptionEntity!.motorwayDriving }}%</span>
-				</div>
-			</div>
+			</ng-container>
 
-			<div class="section" id="driving-data">
-				<p>Način vožnje</p>
-				<mat-button-toggle-group [(value)]="selectedDrivingModes" multiple>
-					<mat-button-toggle aria-label="Normal driving" value="normal">
-						<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Eco driving" value="eco">
-						<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Stuck in queues" value="queue">
-						<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Spirited driving" value="spirited">
-						<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
-					</mat-button-toggle>
-				</mat-button-toggle-group>
-				<div id="overlay"></div>
-			</div>
+			<ng-container *ngIf="showDrivingStyle()">
+				<div class="section" id="driving-data">
+					<p>Način vožnje</p>
+					<mat-button-toggle-group [(value)]="selectedDrivingModes" multiple>
+						<mat-button-toggle aria-label="Normal driving" value="normal">
+							<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
+						</mat-button-toggle>
+						<mat-button-toggle aria-label="Eco driving" value="eco">
+							<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
+						</mat-button-toggle>
+						<mat-button-toggle aria-label="Stuck in queues" value="queue">
+							<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
+						</mat-button-toggle>
+						<mat-button-toggle aria-label="Spirited driving" value="spirited">
+							<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
+						</mat-button-toggle>
+					</mat-button-toggle-group>
+					<div id="overlay"></div>
+				</div>
+			</ng-container>
 		</ng-container>
 		<app-label-manage title="Litri"></app-label-manage>
 		<div class="section" id="litres">
@@ -126,8 +132,10 @@
 			</div>
 		</div>
 		<ng-container *ngIf="consumptionEntity!.description">
-			<app-label-manage title="Ostalo"></app-label-manage>
-			<span>{{ consumptionEntity!.description }}</span>
+			<app-label-manage title="Podrobnejši opis"></app-label-manage>
+			<div class="section">
+				<span>{{ consumptionEntity!.description }}</span>
+			</div>
 		</ng-container>
 		<div id="footer">
 			<span>

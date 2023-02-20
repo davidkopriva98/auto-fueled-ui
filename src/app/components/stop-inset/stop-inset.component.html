@@ -50,7 +50,7 @@
 		<div id="divider2">
 			<mat-divider></mat-divider>
 		</div>
-		<div *ngIf="stop!.location" class="image-value" id="location">
+		<div *ngIf="stop!.location && stop!.location.trim().length > 0" class="image-value" id="location">
 			<mat-icon matIconPrefix>where_to_vote</mat-icon>
 			&nbsp;
 			{{ stop?.location }}

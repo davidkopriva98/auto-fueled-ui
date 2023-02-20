@@ -48,6 +48,22 @@ export class ConsumptionDetailsComponent implements OnInit {
 		});
 	}
 
+	showLocation(): boolean {
+		return (
+			this.consumptionEntity!.cityDriving != null ||
+			this.consumptionEntity!.ruralDriving != null ||
+			this.consumptionEntity!.motorwayDriving != null
+		);
+	}
+	showDrivingStyle(): boolean {
+		return (
+			this.consumptionEntity!.normalDriving ||
+			this.consumptionEntity!.ecoDriving ||
+			this.consumptionEntity!.stuckInQueues ||
+			this.consumptionEntity!.spiritedDriving
+		);
+	}
+
 	private calculateSums(): void {
 		this.sumLitres = this.consumptionEntity?.stopDtos
 			?.map((stop) => stop.litres)
