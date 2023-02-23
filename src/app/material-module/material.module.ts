@@ -22,6 +22,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatMenuModule } from '@angular/material/menu';
 
 @NgModule({
 	exports: [
@@ -48,6 +49,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 		MatSidenavModule,
 		MatSliderModule,
 		MatCheckboxModule,
+		MatMenuModule,
 	],
 	providers: [
 		{
