@@ -11,7 +11,6 @@ import { MatDrawer } from '@angular/material/sidenav';
 })
 export class NavBarComponent {
 	@Input() title?: string;
-	@Input() showHome = false;
 	@Input() showBack = false;
 	@Input() showVehicleOptions = false;
 	@Input() showApplicationName = false;
