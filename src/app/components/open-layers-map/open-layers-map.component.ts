@@ -93,9 +93,9 @@ export class OpenLayersMapComponent implements OnChanges {
 			const y = projectedCoordinates.map((coord) => coord[1]);
 			const z = projectedCoordinates.map((coord) => coord[2]);
 			const centroid = [
-				x.reduce((sum, value) => sum + value, 0) / 3,
-				y.reduce((sum, value) => sum + value, 0) / 3,
-				z.reduce((sum, value) => sum + value, 0) / 3,
+				x.reduce((sum, value) => sum + value, 0) / this.stops.length,
+				y.reduce((sum, value) => sum + value, 0) / this.stops.length,
+				z.reduce((sum, value) => sum + value, 0) / this.stops.length,
 			];
 			this.centre = proj4(this.toProjection, this.fromProjection, centroid);
 			this.centre = [this.centre[1], this.centre[0], this.centre[2]];
