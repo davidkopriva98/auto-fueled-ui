@@ -28,6 +28,7 @@ import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-sto
 import { EditStopComponent } from './edit-vehicle-stops/edit-stop/edit-stop.component';
 import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
 import { PipesModule } from './pipes/pipes.module';
+import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 
 @NgModule({
 	declarations: [
@@ -46,6 +47,7 @@ import { PipesModule } from './pipes/pipes.module';
 		EditVehicleStopsComponent,
 		EditStopComponent,
 		EditVehicleConsumptionComponent,
+  AllStopsMapComponent,
 	],
 	imports: [
 		BrowserModule,

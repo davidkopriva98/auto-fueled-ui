@@ -13,6 +13,7 @@ import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.com
 import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-stops.component';
 import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
 import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
+import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -79,6 +80,12 @@ const routes: Routes = [
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.module').then((m) => m.PetrolStationsModule),
 		canActivate: [AuthGuard],
+	},
+	{
+		path: 'vehicle/:vehicleId/map',
+		component: AllStopsMapComponent,
+		canActivate: [AuthGuard],
+		title: 'Zemljevid točenj goriva - Autofueled',
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];
