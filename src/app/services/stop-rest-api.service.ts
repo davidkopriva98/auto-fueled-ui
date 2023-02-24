@@ -17,6 +17,9 @@ export class StopRestApiService {
 	getDanglingStop(vehicleId: number): Observable<Stop[]> {
 		return this.http.get<Stop[]>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/dangling`);
 	}
+	getAllStops(vehicleId: number): Observable<Stop[]> {
+		return this.http.get<Stop[]>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/all`);
+	}
 	saveStop(vehicleId: number, stop: Stop): Observable<Stop> {
 		return this.http.post<Stop>(`${environment.apiUrl}/vehicle/${vehicleId}/stop`, stop);
 	}
