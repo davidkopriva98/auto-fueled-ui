@@ -1,18 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { FormControl } from '@angular/forms';
+import { fadeInOut, fadeSlideInOut } from '../../animations';
 
 @Component({
 	selector: 'app-input-driving-location',
 	templateUrl: './input-driving-location.component.html',
 	styleUrls: ['./input-driving-location.component.scss'],
-	animations: [
-		trigger('fadeSlideInOut', [
-			state('void', style({ opacity: 0, height: 0 })),
-			transition(':enter, :leave', [animate(500)]),
-		]),
-		trigger('fadeInOut', [state('void', style({ opacity: 0 })), transition(':enter, :leave', [animate(300)])]),
-	],
+	animations: [fadeSlideInOut, fadeInOut],
 })
 export class InputDrivingLocationComponent implements OnInit {
 	@Input() tripDistance?: number | null;
