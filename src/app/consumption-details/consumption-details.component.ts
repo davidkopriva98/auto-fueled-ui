@@ -5,11 +5,13 @@ import { Consumption } from '../entities/consumption';
 import { Location } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
+import { fadeSlideInOut } from '../animations';
 
 @Component({
 	selector: 'app-consumption-details',
 	templateUrl: './consumption-details.component.html',
 	styleUrls: ['./consumption-details.component.scss'],
+	animations: [fadeSlideInOut],
 })
 export class ConsumptionDetailsComponent implements OnInit {
 	title = 'Podrobnosti porabe';
@@ -18,6 +20,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 	selectedDrivingLocations: string[] = [];
 	sumLitres?: number;
 	sumCosts?: number;
+	showMap = false;
 
 	loading = true;
 
@@ -62,6 +65,10 @@ export class ConsumptionDetailsComponent implements OnInit {
 			this.consumptionEntity!.stuckInQueues ||
 			this.consumptionEntity!.spiritedDriving
 		);
+	}
+
+	hasGps(): boolean {
+		return this.consumptionEntity!.stopDtos.some((stop) => stop.latitude && stop.longitude);
 	}
 
 	private calculateSums(): void {

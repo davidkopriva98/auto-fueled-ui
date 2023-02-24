@@ -137,6 +137,12 @@
 				<span>{{ consumptionEntity!.description }}</span>
 			</div>
 		</ng-container>
+		<ng-container *ngIf="hasGps()">
+			<app-label-manage (toggled)="showMap = $event" [showToggle]="true" title="Zemljevid"></app-label-manage>
+			<div *ngIf="showMap" @fadeSlideInOut class="no-overflow" id="map">
+				<app-open-layers-map [stops]="consumptionEntity!.stopDtos"></app-open-layers-map>
+			</div>
+		</ng-container>
 		<div id="footer">
 			<span>
 				Zadnjič spremenil {{ consumptionEntity?.modifiedBy }}, dne
