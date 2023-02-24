@@ -27,6 +27,7 @@ import { SelectFuelPriceBottomSheetComponent } from './select-fuel-price-bottom-
 import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/select-fuel-station-dialog.component';
 import { InputDrivingLocationComponent } from './input-driving-location/input-driving-location.component';
 import { PipesModule } from '../pipes/pipes.module';
+import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.component';
 
 @NgModule({
 	declarations: [
@@ -50,6 +51,7 @@ import { PipesModule } from '../pipes/pipes.module';
 		SelectFuelPriceBottomSheetComponent,
 		SelectFuelStationDialogComponent,
 		InputDrivingLocationComponent,
+		OpenLayersMapComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -69,6 +71,7 @@ import { PipesModule } from '../pipes/pipes.module';
 		AlertComponent,
 		VehicleStatsComponent,
 		InputDrivingLocationComponent,
+		OpenLayersMapComponent,
 	],
 	imports: [
 		CommonModule,
