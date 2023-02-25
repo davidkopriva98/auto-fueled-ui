@@ -10,6 +10,15 @@
 			</div>
 		</div>
 		<div class="icon-key-value">
+			<mat-icon>vertical_align_center</mat-icon>
+			<div class="key-value">
+				<span class="key">Mediana:</span>
+				<span class="value">{{ (statistics?.median | number : '1.2-2') ?? '??' }}</span>
+				<span class="unit">&nbsp;l/100km</span>
+			</div>
+		</div>
+		<mat-divider></mat-divider>
+		<div class="icon-key-value">
 			<mat-icon>circle</mat-icon>
 			<div class="key-value">
 				<span class="key">Najvišja poraba goriva:</span>
