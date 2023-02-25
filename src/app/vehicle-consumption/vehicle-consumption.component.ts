@@ -8,6 +8,8 @@ import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
 import { DefaultSortService } from '../services/default-sort.service';
 import { Subscription } from 'rxjs';
+import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
+import { Vehicle } from '../entities/vehicle';
 
 @Component({
 	selector: 'app-vehicle-consumption',
@@ -21,11 +23,12 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
-
+	vehicle?: Vehicle;
 	private vehicleId?: number;
 	private subscription?: Subscription;
 
 	constructor(
+		private vehicleRestApi: VehicleRestApiService,
 		private consumptionRestApi: ConsumptionRestApiService,
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
@@ -34,12 +37,23 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
+		this.vehicleRestApi.getVehicle(this.vehicleId!).subscribe({
+			next: (value) => {
+				this.vehicle = value;
+			},
+			error: (err) => {
+				//TODO
+				console.warn(err);
+			},
+		});
+
 		this.stopRestApi.getDanglingStop(this.vehicleId!).subscribe({
 			next: (response) => {
 				this.danglingStops = response;
 				this.loadingStops = false;
 			},
 			error: (err) => {
+				//TODO
 				this.loadingStops = false;
 				console.warn(err);
 			},
@@ -88,6 +102,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 				this.consumptions = response;
 			},
 			error: (err) => {
+				//TODO
 				console.warn(err);
 				this.loadingConsumptions = false;
 			},

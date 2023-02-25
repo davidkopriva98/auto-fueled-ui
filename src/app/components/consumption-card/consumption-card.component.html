@@ -27,7 +27,7 @@
 		<ng-container *ngIf="!consumption?.firstFuel">
 			<mat-divider id="divider2"></mat-divider>
 			<div *ngIf="!consumption?.firstFuel" id="consumption">
-				<mat-icon [ngClass]="consumptionColour">water_drop</mat-icon>
+				<mat-icon [style.color]="consumptionColour">water_drop</mat-icon>
 				&nbsp;
 				<div class="key-value">
 					{{ consumption?.consumption | number : '1.2' }}
