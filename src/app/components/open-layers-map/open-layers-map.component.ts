@@ -12,11 +12,13 @@ import proj4 from 'proj4';
 import CircleStyle from 'ol/style/Circle';
 import { boundingExtent } from 'ol/extent';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { DateFnsPipe } from '../../pipes/date-fns.pipe';
 
 @Component({
 	selector: 'app-open-layers-map',
 	templateUrl: './open-layers-map.component.html',
 	styleUrls: ['./open-layers-map.component.scss'],
+	providers: [DateFnsPipe],
 })
 export class OpenLayersMapComponent implements OnChanges {
 	@Input() stops: Stop[] = [];
@@ -51,7 +53,7 @@ export class OpenLayersMapComponent implements OnChanges {
 		fill: this.outerCircleFill,
 	});
 
-	constructor(private snackbar: MatSnackBar, private ngZone: NgZone) {}
+	constructor(private snackbar: MatSnackBar, private ngZone: NgZone, private date: DateFnsPipe) {}
 
 	ngOnChanges(changes: SimpleChanges) {
 		if (changes['stops']) {
@@ -115,7 +117,7 @@ export class OpenLayersMapComponent implements OnChanges {
 		this.stops.forEach((stop) => {
 			const feature = new Feature({
 				petrolStationBrand: stop.petrolStationDto!.brand,
-				id: stop.id,
+				date: stop.date,
 				geometry: new Point(fromLonLat([stop.longitude!, stop.latitude!])),
 			});
 			// Not working because is set in cluster
@@ -176,7 +178,12 @@ export class OpenLayersMapComponent implements OnChanges {
 					} else {
 						const feature = features[0];
 						this.ngZone.run(() => {
-							this.snackbar.open(`${feature.get('petrolStationBrand')}`);
+							this.snackbar.open(
+								`${feature.get('petrolStationBrand')}, ${this.date.transform(
+									feature.get('date'),
+									'd.M.yy'
+								)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`
+							);
 						});
 					}
 				}
