@@ -8,7 +8,7 @@ import { InputDateComponent } from './input-date/input-date.component';
 import { InputLitresComponent } from './input-litres/input-litres.component';
 import { InputLocationComponent } from './input-location/input-location.component';
 import { LabelManageComponent } from './label-manage/label-manage.component';
-import { ManageVehicleBottomSheetComponent } from './manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { ManageDefaultSortBottomSheetComponent } from './manage-vehicle-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { SkeletonVehicleCardComponent } from './skeleton-vehicle-card/skeleton-vehicle-card.component';
 import { StopInsetComponent } from './stop-inset/stop-inset.component';
@@ -39,7 +39,7 @@ import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.compon
 		InputLitresComponent,
 		InputLocationComponent,
 		LabelManageComponent,
-		ManageVehicleBottomSheetComponent,
+		ManageDefaultSortBottomSheetComponent,
 		NavBarComponent,
 		SkeletonVehicleCardComponent,
 		StopInsetComponent,
@@ -62,7 +62,7 @@ import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.compon
 		InputLitresComponent,
 		InputLocationComponent,
 		LabelManageComponent,
-		ManageVehicleBottomSheetComponent,
+		ManageDefaultSortBottomSheetComponent,
 		NavBarComponent,
 		SkeletonVehicleCardComponent,
 		StopInsetComponent,
