@@ -1,4 +1,4 @@
-<app-nav-bar [showHome]="true" [showVehicleOptions]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
+<app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
 <div *ngIf="isActive('fuel')" id="vehicle-stats-w-button">
 	<app-vehicle-stats
 		*ngIf="vehicle && showStats"
@@ -10,18 +10,51 @@
 		<mat-icon [@rotate]="showStats ? 'true' : 'false'">expand_more</mat-icon>
 	</button>
 </div>
-<div class="content-wrapper apply-margin">
-	<router-outlet></router-outlet>
-</div>
-<nav [tabPanel]="tabPanel" class="tab-indicator-top" mat-tab-nav-bar>
-	<a [active]="isActive('fuel')" mat-tab-link routerLink="fuel">
-		<mat-icon>local_gas_station</mat-icon>
-	</a>
-	<a [active]="isActive('cost')" disabled mat-tab-link routerLink="cost">
-		<mat-icon>paid</mat-icon>
-	</a>
-	<a [active]="isActive('chart')" disabled mat-tab-link routerLink="chart">
-		<mat-icon>bar_chart</mat-icon>
-	</a>
-</nav>
-<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<a mat-menu-item routerLink="/">
+			<mat-icon>home</mat-icon>
+			<span>Vsa vozila</span>
+		</a>
+		<a mat-menu-item routerLink="map">
+			<mat-icon>map</mat-icon>
+			<span>Zemljevid</span>
+		</a>
+		<mat-divider></mat-divider>
+		<a mat-menu-item routerLink="/petrol-station">
+			<mat-icon>local_gas_station</mat-icon>
+			<span>Bencinske postaje</span>
+		</a>
+		<mat-divider></mat-divider>
+		<a mat-menu-item routerLink="severity">
+			<mat-icon fontSet="material-icons-outlined">palette</mat-icon>
+			<span>Uredi barvno lestvico</span>
+		</a>
+		<a [routerLink]="['vehicle', vehicle?.id, 'edit']" mat-menu-item>
+			<mat-icon>edit</mat-icon>
+			<span>Uredi vozilo</span>
+		</a>
+		<a disabled mat-menu-item>
+			<mat-icon>delete</mat-icon>
+			<span>Izbriši vozilo</span>
+		</a>
+		<mat-menu></mat-menu>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="content-wrapper">
+			<router-outlet></router-outlet>
+			<nav [tabPanel]="tabPanel" class="tab-indicator-top" mat-tab-nav-bar>
+				<a [active]="isActive('fuel')" mat-tab-link routerLink="fuel">
+					<mat-icon>local_gas_station</mat-icon>
+				</a>
+				<a [active]="isActive('cost')" disabled mat-tab-link routerLink="cost">
+					<mat-icon>paid</mat-icon>
+				</a>
+				<a [active]="isActive('chart')" disabled mat-tab-link routerLink="chart">
+					<mat-icon>bar_chart</mat-icon>
+				</a>
+			</nav>
+			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+		</div>
+	</mat-drawer-content>
+</mat-drawer-container>

@@ -16,12 +16,13 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatSelectModule } from '@angular/material/select';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MAT_DIALOG_DEFAULT_OPTIONS, MatDialogModule } from '@angular/material/dialog';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatMenuModule } from '@angular/material/menu';
 
 @NgModule({
 	exports: [
@@ -48,6 +49,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 		MatSidenavModule,
 		MatSliderModule,
 		MatCheckboxModule,
+		MatMenuModule,
 	],
 	providers: [
 		{
@@ -57,6 +59,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 		{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } },
 		{ provide: MAT_BOTTOM_SHEET_DEFAULT_OPTIONS, useValue: { restoreFocus: false, autoFocus: false } },
 		{ provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 4000 } },
+		{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { restoreFocus: false } },
 	],
 })
 export class MaterialModule {}

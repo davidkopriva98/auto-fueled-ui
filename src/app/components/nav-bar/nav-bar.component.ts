@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { ManageVehicleBottomSheetComponent } from '../manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { ManageDefaultSortBottomSheetComponent } from '../manage-vehicle-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { Location } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
 
@@ -11,9 +11,8 @@ import { MatDrawer } from '@angular/material/sidenav';
 })
 export class NavBarComponent {
 	@Input() title?: string;
-	@Input() showHome = false;
 	@Input() showBack = false;
-	@Input() showVehicleOptions = false;
+	@Input() showSortOption = false;
 	@Input() showApplicationName = false;
 	@Input() vehicleId?: number;
 	@Input() consumptionId?: number;
@@ -26,6 +25,6 @@ export class NavBarComponent {
 	}
 
 	openBottomSheet(): void {
-		this.bottomSheet.open(ManageVehicleBottomSheetComponent, { data: { id: this.vehicleId } });
+		this.bottomSheet.open(ManageDefaultSortBottomSheetComponent);
 	}
 }

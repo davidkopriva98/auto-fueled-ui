@@ -6,7 +6,6 @@ import { ConsumptionRestApiService } from '../services/consumption-rest-api.serv
 import { ActivatedRoute } from '@angular/router';
 import { Consumption } from '../entities/consumption';
 import { format } from 'date-fns';
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Location } from '@angular/common';
@@ -18,18 +17,13 @@ import { Country } from '../entities/country';
 import { UserService } from '../services/user.service';
 import { CreateConsumption } from '../entities/create-consumption';
 import { CalculateConsumptionService } from '../services/calculate-consumption.service';
+import { slideVertical } from '../animations';
 
 @Component({
 	selector: 'app-manage-vehicle-fuel',
 	templateUrl: './add-vehicle-consumption.component.html',
 	styleUrls: ['./add-vehicle-consumption.component.scss'],
-	animations: [
-		trigger('slideVertical', [
-			state('*', style({ height: 0, visibility: 'hidden', overflow: 'hidden', padding: 0 })),
-			state('show', style({ height: '*' })),
-			transition('* => *', [animate('500ms cubic-bezier(0.25, 0.8, 0.25, 1)')]),
-		]),
-	],
+	animations: [slideVertical],
 })
 export class AddVehicleConsumptionComponent implements OnInit {
 	enterTripKilometres = false;

@@ -1,0 +1,14 @@
+:host {
+	display: block;
+	height: 100%;
+	width: 100%;
+	overflow: hidden;
+	position: relative;
+}
+
+div#olm {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 100%;
+}

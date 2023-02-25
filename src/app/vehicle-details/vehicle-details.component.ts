@@ -2,25 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
 import { Vehicle } from '../entities/vehicle';
 import { ActivatedRoute, Params } from '@angular/router';
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import { rotate, slideInOut } from '../animations';
 
 @Component({
 	selector: 'app-vehicle-details',
 	templateUrl: './vehicle-details.component.html',
 	styleUrls: ['./vehicle-details.component.scss'],
-	animations: [
-		trigger('rotate', [
-			state('true', style({ transform: 'rotate(180deg)' })),
-			state('false', style({ transform: 'rotate(0deg)' })),
-			transition('* <=> *', animate('150ms')),
-		]),
-		trigger('slideInOut', [
-			state('void', style({ height: 0, visibility: 'collapse' })),
-			state('*', style({ height: '*' })),
-			transition(':enter', animate('300ms ease-out')),
-			transition(':leave', animate('300ms ease-out')),
-		]),
-	],
+	animations: [rotate, slideInOut],
 })
 export class VehicleDetailsComponent implements OnInit {
 	title?: string;

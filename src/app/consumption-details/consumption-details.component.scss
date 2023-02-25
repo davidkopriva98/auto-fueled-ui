@@ -127,3 +127,8 @@ app-label-manage:not(:first-child) {
 		object-fit: contain;
 	}
 }
+
+#map {
+	min-height: 50vh;
+	max-height: 50vh;
+}

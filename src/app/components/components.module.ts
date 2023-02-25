@@ -8,7 +8,7 @@ import { InputDateComponent } from './input-date/input-date.component';
 import { InputLitresComponent } from './input-litres/input-litres.component';
 import { InputLocationComponent } from './input-location/input-location.component';
 import { LabelManageComponent } from './label-manage/label-manage.component';
-import { ManageVehicleBottomSheetComponent } from './manage-vehicle-bottom-sheet/manage-vehicle-bottom-sheet.component';
+import { ManageDefaultSortBottomSheetComponent } from './manage-vehicle-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { SkeletonVehicleCardComponent } from './skeleton-vehicle-card/skeleton-vehicle-card.component';
 import { StopInsetComponent } from './stop-inset/stop-inset.component';
@@ -27,6 +27,7 @@ import { SelectFuelPriceBottomSheetComponent } from './select-fuel-price-bottom-
 import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/select-fuel-station-dialog.component';
 import { InputDrivingLocationComponent } from './input-driving-location/input-driving-location.component';
 import { PipesModule } from '../pipes/pipes.module';
+import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.component';
 
 @NgModule({
 	declarations: [
@@ -38,7 +39,7 @@ import { PipesModule } from '../pipes/pipes.module';
 		InputLitresComponent,
 		InputLocationComponent,
 		LabelManageComponent,
-		ManageVehicleBottomSheetComponent,
+		ManageDefaultSortBottomSheetComponent,
 		NavBarComponent,
 		SkeletonVehicleCardComponent,
 		StopInsetComponent,
@@ -50,6 +51,7 @@ import { PipesModule } from '../pipes/pipes.module';
 		SelectFuelPriceBottomSheetComponent,
 		SelectFuelStationDialogComponent,
 		InputDrivingLocationComponent,
+		OpenLayersMapComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -60,7 +62,7 @@ import { PipesModule } from '../pipes/pipes.module';
 		InputLitresComponent,
 		InputLocationComponent,
 		LabelManageComponent,
-		ManageVehicleBottomSheetComponent,
+		ManageDefaultSortBottomSheetComponent,
 		NavBarComponent,
 		SkeletonVehicleCardComponent,
 		StopInsetComponent,
@@ -69,6 +71,7 @@ import { PipesModule } from '../pipes/pipes.module';
 		AlertComponent,
 		VehicleStatsComponent,
 		InputDrivingLocationComponent,
+		OpenLayersMapComponent,
 	],
 	imports: [
 		CommonModule,

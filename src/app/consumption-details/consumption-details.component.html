@@ -1,8 +1,4 @@
-<app-nav-bar
-	[consumptionId]="consumptionEntity?.id"
-	[showBack]="true"
-	[showVehicleOptions]="false"
-	[title]="title"></app-nav-bar>
+<app-nav-bar [consumptionId]="consumptionEntity?.id" [showBack]="true" [title]="title"></app-nav-bar>
 <ng-container *ngIf="loading; else consumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>
@@ -135,6 +131,12 @@
 			<app-label-manage title="Podrobnejši opis"></app-label-manage>
 			<div class="section">
 				<span>{{ consumptionEntity!.description }}</span>
+			</div>
+		</ng-container>
+		<ng-container *ngIf="hasGps()">
+			<app-label-manage (toggled)="showMap = $event" [showToggle]="true" title="Zemljevid"></app-label-manage>
+			<div *ngIf="showMap" @fadeSlideInOut class="no-overflow" id="map">
+				<app-open-layers-map [stops]="consumptionEntity!.stopDtos"></app-open-layers-map>
 			</div>
 		</ng-container>
 		<div id="footer">

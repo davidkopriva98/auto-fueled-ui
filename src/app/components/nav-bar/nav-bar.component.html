@@ -4,13 +4,8 @@
 			<mat-icon>west</mat-icon>
 		</button>
 	</ng-container>
-	<ng-container *ngIf="showHome">
-		<a mat-icon-button routerLink="/">
-			<mat-icon>home</mat-icon>
-		</a>
-	</ng-container>
 	<ng-container *ngIf="drawer">
-		<button (click)="drawer.open()" mat-icon-button>
+		<button (click)="drawer.toggle()" mat-icon-button>
 			<mat-icon>menu</mat-icon>
 		</button>
 	</ng-container>
@@ -20,9 +15,9 @@
 	</ng-container>
 	<span id="title">{{ title }}</span>
 	<div class="spacer"></div>
-	<ng-container *ngIf="showVehicleOptions">
+	<ng-container *ngIf="showSortOption">
 		<button (click)="openBottomSheet()" mat-icon-button>
-			<mat-icon>more_vert</mat-icon>
+			<mat-icon>sort_by_alpha</mat-icon>
 		</button>
 	</ng-container>
 	<ng-container *ngIf="consumptionId">

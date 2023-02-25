@@ -1,10 +1,11 @@
 <app-nav-bar [drawer]="drawer" [showApplicationName]="true"></app-nav-bar>
 <mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer class="main-drawer" mode="over">
-		<a mat-button routerLink="/petrol-station">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<button mat-menu-item routerLink="/petrol-station">
 			<mat-icon>local_gas_station</mat-icon>
-			Bencinske postaje
-		</a>
+			<span>Bencinske postaje</span>
+		</button>
+		<mat-menu></mat-menu>
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="main-view">
