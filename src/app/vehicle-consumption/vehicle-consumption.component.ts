@@ -8,8 +8,10 @@ import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
 import { DefaultSortService } from '../services/default-sort.service';
 import { Subscription } from 'rxjs';
-import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
-import { Vehicle } from '../entities/vehicle';
+import { PetrolStationRestApiService } from '../services/petrol-station-rest-api.service';
+import { SeverityRestApiService } from '../severity/services/severity-rest-api.service';
+import { Severity } from '../entities/severity';
+import { PetrolStation } from '../entities/petrol-station';
 
 @Component({
 	selector: 'app-vehicle-consumption',
@@ -23,13 +25,15 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
-	vehicle?: Vehicle;
+	severities?: Severity[];
+	petrolStations?: PetrolStation[];
 	private vehicleId?: number;
 	private subscription?: Subscription;
 
 	constructor(
-		private vehicleRestApi: VehicleRestApiService,
+		private severityRestApi: SeverityRestApiService,
 		private consumptionRestApi: ConsumptionRestApiService,
+		private petrolStationRestApi: PetrolStationRestApiService,
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private bottomSheet: MatBottomSheet,
@@ -37,13 +41,23 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
-		this.vehicleRestApi.getVehicle(this.vehicleId!).subscribe({
+
+		this.severityRestApi.getSeverities(this.vehicleId!).subscribe({
 			next: (value) => {
-				this.vehicle = value;
+				this.severities = value;
 			},
 			error: (err) => {
 				//TODO
 				console.warn(err);
+			},
+		});
+
+		this.petrolStationRestApi.getAllPetrolStations().subscribe({
+			next: (value) => {
+				this.petrolStations = value;
+			},
+			error: (err) => {
+				console.error(err);
 			},
 		});
 

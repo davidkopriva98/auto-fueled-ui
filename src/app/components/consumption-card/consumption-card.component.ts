@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Consumption } from '../../entities/consumption';
 import { Severity } from '../../entities/severity';
+import { PetrolStation } from '../../entities/petrol-station';
 
 @Component({
 	selector: 'app-consumption-card',
@@ -12,6 +13,7 @@ export class ConsumptionCardComponent implements OnInit {
 	@Input() prevConsumption?: number;
 	@Input() sortDescending = true;
 	@Input() severity?: Severity[];
+	@Input() petrolStations?: PetrolStation[];
 
 	get consumptionColour() {
 		if (this.severity && this.severity.length > 0) {
@@ -46,6 +48,14 @@ export class ConsumptionCardComponent implements OnInit {
 					return Date.parse(b.date) - Date.parse(a.date);
 				} else {
 					return Date.parse(a.date) - Date.parse(b.date);
+				}
+			});
+			stops.forEach((stop) => {
+				if (stop.petrolStationDto) {
+					const petrolStation = this.petrolStations?.find((pS) => pS.id === stop.petrolStationDto?.id);
+					if (petrolStation) {
+						stop.petrolStationDto!.image = petrolStation.image;
+					}
 				}
 			});
 			this.consumption.stopDtos = stops;

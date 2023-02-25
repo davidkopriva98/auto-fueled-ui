@@ -6,8 +6,9 @@
 		<ng-container *ngFor="let fuel of consumptions; index as index">
 			<app-consumption-card
 				[consumption]="fuel"
+				[petrolStations]="petrolStations"
 				[prevConsumption]="getConsumptionByIndex(index)"
-				[severity]="vehicle?.severityDtos"
+				[severity]="severities"
 				[sortDescending]="sortDescending"></app-consumption-card>
 		</ng-container>
 	</div>
