@@ -1,0 +1,20 @@
+.severity {
+	flex-direction: row;
+}
+
+.severity-content,
+.severity-colour {
+	flex: 1;
+}
+
+.severity-colour {
+	border-bottom-left-radius: var(--mdc-elevated-card-container-shape, var(--mdc-shape-medium, 4px));
+	border-top-left-radius: var(--mdc-elevated-card-container-shape, var(--mdc-shape-medium, 4px));
+}
+
+.severity-content {
+	padding-top: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
