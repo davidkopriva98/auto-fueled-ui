@@ -1,0 +1,20 @@
+<mat-nav-list>
+	<a
+		(click)="changeDefaultSort('ASCENDING', $event)"
+		[disabled]="defaultSort.defaultSort.getValue() === 'ASCENDING'"
+		mat-list-item>
+		<span matListItemTitle>Sortiraj po datumu naraščajoče</span>
+		<span matLine>
+			Trenutno je izbrano {{ defaultSort.defaultSort.getValue() === 'ASCENDING' ? 'naraščajoče' : 'padajoče' }}.
+		</span>
+	</a>
+	<a
+		(click)="changeDefaultSort('DESCENDING', $event)"
+		[disabled]="defaultSort.defaultSort.getValue() === 'DESCENDING'"
+		mat-list-item>
+		<span matListItemTitle>Sortiraj po datumu padajoče</span>
+		<span matLine>
+			Trenutno je izbrano {{ defaultSort.defaultSort.getValue() === 'ASCENDING' ? 'naraščajoče' : 'padajoče' }}.
+		</span>
+	</a>
+</mat-nav-list>

@@ -15,9 +15,9 @@
 	</ng-container>
 	<span id="title">{{ title }}</span>
 	<div class="spacer"></div>
-	<ng-container *ngIf="showVehicleOptions">
+	<ng-container *ngIf="showSortOption">
 		<button (click)="openBottomSheet()" mat-icon-button>
-			<mat-icon>more_vert</mat-icon>
+			<mat-icon>sort_by_alpha</mat-icon>
 		</button>
 	</ng-container>
 	<ng-container *ngIf="consumptionId">
