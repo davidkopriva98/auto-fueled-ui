@@ -32,6 +32,11 @@ const routes: Routes = [
 		title: 'Urejanje vozila - Autofueled',
 	},
 	{
+		path: 'vehicle/:vehicleId/severity',
+		canActivate: [AuthGuard],
+		loadChildren: () => import('./severity/vehicle-severity.module').then((m) => m.VehicleSeverityModule),
+	},
+	{
 		path: 'vehicle/:vehicleId',
 		component: VehicleDetailsComponent,
 		canActivate: [AuthGuard],
