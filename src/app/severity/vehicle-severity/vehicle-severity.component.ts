@@ -1,0 +1,92 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Params } from '@angular/router';
+import { take } from 'rxjs';
+import { Severity } from '../../entities/severity';
+import { SeverityRestApiService } from '../services/severity-rest-api.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatDialog } from '@angular/material/dialog';
+import { ColourSeverityDialogComponent } from '../components/colour-severity-dialog/colour-severity-dialog.component';
+
+@Component({
+	selector: 'app-vehicle-severity',
+	templateUrl: './vehicle-severity.component.html',
+	styleUrls: ['./vehicle-severity.component.scss'],
+})
+export class VehicleSeverityComponent implements OnInit {
+	loading = true;
+	severities: Severity[] = [];
+	skeletonSeverities = new Array(20);
+
+	private vehicleId?: number;
+
+	constructor(
+		private route: ActivatedRoute,
+		private severityApi: SeverityRestApiService,
+		private snackbar: MatSnackBar,
+		private dialog: MatDialog
+	) {}
+
+	ngOnInit(): void {
+		this.route.params.pipe(take(1)).subscribe((param: Params) => {
+			this.vehicleId = +param['vehicleId'];
+			this.getAllSeverities();
+		});
+	}
+
+	deleteColour(severityId: number): void {
+		this.severityApi.deleteSeverity(this.vehicleId!, severityId).subscribe({
+			next: () => {
+				this.snackbar.open('Barva izbrisana', 'OK');
+			},
+			error: (err: HttpErrorResponse) => {
+				this.snackbar.open(`Napaka (${err.status}) pri brisanju barve`, 'OK');
+				console.error('Error while deleting severity', err);
+			},
+		});
+	}
+
+	addNewColour(): void {
+		this.dialog
+			.open(ColourSeverityDialogComponent, {
+				data: { title: 'Dodaj novo barvo', vehicleId: this.vehicleId! },
+			})
+			.afterClosed()
+			.subscribe((value) => {
+				if (value === true) {
+					this.loading = true;
+					this.getAllSeverities();
+				}
+			});
+	}
+
+	editColour(severity: Severity): void {
+		this.dialog
+			.open(ColourSeverityDialogComponent, {
+				data: { title: 'Uredi barvo', vehicleId: this.vehicleId!, severity: severity },
+			})
+			.afterClosed()
+			.subscribe((value) => {
+				if (value === true) {
+					this.loading = true;
+					this.getAllSeverities();
+				}
+			});
+	}
+
+	private getAllSeverities(): void {
+		this.severityApi.getSeverities(this.vehicleId!).subscribe({
+			next: (value) => {
+				this.severities = value;
+				setTimeout(() => {
+					this.loading = false;
+				}, 300);
+			},
+			error: (err: HttpErrorResponse) => {
+				this.loading = false;
+				console.error('Error while getting severities', err);
+				this.snackbar.open(`Napaka med pridobivanjem barvne lestvice (${err.status})`, 'OK');
+			},
+		});
+	}
+}

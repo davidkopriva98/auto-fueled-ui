@@ -1,0 +1,24 @@
+<app-nav-bar [showBack]="true" title="Barvna lestvica"></app-nav-bar>
+<div class="main-view">
+	<div *ngIf="!loading" class="list">
+		<ng-container *ngFor="let severity of severities">
+			<app-colour-card
+				(onDelete)="deleteColour(severity.id!)"
+				(onEdit)="editColour(severity)"
+				[severity]="severity"></app-colour-card>
+		</ng-container>
+		<ng-container *ngIf="severities.length === 0"> Barvna lestvica je prazna. </ng-container>
+	</div>
+	<ng-container *ngIf="loading">
+		<mtx-loader>
+			<div class="list no-overflow">
+				<ng-container *ngFor="let index of skeletonSeverities">
+					<app-skeleton-colour-card></app-skeleton-colour-card>
+				</ng-container>
+			</div>
+		</mtx-loader>
+	</ng-container>
+	<button (click)="addNewColour()" id="add" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+</div>
