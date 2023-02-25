@@ -47,7 +47,7 @@ import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 		EditVehicleStopsComponent,
 		EditStopComponent,
 		EditVehicleConsumptionComponent,
-  AllStopsMapComponent,
+		AllStopsMapComponent,
 	],
 	imports: [
 		BrowserModule,
