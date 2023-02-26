@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Consumption } from '../entities/consumption';
 import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
@@ -12,6 +12,7 @@ import { PetrolStationRestApiService } from '../services/petrol-station-rest-api
 import { SeverityRestApiService } from '../severity/services/severity-rest-api.service';
 import { Severity } from '../entities/severity';
 import { PetrolStation } from '../entities/petrol-station';
+import { ScrollPositionService } from '../services/scroll-position.service';
 
 @Component({
 	selector: 'app-vehicle-consumption',
@@ -19,6 +20,8 @@ import { PetrolStation } from '../entities/petrol-station';
 	styleUrls: ['./vehicle-consumption.component.scss'],
 })
 export class VehicleConsumptionComponent implements OnInit, OnDestroy {
+	@ViewChild('fuelConsumptionList', { static: false }) fuelConsumptionList?: ElementRef;
+
 	loadingConsumptions = true;
 	loadingStops = true;
 	consumptions: Consumption[] = [];
@@ -29,7 +32,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	petrolStations?: PetrolStation[];
 	private vehicleId?: number;
 	private subscription?: Subscription;
-
+	private previousScrollPosition?: number;
 	constructor(
 		private severityRestApi: SeverityRestApiService,
 		private consumptionRestApi: ConsumptionRestApiService,
@@ -37,10 +40,13 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private bottomSheet: MatBottomSheet,
-		private defaultSort: DefaultSortService
+		private defaultSort: DefaultSortService,
+		private scrollPosition: ScrollPositionService
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
+		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId!);
+		this.scrollPosition.consumptionScrollPosition.delete(this.vehicleId!);
 
 		this.severityRestApi.getSeverities(this.vehicleId!).subscribe({
 			next: (value) => {
@@ -75,11 +81,15 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 
 		this.subscription = this.defaultSort.defaultSort.subscribe((sort) => {
 			this.sortDescending = sort === 'DESCENDING';
-			this.fetchConsumptions(sort);
+			this.fetchConsumptions(sort, true);
 		});
 	}
 
 	ngOnDestroy(): void {
+		this.scrollPosition.consumptionScrollPosition.set(
+			this.vehicleId!,
+			(this.fuelConsumptionList?.nativeElement as HTMLElement).scrollTop
+		);
 		if (this.subscription) {
 			this.subscription.unsubscribe();
 			this.subscription = undefined;
@@ -102,15 +112,15 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private fetchConsumptions(sort: string): void {
+	private fetchConsumptions(sort: string, scrollToElement = false): void {
 		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!, sort).subscribe({
 			next: (response) => {
 				setTimeout(() => {
 					this.loadingConsumptions = false;
 					if (sort === 'ASCENDING') {
-						this.scrollBottom();
+						this.scrollBottom(scrollToElement);
 					} else {
-						this.scrollTop();
+						this.scrollTop(scrollToElement);
 					}
 				}, 250);
 				this.consumptions = response;
@@ -123,12 +133,12 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private scrollTop(): void {
+	private scrollTop(scrollToElement: boolean): void {
 		setTimeout(() => {
 			const wrapper = document.getElementById('fuel-consumptions');
 			if (wrapper != null) {
 				wrapper.scroll({
-					top: 0,
+					top: scrollToElement ? this.previousScrollPosition : 0,
 					left: 0,
 					behavior: 'smooth',
 				});
@@ -136,12 +146,12 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private scrollBottom(): void {
+	private scrollBottom(scrollToElement: boolean): void {
 		setTimeout(() => {
 			const wrapper = document.getElementById('fuel-consumptions');
 			if (wrapper != null) {
 				wrapper.scroll({
-					top: wrapper.scrollHeight,
+					top: scrollToElement ? this.previousScrollPosition : wrapper.scrollHeight,
 					left: 0,
 					behavior: 'smooth',
 				});
