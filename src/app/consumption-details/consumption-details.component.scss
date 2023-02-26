@@ -1,3 +1,5 @@
+@import 'src/styles/mixins';
+
 :host {
 	display: flex;
 	flex-direction: column;
@@ -5,14 +7,19 @@
 	overflow: hidden;
 }
 
-div#consumption-details {
-	flex: 1;
-	padding: 1rem;
-	position: relative;
+.consumption-details-wrapper {
 	overflow-y: auto;
 	overflow-x: hidden;
+	flex: 1;
+	padding: 1rem;
+}
+
+div#consumption-details {
+	position: relative;
 	display: flex;
 	flex-direction: column;
+	height: 100%;
+	@include limit-width(2rem);
 
 	& > *:not(:last-child) {
 		margin-bottom: 0;

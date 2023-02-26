@@ -1,10 +1,8 @@
 @use 'src/app/style/manage-vehicle-petrol-station';
+@import 'src/styles/wrappers';
 
 :host {
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	overflow: hidden;
+	@include manage-host();
 }
 
 form {

@@ -1,26 +1,19 @@
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
 :host {
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	overflow: hidden;
+	@include manage-host();
+}
+
+.form-wrapper {
+	@include form-wrapper();
 }
 
 form {
-	flex: 1;
-	padding: 1rem;
-	position: relative;
-	overflow-y: auto;
-	overflow-x: hidden;
-	display: flex;
-	flex-direction: column;
+	@include form-flex();
+	@include limit-width(2rem);
 }
 
 mat-form-field {
 	width: 100%;
-}
-
-#saveButton {
-	position: absolute;
-	bottom: 1.5rem;
-	right: 1.5rem;
 }

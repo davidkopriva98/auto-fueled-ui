@@ -14,7 +14,7 @@ export class AllPetrolStationsComponent implements OnInit {
 	petrolStations: PetrolStation[] = [];
 	loading = true;
 
-	skeletonPetrolStation = new Array(20);
+	skeletonPetrolStation = new Array(80);
 
 	constructor(
 		private petrolStationApi: PetrolStationRestApiService,

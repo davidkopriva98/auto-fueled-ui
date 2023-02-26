@@ -1,8 +1,9 @@
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
 .form-wrapper {
-	flex: 1;
-	padding: 1rem;
+	@include form-wrapper();
 	position: relative;
-	overflow: hidden;
 }
 
 app-image-upload {
@@ -14,14 +15,7 @@ app-image-upload {
 	flex: 1;
 }
 
-button {
-	position: absolute;
-	bottom: 1rem;
-	right: 1rem;
-}
-
 form {
-	display: grid;
-	grid-template-columns: auto;
-	height: 100%;
+	@include form-grid();
+	@include limit-width(2rem);
 }

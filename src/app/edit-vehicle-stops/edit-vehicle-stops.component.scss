@@ -1,23 +1,23 @@
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
 :host {
-	display: flex;
-	height: 100vh;
-	overflow: hidden;
+	@include manage-host();
+}
+
+.wrapper {
+	@include form-wrapper();
 }
 
 #editing {
 	display: flex;
 	flex-direction: column;
 	row-gap: 1rem;
-	overflow: auto;
-	flex: 1;
-	background-color: #fafafa;
-	position: relative;
-	padding: 1rem 1rem 1rem;
+	@include limit-width(2rem);
 
-	button#next {
-		position: fixed;
-		bottom: 1rem;
-		right: 1rem;
+	position: relative;
+
+	button.fixed-br {
 		z-index: 3;
 	}
 }

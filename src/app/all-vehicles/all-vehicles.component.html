@@ -9,22 +9,32 @@
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="main-view">
-			<div *ngIf="!loading" class="list">
-				<ng-container *ngFor="let vehicle of priorityVehicles">
-					<app-vehicle-card (changedFavourite)="moveVehicle($event)" [vehicle]="vehicle"></app-vehicle-card>
-				</ng-container>
+			<div *ngIf="!loading" class="lists-wrapper">
+				<div class="list list__vehicle">
+					<ng-container *ngFor="let vehicle of priorityVehicles">
+						<app-vehicle-card
+							(changedFavourite)="moveVehicle($event)"
+							[vehicle]="vehicle"
+							class="vehicle-card"></app-vehicle-card>
+					</ng-container>
+				</div>
 				<ng-container *ngIf="normalVehicles.length > 0 && priorityVehicles.length > 0">
 					<mat-divider></mat-divider>
 				</ng-container>
-				<ng-container *ngFor="let vehicle of normalVehicles">
-					<app-vehicle-card (changedFavourite)="moveVehicle($event)" [vehicle]="vehicle"></app-vehicle-card>
-				</ng-container>
+				<div class="list list__vehicle">
+					<ng-container *ngFor="let vehicle of normalVehicles">
+						<app-vehicle-card
+							(changedFavourite)="moveVehicle($event)"
+							[vehicle]="vehicle"
+							class="vehicle-card"></app-vehicle-card>
+					</ng-container>
+				</div>
 			</div>
 			<ng-container *ngIf="loading">
 				<mtx-loader>
-					<div class="list no-overflow">
+					<div class="list list__vehicle no-overflow">
 						<ng-container *ngFor="let index of skeletonVehicles">
-							<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+							<app-skeleton-vehicle-card class="vehicle-card"></app-skeleton-vehicle-card>
 						</ng-container>
 					</div>
 				</mtx-loader>
@@ -43,7 +53,7 @@
 					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
 				</div>
 			</ng-container>
-			<button id="add" mat-fab routerLink="add">
+			<button class="fixed-br" mat-fab routerLink="add">
 				<mat-icon>add</mat-icon>
 			</button>
 		</div>

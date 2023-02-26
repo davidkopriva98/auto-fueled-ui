@@ -1,7 +1,8 @@
-<div class="fuel-consumption">
+<div class="main-view">
 	<div
+		#fuelConsumptionList
 		*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
-		class="fuel-consumption-list"
+		class="list list__fuel-consumption"
 		id="fuel-consumptions">
 		<ng-container *ngFor="let fuel of consumptions; index as index">
 			<app-consumption-card
@@ -9,14 +10,15 @@
 				[petrolStations]="petrolStations"
 				[prevConsumption]="getConsumptionByIndex(index)"
 				[severity]="severities"
-				[sortDescending]="sortDescending"></app-consumption-card>
+				[sortDescending]="sortDescending"
+				class="consumption-card"></app-consumption-card>
 		</ng-container>
 	</div>
 	<ng-container *ngIf="loadingConsumptions || loadingStops">
 		<mtx-loader>
-			<div class="fuel-consumption-list no-overflow">
+			<div class="list list__fuel-consumption no-overflow">
 				<ng-container *ngFor="let index of skeletonFuels">
-					<app-skeleton-vehicle-card></app-skeleton-vehicle-card>
+					<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
 				</ng-container>
 			</div>
 		</mtx-loader>
@@ -28,7 +30,7 @@
 			<h3>Dodaj novo tankanje.</h3>
 		</div>
 	</ng-container>
-	<button (click)="openBottomSheet()" id="add" mat-fab>
+	<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
 </div>

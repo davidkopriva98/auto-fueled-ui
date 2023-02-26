@@ -1,29 +1,14 @@
 .main-view {
 	flex: 1;
 	position: relative;
-
 	overflow: hidden;
-	background-color: #fafafa;
-
-	button#add {
-		position: absolute;
-		bottom: 1rem;
-		right: 1rem;
-	}
 }
 
 .list {
-	padding: 2rem;
-	overflow-y: auto;
-	overflow-x: hidden;
-	max-height: calc(100% - 4rem);
+	padding: 1rem;
+
 	display: grid;
 	grid-template-columns: 1fr;
 	grid-row-gap: 1rem;
 	grid-auto-rows: auto;
-
-	@media screen and (min-width: 960px) {
-		grid-template-columns: 1fr 1fr;
-		grid-column-gap: 2rem;
-	}
 }

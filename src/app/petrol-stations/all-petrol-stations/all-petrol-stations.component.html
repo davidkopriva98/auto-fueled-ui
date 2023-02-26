@@ -1,6 +1,6 @@
 <app-nav-bar [showBack]="true" title="Bencinske postaje"></app-nav-bar>
 <div class="main-view">
-	<div *ngIf="!loading" class="list">
+	<div *ngIf="!loading" class="list list__petrol-stations">
 		<ng-container *ngFor="let petrolStation of petrolStations">
 			<app-petrol-station-card [petrolStation]="petrolStation"></app-petrol-station-card>
 		</ng-container>
@@ -8,14 +8,14 @@
 	</div>
 	<ng-container *ngIf="loading">
 		<mtx-loader>
-			<div class="list no-overflow">
+			<div class="list list__petrol-stations no-overflow">
 				<ng-container *ngFor="let index of skeletonPetrolStation">
 					<app-skeleton-petrol-station-card></app-skeleton-petrol-station-card>
 				</ng-container>
 			</div>
 		</mtx-loader>
 	</ng-container>
-	<button [routerLink]="['add']" id="add" mat-fab>
+	<button [routerLink]="['add']" class="fixed-br" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
 </div>
