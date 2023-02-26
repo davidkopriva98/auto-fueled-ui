@@ -46,7 +46,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId!);
-		this.scrollPosition.consumptionScrollPosition.delete(this.vehicleId!);
+		this.scrollPosition.consumptionScrollPosition.clear();
 
 		this.severityRestApi.getSeverities(this.vehicleId!).subscribe({
 			next: (value) => {

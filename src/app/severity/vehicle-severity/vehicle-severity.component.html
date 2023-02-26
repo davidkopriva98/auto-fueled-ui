@@ -1,6 +1,6 @@
 <app-nav-bar [showBack]="true" title="Barvna lestvica"></app-nav-bar>
 <div class="main-view">
-	<div *ngIf="!loading" class="list">
+	<div *ngIf="!loading" class="list list__severity">
 		<ng-container *ngFor="let severity of severities">
 			<app-colour-card
 				(onDelete)="deleteColour(severity.id!)"
@@ -11,14 +11,14 @@
 	</div>
 	<ng-container *ngIf="loading">
 		<mtx-loader>
-			<div class="list no-overflow">
+			<div class="list list__severity no-overflow">
 				<ng-container *ngFor="let index of skeletonSeverities">
 					<app-skeleton-colour-card></app-skeleton-colour-card>
 				</ng-container>
 			</div>
 		</mtx-loader>
 	</ng-container>
-	<button (click)="addNewColour()" id="add" mat-fab>
+	<button (click)="addNewColour()" class="fixed-br" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
 </div>

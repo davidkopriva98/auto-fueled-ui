@@ -5,6 +5,7 @@
 html,
 body {
 	height: 100%;
+	background-color: #fafafa;
 }
 body {
 	margin: 0;
@@ -144,5 +145,19 @@ app-nav-bar + form {
 		display: flex;
 		flex-direction: column;
 		row-gap: 0.5rem;
+	}
+}
+
+.mat-drawer-container {
+	flex: 1;
+}
+
+button.fixed-br {
+	position: fixed;
+	bottom: 3.25rem;
+	right: 1rem;
+
+	@media screen and (min-width: 960px) {
+		right: 2rem;
 	}
 }

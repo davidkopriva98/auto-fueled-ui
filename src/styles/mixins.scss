@@ -1,0 +1,6 @@
+@mixin limit-width($padding) {
+	max-width: 1320px;
+	width: calc(100% - $padding);
+	margin-left: auto;
+	margin-right: auto;
+}

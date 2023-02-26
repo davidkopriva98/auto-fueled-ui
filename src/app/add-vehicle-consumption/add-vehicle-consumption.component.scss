@@ -1,19 +1,17 @@
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
 :host {
-	display: flex;
-	flex-direction: column;
-	height: 100%;
-	overflow: hidden;
+	@include manage-host();
+}
+
+.form-wrapper {
+	@include form-wrapper();
 }
 
 form {
-	flex: 1;
-	padding: 1rem;
-	position: relative;
-	overflow-y: auto;
-	overflow-x: hidden;
-	display: flex;
-	flex-direction: column;
-	transition: all 0.5s ease-in-out;
+	@include form-flex();
+	@include limit-width(2rem);
 }
 
 mat-form-field {
@@ -22,12 +20,6 @@ mat-form-field {
 
 app-label-manage:not(:first-child) {
 	margin-top: 1rem;
-}
-
-#saveButton {
-	position: absolute;
-	bottom: 1.5rem;
-	right: 1.5rem;
 }
 
 #lat-lon {
