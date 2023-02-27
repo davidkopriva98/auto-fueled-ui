@@ -43,6 +43,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		private defaultSort: DefaultSortService,
 		private scrollPosition: ScrollPositionService
 	) {}
+
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId!);
@@ -86,10 +87,12 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		this.scrollPosition.consumptionScrollPosition.set(
-			this.vehicleId!,
-			(this.fuelConsumptionList?.nativeElement as HTMLElement).scrollTop
-		);
+		if (this.consumptions && this.consumptions.length > 0) {
+			this.scrollPosition.consumptionScrollPosition.set(
+				this.vehicleId!,
+				(this.fuelConsumptionList?.nativeElement as HTMLElement).scrollTop
+			);
+		}
 		if (this.subscription) {
 			this.subscription.unsubscribe();
 			this.subscription = undefined;
