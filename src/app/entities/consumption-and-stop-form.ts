@@ -23,4 +23,5 @@ export interface ConsumptionAndStopForm {
 	description: FormControl<string | null>;
 	petrolStation: FormControl<PetrolStation | null>;
 	countryCode: FormControl<Country | null>;
+	firstFuel: FormControl<boolean>;
 }
