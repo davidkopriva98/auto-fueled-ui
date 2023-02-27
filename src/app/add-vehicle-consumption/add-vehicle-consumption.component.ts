@@ -17,19 +17,19 @@ import { Country } from '../entities/country';
 import { UserService } from '../services/user.service';
 import { CreateConsumption } from '../entities/create-consumption';
 import { CalculateConsumptionService } from '../services/calculate-consumption.service';
-import { slideVertical } from '../animations';
+import { fadeSlideInOut, slideVertical } from '../animations';
 
 @Component({
 	selector: 'app-manage-vehicle-fuel',
 	templateUrl: './add-vehicle-consumption.component.html',
 	styleUrls: ['./add-vehicle-consumption.component.scss'],
-	animations: [slideVertical],
+	animations: [slideVertical, fadeSlideInOut],
 })
 export class AddVehicleConsumptionComponent implements OnInit {
 	enterTripKilometres = false;
-	forceFirstFuel = false;
+	forceShowStartKilometres = false;
 	hideStartKilometres = true;
-	firstFullFueling = false;
+	showAdvancedSettings = false;
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -51,6 +51,7 @@ export class AddVehicleConsumptionComponent implements OnInit {
 		description: new FormControl(null),
 		petrolStation: new FormControl<PetrolStation | null>(null),
 		countryCode: new FormControl<Country | null>(null),
+		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
 
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
@@ -96,6 +97,7 @@ export class AddVehicleConsumptionComponent implements OnInit {
 
 			this.consumptionRestApi.getLatestConsumptionByVehicleId(this.vehicleId).subscribe({
 				next: (response) => {
+					this.consumptionStopForm.controls.start.removeValidators(Validators.required);
 					this.previousFuel = response;
 					//previous data exists.
 					this.consumptionStopForm.controls.start.setValue(response.endKilometres ?? null);
@@ -186,13 +188,13 @@ export class AddVehicleConsumptionComponent implements OnInit {
 		const litres = this.consumptionStopForm.controls.litres.value;
 		this.sumLitres = roundTo((litres ?? 0) + this.sumDanglingLitres, 2);
 		const trip = this.consumptionStopForm.controls.trip.value;
-		if (litres && trip && !this.firstFullFueling) {
+		if (litres && trip) {
 			this.consumptionFormControl.setValue(this.calcConsumptionService.calculate(trip, this.sumLitres));
 		}
 	}
 
 	calculateKilometres(): void {
-		if (!this.forceFirstFuel) {
+		if (!this.forceShowStartKilometres) {
 			const start = this.consumptionStopForm.controls.start.value!;
 			if (this.enterTripKilometres) {
 				const trip = this.consumptionStopForm.controls.trip.value;
@@ -281,18 +283,19 @@ export class AddVehicleConsumptionComponent implements OnInit {
 			stuckInQueues: this.consumptionStopForm.value.stuckInQueues,
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.consumptionStopForm.value.trip ?? undefined,
-			firstFuel: this.firstFullFueling,
+			firstFuel: this.consumptionStopForm.value.firstFuel,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,
 		};
 	}
 
 	private forceFirstFuelling(): void {
-		this.forceFirstFuel = true;
-		this.hideStartKilometres = true;
-		this.enterTripKilometres = false;
-		this.firstFullFueling = true;
+		this.forceShowStartKilometres = true;
+		this.hideStartKilometres = false;
+		//this.enterTripKilometres = false;
+		//this.firstFullFueling = true;
 		this.consumptionStopForm.controls.normalDriving.setValue(false);
-		this.selectedDrivingModes = [];
+		this.consumptionStopForm.controls.start.addValidators(Validators.required);
+		//this.selectedDrivingModes = [];
 	}
 }

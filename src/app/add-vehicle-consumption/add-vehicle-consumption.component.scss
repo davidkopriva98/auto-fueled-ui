@@ -12,14 +12,16 @@
 form {
 	@include form-flex();
 	@include limit-width(2rem);
+
+	&:last-child {
+		padding-bottom: 5rem;
+	}
+
+	row-gap: 1rem;
 }
 
 mat-form-field {
 	width: 100%;
-}
-
-app-label-manage:not(:first-child) {
-	margin-top: 1rem;
 }
 
 #lat-lon {
@@ -59,8 +61,9 @@ mat-slide-toggle {
 
 #driving-data {
 	@media screen and (min-width: 960px) {
-		justify-content: space-evenly;
+		justify-content: space-between;
 		align-items: center;
+		column-gap: 1rem;
 	}
 	@media screen and (max-width: 959.98px) {
 		flex-direction: column;
@@ -68,7 +71,8 @@ mat-slide-toggle {
 
 	display: flex;
 
-	mat-button-toggle {
+	mat-button-toggle,
+	mat-button-toggle-group {
 		flex: 1;
 	}
 	p {
@@ -80,8 +84,4 @@ mat-slide-toggle {
 	padding: 0.5rem;
 	max-width: 35px;
 	max-height: 35px;
-}
-
-#other {
-	padding-bottom: 5rem;
 }

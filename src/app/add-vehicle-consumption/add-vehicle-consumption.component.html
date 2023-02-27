@@ -24,28 +24,28 @@
 					<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
 				</mat-form-field>
 			</ng-template>
-		</div>
 
-		<div id="kilometres-buttons">
-			<button
-				(click)="hideStartKilometres = !hideStartKilometres"
-				[disabled]="firstFullFueling || enterTripKilometres"
-				mat-stroked-button
-				type="button">
-				Prikaži več
-			</button>
-			<button (click)="switchKilometreMode()" [disabled]="firstFullFueling" mat-icon-button type="button">
-				<mat-icon>change_circle</mat-icon>
-			</button>
-		</div>
+			<div id="kilometres-buttons">
+				<button
+					(click)="hideStartKilometres = !hideStartKilometres"
+					[disabled]="enterTripKilometres || forceShowStartKilometres"
+					mat-stroked-button
+					type="button">
+					Prikaži več
+				</button>
+				<button (click)="switchKilometreMode()" [disabled]="forceShowStartKilometres" mat-icon-button type="button">
+					<mat-icon>change_circle</mat-icon>
+				</button>
+			</div>
 
-		<div [@slideVertical]="hideStartKilometres ? 'hide' : 'show'" id="advance-kilometres">
-			<mat-form-field>
-				<mat-label>Začetni kilometri</mat-label>
-				<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
-				<span matSuffix>&nbsp; km&nbsp;</span>
-				<mat-icon matIconPrefix>start</mat-icon>
-			</mat-form-field>
+			<div [@slideVertical]="hideStartKilometres ? 'hide' : 'show'" id="advance-kilometres">
+				<mat-form-field>
+					<mat-label>Začetni kilometri</mat-label>
+					<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>start</mat-icon>
+				</mat-form-field>
+			</div>
 		</div>
 
 		<app-label-manage title="Litri"></app-label-manage>
@@ -85,11 +85,7 @@
 
 		<div id="driving-data">
 			<p>Način vožnje</p>
-			<mat-button-toggle-group
-				(change)="drivingModeChanged($event)"
-				[disabled]="forceFirstFuel"
-				[value]="selectedDrivingModes"
-				multiple>
+			<mat-button-toggle-group (change)="drivingModeChanged($event)" [value]="selectedDrivingModes" multiple>
 				<mat-button-toggle aria-label="Normal driving" value="normal">
 					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
 				</mat-button-toggle>
@@ -120,6 +116,16 @@
 					matInput
 					maxlength="255"></textarea>
 			</mat-form-field>
+		</div>
+
+		<app-label-manage
+			(toggled)="showAdvancedSettings = $event"
+			[showToggle]="true"
+			title="Napredne nastavitve"></app-label-manage>
+		<div *ngIf="showAdvancedSettings" @fadeSlideInOut id="advanced">
+			<mat-slide-toggle class="spaced-label" color="accent" formControlName="firstFuel">
+				Prvo polno tankanje
+			</mat-slide-toggle>
 		</div>
 	</form>
 </div>
