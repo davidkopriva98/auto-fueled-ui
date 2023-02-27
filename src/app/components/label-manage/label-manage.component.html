@@ -3,7 +3,7 @@
 	<h3>{{ title }}</h3>
 	<mat-divider id="second"></mat-divider>
 	<ng-container *ngIf="showToggle">
-		<button (click)="toggled.next(!toggled.getValue())" mat-icon-button>
+		<button (click)="toggled.next(!toggled.getValue())" mat-icon-button type="button">
 			<mat-icon [@rotate]="toggled.getValue()" fontSet="material-icons-outlined">expand_circle_down</mat-icon>
 		</button>
 		<mat-divider id="third"></mat-divider>
