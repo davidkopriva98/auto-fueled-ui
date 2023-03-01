@@ -62,6 +62,7 @@ export class InputLocationComponent implements OnInit {
 				return name ? this.countryAutocompleteFilter(name as string) : this.countriesOfficial.slice();
 			})
 		);
+		this.getLocation();
 	}
 
 	getCountryFromLocation(lat: number, lon: number): void {
