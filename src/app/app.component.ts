@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@auth0/auth0-angular';
 import { UserService } from './services/user.service';
 import { CookieManagerService } from './services/cookie-manager.service';
+import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
+import { NavigationStatusService } from './services/navigation-status.service';
 
 @Component({
 	selector: 'app-root',
@@ -14,10 +16,24 @@ export class AppComponent implements OnInit {
 	constructor(
 		private authService: AuthService,
 		private userService: UserService,
-		private cookieService: CookieManagerService
+		private cookieService: CookieManagerService,
+		private router: Router,
+		private navigationStatus: NavigationStatusService
 	) {}
 
 	ngOnInit(): void {
+		this.router.events.subscribe((event) => {
+			if (event instanceof NavigationStart) {
+				this.navigationStatus.loading.next(true);
+			} else if (
+				event instanceof NavigationEnd ||
+				event instanceof NavigationCancel ||
+				event instanceof NavigationError
+			) {
+				this.navigationStatus.loading.next(false);
+			}
+		});
+
 		this.authService.user$.subscribe((value) => {
 			if (value?.email) {
 				this.userService.email = value.email;
