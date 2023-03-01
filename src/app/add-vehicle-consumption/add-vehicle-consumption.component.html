@@ -8,7 +8,7 @@
 			<ng-container *ngIf="enterTripKilometres; else odoKilometres">
 				<mat-form-field>
 					<mat-label>Trip kilometri</mat-label>
-					<input (keyup)="calculateKilometres()" formControlName="trip" matInput type="number" />
+					<input (keyup)="calculateKilometres()" formControlName="trip" matInput required type="number" />
 					<span matSuffix>&nbsp; km&nbsp;</span>
 					<mat-icon matIconPrefix>route</mat-icon>
 					<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
@@ -17,47 +17,32 @@
 			<ng-template #odoKilometres>
 				<mat-form-field>
 					<mat-label>Končni kilometri</mat-label>
-					<input (keyup)="calculateKilometres()" formControlName="end" matInput type="number" />
+					<input (keyup)="calculateKilometres()" formControlName="end" matInput required type="number" />
 					<span matSuffix>&nbsp; km&nbsp;</span>
 					<mat-icon matIconPrefix>sports_score</mat-icon>
 					<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
 					<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
 				</mat-form-field>
 			</ng-template>
-
-			<div id="kilometres-buttons">
-				<button
-					(click)="hideStartKilometres = !hideStartKilometres"
-					[disabled]="enterTripKilometres || forceShowStartKilometres"
-					mat-stroked-button
-					type="button">
-					Prikaži več
-				</button>
-				<button (click)="switchKilometreMode()" [disabled]="forceShowStartKilometres" mat-icon-button type="button">
-					<mat-icon>change_circle</mat-icon>
-				</button>
-			</div>
-
-			<div [@slideVertical]="hideStartKilometres ? 'hide' : 'show'" id="advance-kilometres">
-				<mat-form-field>
-					<mat-label>Začetni kilometri</mat-label>
-					<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
-					<span matSuffix>&nbsp; km&nbsp;</span>
-					<mat-icon matIconPrefix>start</mat-icon>
-				</mat-form-field>
-			</div>
+			<button (click)="switchKilometreMode()" mat-icon-button type="button">
+				<mat-icon>change_circle</mat-icon>
+			</button>
 		</div>
 
 		<app-label-manage title="Litri"></app-label-manage>
 		<app-input-litres
 			(calculateConsumption)="calculateConsumption()"
 			[consumptionFormControl]="consumptionFormControl"
+			[disableOnlinePrice]="disableOnlinePrice"
+			[latitude]="consumptionStopForm.value.lat ?? undefined"
 			[litresFormControl]="consumptionStopForm.controls.litres"
+			[longitude]="consumptionStopForm.value.lon ?? undefined"
 			[pricePerLitreFormControl]="consumptionStopForm.controls.pricePerLitre"
 			[showConsumption]="true"
 			[totalCostFormControl]="consumptionStopForm.controls.totalPrice"
 			[triggerErrors]="triggerErrors"
-			[tripFormControl]="consumptionStopForm.controls.trip"></app-input-litres>
+			[tripFormControl]="consumptionStopForm.controls.trip"
+			[vehicleId]="vehicleId"></app-input-litres>
 
 		<ng-container *ngIf="danglingStops.length > 0">
 			<div class="sum">
@@ -86,14 +71,14 @@
 		<div id="driving-data">
 			<p>Način vožnje</p>
 			<mat-button-toggle-group (change)="drivingModeChanged($event)" [value]="selectedDrivingModes" multiple>
-				<mat-button-toggle aria-label="Normal driving" value="normal">
-					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
+				<mat-button-toggle aria-label="Stuck in queues" value="queue">
+					<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
 				</mat-button-toggle>
 				<mat-button-toggle aria-label="Eco driving" value="eco">
 					<img alt="Eco image" class="button-img" src="/assets/icons/eco.png" />
 				</mat-button-toggle>
-				<mat-button-toggle aria-label="Stuck in queues" value="queue">
-					<img alt="Traffic jam image" class="button-img" src="/assets/icons/fleet.png" />
+				<mat-button-toggle aria-label="Normal driving" value="normal">
+					<img alt="Car speed image" class="button-img" src="/assets/icons/slow.png" />
 				</mat-button-toggle>
 				<mat-button-toggle aria-label="Spirited driving" value="spirited">
 					<img alt="Spinning wheel image" class="button-img" src="/assets/icons/tyre.png" />
@@ -123,9 +108,19 @@
 			[showToggle]="true"
 			title="Napredne nastavitve"></app-label-manage>
 		<div *ngIf="showAdvancedSettings" @fadeSlideInOut id="advanced">
-			<mat-slide-toggle class="spaced-label" color="accent" formControlName="firstFuel">
+			<mat-slide-toggle
+				(toggleChange)="firstFuelToggled()"
+				class="spaced-label"
+				color="accent"
+				formControlName="firstFuel">
 				Prvo polno tankanje
 			</mat-slide-toggle>
+			<mat-form-field>
+				<mat-label>Začetni kilometri</mat-label>
+				<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+				<mat-icon matIconPrefix>start</mat-icon>
+			</mat-form-field>
 		</div>
 	</form>
 </div>

@@ -1,4 +1,4 @@
-<app-nav-bar [showBack]="true" [title]="title"></app-nav-bar>
+<app-nav-bar [showBack]="true" title="Vnesi novo točenje"></app-nav-bar>
 <div class="form-wrapper">
 	<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
 		<app-label-manage title="Datum in čas tankanja"></app-label-manage>
@@ -6,12 +6,15 @@
 
 		<app-label-manage title="Litri"></app-label-manage>
 		<app-input-litres
-			(retrievePricePerLitre)="fetchPricePerLitre()"
+			[disableOnlinePrice]="disableOnlinePrice"
+			[latitude]="stopForm.value.lat ?? undefined"
 			[litresFormControl]="stopForm.controls.litres"
+			[longitude]="stopForm.value.lon ?? undefined"
 			[pricePerLitreFormControl]="stopForm.controls.pricePerLitre"
 			[showConsumption]="false"
 			[totalCostFormControl]="stopForm.controls.totalPrice"
-			[triggerErrors]="triggerErrors"></app-input-litres>
+			[triggerErrors]="triggerErrors"
+			[vehicleId]="vehicleId"></app-input-litres>
 
 		<app-label-manage title="Lokacija"></app-label-manage>
 
