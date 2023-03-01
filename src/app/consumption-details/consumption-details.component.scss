@@ -19,7 +19,7 @@ div#consumption-details {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
-	@include limit-width(2rem);
+	@include limit-width(0px);
 
 	& > *:not(:last-child) {
 		margin-bottom: 0;

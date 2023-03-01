@@ -11,7 +11,7 @@
 
 form {
 	@include form-flex();
-	@include limit-width(2rem);
+	@include limit-width(0px);
 }
 
 mat-form-field {
