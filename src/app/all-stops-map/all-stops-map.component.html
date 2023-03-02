@@ -1,27 +1,15 @@
-<app-nav-bar [drawer]="drawer" title="Zemljevid točenj"></app-nav-bar>
-<mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
-		<button mat-menu-item routerLink="..">
-			<mat-icon>arrow_back</mat-icon>
-			<span>Nazaj</span>
-		</button>
-		<mat-menu></mat-menu>
-	</mat-drawer>
-	<mat-drawer-content>
-		<div class="map-view">
-			<ng-container *ngIf="!loading">
-				<app-open-layers-map [stops]="stops"></app-open-layers-map>
-			</ng-container>
-			<ng-container *ngIf="loading">
-				<mtx-loader></mtx-loader>
-			</ng-container>
-			<ng-container *ngIf="!loading && displayError">
-				<div class="image-with-text">
-					<img alt="Crying robot" height="512" ngSrc="assets/not-found.png" priority width="512" />
-					<h2>Napaka {{ displayError }}.</h2>
-					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
-				</div>
-			</ng-container>
+<div class="map-view">
+	<ng-container *ngIf="!loading">
+		<app-open-layers-map [stops]="stops"></app-open-layers-map>
+	</ng-container>
+	<ng-container *ngIf="loading">
+		<mtx-loader></mtx-loader>
+	</ng-container>
+	<ng-container *ngIf="!loading && displayError">
+		<div class="image-with-text">
+			<img alt="Crying robot" height="512" ngSrc="assets/not-found.png" priority width="512" />
+			<h2>Napaka {{ displayError }}.</h2>
+			<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
 		</div>
-	</mat-drawer-content>
-</mat-drawer-container>
+	</ng-container>
+</div>

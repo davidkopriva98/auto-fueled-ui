@@ -16,10 +16,10 @@
 			<mat-icon>home</mat-icon>
 			<span>Vsa vozila</span>
 		</a>
-		<a mat-menu-item routerLink="map">
+		<!--<a mat-menu-item routerLink="map">
 			<mat-icon>map</mat-icon>
 			<span>Zemljevid</span>
-		</a>
+		</a>-->
 		<mat-divider></mat-divider>
 		<a mat-menu-item routerLink="/petrol-station">
 			<mat-icon>local_gas_station</mat-icon>
@@ -52,6 +52,9 @@
 				</a>
 				<a [active]="isActive('chart')" disabled mat-tab-link routerLink="chart">
 					<mat-icon>bar_chart</mat-icon>
+				</a>
+				<a [active]="isActive('map')" mat-tab-link routerLink="map">
+					<mat-icon>map</mat-icon>
 				</a>
 			</nav>
 			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>

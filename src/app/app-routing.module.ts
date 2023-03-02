@@ -53,6 +53,13 @@ const routes: Routes = [
 					petrolStations: PetrolStationsResolver,
 				},
 			},
+			{
+				path: 'map',
+				pathMatch: 'full',
+				component: AllStopsMapComponent,
+				canActivate: [AuthGuard],
+				title: 'Zemljevid točenj goriva - Autofueled',
+			},
 		],
 	},
 	{
@@ -89,12 +96,6 @@ const routes: Routes = [
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.module').then((m) => m.PetrolStationsModule),
 		canActivate: [AuthGuard],
-	},
-	{
-		path: 'vehicle/:vehicleId/map',
-		component: AllStopsMapComponent,
-		canActivate: [AuthGuard],
-		title: 'Zemljevid točenj goriva - Autofueled',
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];
