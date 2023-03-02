@@ -12,7 +12,7 @@
 
 .list__fuel-consumption {
 	@include limit-width(2rem);
-	//align-items: start;
+	position: relative;
 
 	@media screen and (min-width: 960px) {
 		.consumption-card:nth-child(odd) {
@@ -26,4 +26,13 @@
 			margin-top: -80px;
 		}
 	}
+}
+
+.centre-divider {
+	position: absolute;
+	left: calc(50% + 2px);
+	top: 3rem;
+	height: calc(100% - 6rem);
+	width: 2px;
+	background-color: rgba(0, 0, 0, 0.12);
 }

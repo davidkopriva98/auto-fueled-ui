@@ -12,6 +12,7 @@ import { SeverityRestApiService } from '../severity/services/severity-rest-api.s
 import { Severity } from '../entities/severity';
 import { PetrolStation } from '../entities/petrol-station';
 import { ScrollPositionService } from '../services/scroll-position.service';
+import { BreakpointObserver } from '@angular/cdk/layout';
 
 @Component({
 	selector: 'app-vehicle-consumption',
@@ -22,6 +23,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	@ViewChild('fuelConsumptionList', { static: false }) fuelConsumptionList?: ElementRef;
 
 	loadingConsumptions = true;
+	isSmallScreen = true;
 	loadingStops = true;
 	consumptions: Consumption[] = [];
 	danglingStops: Stop[] = [];
@@ -39,11 +41,14 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		private route: ActivatedRoute,
 		private bottomSheet: MatBottomSheet,
 		private defaultSort: DefaultSortService,
-		private scrollPosition: ScrollPositionService
+		private scrollPosition: ScrollPositionService,
+		private breakpointObserver: BreakpointObserver
 	) {}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
+
+		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 599px)');
 
 		this.petrolStations = this.route.snapshot.data['petrolStations'];
 

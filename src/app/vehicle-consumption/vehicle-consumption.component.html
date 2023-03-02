@@ -11,8 +11,10 @@
 				[prevConsumption]="getConsumptionByIndex(index)"
 				[severity]="severities"
 				[sortDescending]="sortDescending"
-				class="consumption-card"></app-consumption-card>
+				class="consumption-card">
+			</app-consumption-card>
 		</ng-container>
+		<div *ngIf="!isSmallScreen" class="centre-divider"></div>
 	</div>
 	<ng-container *ngIf="loadingConsumptions || loadingStops">
 		<mtx-loader>
