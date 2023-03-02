@@ -8,7 +8,6 @@ import { StopRestApiService } from '../services/stop-rest-api.service';
 import { Stop } from '../entities/stop';
 import { DefaultSortService } from '../services/default-sort.service';
 import { Subscription } from 'rxjs';
-import { PetrolStationRestApiService } from '../services/petrol-station-rest-api.service';
 import { SeverityRestApiService } from '../severity/services/severity-rest-api.service';
 import { Severity } from '../entities/severity';
 import { PetrolStation } from '../entities/petrol-station';
@@ -36,7 +35,6 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	constructor(
 		private severityRestApi: SeverityRestApiService,
 		private consumptionRestApi: ConsumptionRestApiService,
-		private petrolStationRestApi: PetrolStationRestApiService,
 		private stopRestApi: StopRestApiService,
 		private route: ActivatedRoute,
 		private bottomSheet: MatBottomSheet,
@@ -45,7 +43,10 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	) {}
 
 	ngOnInit(): void {
-		this.vehicleId = this.route.snapshot.params['vehicleId'];
+		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
+
+		this.petrolStations = this.route.snapshot.data['petrolStations'];
+
 		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId!);
 		this.scrollPosition.consumptionScrollPosition.clear();
 
@@ -56,15 +57,6 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 			error: (err) => {
 				//TODO
 				console.warn(err);
-			},
-		});
-
-		this.petrolStationRestApi.getAllPetrolStations().subscribe({
-			next: (value) => {
-				this.petrolStations = value;
-			},
-			error: (err) => {
-				console.error(err);
 			},
 		});
 

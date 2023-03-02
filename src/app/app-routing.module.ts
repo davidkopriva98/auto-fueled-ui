@@ -14,6 +14,7 @@ import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-sto
 import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
 import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
 import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
+import { PetrolStationsResolver } from './resolvers/petrol-stations.resolver';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -48,6 +49,9 @@ const routes: Routes = [
 				component: VehicleConsumptionComponent,
 				canActivate: [AuthGuard],
 				title: 'Poraba - Autofueled',
+				resolve: {
+					petrolStations: PetrolStationsResolver,
+				},
 			},
 		],
 	},
