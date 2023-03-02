@@ -48,7 +48,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 	ngOnInit(): void {
 		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
 
-		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 599px)');
+		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 959px)');
 
 		this.petrolStations = this.route.snapshot.data['petrolStations'];
 
