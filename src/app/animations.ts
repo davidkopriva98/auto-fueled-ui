@@ -17,7 +17,7 @@ export const fadeInOut = trigger('fadeInOut', [
 ]);
 
 export const slideInOut = trigger('slideInOut', [
-	state('void', style({ height: 0, visibility: 'collapse' })),
+	state('void', style({ height: 0, padding: 0, visibility: 'collapse' })),
 	state('*', style({ height: '*' })),
 	transition(':enter', animate('300ms ease-out')),
 	transition(':leave', animate('300ms ease-out')),
