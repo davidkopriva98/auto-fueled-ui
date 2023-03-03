@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -97,7 +97,10 @@ import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 		PipesModule,
 	],
 	exports: [],
-	providers: [{ provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptor, multi: true }],
+	providers: [
+		{ provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptor, multi: true },
+		{ provide: LOCALE_ID, useValue: 'sl-SI' },
+	],
 	bootstrap: [AppComponent],
 })
 export class AppModule {}

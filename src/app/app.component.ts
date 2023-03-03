@@ -4,6 +4,8 @@ import { UserService } from './services/user.service';
 import { CookieManagerService } from './services/cookie-manager.service';
 import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
 import { NavigationStatusService } from './services/navigation-status.service';
+import sl from '@angular/common/locales/sl';
+import { registerLocaleData } from '@angular/common';
 
 @Component({
 	selector: 'app-root',
@@ -22,6 +24,7 @@ export class AppComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
+		registerLocaleData(sl);
 		this.router.events.subscribe((event) => {
 			if (event instanceof NavigationStart) {
 				this.navigationStatus.loading.next(true);
