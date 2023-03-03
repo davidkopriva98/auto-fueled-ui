@@ -20,7 +20,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 	styleUrls: ['./vehicle-consumption.component.scss'],
 })
 export class VehicleConsumptionComponent implements OnInit, OnDestroy {
-	@ViewChild('fuelConsumptionList', { static: false }) fuelConsumptionList?: ElementRef;
+	@ViewChild('scrollList', { static: false }) scrollList?: ElementRef;
 
 	loadingConsumptions = true;
 	isSmallScreen = true;
@@ -87,7 +87,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 		if (this.consumptions && this.consumptions.length > 0) {
 			this.scrollPosition.consumptionScrollPosition.set(
 				this.vehicleId!,
-				(this.fuelConsumptionList?.nativeElement as HTMLElement).scrollTop
+				(this.scrollList?.nativeElement as HTMLElement).scrollTop
 			);
 		}
 		if (this.subscription) {
@@ -135,7 +135,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 
 	private scrollTop(scrollToElement: boolean): void {
 		setTimeout(() => {
-			const wrapper = document.getElementById('fuel-consumptions');
+			const wrapper = document.getElementById('scroll-list');
 			if (wrapper != null) {
 				wrapper.scroll({
 					top: scrollToElement ? this.previousScrollPosition : 0,
@@ -148,7 +148,7 @@ export class VehicleConsumptionComponent implements OnInit, OnDestroy {
 
 	private scrollBottom(scrollToElement: boolean): void {
 		setTimeout(() => {
-			const wrapper = document.getElementById('fuel-consumptions');
+			const wrapper = document.getElementById('scroll-list');
 			if (wrapper != null) {
 				wrapper.scroll({
 					top: scrollToElement ? this.previousScrollPosition : wrapper.scrollHeight,

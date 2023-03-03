@@ -1,6 +1,5 @@
-<div class="main-view">
+<div #scrollList class="main-view" id="scroll-list">
 	<div
-		#fuelConsumptionList
 		*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
 		class="list list__fuel-consumption"
 		id="fuel-consumptions">
