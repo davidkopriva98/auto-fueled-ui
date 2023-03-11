@@ -79,6 +79,10 @@
 								<img alt="Motorway image" class="button-img" src="/assets/icons/motorway.png" />
 								<span>{{ consumptionEntity!.motorwayDriving }}%</span>
 							</div>
+							<div *ngIf="lostDrivingLocationPercentage">
+								<img alt="Lost road image" class="button-img" src="/assets/icons/road-lost.png" />
+								<span>{{ lostDrivingLocationPercentage }}%</span>
+							</div>
 						</div>
 					</div>
 				</ng-container>

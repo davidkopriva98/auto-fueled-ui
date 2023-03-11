@@ -134,6 +134,10 @@ app-label-manage:not(:first-child) {
 		max-height: 50px;
 		object-fit: contain;
 	}
+
+	span {
+		margin-top: 0.5em;
+	}
 }
 
 #map {

@@ -21,6 +21,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 	sumLitres?: number;
 	sumCosts?: number;
 	showMap = false;
+	lostDrivingLocationPercentage?: number;
 
 	loading = true;
 
@@ -42,6 +43,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 				this.consumptionEntity = response;
 				this.calculateSums();
 				this.showDrivingData();
+				this.checkForUnknownRoadPercentage();
 				setTimeout(() => (this.loading = false), 300);
 			},
 			error: (err: HttpErrorResponse) => {
@@ -58,6 +60,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 			this.consumptionEntity!.motorwayDriving != null
 		);
 	}
+
 	showDrivingStyle(): boolean {
 		return (
 			this.consumptionEntity!.normalDriving ||
@@ -69,6 +72,16 @@ export class ConsumptionDetailsComponent implements OnInit {
 
 	hasGps(): boolean {
 		return this.consumptionEntity!.stopDtos.some((stop) => stop.latitude && stop.longitude);
+	}
+
+	private checkForUnknownRoadPercentage(): void {
+		const drivingLocationsSum =
+			(this.consumptionEntity!.cityDriving ?? 0) +
+			(this.consumptionEntity!.ruralDriving ?? 0) +
+			(this.consumptionEntity!.motorwayDriving ?? 0);
+		if (drivingLocationsSum > 0 && drivingLocationsSum < 97) {
+			this.lostDrivingLocationPercentage = 100 - drivingLocationsSum;
+		}
 	}
 
 	private calculateSums(): void {
