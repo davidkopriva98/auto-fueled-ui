@@ -198,6 +198,8 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 			.subscribe((response) => {
 				if (response != undefined) {
 					this.pricePerLitreFormControl?.setValue(response);
+					this.calculatePrices('ppl');
+					this.calculateConsumption.emit();
 				}
 			});
 	}
