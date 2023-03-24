@@ -1,6 +1,6 @@
 import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { ManageDefaultSortBottomSheetComponent } from '../manage-vehicle-bottom-sheet/manage-default-sort-bottom-sheet.component';
+import { ManageDefaultSortBottomSheetComponent } from '../manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { Location } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
 import { NavigationStatusService } from '../../services/navigation-status.service';
@@ -46,7 +46,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
 		this.location.back();
 	}
 
-	openBottomSheet(): void {
+	openSortBottomSheet(): void {
 		this.bottomSheet.open(ManageDefaultSortBottomSheetComponent);
 	}
 }

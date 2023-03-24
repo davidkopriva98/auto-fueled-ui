@@ -8,7 +8,7 @@ import { InputDateComponent } from './input-date/input-date.component';
 import { InputLitresComponent } from './input-litres/input-litres.component';
 import { InputLocationComponent } from './input-location/input-location.component';
 import { LabelManageComponent } from './label-manage/label-manage.component';
-import { ManageDefaultSortBottomSheetComponent } from './manage-vehicle-bottom-sheet/manage-default-sort-bottom-sheet.component';
+import { ManageDefaultSortBottomSheetComponent } from './manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { NavBarComponent } from './nav-bar/nav-bar.component';
 import { SkeletonVehicleCardComponent } from './skeleton-vehicle-card/skeleton-vehicle-card.component';
 import { StopInsetComponent } from './stop-inset/stop-inset.component';
