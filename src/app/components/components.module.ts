@@ -29,6 +29,7 @@ import { InputDrivingLocationComponent } from './input-driving-location/input-dr
 import { PipesModule } from '../pipes/pipes.module';
 import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.component';
 import { EditPartConsumptionBottomSheetComponent } from './edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
+import { InputDrivingModeComponent } from './input-driving-mode/input-driving-mode.component';
 
 @NgModule({
 	declarations: [
@@ -54,6 +55,7 @@ import { EditPartConsumptionBottomSheetComponent } from './edit-part-consumption
 		InputDrivingLocationComponent,
 		OpenLayersMapComponent,
 		EditPartConsumptionBottomSheetComponent,
+		InputDrivingModeComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -75,6 +77,7 @@ import { EditPartConsumptionBottomSheetComponent } from './edit-part-consumption
 		InputDrivingLocationComponent,
 		OpenLayersMapComponent,
 		EditPartConsumptionBottomSheetComponent,
+		InputDrivingModeComponent,
 	],
 	imports: [
 		CommonModule,
