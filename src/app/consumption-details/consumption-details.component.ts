@@ -24,9 +24,8 @@ export class ConsumptionDetailsComponent implements OnInit {
 	lostDrivingLocationPercentage?: number;
 
 	loading = true;
-
+	vehicleId?: number;
 	private consumptionId?: number;
-	private vehicleId?: number;
 
 	constructor(
 		private consumptionRestApi: ConsumptionRestApiService,
