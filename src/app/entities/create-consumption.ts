@@ -1,5 +1,3 @@
-import { Stop } from './stop';
-
 export interface CreateConsumption {
 	id?: number;
 	tripKilometres?: number;
@@ -18,7 +16,6 @@ export interface CreateConsumption {
 	normalDriving?: boolean;
 	firstFuel?: boolean;
 	description?: string;
-	stopDtos?: Stop[];
 
 	createdBy?: string;
 	modifiedBy: string;
