@@ -1,0 +1,153 @@
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { UserService } from '../../services/user.service';
+import { HttpErrorResponse } from '@angular/common/http';
+import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { Location } from '@angular/common';
+import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
+import { Country } from '../../entities/country';
+import * as countries from 'i18n-iso-countries';
+import { Stop } from '../../entities/stop';
+import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
+import { Consumption } from '../../entities/consumption';
+import { CreateConsumption } from '../../entities/create-consumption';
+
+@Component({
+	selector: 'app-edit-vehicle-stop',
+	templateUrl: '../manage-vehicle-stop.component.html',
+	styleUrls: ['../manage-vehicle-stop.component.scss'],
+})
+export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit, OnDestroy {
+	private stopId?: number;
+	private consumptionId?: number;
+	private originalStop?: Stop;
+	private originalConsumption?: Consumption;
+
+	constructor(
+		route: ActivatedRoute,
+		snackBar: MatSnackBar,
+		user: UserService,
+		private stopApi: StopRestApiService,
+		private consumptionApi: ConsumptionRestApiService,
+		private location: Location
+	) {
+		super(route, snackBar, user);
+	}
+
+	override ngOnInit() {
+		this.loading = true;
+		console.log('hey');
+		super.ngOnInit();
+		this.consumptionId = +this.route.snapshot.params['consumptionId'];
+		this.stopId = +this.route.snapshot.params['stopId'];
+		this.getStopAndConsumption();
+	}
+
+	override saveStop(): void {
+		if (this.stopForm.valid) {
+			this.prepareStopEntity();
+			if (this.stop) {
+				this.stop.id = this.stopId!;
+				this.stop.createdBy = this.originalStop!.createdBy;
+				this.stop.partOfConsumptionId = this.originalStop!.partOfConsumptionId;
+				this.stopApi.updateStop(this.vehicleId!, this.stop!.id!, this.stop!).subscribe({
+					next: (response) => {
+						this.updateConsumption();
+					},
+					error: (err: HttpErrorResponse) => {
+						this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
+						console.warn(err);
+					},
+				});
+			}
+		} else {
+			this.triggerErrors.emit();
+			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
+		}
+	}
+
+	private updateConsumption(): void {
+		let sumLitres = this.stop!.litres;
+		let sumTotalPrice = this.stop!.totalPrice ?? 0;
+
+		this.originalConsumption!.stopDtos.filter((stop) => stop.id !== this.stopId).forEach((stop) => {
+			sumLitres += stop.litres;
+			sumTotalPrice += stop.totalPrice ?? 0;
+		});
+
+		const consumption: CreateConsumption = {
+			cityDriving: this.originalConsumption!.cityDriving,
+			consumption: this.originalConsumption!.consumption,
+			createdBy: this.originalConsumption!.createdBy,
+			date: this.stop!.date,
+			description: this.originalConsumption!.description,
+			ecoDriving: this.originalConsumption!.ecoDriving,
+			endKilometres: this.originalConsumption!.endKilometres,
+			firstFuel: this.originalConsumption!.firstFuel,
+			id: this.originalConsumption!.id,
+			modifiedBy: this.stop!.modifiedBy,
+			motorwayDriving: this.originalConsumption!.motorwayDriving,
+			normalDriving: this.originalConsumption!.normalDriving,
+			ruralDriving: this.originalConsumption!.ruralDriving,
+			spiritedDriving: this.originalConsumption!.spiritedDriving,
+			startKilometres: this.originalConsumption!.startKilometres,
+			stuckInQueues: this.originalConsumption!.stuckInQueues,
+			sumLitres: sumLitres,
+			sumTotalPrice: sumTotalPrice,
+			tripKilometres: this.originalConsumption!.tripKilometres,
+		};
+		this.consumptionApi.updateConsumption(this.vehicleId!, consumption).subscribe({
+			next: (response) => {
+				this.location.back();
+			},
+			error: (err: HttpErrorResponse) => {
+				this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
+				console.warn(err);
+			},
+		});
+	}
+
+	private getStopAndConsumption(): void {
+		this.stopApi.getStop(this.vehicleId!, this.stopId!).subscribe({
+			next: (value) => {
+				this.originalStop = value;
+				let country: Country | null = null;
+				if (value.countryCode) {
+					const name = countries.getName(value.countryCode, 'sl');
+					country = { country_code: value.countryCode, country: name };
+				}
+				this.stopForm.setValue({
+					date: new Date(value.date),
+					lat: value.latitude ?? null,
+					location: value.location ?? null,
+					countryCode: country,
+					lon: value.longitude ?? null,
+					petrolStation: value.petrolStationDto ?? null,
+					litres: value.litres,
+					pricePerLitre: value.pricePerLitre ?? null,
+					totalPrice: value.totalPrice ?? null,
+				});
+				setTimeout(() => {
+					this.loading = false;
+					this.notifyFormIsSet.emit();
+				}, 300);
+			},
+			error: (err) => {
+				this.location.back();
+				this.snackBar.open('Napaka pri nalaganju tankanja.', 'OK');
+				console.error('Error while loading stop', err);
+			},
+		});
+		this.consumptionApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
+			next: (value) => {
+				this.originalConsumption = value;
+			},
+			error: (err) => {
+				this.location.back();
+				this.snackBar.open('Napaka pri nalaganju porabe.', 'OK');
+				console.error('Error while loading consumption', err);
+			},
+		});
+	}
+}

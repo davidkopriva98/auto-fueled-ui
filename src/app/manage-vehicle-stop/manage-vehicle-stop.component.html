@@ -2,7 +2,7 @@
 <div class="form-wrapper">
 	<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
 		<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-		<app-input-date [datetimeFormControl]="stopForm.controls.date"></app-input-date>
+		<app-input-date [dateIsSet]="notifyFormIsSet" [datetimeFormControl]="stopForm.controls.date"></app-input-date>
 
 		<app-label-manage title="Litri"></app-label-manage>
 		<app-input-litres

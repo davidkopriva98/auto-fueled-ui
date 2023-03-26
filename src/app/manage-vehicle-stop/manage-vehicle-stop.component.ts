@@ -1,26 +1,21 @@
 import { Component, EventEmitter, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { StopForm } from '../entities/stop-form';
-import { ActivatedRoute } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Stop } from '../entities/stop';
-import { format, isSameHour } from 'date-fns';
 import { PetrolStation } from '../entities/petrol-station';
 import { Country } from '../entities/country';
-import { UserService } from '../services/user.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { MatDialog } from '@angular/material/dialog';
-import { StopRestApiService } from '../services/stop-rest-api.service';
-import { Location } from '@angular/common';
+import { Stop } from '../entities/stop';
 import { Subscription } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { UserService } from '../services/user.service';
+import { format, isSameHour } from 'date-fns';
 
 @Component({
-	selector: 'app-add-vehicle-stop',
-	templateUrl: './add-vehicle-stop.component.html',
-	styleUrls: ['./add-vehicle-stop.component.scss'],
+	selector: 'app-manage-vehicle-stop',
+	templateUrl: './manage-vehicle-stop.component.html',
+	styleUrls: ['./manage-vehicle-stop.component.scss'],
 })
-export class AddVehicleStopComponent implements OnInit, OnDestroy {
+export class ManageVehicleStopComponent implements OnInit, OnDestroy {
 	stopForm = new FormGroup<StopForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
 		litres: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
@@ -35,20 +30,14 @@ export class AddVehicleStopComponent implements OnInit, OnDestroy {
 
 	disableOnlinePrice = false;
 	triggerErrors = new EventEmitter<unknown>();
+	notifyFormIsSet = new EventEmitter<unknown>();
+	loading = false;
 	protected stop?: Stop;
 	protected vehicleId?: number;
 
 	private dateChangeSubscription?: Subscription;
 
-	constructor(
-		public route: ActivatedRoute,
-		public snackBar: MatSnackBar,
-		private user: UserService,
-		private stopApi: StopRestApiService,
-		private location: Location,
-		private bottomSheet: MatBottomSheet,
-		private dialog: MatDialog
-	) {}
+	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar, private user: UserService) {}
 
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
@@ -65,27 +54,9 @@ export class AddVehicleStopComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	saveStop(): void {
-		if (this.stopForm.valid) {
-			this.prepareStopEntity();
-			if (this.stop) {
-				this.stopApi.saveStop(this.vehicleId!, this.stop!).subscribe({
-					next: (response) => {
-						this.location.back();
-					},
-					error: (err: HttpErrorResponse) => {
-						this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
-						console.warn(err);
-					},
-				});
-			}
-		} else {
-			this.triggerErrors.emit();
-			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
-		}
-	}
+	saveStop(): void {}
 
-	private prepareStopEntity(): void {
+	protected prepareStopEntity(): void {
 		let petrolStation: PetrolStation | undefined;
 		if (this.stopForm.controls.petrolStation.value) {
 			petrolStation = { id: this.stopForm.controls.petrolStation.value?.id };
