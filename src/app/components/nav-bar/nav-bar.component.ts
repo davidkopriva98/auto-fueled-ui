@@ -5,6 +5,7 @@ import { Location } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
 import { NavigationStatusService } from '../../services/navigation-status.service';
 import { Subscription } from 'rxjs';
+import { EditPartConsumptionBottomSheetComponent } from '../edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
 
 @Component({
 	selector: 'app-nav-bar',
@@ -48,5 +49,11 @@ export class NavBarComponent implements OnInit, OnDestroy {
 
 	openSortBottomSheet(): void {
 		this.bottomSheet.open(ManageDefaultSortBottomSheetComponent);
+	}
+
+	openConsumptionEditBottomSheet(): void {
+		this.bottomSheet.open(EditPartConsumptionBottomSheetComponent, {
+			data: { consumptionId: this.consumptionId, vehicleId: this.vehicleId },
+		});
 	}
 }
