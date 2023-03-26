@@ -26,6 +26,21 @@
 				[selectedDrivingModes]="selectedDrivingModes"
 				[spiritedDrivingControl]="consumptionForm!.controls.spiritedDriving"
 				[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues"></app-input-driving-mode>
+
+			<app-label-manage title="Ostali podatki"></app-label-manage>
+			<mat-form-field>
+				<mat-label>Opis</mat-label>
+				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+				<textarea
+					#autosize="cdkTextareaAutosize"
+					#input
+					[formControl]="consumptionForm.controls.description"
+					cdkAutosizeMaxRows="10"
+					cdkAutosizeMinRows="2"
+					cdkTextareaAutosize
+					matInput
+					maxlength="255"></textarea>
+			</mat-form-field>
 		</div>
 	</div>
 	<button (click)="save()" class="fixed-br" mat-fab type="button"><mat-icon>save</mat-icon></button>

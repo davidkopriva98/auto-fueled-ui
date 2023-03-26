@@ -39,6 +39,7 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	protected override convertConsumptionToData(): void {
 		this.convertTypes.convertConsumptionToFormGroup(this.consumption!, this.consumptionForm!);
 		this.convertTypes.convertConsumptionToDrivingModes(this.consumption!, this.selectedDrivingModes);
+		this.consumptionForm.controls.description.setValue(this.consumption!.description ?? null);
 		setTimeout(() => (this.loading = false), 300);
 	}
 }
