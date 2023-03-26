@@ -1,21 +1,23 @@
 <mat-nav-list>
-	<a mat-list-item>
+	<a
+		(click)="closeSheet()"
+		[routerLink]="['vehicle', this.data.vehicleId, 'fuel', this.data.consumptionId, 'edit', 'driving']"
+		mat-list-item>
 		<span matListItemTitle>Uredi lokacijo/način vožnje</span>
 		<span matLine>Spremeni le podatke o lokaciji in načinu vožnje. </span>
 	</a>
-	<a mat-list-item>
+	<a
+		(click)="closeSheet()"
+		[routerLink]="['vehicle', this.data.vehicleId, 'fuel', this.data.consumptionId, 'edit', 'stop']"
+		mat-list-item>
 		<span matListItemTitle>Uredi točenja goriva</span>
 		<span matLine>Spremeni le podatke o točenju goriva (dan, litri, lokacija)</span>
 	</a>
-	<a mat-list-item>
-		<span matListItemTitle>Uredi kilometre</span>
-		<span matLine>Spremeni le kilometre</span>
-	</a>
 	<a
 		(click)="closeSheet()"
-		[routerLink]="['vehicle', this.data.vehicleId, 'fuel', this.data.consumptionId, 'edit', 'stops']"
+		[routerLink]="['vehicle', this.data.vehicleId, 'fuel', this.data.consumptionId, 'edit', 'distance']"
 		mat-list-item>
-		<span matListItemTitle>Vse</span>
-		<span matLine>Spremeni vse</span>
+		<span matListItemTitle>Uredi kilometre</span>
+		<span matLine>Spremeni le kilometre</span>
 	</a>
 </mat-nav-list>
