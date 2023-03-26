@@ -1,0 +1,13 @@
+<app-nav-bar [showBack]="true" title="Izberi tankanje"></app-nav-bar>
+<ng-container *ngIf="loading; else showStops">
+	<mtx-loader> </mtx-loader>
+</ng-container>
+<ng-template #showStops>
+	<div class="wrapper">
+		<div class="data">
+			<ng-container *ngFor="let stop of stops">
+				<app-stop-inset [detailView]="true" [routerLink]="[stop.id]" [stop]="stop" class="pointer"></app-stop-inset>
+			</ng-container>
+		</div>
+	</div>
+</ng-template>

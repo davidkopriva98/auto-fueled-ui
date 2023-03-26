@@ -1,0 +1,20 @@
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
+:host {
+	@include manage-host();
+}
+
+.wrapper {
+	@include form-wrapper();
+}
+
+.data {
+	@include form-flex();
+	@include limit-width(2rem);
+	row-gap: 0.5rem;
+}
+
+.pointer {
+	cursor: pointer;
+}
