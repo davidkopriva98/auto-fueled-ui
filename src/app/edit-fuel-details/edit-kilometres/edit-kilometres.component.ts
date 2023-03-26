@@ -7,13 +7,17 @@ import { ConvertTypesService } from '../services/convert-types.service';
 import { UserService } from '../../services/user.service';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { GenericEdit } from '../generic-edit';
+import { Validators } from '@angular/forms';
+import { fadeSlideInOut } from '../../animations';
 
 @Component({
 	selector: 'app-edit-kilometres',
 	templateUrl: './edit-kilometres.component.html',
 	styleUrls: ['./edit-kilometres.component.scss'],
+	animations: [fadeSlideInOut],
 })
 export class EditKilometresComponent extends GenericEdit implements OnInit {
+	showAdvancedSettings = false;
 	constructor(
 		route: ActivatedRoute,
 		location: Location,
@@ -57,6 +61,25 @@ export class EditKilometresComponent extends GenericEdit implements OnInit {
 			this.consumptionForm!.controls.consumption.setValue(
 				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres)
 			);
+		}
+	}
+
+	firstFuelToggled(): void {
+		const value = this.consumptionForm.value.firstFuel;
+
+		if (value) {
+			this.consumptionForm.controls.start.removeValidators(Validators.required);
+			this.consumptionForm.controls.consumption.setValue(null);
+		} else {
+			console.log(
+				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres),
+				this.consumptionForm!.value.trip!,
+				this.consumption!.sumLitres
+			);
+			this.consumptionForm!.controls.consumption.setValue(
+				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres)
+			);
+			this.consumptionForm.controls.start.addValidators(Validators.required);
 		}
 	}
 
