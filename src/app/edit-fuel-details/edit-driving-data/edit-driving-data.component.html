@@ -14,18 +14,18 @@
 
 			<app-input-driving-location
 				(hasErrors)="sliderHasErrors = $event"
-				[cityFormControl]="consumptionForm.controls.cityDriving"
-				[motorwayFormControl]="consumptionForm.controls.motorwayDriving"
-				[ruralFormControl]="consumptionForm.controls.ruralDriving"
-				[tripDistance]="consumptionForm.controls.trip.value"></app-input-driving-location>
+				[cityFormControl]="consumptionForm!.controls.cityDriving"
+				[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
+				[ruralFormControl]="consumptionForm!.controls.ruralDriving"
+				[tripDistance]="consumptionForm!.controls.trip.value"></app-input-driving-location>
 
 			<app-input-driving-mode
-				[ecoDrivingControl]="consumptionForm.controls.ecoDriving"
+				[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"
 				[isFirstFuel]="consumption!.firstFuel"
-				[normalDrivingControl]="consumptionForm.controls.normalDriving"
+				[normalDrivingControl]="consumptionForm!.controls.normalDriving"
 				[selectedDrivingModes]="selectedDrivingModes"
-				[spiritedDrivingControl]="consumptionForm.controls.spiritedDriving"
-				[stuckInQueuesControl]="consumptionForm.controls.stuckInQueues"></app-input-driving-mode>
+				[spiritedDrivingControl]="consumptionForm!.controls.spiritedDriving"
+				[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues"></app-input-driving-mode>
 		</div>
 	</div>
 	<button (click)="save()" class="fixed-br" mat-fab type="button"><mat-icon>save</mat-icon></button>
