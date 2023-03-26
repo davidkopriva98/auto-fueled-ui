@@ -9,12 +9,11 @@ import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consu
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
-import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.component';
-import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-stops.component';
+import { AddVehicleStopComponent } from './manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component';
 import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
-import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
 import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 import { PetrolStationsResolver } from './resolvers/petrol-stations.resolver';
+import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -75,16 +74,15 @@ const routes: Routes = [
 		title: 'Dodajanje tankanja - Autofueled',
 	},
 	{
-		path: 'vehicle/:vehicleId/fuel/:consumptionId/edit/stops',
-		component: EditVehicleStopsComponent,
+		path: 'vehicle/:vehicleId/fuel/:consumptionId/edit',
+		loadChildren: () => import('./edit-fuel-details/edit-fuel-details.module').then((m) => m.EditFuelDetailsModule),
 		canActivate: [AuthGuard],
-		title: 'Urejanje tankanja - Autofueled',
 	},
 	{
-		path: 'vehicle/:vehicleId/fuel/:consumptionId/edit/consumption',
-		component: EditVehicleConsumptionComponent,
+		path: 'vehicle/:vehicleId/fuel/:consumptionId/edit/stop/:stopId',
+		component: EditVehicleStopComponent,
 		canActivate: [AuthGuard],
-		title: 'Urejanje tankanja - Autofueled',
+		title: 'Uredi tankanje - Autofueled',
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel/:consumptionId',
