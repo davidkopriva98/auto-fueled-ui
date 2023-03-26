@@ -11,6 +11,7 @@
 
 .data {
 	@include form-flex();
+	@include limit-width(2rem);
 	row-gap: 0.5rem;
 }
 
