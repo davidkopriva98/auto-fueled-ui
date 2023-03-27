@@ -1,5 +1,5 @@
 <app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
-<div *ngIf="isActive('fuel')" id="vehicle-stats-w-button">
+<div *ngIf="isActive('fuel') && !hideDropdownButton" @fadeInOut id="vehicle-stats-w-button">
 	<app-vehicle-stats
 		*ngIf="vehicle && showStats"
 		@slideInOut
@@ -11,15 +11,21 @@
 	</button>
 </div>
 <mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+	<mat-drawer
+		#drawer
+		(closedStart)="drawerClosing()"
+		(openedStart)="drawerOpening()"
+		autoFocus="false"
+		class="main-drawer"
+		mode="over">
 		<a mat-menu-item routerLink="/">
 			<mat-icon>home</mat-icon>
 			<span>Vsa vozila</span>
 		</a>
-		<!--<a mat-menu-item routerLink="map">
+		<a mat-menu-item routerLink="map">
 			<mat-icon>map</mat-icon>
 			<span>Zemljevid</span>
-		</a>-->
+		</a>
 		<mat-divider></mat-divider>
 		<a mat-menu-item routerLink="/petrol-station">
 			<mat-icon>local_gas_station</mat-icon>
