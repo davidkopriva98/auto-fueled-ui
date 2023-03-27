@@ -1,6 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { fadeInOut, fadeSlideInOut } from '../../animations';
+import { BehaviorSubject } from 'rxjs';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -13,6 +14,7 @@ export class InputDrivingLocationComponent implements OnInit {
 	@Input() cityFormControl?: FormControl<number | null>;
 	@Input() ruralFormControl?: FormControl<number | null>;
 	@Input() motorwayFormControl?: FormControl<number | null>;
+	@Output() hasErrors = new BehaviorSubject(false);
 
 	cityKilometres = 0;
 	ruralKilometres = 0;
@@ -90,8 +92,10 @@ export class InputDrivingLocationComponent implements OnInit {
 			[...this.sliderSum.values()].reduce((previousValue, currentValue) => previousValue + currentValue) >
 			this.tripDistance!
 		) {
+			this.hasErrors.next(true);
 			this.sliderColour = 'warn';
 		} else {
+			this.hasErrors.next(false);
 			this.sliderColour = 'primary';
 		}
 	}

@@ -21,9 +21,9 @@
 		</button>
 	</ng-container>
 	<ng-container *ngIf="consumptionId">
-		<a mat-icon-button routerLink="edit/stops">
+		<button (click)="openConsumptionEditBottomSheet()" mat-icon-button>
 			<mat-icon>edit</mat-icon>
-		</a>
+		</button>
 	</ng-container>
 	<app-auth-button></app-auth-button>
 </mat-toolbar>

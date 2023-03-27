@@ -28,6 +28,8 @@ import { SelectFuelStationDialogComponent } from './select-fuel-station-dialog/s
 import { InputDrivingLocationComponent } from './input-driving-location/input-driving-location.component';
 import { PipesModule } from '../pipes/pipes.module';
 import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.component';
+import { EditPartConsumptionBottomSheetComponent } from './edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
+import { InputDrivingModeComponent } from './input-driving-mode/input-driving-mode.component';
 
 @NgModule({
 	declarations: [
@@ -52,6 +54,8 @@ import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.compon
 		SelectFuelStationDialogComponent,
 		InputDrivingLocationComponent,
 		OpenLayersMapComponent,
+		EditPartConsumptionBottomSheetComponent,
+		InputDrivingModeComponent,
 	],
 	exports: [
 		AddStopConsumptionBottomSheetComponent,
@@ -72,6 +76,8 @@ import { OpenLayersMapComponent } from './open-layers-map/open-layers-map.compon
 		VehicleStatsComponent,
 		InputDrivingLocationComponent,
 		OpenLayersMapComponent,
+		EditPartConsumptionBottomSheetComponent,
+		InputDrivingModeComponent,
 	],
 	imports: [
 		CommonModule,

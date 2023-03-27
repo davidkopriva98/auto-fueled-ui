@@ -59,7 +59,10 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 			useValue: sl,
 		},
 		{ provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'fill' } },
-		{ provide: MAT_BOTTOM_SHEET_DEFAULT_OPTIONS, useValue: { restoreFocus: false, autoFocus: false } },
+		{
+			provide: MAT_BOTTOM_SHEET_DEFAULT_OPTIONS,
+			useValue: { restoreFocus: false, autoFocus: false },
+		},
 		{ provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 4000 } },
 		{ provide: MAT_DIALOG_DEFAULT_OPTIONS, useValue: { restoreFocus: false } },
 	],

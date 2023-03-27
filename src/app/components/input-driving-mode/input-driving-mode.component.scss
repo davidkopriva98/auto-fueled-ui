@@ -1,0 +1,14 @@
+#driving-data {
+	flex-direction: column;
+	display: flex;
+
+	mat-button-toggle {
+		flex: 1;
+	}
+}
+
+.button-img {
+	padding: 0.5rem;
+	max-width: 30%;
+	max-height: 30%;
+}

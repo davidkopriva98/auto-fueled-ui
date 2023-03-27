@@ -1,0 +1,49 @@
+<app-nav-bar [showBack]="true" title="Uredi kilometre"></app-nav-bar>
+<ng-container *ngIf="loading; else editDistanceData">
+	<mtx-loader> </mtx-loader>
+</ng-container>
+<ng-template #editDistanceData>
+	<div class="wrapper">
+		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form">
+			<app-label-manage title="Kilometri"></app-label-manage>
+			<div id="kilometres">
+				<mat-form-field>
+					<mat-label>Končni kilometri</mat-label>
+					<input (keyup)="calculateKilometres('end')" formControlName="end" matInput type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>sports_score</mat-icon>
+					<mat-error *ngIf="consumptionForm!.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Trip kilometri</mat-label>
+					<input (keyup)="calculateKilometres('trip')" formControlName="trip" matInput type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>route</mat-icon>
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Začetni kilometri</mat-label>
+					<input (keyup)="calculateKilometres('start')" formControlName="start" matInput type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>start</mat-icon>
+				</mat-form-field>
+			</div>
+			<app-label-manage title="Poraba"></app-label-manage>
+			<mat-form-field>
+				<mat-label>Poraba goriva</mat-label>
+				<input formControlName="consumption" matInput type="number" />
+				<mat-icon matIconPrefix>water_drop</mat-icon>
+				<span matSuffix>&nbsp; l/100km &nbsp;</span>
+			</mat-form-field>
+			<app-label-manage
+				(toggled)="showAdvancedSettings = $event"
+				[showToggle]="true"
+				title="Napredne nastavitve"></app-label-manage>
+			<div *ngIf="showAdvancedSettings" @fadeSlideInOut id="advanced">
+				<mat-slide-toggle (change)="firstFuelToggled()" class="spaced-label" color="accent" formControlName="firstFuel">
+					Prvo polno tankanje
+				</mat-slide-toggle>
+			</div>
+		</form>
+	</div>
+	<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+</ng-template>

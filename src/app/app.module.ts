@@ -15,7 +15,7 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
 import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
-import { AddVehicleStopComponent } from './add-vehicle-stop/add-vehicle-stop.component';
+import { AddVehicleStopComponent } from './manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { ComponentsModule } from './components/components.module';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
@@ -24,11 +24,10 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { AuthHttpInterceptor, AuthModule } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
 import { NgOptimizedImage } from '@angular/common';
-import { EditVehicleStopsComponent } from './edit-vehicle-stops/edit-vehicle-stops.component';
-import { EditStopComponent } from './edit-vehicle-stops/edit-stop/edit-stop.component';
-import { EditVehicleConsumptionComponent } from './edit-vehicle-consumption/edit-vehicle-consumption.component';
 import { PipesModule } from './pipes/pipes.module';
 import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
+import { ManageVehicleStopComponent } from './manage-vehicle-stop/manage-vehicle-stop.component';
+import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component';
 
 @NgModule({
 	declarations: [
@@ -44,10 +43,9 @@ import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 		AddVehicleStopComponent,
 		ConsumptionDetailsComponent,
 		LoggedOut,
-		EditVehicleStopsComponent,
-		EditStopComponent,
-		EditVehicleConsumptionComponent,
 		AllStopsMapComponent,
+		ManageVehicleStopComponent,
+		EditVehicleStopComponent,
 	],
 	imports: [
 		BrowserModule,

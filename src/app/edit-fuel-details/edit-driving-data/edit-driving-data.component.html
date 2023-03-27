@@ -1,0 +1,47 @@
+<app-nav-bar [showBack]="true" title="Uredi podatke o vožnji in lokaciji"></app-nav-bar>
+<ng-container *ngIf="loading; else editDrivingData">
+	<mtx-loader> </mtx-loader>
+</ng-container>
+<ng-template #editDrivingData>
+	<div class="wrapper">
+		<div class="data">
+			Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
+			<ul>
+				<li>{{ consumption!.date | dateFns : 'd. MMM, yyyy, HH:mm' }}</li>
+				<li>Prevoženih kilometrov: {{ consumption!.tripKilometres }}km</li>
+			</ul>
+			<app-label-manage title="Podatki o vožnji"></app-label-manage>
+
+			<app-input-driving-location
+				(hasErrors)="sliderHasErrors = $event"
+				[cityFormControl]="consumptionForm!.controls.cityDriving"
+				[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
+				[ruralFormControl]="consumptionForm!.controls.ruralDriving"
+				[tripDistance]="consumptionForm!.controls.trip.value"></app-input-driving-location>
+
+			<app-input-driving-mode
+				[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"
+				[isFirstFuel]="consumption!.firstFuel"
+				[normalDrivingControl]="consumptionForm!.controls.normalDriving"
+				[selectedDrivingModes]="selectedDrivingModes"
+				[spiritedDrivingControl]="consumptionForm!.controls.spiritedDriving"
+				[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues"></app-input-driving-mode>
+
+			<app-label-manage title="Ostali podatki"></app-label-manage>
+			<mat-form-field>
+				<mat-label>Opis</mat-label>
+				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+				<textarea
+					#autosize="cdkTextareaAutosize"
+					#input
+					[formControl]="consumptionForm.controls.description"
+					cdkAutosizeMaxRows="10"
+					cdkAutosizeMinRows="2"
+					cdkTextareaAutosize
+					matInput
+					maxlength="255"></textarea>
+			</mat-form-field>
+		</div>
+	</div>
+	<button (click)="save()" class="fixed-br" mat-fab type="button"><mat-icon>save</mat-icon></button>
+</ng-template>
