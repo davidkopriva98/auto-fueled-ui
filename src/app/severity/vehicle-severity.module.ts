@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { VehicleSeverityComponent } from './vehicle-severity/vehicle-severity.component';
 import { ComponentsModule } from '../components/components.module';
 import { MaterialModule } from '../material-module/material.module';
@@ -26,6 +26,7 @@ import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
 		ReactiveFormsModule,
 		MtxLoaderModule,
 		MtxColorpickerModule,
+		NgOptimizedImage,
 	],
 	exports: [],
 })

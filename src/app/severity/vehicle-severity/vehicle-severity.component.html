@@ -7,7 +7,12 @@
 				(onEdit)="editColour(severity)"
 				[severity]="severity"></app-colour-card>
 		</ng-container>
-		<ng-container *ngIf="severities.length === 0"> Barvna lestvica je prazna. </ng-container>
+		<ng-container *ngIf="severities.length === 0">
+			<div class="image-with-text">
+				<img alt="No colour severity" height="450" ngSrc="assets/bojan.png" priority width="450" />
+				<h2>Barvna lestvica je prazna.</h2>
+			</div>
+		</ng-container>
 	</div>
 	<ng-container *ngIf="loading">
 		<mtx-loader>
