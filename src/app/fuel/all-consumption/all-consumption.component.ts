@@ -18,12 +18,12 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 
 @Component({
-	selector: 'app-vehicle-details',
-	templateUrl: './vehicle-details.component.html',
-	styleUrls: ['./vehicle-details.component.scss'],
+	selector: 'app-all-consumption',
+	templateUrl: './all-consumption.component.html',
+	styleUrls: ['./all-consumption.component.scss'],
 	animations: [rotate, slideInOut, fadeInOut],
 })
-export class VehicleDetailsComponent implements OnInit {
+export class AllConsumptionComponent implements OnInit {
 	@ViewChild('scrollList', { static: false }) scrollList?: ElementRef;
 
 	title?: string;

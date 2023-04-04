@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VehicleDetailsComponent } from './vehicle-details.component';
+import { AllConsumptionComponent } from './all-consumption.component';
 
 describe('VehicleDetailsComponent', () => {
-	let component: VehicleDetailsComponent;
-	let fixture: ComponentFixture<VehicleDetailsComponent>;
+	let component: AllConsumptionComponent;
+	let fixture: ComponentFixture<AllConsumptionComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [VehicleDetailsComponent],
+			declarations: [AllConsumptionComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(VehicleDetailsComponent);
+		fixture = TestBed.createComponent(AllConsumptionComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

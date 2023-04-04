@@ -21,12 +21,12 @@ import { fadeSlideInOut, slideVertical } from '../../animations';
 import { Subscription } from 'rxjs';
 
 @Component({
-	selector: 'app-manage-vehicle-fuel',
-	templateUrl: './add-vehicle-consumption.component.html',
-	styleUrls: ['./add-vehicle-consumption.component.scss'],
+	selector: 'app-add-consumption',
+	templateUrl: './add-consumption.component.html',
+	styleUrls: ['./add-consumption.component.scss'],
 	animations: [slideVertical, fadeSlideInOut],
 })
-export class AddVehicleConsumptionComponent implements OnInit {
+export class AddConsumptionComponent implements OnInit {
 	enterTripKilometres = false;
 	showAdvancedSettings = false;
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
