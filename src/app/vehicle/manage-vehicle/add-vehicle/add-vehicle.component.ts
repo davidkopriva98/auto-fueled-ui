@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
 import { Router } from '@angular/router';
-import { UserService } from '../../services/user.service';
+import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-add-vehicle',

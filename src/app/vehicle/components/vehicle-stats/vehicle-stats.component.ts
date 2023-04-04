@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { Vehicle } from '../../entities/vehicle';
-import { ConsumptionStatistics } from '../../entities/consumption-statistics';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { Vehicle } from '../../../entities/vehicle';
+import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
 
 @Component({
 	selector: 'app-vehicle-stats',

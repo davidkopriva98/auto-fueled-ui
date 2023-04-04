@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { VehicleForm } from '../entities/vehicle-form';
-import { Vehicle } from '../entities/vehicle';
-import { UserService } from '../services/user.service';
-import { FuelType } from '../entities/fuel-type';
+import { VehicleForm } from '../../entities/vehicle-form';
+import { Vehicle } from '../../entities/vehicle';
+import { UserService } from '../../services/user.service';
+import { FuelType } from '../../entities/fuel-type';
 
 @Component({
 	selector: 'app-manage-vehicle',

@@ -41,14 +41,14 @@
 			</ng-container>
 			<ng-container *ngIf="priorityVehicles.length === 0 && normalVehicles.length === 0 && !loading && !displayError">
 				<div class="image-with-text">
-					<img alt="No vehicle found" height="512" ngSrc="assets/car.png" priority width="512" />
+					<img alt="No vehicle found" height="512" ngSrc="../../../assets/car.png" priority width="512" />
 					<h2>Nobeno vozilo še ni dodano.</h2>
 					<h3>Dodaj novo vozilo.</h3>
 				</div>
 			</ng-container>
 			<ng-container *ngIf="!loading && displayError">
 				<div class="image-with-text">
-					<img alt="Crying robot" height="512" ngSrc="assets/not-found.png" priority width="512" />
+					<img alt="Crying robot" height="512" ngSrc="../../../assets/not-found.png" priority width="512" />
 					<h2>Napaka {{ displayError }}.</h2>
 					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
 				</div>

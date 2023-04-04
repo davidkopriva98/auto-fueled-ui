@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
-import { Vehicle } from '../entities/vehicle';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { CookieManagerService } from '../services/cookie-manager.service';
+import { CookieManagerService } from '../../services/cookie-manager.service';
 
 @Component({
 	selector: 'app-all-vehicles',

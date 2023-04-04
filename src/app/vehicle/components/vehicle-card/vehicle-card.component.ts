@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Vehicle } from '../../entities/vehicle';
+import { Vehicle } from '../../../entities/vehicle';
 import { SafeUrl } from '@angular/platform-browser';
-import { CookieManagerService } from '../../services/cookie-manager.service';
+import { CookieManagerService } from '../../../services/cookie-manager.service';
 
 @Component({
 	selector: 'app-vehicle-card',

@@ -1,5 +1,5 @@
-@use 'src/app/style/manage-vehicle-petrol-station';
-@import 'src/styles/wrappers';
+@use '../../style/manage-form';
+@import '../../../styles/wrappers';
 
 :host {
 	@include manage-host();

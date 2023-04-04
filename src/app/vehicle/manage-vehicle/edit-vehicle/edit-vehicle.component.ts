@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { ActivatedRoute, Params } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
 import { Location } from '@angular/common';
-import { UserService } from '../../services/user.service';
-import { Vehicle } from '../../entities/vehicle';
+import { UserService } from '../../../services/user.service';
+import { Vehicle } from '../../../entities/vehicle';
 
 @Component({
 	selector: 'app-edit-vehicle',
