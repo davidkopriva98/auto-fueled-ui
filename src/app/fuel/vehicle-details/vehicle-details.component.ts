@@ -15,7 +15,7 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { DefaultSortService } from '../../services/default-sort.service';
 import { ScrollPositionService } from '../../services/scroll-position.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 
 @Component({
 	selector: 'app-vehicle-details',
