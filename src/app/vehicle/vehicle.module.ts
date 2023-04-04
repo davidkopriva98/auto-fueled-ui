@@ -10,7 +10,6 @@ import { AddVehicleComponent } from './manage-vehicle/add-vehicle/add-vehicle.co
 import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { VehicleCardComponent } from './components/vehicle-card/vehicle-card.component';
-import { SkeletonVehicleCardComponent } from './components/skeleton-vehicle-card/skeleton-vehicle-card.component';
 import { VehicleStatsComponent } from './components/vehicle-stats/vehicle-stats.component';
 
 @NgModule({
@@ -20,7 +19,6 @@ import { VehicleStatsComponent } from './components/vehicle-stats/vehicle-stats.
 		AddVehicleComponent,
 		EditVehicleComponent,
 		VehicleCardComponent,
-		SkeletonVehicleCardComponent,
 		VehicleStatsComponent,
 	],
 	imports: [CommonModule, ComponentsModule, MaterialModule, VehicleRoutingModule, MtxLoaderModule, ReactiveFormsModule],
