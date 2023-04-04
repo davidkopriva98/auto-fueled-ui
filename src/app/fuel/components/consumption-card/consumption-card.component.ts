@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { Consumption } from '../../entities/consumption';
-import { Severity } from '../../entities/severity';
-import { PetrolStation } from '../../entities/petrol-station';
+import { Consumption } from '../../../entities/consumption';
+import { Severity } from '../../../entities/severity';
+import { PetrolStation } from '../../../entities/petrol-station';
 
 @Component({
 	selector: 'app-consumption-card',

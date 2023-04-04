@@ -1,13 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
-import { PetrolStation } from '../../entities/petrol-station';
+import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
+import { PetrolStation } from '../../../entities/petrol-station';
 import { map, Observable, startWith } from 'rxjs';
 import * as countries from 'i18n-iso-countries';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
-import { NominatimRestApiService } from '../../services/nominatim-rest-api.service';
-import { Country } from '../../entities/country';
+import { NominatimRestApiService } from '../../../services/nominatim-rest-api.service';
+import { Country } from '../../../entities/country';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({

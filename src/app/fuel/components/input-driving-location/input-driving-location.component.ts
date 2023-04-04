@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { fadeInOut, fadeSlideInOut } from '../../animations';
+import { fadeInOut, fadeSlideInOut } from '../../../animations';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({

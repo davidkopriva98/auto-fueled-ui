@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
-import { FuelPrice } from '../../entities/fuel-price';
+import { FuelPrice } from '../../../entities/fuel-price';
 
 @Component({
 	selector: 'app-select-fuel-price-bottom-sheet',

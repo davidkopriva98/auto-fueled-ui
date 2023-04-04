@@ -13,17 +13,17 @@ import {
 import { roundTo } from 'round-to';
 import { FormControl } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { NearestFuelPrices } from '../../entities/nearest-fuel-prices';
+import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
 import { SelectFuelStationDialogComponent } from '../select-fuel-station-dialog/select-fuel-station-dialog.component';
-import { FuelPrice } from '../../entities/fuel-price';
+import { FuelPrice } from '../../../entities/fuel-price';
 import { SelectFuelPriceBottomSheetComponent } from '../select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
 import { HttpErrorResponse } from '@angular/common/http';
-import { NearestFuelPricesRestApiService } from '../../services/nearest-fuel-prices-rest-api.service';
+import { NearestFuelPricesRestApiService } from '../../../services/nearest-fuel-prices-rest-api.service';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
-import { Vehicle } from '../../entities/vehicle';
+import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+import { Vehicle } from '../../../entities/vehicle';
 
 @Component({
 	selector: 'app-input-litres',

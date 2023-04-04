@@ -6,7 +6,7 @@
 	<div class="row">
 		<mat-checkbox (change)="cityChecked($event.checked)" [(ngModel)]="enableCity"></mat-checkbox>
 		<div *ngIf="!enableCity" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
-		<img alt="City image" class="button-img" src="/assets/icons/city.png" />
+		<img alt="City image" class="button-img" src="assets/icons/city.png" />
 		<mat-slider
 			[disabled]="!enableCity"
 			[displayWith]="formatSliderLabel"
@@ -20,7 +20,7 @@
 	<div class="row">
 		<mat-checkbox (change)="ruralChecked($event.checked)" [(ngModel)]="enableRural"></mat-checkbox>
 		<div *ngIf="!enableRural" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
-		<img alt="Rural image" class="button-img" src="/assets/icons/hills.png" />
+		<img alt="Rural image" class="button-img" src="assets/icons/hills.png" />
 		<mat-slider
 			[disabled]="!enableRural"
 			[displayWith]="formatSliderLabel"
@@ -34,7 +34,7 @@
 	<div class="row">
 		<mat-checkbox (change)="motorwayChecked($event.checked)" [(ngModel)]="enableMotorway"></mat-checkbox>
 		<div *ngIf="!enableMotorway" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
-		<img alt="Motorway image" class="button-img" src="/assets/icons/motorway.png" />
+		<img alt="Motorway image" class="button-img" src="assets/icons/motorway.png" />
 		<mat-slider
 			[disabled]="!enableMotorway"
 			[displayWith]="formatSliderLabel"

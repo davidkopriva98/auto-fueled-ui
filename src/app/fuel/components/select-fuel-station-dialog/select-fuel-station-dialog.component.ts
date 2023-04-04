@@ -1,6 +1,6 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { NearestFuelPrices } from '../../entities/nearest-fuel-prices';
+import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
 
 @Component({
 	selector: 'app-select-fuel-station-dialog',
