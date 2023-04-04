@@ -1,8 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { StopRestApiService } from '../services/stop-rest-api.service';
-import { Stop } from '../entities/stop';
+import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { Stop } from '../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
