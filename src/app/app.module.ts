@@ -16,10 +16,9 @@ import { AuthHttpInterceptor, AuthModule } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
 import { NgOptimizedImage } from '@angular/common';
 import { PipesModule } from './pipes/pipes.module';
-import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
 
 @NgModule({
-	declarations: [AppComponent, PageNotFoundComponent, LoggedOut, AllStopsMapComponent],
+	declarations: [AppComponent, PageNotFoundComponent, LoggedOut],
 	imports: [
 		BrowserModule,
 		AppRoutingModule,
