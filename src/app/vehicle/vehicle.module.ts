@@ -1,0 +1,28 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
+import { ComponentsModule } from '../components/components.module';
+import { MaterialModule } from '../material-module/material.module';
+import { VehicleRoutingModule } from './vehicle-routing.module';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { ManageVehicleComponent } from './manage-vehicle/manage-vehicle.component';
+import { AddVehicleComponent } from './manage-vehicle/add-vehicle/add-vehicle.component';
+import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { VehicleCardComponent } from './components/vehicle-card/vehicle-card.component';
+import { SkeletonVehicleCardComponent } from './components/skeleton-vehicle-card/skeleton-vehicle-card.component';
+import { VehicleStatsComponent } from './components/vehicle-stats/vehicle-stats.component';
+
+@NgModule({
+	declarations: [
+		AllVehiclesComponent,
+		ManageVehicleComponent,
+		AddVehicleComponent,
+		EditVehicleComponent,
+		VehicleCardComponent,
+		SkeletonVehicleCardComponent,
+		VehicleStatsComponent,
+	],
+	imports: [CommonModule, ComponentsModule, MaterialModule, VehicleRoutingModule, MtxLoaderModule, ReactiveFormsModule],
+})
+export class VehicleModule {}
