@@ -9,10 +9,18 @@ import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-sto
 import { EditDrivingDataComponent } from './edit-driving-data/edit-driving-data.component';
 import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.component';
 import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-edit.component';
+import { PetrolStationsResolver } from '../resolvers/petrol-stations.resolver';
 
 const routes: Routes = [
-	{ path: '', pathMatch: 'full', component: AllConsumptionComponent, title: 'Poraba goriva - Autofueled' },
-
+	{
+		path: '',
+		pathMatch: 'full',
+		component: AllConsumptionComponent,
+		title: 'Poraba goriva - Autofueled',
+		resolve: {
+			petrolStations: PetrolStationsResolver,
+		},
+	},
 	{
 		path: ':consumptionId',
 		component: ConsumptionDetailsComponent,
