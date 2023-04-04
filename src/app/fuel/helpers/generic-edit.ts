@@ -1,13 +1,13 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ConsumptionForm } from '../entities/consumption-form';
+import { ConsumptionForm } from '../../entities/consumption-form';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
+import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { ConvertTypesService } from './services/convert-types.service';
-import { UserService } from '../services/user.service';
-import { Consumption } from '../entities/consumption';
+import { ConvertTypesService } from '../services/convert-types.service';
+import { UserService } from '../../services/user.service';
+import { Consumption } from '../../entities/consumption';
 
 @Component({
 	template: ``,

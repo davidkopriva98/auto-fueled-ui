@@ -6,7 +6,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ConvertTypesService } from '../services/convert-types.service';
 import { UserService } from '../../services/user.service';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
-import { GenericEdit } from '../generic-edit';
+import { GenericEdit } from '../helpers/generic-edit';
 import { Validators } from '@angular/forms';
 import { fadeSlideInOut } from '../../animations';
 

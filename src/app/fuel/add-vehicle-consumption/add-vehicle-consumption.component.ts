@@ -1,23 +1,23 @@
 import { Component, EventEmitter, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ConsumptionAndStopForm } from '../entities/consumption-and-stop-form';
+import { ConsumptionAndStopForm } from '../../entities/consumption-and-stop-form';
 import { MatButtonToggleChange } from '@angular/material/button-toggle';
-import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
+import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
-import { Consumption } from '../entities/consumption';
+import { Consumption } from '../../entities/consumption';
 import { format, isSameHour } from 'date-fns';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Location } from '@angular/common';
-import { StopRestApiService } from '../services/stop-rest-api.service';
-import { Stop } from '../entities/stop';
+import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { Stop } from '../../entities/stop';
 import { roundTo } from 'round-to';
-import { PetrolStation } from '../entities/petrol-station';
-import { Country } from '../entities/country';
-import { UserService } from '../services/user.service';
-import { CreateConsumption } from '../entities/create-consumption';
-import { CalculateConsumptionService } from '../services/calculate-consumption.service';
-import { fadeSlideInOut, slideVertical } from '../animations';
+import { PetrolStation } from '../../entities/petrol-station';
+import { Country } from '../../entities/country';
+import { UserService } from '../../services/user.service';
+import { CreateConsumption } from '../../entities/create-consumption';
+import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
+import { fadeSlideInOut, slideVertical } from '../../animations';
 import { Subscription } from 'rxjs';
 
 @Component({

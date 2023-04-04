@@ -1,9 +1,9 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { UserService } from '../../services/user.service';
+import { UserService } from '../../../services/user.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
 import { Location } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 

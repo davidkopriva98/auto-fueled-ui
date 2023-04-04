@@ -1,13 +1,13 @@
 import { Component, EventEmitter, OnDestroy, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { StopForm } from '../entities/stop-form';
-import { PetrolStation } from '../entities/petrol-station';
-import { Country } from '../entities/country';
-import { Stop } from '../entities/stop';
+import { StopForm } from '../../entities/stop-form';
+import { PetrolStation } from '../../entities/petrol-station';
+import { Country } from '../../entities/country';
+import { Stop } from '../../entities/stop';
 import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { UserService } from '../services/user.service';
+import { UserService } from '../../services/user.service';
 import { format, isSameHour } from 'date-fns';
 
 @Component({

@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { ConsumptionRestApiService } from '../services/consumption-rest-api.service';
+import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
-import { Consumption } from '../entities/consumption';
+import { Consumption } from '../../entities/consumption';
 import { Location } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { fadeSlideInOut } from '../animations';
+import { fadeSlideInOut } from '../../animations';
 
 @Component({
 	selector: 'app-consumption-details',

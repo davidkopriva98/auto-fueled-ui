@@ -5,7 +5,7 @@ import { ConsumptionRestApiService } from '../../services/consumption-rest-api.s
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ConvertTypesService } from '../services/convert-types.service';
 import { UserService } from '../../services/user.service';
-import { GenericEdit } from '../generic-edit';
+import { GenericEdit } from '../helpers/generic-edit';
 
 @Component({
 	selector: 'app-edit-driving-data',

@@ -1,17 +1,17 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { UserService } from '../../services/user.service';
+import { UserService } from '../../../services/user.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
 import { Location } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
-import { Country } from '../../entities/country';
+import { Country } from '../../../entities/country';
 import * as countries from 'i18n-iso-countries';
-import { Stop } from '../../entities/stop';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { Consumption } from '../../entities/consumption';
-import { CreateConsumption } from '../../entities/create-consumption';
+import { Stop } from '../../../entities/stop';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { Consumption } from '../../../entities/consumption';
+import { CreateConsumption } from '../../../entities/create-consumption';
 
 @Component({
 	selector: 'app-edit-vehicle-stop',
