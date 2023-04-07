@@ -28,7 +28,7 @@ const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
-		path: 'vehicle/:vehicle/map',
+		path: 'vehicle/:vehicleId/map',
 		loadChildren: () => import('./map/map.module').then((m) => m.MapModule),
 		canActivate: [AuthGuard],
 	},
