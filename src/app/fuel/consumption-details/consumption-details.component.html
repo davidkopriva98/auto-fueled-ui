@@ -50,12 +50,14 @@
 					</div>
 				</div>
 			</div>
-			<ng-container *ngIf="!consumptionEntity?.firstFuel">
+			<ng-container *ngIf="!consumptionEntity?.firstFuel && !loading">
 				<app-label-manage title="Poraba"></app-label-manage>
 				<div class="section" id="consumption">
 					<div class="icon-key-value">
-						<!-- TODO change icon colour based on previous consumption -->
-						<mat-icon>water_drop</mat-icon>
+						<mat-icon
+							[style.color]="ConsumptionIconColour.getColour(severities, consumptionEntity, previousConsumption)">
+							water_drop
+						</mat-icon>
 						<div class="key-value">
 							<span class="key">Poraba goriva:</span>
 							<span class="value">{{ consumptionEntity?.consumption | number : '1.2' }}</span>

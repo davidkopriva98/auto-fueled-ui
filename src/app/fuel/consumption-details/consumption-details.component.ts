@@ -6,6 +6,9 @@ import { Location } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { fadeSlideInOut } from '../../animations';
+import { Severity } from '../../entities/severity';
+import { CommunicatorService } from '../services/communicator.service';
+import { ConsumptionIconColour } from '../helpers/consumption-icon-colour';
 
 @Component({
 	selector: 'app-consumption-details',
@@ -20,23 +23,30 @@ export class ConsumptionDetailsComponent implements OnInit {
 	selectedDrivingLocations: string[] = [];
 	sumLitres?: number;
 	sumCosts?: number;
+	previousConsumption?: number;
 	showMap = false;
 	lostDrivingLocationPercentage?: number;
+	severities: Severity[] = [];
 
 	loading = true;
 	vehicleId?: number;
+	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 	private consumptionId?: number;
 
 	constructor(
 		private consumptionRestApi: ConsumptionRestApiService,
 		private route: ActivatedRoute,
 		private location: Location,
-		private snackBar: MatSnackBar
+		private snackBar: MatSnackBar,
+		private communicator: CommunicatorService
 	) {}
 
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		this.consumptionId = this.route.snapshot.params['consumptionId'];
+		this.previousConsumption = this.route.snapshot.queryParams['prevCons'];
+		this.severities = this.communicator.severities;
+
 		this.consumptionRestApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
 			next: (response) => {
 				this.consumptionEntity = response;
