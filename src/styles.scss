@@ -160,12 +160,8 @@ app-nav-bar + form {
 
 button.fixed-br {
 	position: fixed;
-	bottom: 3.25rem;
+	bottom: 1rem;
 	right: 1rem;
-
-	@media screen and (min-width: 960px) {
-		right: 2rem;
-	}
 }
 
 .mat-mdc-slider:not(.mdc-slider--disabled) {
