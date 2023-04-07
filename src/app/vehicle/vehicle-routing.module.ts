@@ -4,6 +4,7 @@ import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
 import { AddVehicleComponent } from './manage-vehicle/add-vehicle/add-vehicle.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle.component';
+import { VehicleInputOptionsComponent } from './vehicle-input-options/vehicle-input-options.component';
 
 const routes: Routes = [
 	{ path: '', pathMatch: 'full', component: AllVehiclesComponent, title: 'Vozila - Autofueled' },
@@ -18,6 +19,12 @@ const routes: Routes = [
 		component: EditVehicleComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje vozila - Autofueled',
+	},
+	{
+		path: ':vehicleId/options',
+		component: VehicleInputOptionsComponent,
+		canActivate: [AuthGuard],
+		title: 'Opcije vozila - Autofueled',
 	},
 ];
 

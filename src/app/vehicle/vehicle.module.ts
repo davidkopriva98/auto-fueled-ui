@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
 import { ComponentsModule } from '../components/components.module';
 import { MaterialModule } from '../material-module/material.module';
@@ -11,6 +11,7 @@ import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle
 import { ReactiveFormsModule } from '@angular/forms';
 import { VehicleCardComponent } from './components/vehicle-card/vehicle-card.component';
 import { VehicleStatsComponent } from './components/vehicle-stats/vehicle-stats.component';
+import { VehicleInputOptionsComponent } from './vehicle-input-options/vehicle-input-options.component';
 
 @NgModule({
 	declarations: [
@@ -20,7 +21,16 @@ import { VehicleStatsComponent } from './components/vehicle-stats/vehicle-stats.
 		EditVehicleComponent,
 		VehicleCardComponent,
 		VehicleStatsComponent,
+		VehicleInputOptionsComponent,
 	],
-	imports: [CommonModule, ComponentsModule, MaterialModule, VehicleRoutingModule, MtxLoaderModule, ReactiveFormsModule],
+	imports: [
+		CommonModule,
+		ComponentsModule,
+		MaterialModule,
+		VehicleRoutingModule,
+		MtxLoaderModule,
+		ReactiveFormsModule,
+		NgOptimizedImage,
+	],
 })
 export class VehicleModule {}
