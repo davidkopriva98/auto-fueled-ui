@@ -1,0 +1,75 @@
+<app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title"></app-nav-bar>
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<ng-container *ngIf="vehicleId">
+			<a mat-menu-item routerLink="{{ DrawerLinks.getHomeLink().route }}">
+				<mat-icon>{{ DrawerLinks.getHomeLink().icon }}</mat-icon>
+				<span>{{ DrawerLinks.getHomeLink().name }}</span>
+			</a>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicleId!).route }}">
+				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicleId!).icon }}</mat-icon>
+				<span>{{ DrawerLinks.getEditVehicleLink(vehicleId!).name }}</span>
+			</a>
+			<a disabled mat-menu-item>
+				<mat-icon>delete</mat-icon>
+				<span>Izbriši vozilo</span>
+			</a>
+			<mat-menu></mat-menu>
+		</ng-container>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="content-wrapper">
+			<div class="main-view">
+				<mat-card class="custom-mat-card image-button">
+					<a routerLink="../fuel">
+						<div class="image-wrapper">
+							<img alt="Petrol station image" fill ngSrc="assets/gas-station.png" />
+						</div>
+						<span>Poraba</span>
+					</a>
+				</mat-card>
+				<mat-card class="custom-mat-card image-button">
+					<a routerLink="../tyre">
+						<div class="image-wrapper">
+							<img alt="Tyres image" fill ngSrc="assets/wheel.png" />
+						</div>
+						<span>Gume</span>
+					</a>
+				</mat-card>
+				<mat-card class="custom-mat-card image-button">
+					<a routerLink="../cost">
+						<div class="image-wrapper">
+							<img alt="Money image" fill ngSrc="assets/money-bag.png" />
+						</div>
+						<span>Stroški</span>
+					</a>
+				</mat-card>
+				<mat-card class="custom-mat-card image-button">
+					<a routerLink="../map">
+						<div class="image-wrapper">
+							<img alt="Map image" fill ngSrc="assets/map.png" />
+						</div>
+						<span>Zemljevid</span>
+					</a>
+				</mat-card>
+				<mat-card class="custom-mat-card image-button">
+					<a routerLink="../chart">
+						<div class="image-wrapper">
+							<img alt="Charts image" fill ngSrc="assets/report.png" />
+						</div>
+						<span>Grafi</span>
+					</a>
+				</mat-card>
+				<mat-card class="custom-mat-card image-button">
+					<a routerLink="../analytics">
+						<div class="image-wrapper">
+							<img alt="Analytics image" fill ngSrc="assets/analytics.png" />
+						</div>
+						<span>Statistika</span>
+					</a>
+				</mat-card>
+			</div>
+		</div>
+	</mat-drawer-content>
+</mat-drawer-container>
