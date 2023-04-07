@@ -18,6 +18,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { DrawerLink } from '../../entities/drawer-link';
+import { CommunicatorService } from '../services/communicator.service';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -54,7 +55,8 @@ export class AllConsumptionComponent implements OnInit {
 		private bottomSheet: MatBottomSheet,
 		private defaultSort: DefaultSortService,
 		private scrollPosition: ScrollPositionService,
-		private breakpointObserver: BreakpointObserver
+		private breakpointObserver: BreakpointObserver,
+		private communicator: CommunicatorService
 	) {}
 
 	ngOnInit(): void {
@@ -79,6 +81,7 @@ export class AllConsumptionComponent implements OnInit {
 		this.severityRestApi.getSeverities(this.vehicleId!).subscribe({
 			next: (value) => {
 				this.severities = value;
+				this.communicator.severities = value;
 			},
 			error: (err) => {
 				//TODO

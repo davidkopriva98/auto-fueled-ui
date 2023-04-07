@@ -1,4 +1,4 @@
-<mat-card [routerLink]="[consumption!.id]" class="custom-mat-card">
+<mat-card [queryParams]="{ prevCons: prevConsumption }" [routerLink]="[consumption!.id]" class="custom-mat-card">
 	<div *ngIf="consumption?.firstFuel" id="banner">
 		<app-alert text="Prvo polno tankanje goriva!"></app-alert>
 	</div>
@@ -27,7 +27,9 @@
 		<ng-container *ngIf="!consumption?.firstFuel">
 			<mat-divider id="divider2"></mat-divider>
 			<div *ngIf="!consumption?.firstFuel" id="consumption">
-				<mat-icon [style.color]="consumptionColour">water_drop</mat-icon>
+				<mat-icon [style.color]="ConsumptionIconColour.getColour(severity, consumption, prevConsumption)">
+					water_drop
+				</mat-icon>
 				&nbsp;
 				<div class="key-value">
 					{{ consumption?.consumption | number : '1.2' }}
