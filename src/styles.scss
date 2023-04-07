@@ -146,6 +146,7 @@ app-nav-bar + form {
 		display: flex;
 		flex-direction: column;
 		row-gap: 0.5rem;
+		min-width: 15vw;
 
 		& > button {
 			padding-left: calc(16px + 1rem);
