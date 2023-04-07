@@ -9,20 +9,20 @@ mat-card {
 .consumption-data {
 	display: grid;
 	grid-auto-rows: auto;
-	grid-template-columns: 1fr 0.5fr;
+	grid-template-columns: 0.5fr 0.5fr 0.5fr;
 	grid-template-areas:
-		'datetime km'
-		'divider1 divider1'
-		'stops stops'
-		'divider2 divider2'
-		'consumption data';
+		'datetime datetime km'
+		'divider1 divider1 divider1'
+		'stops stops stops'
+		'divider2 divider2 divider2'
+		'consumption data data';
 	row-gap: 1rem;
 
 	&.__first-consumption {
 		grid-template-areas:
-			'datetime km'
-			'divider1 divider1'
-			'stops stops';
+			'datetime datetime km'
+			'divider1 divider1 divider1'
+			'stops stops stops';
 	}
 }
 
