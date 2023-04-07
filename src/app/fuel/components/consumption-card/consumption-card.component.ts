@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { Consumption } from '../../../entities/consumption';
 import { Severity } from '../../../entities/severity';
 import { PetrolStation } from '../../../entities/petrol-station';
+import { ConsumptionIconColour } from '../../helpers/consumption-icon-colour';
 
 @Component({
 	selector: 'app-consumption-card',
@@ -14,31 +15,7 @@ export class ConsumptionCardComponent implements OnInit {
 	@Input() sortDescending = true;
 	@Input() severity?: Severity[];
 	@Input() petrolStations?: PetrolStation[];
-
-	get consumptionColour() {
-		if (this.severity && this.severity.length > 0) {
-			const correctSeverity = this.severity.find((value) => {
-				const newMin = value.min ?? Number.MIN_VALUE;
-				const newMax = value.max ?? Number.MAX_VALUE;
-				return this.consumption!.consumption! >= newMin && this.consumption!.consumption! < newMax;
-			});
-
-			if (correctSeverity) {
-				return correctSeverity.hex;
-			} else {
-				return '#000';
-			}
-		} else {
-			if (this.prevConsumption !== null && this.consumption?.consumption === this.prevConsumption) {
-				return '#ffecb5';
-			} else if (this.prevConsumption !== null && this.consumption?.consumption! > this.prevConsumption!) {
-				return 'indianred';
-			} else if (this.prevConsumption !== null && this.consumption?.consumption! < this.prevConsumption!) {
-				return 'lightgreen';
-			}
-			return '#000';
-		}
-	}
+	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 
 	ngOnInit() {
 		if (this.consumption) {
