@@ -16,6 +16,8 @@ import { DefaultSortService } from '../../services/default-sort.service';
 import { ScrollPositionService } from '../../services/scroll-position.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import { DrawerLinks } from '../../helpers/drawer-links';
+import { DrawerLink } from '../../entities/drawer-link';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -37,6 +39,8 @@ export class AllConsumptionComponent implements OnInit {
 	sortDescending = true;
 	severities?: Severity[];
 	petrolStations?: PetrolStation[];
+	links: DrawerLink[] = [];
+	protected readonly DrawerLinks = DrawerLinks;
 	private vehicleId?: number;
 	private subscription?: Subscription;
 	private previousScrollPosition?: number;
@@ -62,6 +66,8 @@ export class AllConsumptionComponent implements OnInit {
 				this.title = `${this.vehicle.make} ${this.vehicle.model}`;
 			},
 		});
+
+		this.links = DrawerLinks.forAllConsumption(this.vehicleId);
 
 		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 959px)');
 

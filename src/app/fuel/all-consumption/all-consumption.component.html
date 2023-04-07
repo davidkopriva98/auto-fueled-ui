@@ -1,5 +1,5 @@
 <app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
-<!-- Move to new main component -->
+<!-- TODO Move to new main component -->
 <!--<div *ngIf="isActive('fuel') && !hideDropdownButton" @fadeInOut id="vehicle-stats-w-button">
 	<app-vehicle-stats
 		*ngIf="vehicle && showStats"
@@ -13,33 +13,29 @@
 </div>-->
 <mat-drawer-container class="apply-margin" hasBackdrop="true">
 	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
-		<a mat-menu-item routerLink="/">
-			<mat-icon>home</mat-icon>
-			<span>Vsa vozila</span>
-		</a>
-		<a mat-menu-item routerLink="map">
-			<mat-icon>map</mat-icon>
-			<span>Zemljevid</span>
-		</a>
-		<mat-divider></mat-divider>
-		<a mat-menu-item routerLink="/petrol-station">
-			<mat-icon>local_gas_station</mat-icon>
-			<span>Bencinske postaje</span>
-		</a>
-		<mat-divider></mat-divider>
-		<a mat-menu-item routerLink="severity">
-			<mat-icon fontSet="material-icons-outlined">palette</mat-icon>
-			<span>Uredi barvno lestvico</span>
-		</a>
-		<a [routerLink]="['vehicle', vehicle?.id, 'edit']" mat-menu-item>
-			<mat-icon>edit</mat-icon>
-			<span>Uredi vozilo</span>
-		</a>
-		<a disabled mat-menu-item>
-			<mat-icon>delete</mat-icon>
-			<span>Izbriši vozilo</span>
-		</a>
-		<mat-menu></mat-menu>
+		<ng-container *ngIf="vehicle">
+			<ng-container *ngFor="let link of links">
+				<a mat-menu-item routerLink="{{ link.route }}">
+					<mat-icon>{{ link.icon }}</mat-icon>
+					<span>{{ link.name }}</span>
+				</a>
+			</ng-container>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getPetrolStationLink().route }}">
+				<mat-icon>{{ DrawerLinks.getPetrolStationLink().icon }}</mat-icon>
+				<span>{{ DrawerLinks.getPetrolStationLink().name }}</span>
+			</a>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).route }}">
+				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).icon }}</mat-icon>
+				<span>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).name }}</span>
+			</a>
+			<a disabled mat-menu-item>
+				<mat-icon>delete</mat-icon>
+				<span>Izbriši vozilo</span>
+			</a>
+			<mat-menu></mat-menu>
+		</ng-container>
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
