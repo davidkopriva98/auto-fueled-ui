@@ -23,6 +23,11 @@ const routes: Routes = [
 		loadChildren: () => import('./severity/vehicle-severity.module').then((m) => m.VehicleSeverityModule),
 	},
 	{
+		path: 'vehicle/:vehicleId/tyre',
+		loadChildren: () => import('./tyre/tyre.module').then((m) => m.TyreModule),
+		canActivate: [AuthGuard],
+	},
+	{
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.module').then((m) => m.PetrolStationsModule),
 		canActivate: [AuthGuard],
