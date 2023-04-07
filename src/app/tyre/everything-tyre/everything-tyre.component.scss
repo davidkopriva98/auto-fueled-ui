@@ -1,0 +1,21 @@
+@use 'src/app/style/all-list';
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
+.main-view {
+	@include list-wrapper();
+}
+
+.mat-drawer-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+:host {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	position: relative;
+	overflow: hidden;
+}
