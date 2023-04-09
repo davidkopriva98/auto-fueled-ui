@@ -1,0 +1,16 @@
+<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+	<div class="tyre-data">
+		<p id="make">{{ tyre.make }}</p>
+		<p id="model">{{ tyre.model }}</p>
+		<mat-divider id="divider"></mat-divider>
+		<p id="size">{{ tyre.size }}</p>
+		<p id="type">{{ tyre.type | tyreTypeFriendlyName }}</p>
+		<p id="distance">Prevoženih {{ tyre.distanceDriven }} km</p>
+		<ng-container *ngIf="tyre.description">
+			<p id="description">{{ tyre.description }}</p>
+		</ng-container>
+	</div>
+	<div class="tyre-actions">
+		<a [routerLink]="['..', 'edit', tyre.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
+	</div>
+</mat-card>

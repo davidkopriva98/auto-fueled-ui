@@ -1,0 +1,48 @@
+mat-card {
+	padding: 1rem;
+	display: flex;
+	flex-direction: row;
+}
+
+.tyre-data {
+	flex: 1;
+	display: grid;
+	grid-auto-rows: auto;
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-areas:
+		'make model'
+		'size type'
+		'divider divider'
+		'distance description';
+	@media screen and (min-width: 960px) {
+		grid-template-columns: repeat(4, 1fr);
+		grid-template-areas:
+			'make model size type'
+			'divider divider divider divider'
+			'distance description description description';
+	}
+	row-gap: 0.5rem;
+
+	p {
+		margin: 0;
+	}
+}
+
+#make {
+	grid-area: make;
+}
+#model {
+	grid-area: model;
+}
+#divider {
+	grid-area: divider;
+}
+#description {
+	grid-area: description;
+}
+
+.tyre-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
