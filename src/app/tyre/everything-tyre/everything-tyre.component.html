@@ -30,7 +30,7 @@
 			<div class="main-view">
 				<nav [tabPanel]="tabPanel" mat-tab-nav-bar>
 					<a [active]="active === View.CHANGES" mat-tab-link routerLink="changes">Menjava pnevmatik</a>
-					<a [active]="active === View.TYRES" mat-tab-link routerLink="tyres">Pnevmatike</a>
+					<a [active]="active === View.TYRES" mat-tab-link routerLink="all">Pnevmatike</a>
 				</nav>
 				<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
 				<router-outlet></router-outlet>
