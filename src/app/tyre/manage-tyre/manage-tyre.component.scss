@@ -1,0 +1,24 @@
+@import 'src/styles/mixins';
+@import 'src/styles/wrappers';
+
+:host {
+	@include manage-host();
+}
+
+.form-wrapper {
+	@include form-wrapper();
+}
+
+form {
+	@include form-flex();
+	@include limit-width(0px);
+	row-gap: 1rem;
+}
+
+mat-form-field {
+	width: 100%;
+}
+
+.fixed-br {
+	z-index: 5;
+}
