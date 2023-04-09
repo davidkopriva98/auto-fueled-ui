@@ -1,0 +1,25 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
+import { Tyre } from '../entities/tyre';
+
+@Injectable({
+	providedIn: 'root',
+})
+export class TyreRestApiService {
+	constructor(private http: HttpClient) {}
+
+	getTyres(vehicleId: number): Observable<Tyre[]> {
+		return this.http.get<Tyre[]>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre`);
+	}
+	getTyre(vehicleId: number, tyreId: number): Observable<Tyre> {
+		return this.http.get<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre/${tyreId}`);
+	}
+	createTyre(vehicleId: number, tyre: Tyre): Observable<Tyre> {
+		return this.http.post<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre`, tyre);
+	}
+	updateTyre(vehicleId: number, tyreId: number, tyre: Tyre): Observable<Tyre> {
+		return this.http.put<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre/${tyreId}`, tyre);
+	}
+}
