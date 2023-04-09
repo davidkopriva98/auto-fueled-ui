@@ -4,6 +4,8 @@ import { AuthGuard } from '@auth0/auth0-angular';
 import { EverythingTyreComponent } from './everything-tyre/everything-tyre.component';
 import { AllTyresComponent } from './all-tyres/all-tyres.component';
 import { AllChangesComponent } from './all-changes/all-changes.component';
+import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
+import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
 
 const routes: Routes = [
 	{
@@ -12,9 +14,19 @@ const routes: Routes = [
 		component: EverythingTyreComponent,
 		children: [
 			{ path: '', pathMatch: 'full', redirectTo: 'changes' },
-			{ path: 'tyres', canActivate: [AuthGuard], component: AllTyresComponent },
+			{ path: 'all', canActivate: [AuthGuard], component: AllTyresComponent },
 			{ path: 'changes', canActivate: [AuthGuard], component: AllChangesComponent, pathMatch: 'full' },
 		],
+	},
+	{
+		path: 'add',
+		canActivate: [AuthGuard],
+		component: AddTyreComponent,
+	},
+	{
+		path: 'edit/:tyreId',
+		canActivate: [AuthGuard],
+		component: EditTyreComponent,
 	},
 ];
 
