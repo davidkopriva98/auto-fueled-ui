@@ -28,9 +28,13 @@ export class InputDrivingLocationComponent implements OnInit {
 	private sliderSum = new Map<number, number>();
 
 	ngOnInit(): void {
-		this.sliderSum.set(0, this.cityFormControl?.value ?? 0);
-		this.sliderSum.set(1, this.ruralFormControl?.value ?? 0);
-		this.sliderSum.set(2, this.motorwayFormControl?.value ?? 0);
+		this.cityValueChanged(this.cityFormControl?.value ?? 0);
+		this.ruralValueChanged(this.ruralFormControl?.value ?? 0);
+		this.motorwayValueChanged(this.motorwayFormControl?.value ?? 0);
+
+		this.enableCity = this.cityKilometres > 0;
+		this.enableRural = this.ruralKilometres > 0;
+		this.enableMotorway = this.motorwayKilometres > 0;
 	}
 
 	formatSliderLabel(value: number): string {
