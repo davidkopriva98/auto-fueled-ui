@@ -87,6 +87,21 @@ export class InputDrivingLocationComponent implements OnInit {
 		this.checkCorrectSum();
 	}
 
+	magicCorrectCity(): void {
+		const newMagicCity = this.tripDistance! - this.motorwayKilometres - this.ruralKilometres;
+		this.cityValueChanged(newMagicCity);
+	}
+
+	magicCorrectRural(): void {
+		const newMagicRural = this.tripDistance! - this.motorwayKilometres - this.cityKilometres;
+		this.ruralValueChanged(newMagicRural);
+	}
+
+	magicCorrectMotorway(): void {
+		const newMagicMotorway = this.tripDistance! - this.ruralKilometres - this.cityKilometres;
+		this.motorwayValueChanged(newMagicMotorway);
+	}
+
 	private checkCorrectSum(): void {
 		if (
 			[...this.sliderSum.values()].reduce((previousValue, currentValue) => previousValue + currentValue) >

@@ -16,6 +16,9 @@
 			min="0">
 			<input (valueChange)="cityValueChanged($event)" [value]="cityKilometres" matSliderThumb />
 		</mat-slider>
+		<button (click)="magicCorrectCity()" [disabled]="!enableCity" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
 	</div>
 	<div class="row">
 		<mat-checkbox (change)="ruralChecked($event.checked)" [(ngModel)]="enableRural"></mat-checkbox>
@@ -30,6 +33,9 @@
 			min="0">
 			<input (valueChange)="ruralValueChanged($event)" [value]="ruralKilometres" matSliderThumb />
 		</mat-slider>
+		<button (click)="magicCorrectRural()" [disabled]="!enableRural" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
 	</div>
 	<div class="row">
 		<mat-checkbox (change)="motorwayChecked($event.checked)" [(ngModel)]="enableMotorway"></mat-checkbox>
@@ -44,6 +50,9 @@
 			min="0">
 			<input (valueChange)="motorwayValueChanged($event)" [value]="motorwayKilometres" matSliderThumb />
 		</mat-slider>
+		<button (click)="magicCorrectMotorway()" [disabled]="!enableMotorway" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
 	</div>
 	<mat-error *ngIf="sliderColour === 'warn'" @fadeSlideInOut>Vsota je večja kot {{ tripDistance }}km.</mat-error>
 </div>
