@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Tyre } from '../entities/tyre';
@@ -21,5 +21,9 @@ export class TyreRestApiService {
 	}
 	updateTyre(vehicleId: number, tyreId: number, tyre: Tyre): Observable<Tyre> {
 		return this.http.put<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre/${tyreId}`, tyre);
+	}
+	updateTyreDistance(vehicleId: number, tyreId: number, distance: number): Observable<Tyre> {
+		const params = new HttpParams().append('distanceDriven', distance);
+		return this.http.patch<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre/${tyreId}`, null, { params: params });
 	}
 }
