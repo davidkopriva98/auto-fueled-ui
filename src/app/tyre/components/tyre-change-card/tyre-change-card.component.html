@@ -1,0 +1,32 @@
+<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+	<div class="tyre-change-data">
+		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
+		<p id="kilometres">Stanje števca {{ tyreChange.kilometres }} km</p>
+		<mat-divider id="divider"></mat-divider>
+		<div id="fromTyre">
+			Zamenjano iz
+			<div [ngSwitch]="tyreChange.fromTyre.type" class="img-holder">
+				<ng-template [ngSwitchCase]="TyreType.SUMMER">
+					<img alt="Sun icon" fill ngSrc="assets/icons/summer.png" />
+				</ng-template>
+				<ng-template [ngSwitchCase]="TyreType.WINTER">
+					<img alt="Snow icon" fill ngSrc="assets/icons/winter.png" />
+				</ng-template>
+				<ng-template [ngSwitchCase]="TyreType.ALL_SEASON">
+					<img alt="Sun and snow icon" fill ngSrc="assets/icons/all-year.png" />
+				</ng-template>
+				<ng-template [ngSwitchCase]="TyreType.OTHER">
+					<img alt="Tyre icon" fill ngSrc="assets/icons/tyre.png" />
+				</ng-template>
+			</div>
+			{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }}
+		</div>
+		<p id="toTyre">Zamenjano v {{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }}</p>
+		<ng-container *ngIf="tyreChange.description">
+			<p id="description">Opis: {{ tyreChange.description }}</p>
+		</ng-container>
+	</div>
+	<div class="tyre-actions">
+		<a [routerLink]="['..', 'edit', tyreChange.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
+	</div>
+</mat-card>
