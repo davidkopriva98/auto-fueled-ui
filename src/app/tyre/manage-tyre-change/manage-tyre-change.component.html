@@ -1,0 +1,55 @@
+<app-nav-bar [showBack]="true" [title]="title"></app-nav-bar>
+<div class="form-wrapper">
+	<form (submit)="saveTyreChange()" [formGroup]="tyreChangeForm" id="form">
+		<app-label-manage title="Podatki"></app-label-manage>
+
+		<div id="tyre-change-data">
+			<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date"></app-input-date>
+			<mat-form-field>
+				<mat-label>Kilometri</mat-label>
+				<input formControlName="kilometres" matInput type="number" />
+				<mat-error *ngIf="tyreChangeForm.controls.kilometres.invalid"> Stara pnevmatika je obvezna.</mat-error>
+			</mat-form-field>
+		</div>
+
+		<app-label-manage title="Podatki o zamenjanih pnevmatikah"></app-label-manage>
+
+		<div id="tyre-change-info">
+			<mat-form-field>
+				<mat-label>Stara pnevmatika</mat-label>
+				<mat-select formControlName="fromTyre">
+					<mat-option
+						*ngFor="let tyre of tyres"
+						[disabled]="tyreChangeForm.value.toTyre && tyreChangeForm.value.toTyre.id === tyre.id"
+						[value]="tyre">
+						{{ tyre.make }} {{ tyre.model }}
+					</mat-option>
+				</mat-select>
+				<mat-error *ngIf="tyreChangeForm.controls.fromTyre.invalid"> Stara pnevmatika je obvezna.</mat-error>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Nova pnevmatika</mat-label>
+				<mat-select formControlName="toTyre">
+					<mat-option
+						*ngFor="let tyre of tyres"
+						[disabled]="tyreChangeForm.value.fromTyre && tyreChangeForm.value.fromTyre.id === tyre.id"
+						[value]="tyre">
+						{{ tyre.make }} {{ tyre.model }}
+					</mat-option>
+				</mat-select>
+				<mat-error *ngIf="tyreChangeForm.controls.fromTyre.invalid"> Nova pnevmatika je obvezna. </mat-error>
+			</mat-form-field>
+		</div>
+
+		<app-label-manage title="Ostali podatki"></app-label-manage>
+
+		<div id="other-tyre-info">
+			<mat-form-field>
+				<mat-label>Opis</mat-label>
+				<input formControlName="description" matInput type="text" />
+			</mat-form-field>
+		</div>
+	</form>
+</div>
+
+<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
