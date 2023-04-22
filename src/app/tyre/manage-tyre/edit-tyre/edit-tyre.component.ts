@@ -64,12 +64,12 @@ export class EditTyreComponent extends ManageTyreComponent {
 			next: (value) => {
 				this.originalTyre = value;
 				this.tyreForm.setValue({
-					type: value.type,
-					size: value.size,
-					distanceDriven: value.distanceDriven,
-					model: value.model,
+					type: value.type!,
+					size: value.size ?? null,
+					distanceDriven: value.distanceDriven!,
+					model: value.model!,
 					description: value.description ?? null,
-					make: value.make,
+					make: value.make!,
 				});
 				this.loading = false;
 			},
