@@ -76,7 +76,7 @@ export class EditTyreComponent extends ManageTyreComponent {
 			error: (err) => {
 				this.location.back();
 				this.snackbar.open('Napaka pri nalaganju pnevmatike.', 'OK');
-				console.error('Error while loading consumption', err);
+				console.error('Error while loading tyre', err);
 			},
 		});
 	}
