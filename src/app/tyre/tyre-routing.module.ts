@@ -6,6 +6,8 @@ import { AllTyresComponent } from './all-tyres/all-tyres.component';
 import { AllChangesComponent } from './all-changes/all-changes.component';
 import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
 import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
+import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
+import { EditTyreChangeComponent } from './manage-tyre-change/edit-tyre-change/edit-tyre-change.component';
 
 const routes: Routes = [
 	{
@@ -27,6 +29,16 @@ const routes: Routes = [
 		path: 'edit/:tyreId',
 		canActivate: [AuthGuard],
 		component: EditTyreComponent,
+	},
+	{
+		path: 'changes/add',
+		canActivate: [AuthGuard],
+		component: AddTyreChangeComponent,
+	},
+	{
+		path: 'changes/edit/:tyreChangeId',
+		canActivate: [AuthGuard],
+		component: EditTyreChangeComponent,
 	},
 ];
 
