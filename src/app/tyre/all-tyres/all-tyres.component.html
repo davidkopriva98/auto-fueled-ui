@@ -1,7 +1,7 @@
-<ng-container *ngIf="loading; else showStops">
+<ng-container *ngIf="loading; else showTyres">
 	<mtx-loader> </mtx-loader>
 </ng-container>
-<ng-template #showStops>
+<ng-template #showTyres>
 	<div class="wrapper">
 		<div class="data">
 			<ng-container *ngFor="let tyre of tyres">
@@ -10,5 +10,4 @@
 		</div>
 	</div>
 </ng-template>
-
 <a class="fixed-br" mat-fab routerLink="../add" type="button"><mat-icon>add</mat-icon></a>
