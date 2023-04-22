@@ -14,6 +14,11 @@ import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
 import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
 import { TyreTypeFriendlyNamePipe } from './pipes/tyre-type-friendly-name.pipe';
 import { TyreCardComponent } from './components/tyre-card/tyre-card.component';
+import { ManageTyreChangeComponent } from './manage-tyre-change/manage-tyre-change.component';
+import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
+import { EditTyreChangeComponent } from './manage-tyre-change/edit-tyre-change/edit-tyre-change.component';
+import { TyreChangeCardComponent } from './components/tyre-change-card/tyre-change-card.component';
+import { TyreIconComponent } from './components/tyre-icon/tyre-icon.component';
 
 @NgModule({
 	declarations: [
@@ -25,6 +30,11 @@ import { TyreCardComponent } from './components/tyre-card/tyre-card.component';
 		AddTyreComponent,
 		TyreTypeFriendlyNamePipe,
   TyreCardComponent,
+  ManageTyreChangeComponent,
+  AddTyreChangeComponent,
+  EditTyreChangeComponent,
+  TyreChangeCardComponent,
+  TyreIconComponent,
 	],
 	imports: [
 		CommonModule,
