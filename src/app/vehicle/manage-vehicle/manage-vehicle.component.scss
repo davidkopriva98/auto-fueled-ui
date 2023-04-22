@@ -1,0 +1,10 @@
+@use '../../style/manage-form';
+@import '../../../styles/wrappers';
+
+:host {
+	@include manage-host();
+}
+
+form {
+	grid-template-rows: auto auto auto 1fr 1fr;
+}

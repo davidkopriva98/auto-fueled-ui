@@ -1,0 +1,128 @@
+<app-nav-bar [showBack]="true" title="Vnesi novo točenje"></app-nav-bar>
+<div class="form-wrapper">
+	<form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
+		<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+		<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date"></app-input-date>
+		<app-label-manage title="Kilometri"></app-label-manage>
+		<div id="kilometres">
+			<ng-container *ngIf="enterTripKilometres; else odoKilometres">
+				<mat-form-field>
+					<mat-label>Trip kilometri</mat-label>
+					<input (keyup)="calculateKilometres()" formControlName="trip" matInput required type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>route</mat-icon>
+					<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+				</mat-form-field>
+			</ng-container>
+			<ng-template #odoKilometres>
+				<mat-form-field>
+					<mat-label>Končni kilometri</mat-label>
+					<input (keyup)="calculateKilometres()" formControlName="end" matInput required type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>sports_score</mat-icon>
+					<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+					<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
+				</mat-form-field>
+			</ng-template>
+			<button (click)="switchKilometreMode()" mat-icon-button type="button">
+				<mat-icon>change_circle</mat-icon>
+			</button>
+		</div>
+
+		<app-label-manage title="Litri"></app-label-manage>
+		<app-input-litres
+			(calculateConsumption)="calculateConsumption()"
+			[consumptionFormControl]="consumptionFormControl"
+			[disableOnlinePrice]="disableOnlinePrice"
+			[latitude]="consumptionStopForm.value.lat ?? undefined"
+			[litresFormControl]="consumptionStopForm.controls.litres"
+			[longitude]="consumptionStopForm.value.lon ?? undefined"
+			[pricePerLitreFormControl]="consumptionStopForm.controls.pricePerLitre"
+			[showConsumption]="true"
+			[totalCostFormControl]="consumptionStopForm.controls.totalPrice"
+			[triggerErrors]="triggerErrors"
+			[tripFormControl]="consumptionStopForm.controls.trip"
+			[vehicleId]="vehicleId"></app-input-litres>
+
+		<ng-container *ngIf="danglingStops.length > 0">
+			<div class="sum">
+				<p>Skupaj litrov od prejšnjih tankanj:</p>
+				<span>{{ sumLitres }} l</span>
+			</div>
+		</ng-container>
+
+		<app-label-manage title="Lokacija"></app-label-manage>
+
+		<app-input-location
+			[countryCodeFormControl]="consumptionStopForm.controls.countryCode"
+			[latitudeFormControl]="consumptionStopForm.controls.lat"
+			[locationFormControl]="consumptionStopForm.controls.location"
+			[longitudeFormControl]="consumptionStopForm.controls.lon"
+			[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"></app-input-location>
+
+		<app-label-manage title="Podatki o vožnji"></app-label-manage>
+
+		<app-input-driving-location
+			[cityFormControl]="consumptionStopForm.controls.cityDriving"
+			[motorwayFormControl]="consumptionStopForm.controls.motorwayDriving"
+			[ruralFormControl]="consumptionStopForm.controls.ruralDriving"
+			[tripDistance]="consumptionStopForm.value.trip"></app-input-driving-location>
+
+		<div id="driving-data">
+			<p>Način vožnje</p>
+			<mat-button-toggle-group (change)="drivingModeChanged($event)" [value]="selectedDrivingModes" multiple>
+				<mat-button-toggle aria-label="Stuck in queues" value="queue">
+					<img alt="Traffic jam image" class="button-img" src="assets/icons/fleet.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Eco driving" value="eco">
+					<img alt="Eco image" class="button-img" src="assets/icons/eco.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Normal driving" value="normal">
+					<img alt="Car speed image" class="button-img" src="assets/icons/slow.png" />
+				</mat-button-toggle>
+				<mat-button-toggle aria-label="Spirited driving" value="spirited">
+					<img alt="Spinning wheel image" class="button-img" src="assets/icons/tyre.png" />
+				</mat-button-toggle>
+			</mat-button-toggle-group>
+		</div>
+
+		<app-label-manage title="Ostali podatki"></app-label-manage>
+		<div id="other">
+			<mat-form-field>
+				<mat-label>Opis</mat-label>
+				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+				<textarea
+					#autosize="cdkTextareaAutosize"
+					#input
+					cdkAutosizeMaxRows="10"
+					cdkAutosizeMinRows="2"
+					cdkTextareaAutosize
+					formControlName="description"
+					matInput
+					maxlength="255"></textarea>
+			</mat-form-field>
+		</div>
+
+		<app-label-manage
+			(toggled)="showAdvancedSettings = $event"
+			[showToggle]="true"
+			title="Napredne nastavitve"></app-label-manage>
+		<div *ngIf="showAdvancedSettings" @fadeSlideInOut id="advanced">
+			<mat-slide-toggle
+				(toggleChange)="firstFuelToggled()"
+				class="spaced-label"
+				color="accent"
+				formControlName="firstFuel">
+				Prvo polno tankanje
+			</mat-slide-toggle>
+			<mat-form-field>
+				<mat-label>Začetni kilometri</mat-label>
+				<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+				<mat-icon matIconPrefix>start</mat-icon>
+			</mat-form-field>
+		</div>
+	</form>
+</div>
+
+<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>

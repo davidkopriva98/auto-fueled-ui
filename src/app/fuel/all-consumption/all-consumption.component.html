@@ -1,0 +1,81 @@
+<app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
+<!-- TODO Move to new main component -->
+<!--<div *ngIf="isActive('fuel') && !hideDropdownButton" @fadeInOut id="vehicle-stats-w-button">
+	<app-vehicle-stats
+		*ngIf="vehicle && showStats"
+		@slideInOut
+		[vehicle]="vehicle"
+		class="mat-elevation-z6"></app-vehicle-stats>
+
+	<button (click)="showStats = !showStats" id="details-emerge" mat-mini-fab>
+		<mat-icon [@rotate]="showStats ? 'true' : 'false'">expand_more</mat-icon>
+	</button>
+</div>-->
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<ng-container *ngIf="vehicle">
+			<ng-container *ngFor="let link of links">
+				<a mat-menu-item routerLink="{{ link.route }}">
+					<mat-icon>{{ link.icon }}</mat-icon>
+					<span>{{ link.name }}</span>
+				</a>
+			</ng-container>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getPetrolStationLink().route }}">
+				<mat-icon>{{ DrawerLinks.getPetrolStationLink().icon }}</mat-icon>
+				<span>{{ DrawerLinks.getPetrolStationLink().name }}</span>
+			</a>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).route }}">
+				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).icon }}</mat-icon>
+				<span>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).name }}</span>
+			</a>
+			<a disabled mat-menu-item>
+				<mat-icon>delete</mat-icon>
+				<span>Izbriši vozilo</span>
+			</a>
+			<mat-menu></mat-menu>
+		</ng-container>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="content-wrapper">
+			<div #scrollList class="main-view" id="scroll-list">
+				<div
+					*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
+					class="list list__fuel-consumption"
+					id="fuel-consumptions">
+					<ng-container *ngFor="let fuel of consumptions; index as index">
+						<app-consumption-card
+							[consumption]="fuel"
+							[petrolStations]="petrolStations"
+							[prevConsumption]="getConsumptionByIndex(index)"
+							[severity]="severities"
+							[sortDescending]="sortDescending"
+							class="consumption-card">
+						</app-consumption-card>
+					</ng-container>
+					<div *ngIf="!isSmallScreen" class="centre-divider"></div>
+				</div>
+				<ng-container *ngIf="loadingConsumptions || loadingStops">
+					<mtx-loader>
+						<div class="list list__fuel-consumption no-overflow">
+							<ng-container *ngFor="let index of skeletonFuels">
+								<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
+							</ng-container>
+						</div>
+					</mtx-loader>
+				</ng-container>
+				<ng-container *ngIf="!loadingConsumptions && !loadingStops && consumptions.length === 0">
+					<div class="image-with-text">
+						<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority width="512" />
+						<h2>Nobeno tankanje goriva še ni dodano.</h2>
+						<h3>Dodaj novo tankanje.</h3>
+					</div>
+				</ng-container>
+				<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
+					<mat-icon>add</mat-icon>
+				</button>
+			</div>
+		</div>
+	</mat-drawer-content>
+</mat-drawer-container>

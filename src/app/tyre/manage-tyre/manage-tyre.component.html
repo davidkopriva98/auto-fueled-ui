@@ -1,0 +1,49 @@
+<app-nav-bar [showBack]="true" title="Nova pnevmatika"></app-nav-bar>
+<div class="form-wrapper">
+	<form (submit)="saveTyre()" [formGroup]="tyreForm" id="form">
+		<app-label-manage title="Podatki o pnevmatiki"></app-label-manage>
+
+		<div id="tyre-info">
+			<mat-form-field>
+				<mat-label>Znamka</mat-label>
+				<input formControlName="make" matInput type="text" />
+				<mat-error *ngIf="tyreForm.controls.make?.invalid"> Znamka je obvezna.</mat-error>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Model</mat-label>
+				<input formControlName="model" matInput type="text" />
+				<mat-error *ngIf="tyreForm.controls.model?.invalid"> Model je obvezen. </mat-error>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Velikost</mat-label>
+				<input formControlName="size" matInput type="text" />
+				<mat-error *ngIf="tyreForm.controls.size?.invalid"> Velikost je obvezna. </mat-error>
+			</mat-form-field>
+		</div>
+
+		<app-label-manage title="Ostali podatki"></app-label-manage>
+
+		<div id="other-tyre-info">
+			<mat-form-field appearance="fill">
+				<mat-label>Vrsta pnevmatike</mat-label>
+				<mat-select formControlName="type">
+					<mat-option *ngFor="let type of TyreType | keyvalue" [value]="type.value">
+						{{ type.value | tyreTypeFriendlyName }}
+					</mat-option>
+				</mat-select>
+				<mat-error *ngIf="tyreForm.controls.type?.invalid"> Vrsta je obvezna. </mat-error>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Opis</mat-label>
+				<input formControlName="description" matInput type="text" />
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Prevoženi kilometri</mat-label>
+				<input formControlName="distanceDriven" matInput />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+			</mat-form-field>
+		</div>
+	</form>
+</div>
+
+<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>

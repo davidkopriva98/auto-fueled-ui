@@ -39,12 +39,16 @@ mat-button-toggle-group[aria-disabled='true'] {
 
 //mat-card hover
 .custom-mat-card {
-	cursor: pointer;
 	user-select: none;
+	cursor: pointer;
 	transition: 300ms background-color ease-in-out;
 
 	&:hover {
 		background-color: rgba(0, 0, 0, 0.04);
+	}
+
+	&__no-pointer {
+		cursor: default;
 	}
 }
 
@@ -146,6 +150,7 @@ app-nav-bar + form {
 		display: flex;
 		flex-direction: column;
 		row-gap: 0.5rem;
+		min-width: 15vw;
 
 		& > button {
 			padding-left: calc(16px + 1rem);
@@ -158,14 +163,11 @@ app-nav-bar + form {
 	flex: 1;
 }
 
-button.fixed-br {
+button.fixed-br,
+a.fixed-br {
 	position: fixed;
-	bottom: 3.25rem;
+	bottom: 1rem;
 	right: 1rem;
-
-	@media screen and (min-width: 960px) {
-		right: 2rem;
-	}
 }
 
 .mat-mdc-slider:not(.mdc-slider--disabled) {

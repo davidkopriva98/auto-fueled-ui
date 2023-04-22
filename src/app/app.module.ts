@@ -5,18 +5,9 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MaterialModule } from './material-module/material.module';
-import { ManageVehicleComponent } from './manage-vehicle/manage-vehicle.component';
-import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
-import { AddVehicleComponent } from './manage-vehicle/add-vehicle/add-vehicle.component';
-import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle.component';
-import { VehicleDetailsComponent } from './vehicle-details/vehicle-details.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { AddVehicleConsumptionComponent } from './add-vehicle-consumption/add-vehicle-consumption.component';
-import { VehicleConsumptionComponent } from './vehicle-consumption/vehicle-consumption.component';
-import { AddVehicleStopComponent } from './manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component';
-import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { ComponentsModule } from './components/components.module';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
@@ -25,28 +16,9 @@ import { AuthHttpInterceptor, AuthModule } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
 import { NgOptimizedImage } from '@angular/common';
 import { PipesModule } from './pipes/pipes.module';
-import { AllStopsMapComponent } from './all-stops-map/all-stops-map.component';
-import { ManageVehicleStopComponent } from './manage-vehicle-stop/manage-vehicle-stop.component';
-import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component';
 
 @NgModule({
-	declarations: [
-		AppComponent,
-		ManageVehicleComponent,
-		AllVehiclesComponent,
-		AddVehicleComponent,
-		EditVehicleComponent,
-		VehicleDetailsComponent,
-		PageNotFoundComponent,
-		AddVehicleConsumptionComponent,
-		VehicleConsumptionComponent,
-		AddVehicleStopComponent,
-		ConsumptionDetailsComponent,
-		LoggedOut,
-		AllStopsMapComponent,
-		ManageVehicleStopComponent,
-		EditVehicleStopComponent,
-	],
+	declarations: [AppComponent, PageNotFoundComponent, LoggedOut],
 	imports: [
 		BrowserModule,
 		AppRoutingModule,

@@ -5,7 +5,7 @@ import { Location } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
 import { NavigationStatusService } from '../../services/navigation-status.service';
 import { Subscription } from 'rxjs';
-import { EditPartConsumptionBottomSheetComponent } from '../edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
+import { EditPartConsumptionBottomSheetComponent } from '../../fuel/components/edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
 
 @Component({
 	selector: 'app-nav-bar',

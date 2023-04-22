@@ -1,0 +1,141 @@
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
+import { PetrolStation } from '../../../entities/petrol-station';
+import { map, Observable, startWith } from 'rxjs';
+import * as countries from 'i18n-iso-countries';
+import countryDataEn from 'i18n-iso-countries/langs/en.json';
+import countryDataSl from 'i18n-iso-countries/langs/sl.json';
+import { NominatimRestApiService } from '../../../services/nominatim-rest-api.service';
+import { Country } from '../../../entities/country';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
+@Component({
+	selector: 'app-input-location',
+	templateUrl: './input-location.component.html',
+	styleUrls: ['./input-location.component.scss'],
+})
+export class InputLocationComponent implements OnInit {
+	@Input() latitudeFormControl?: FormControl<number | null>;
+	@Input() longitudeFormControl?: FormControl<number | null>;
+	@Input() locationFormControl?: FormControl<string | null>;
+	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
+	@Input() countryCodeFormControl?: FormControl<Country | null>;
+	@Output() gpsDisabled = new EventEmitter<boolean>();
+	petrolStations: PetrolStation[] = [];
+	filteredPetrolStations?: Observable<PetrolStation[]>;
+	countriesOfficial: Country[] = [];
+	filteredCountriesOfficial?: Observable<Country[]>;
+	loadingCountry = false;
+	protected isGpsDisabled = false;
+
+	constructor(
+		private petrolStationApi: PetrolStationRestApiService,
+		private nominatimApi: NominatimRestApiService,
+		private snackbar: MatSnackBar
+	) {
+		countries.registerLocale(countryDataSl);
+		countries.registerLocale(countryDataEn);
+		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
+			this.countriesOfficial.push({ country_code: key, country: value });
+		}
+	}
+
+	ngOnInit(): void {
+		this.petrolStationApi.getAllPetrolStations().subscribe({
+			next: (response) => {
+				this.petrolStations = response;
+
+				this.filteredPetrolStations = this.petrolStationFormControl?.valueChanges.pipe(
+					startWith(''),
+					map((value) => {
+						const name = value?.toString();
+						return name ? this.petrolStationAutocompleteFilter(name as string) : this.petrolStations.slice();
+					})
+				);
+			},
+		});
+		this.filteredCountriesOfficial = this.countryCodeFormControl?.valueChanges.pipe(
+			startWith(''),
+			map((value) => {
+				const name = value?.toString();
+				return name ? this.countryAutocompleteFilter(name as string) : this.countriesOfficial.slice();
+			})
+		);
+		this.getLocation();
+	}
+
+	getCountryFromLocation(lat: number, lon: number): void {
+		this.loadingCountry = true;
+		this.nominatimApi.getCountryFromLatLon(lat, lon).subscribe({
+			next: (response) => {
+				this.countryCodeFormControl?.setValue({
+					country_code: response.address.country_code,
+					country: response.address.country,
+				});
+				this.loadingCountry = false;
+			},
+			error: (err) => {
+				console.error('Could not get country from GPS.', err);
+				this.loadingCountry = false;
+				this.snackbar.open('Avtomatsko pridobivanje države ni uspelo.', 'OK');
+			},
+		});
+	}
+
+	getLocation(): void {
+		if (navigator.geolocation) {
+			this.gpsDisabled.emit(false);
+			this.isGpsDisabled = false;
+			navigator.geolocation.getCurrentPosition(
+				(position) => {
+					const longitude = position.coords.longitude;
+					const latitude = position.coords.latitude;
+					this.latitudeFormControl!.setValue(latitude);
+					this.longitudeFormControl!.setValue(longitude);
+					this.getCountryFromLocation(latitude, longitude);
+				},
+				(error) => {
+					this.gpsDisabled.emit(true);
+					this.isGpsDisabled = true;
+					console.warn('Error geolocation', error);
+					this.snackbar.open('Pridobivanje GPS lokacije ni uspelo.', 'OK');
+				}
+			);
+		} else {
+			this.gpsDisabled.emit(true);
+			this.isGpsDisabled = true;
+			console.warn('No support for geolocation');
+			this.snackbar.open('Ni podpore za GPS.', 'OK');
+		}
+	}
+
+	displayPetrolStationBrand(user: PetrolStation): string {
+		return user && user.brand ? user.brand : '';
+	}
+	displayCountry(country: Country): string {
+		return country && country.country ? country.country : '';
+	}
+
+	coordinatesChange(): void {
+		if (this.latitudeFormControl!.value && this.longitudeFormControl!.value) {
+			this.getCountryFromLocation(this.latitudeFormControl!.value, this.longitudeFormControl!.value);
+		}
+	}
+
+	private petrolStationAutocompleteFilter(value?: string): PetrolStation[] {
+		if (value === undefined) {
+			return this.petrolStations;
+		}
+		const filterValue = value.toLowerCase();
+		return this.petrolStations.filter((option) => option.brand!.toLowerCase().includes(filterValue));
+	}
+
+	private countryAutocompleteFilter(value?: string): Country[] {
+		if (value === undefined) {
+			return this.countriesOfficial;
+		}
+		const filterValue = value.toLocaleLowerCase();
+		return this.countriesOfficial.filter((option) => option.country!.toLocaleLowerCase().includes(filterValue));
+	}
+}

@@ -1,0 +1,66 @@
+mat-card {
+	padding: 1rem;
+	display: flex;
+	flex-direction: row;
+}
+
+.tyre-change-data {
+	flex: 1;
+	display: grid;
+	grid-auto-rows: auto;
+	grid-template-columns: repeat(2, 1fr);
+	grid-template-areas:
+		'date'
+		'kilometres'
+		'divider divider'
+		'fromTyre'
+		'toTyre';
+	@media screen and (min-width: 960px) {
+		grid-template-columns: repeat(2, 1fr);
+		grid-template-areas:
+			'date kilometres'
+			'divider divider'
+			'fromTyre toTyre';
+	}
+	row-gap: 0.5rem;
+
+	p,
+	div#fromTyre,
+	div#toTyre {
+		margin: 0;
+		display: flex;
+		align-items: center;
+		column-gap: 0.5rem;
+	}
+}
+
+#date {
+	grid-area: date;
+}
+
+#kilometres {
+	grid-area: kilometres;
+}
+
+#divider {
+	grid-area: divider;
+}
+
+#fromTyre {
+	grid-area: fromTyre;
+}
+
+#toTyre {
+	grid-area: toTyre;
+}
+
+.tyre-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+img {
+	max-height: 20px;
+	max-width: 20px;
+}

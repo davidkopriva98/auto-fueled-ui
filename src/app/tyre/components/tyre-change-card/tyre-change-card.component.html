@@ -1,0 +1,23 @@
+<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+	<div class="tyre-change-data">
+		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
+		<p id="kilometres">Stanje števca {{ tyreChange.kilometres }} km</p>
+		<mat-divider id="divider"></mat-divider>
+		<div id="fromTyre">
+			Zamenjano iz
+			<app-tyre-icon [type]="tyreChange.fromTyre.type"></app-tyre-icon>
+			{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }}
+		</div>
+		<div id="toTyre">
+			Zamenjano v
+			<app-tyre-icon [type]="tyreChange.toTyre.type"></app-tyre-icon>
+			{{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }}
+		</div>
+		<ng-container *ngIf="tyreChange.description">
+			<p id="description">Opis: {{ tyreChange.description }}</p>
+		</ng-container>
+	</div>
+	<div class="tyre-actions">
+		<a [routerLink]="['edit', tyreChange.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
+	</div>
+</mat-card>

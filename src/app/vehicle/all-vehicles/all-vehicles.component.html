@@ -1,0 +1,62 @@
+<app-nav-bar [drawer]="drawer" [showApplicationName]="true"></app-nav-bar>
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<button mat-menu-item routerLink="/petrol-station">
+			<mat-icon>local_gas_station</mat-icon>
+			<span>Bencinske postaje</span>
+		</button>
+		<mat-menu></mat-menu>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="main-view">
+			<div *ngIf="!loading" class="lists-wrapper">
+				<div class="list list__vehicle">
+					<ng-container *ngFor="let vehicle of priorityVehicles">
+						<app-vehicle-card
+							(changedFavourite)="moveVehicle($event)"
+							[vehicle]="vehicle"
+							class="vehicle-card"></app-vehicle-card>
+					</ng-container>
+				</div>
+				<ng-container *ngIf="normalVehicles.length > 0 && priorityVehicles.length > 0">
+					<mat-divider></mat-divider>
+				</ng-container>
+				<div class="list list__vehicle">
+					<ng-container *ngFor="let vehicle of normalVehicles">
+						<app-vehicle-card
+							(changedFavourite)="moveVehicle($event)"
+							[vehicle]="vehicle"
+							class="vehicle-card"></app-vehicle-card>
+					</ng-container>
+				</div>
+			</div>
+			<ng-container *ngIf="loading">
+				<mtx-loader>
+					<div class="list list__vehicle no-overflow">
+						<ng-container *ngFor="let index of skeletonVehicles">
+							<app-skeleton-vehicle-card class="vehicle-card"></app-skeleton-vehicle-card>
+						</ng-container>
+					</div>
+				</mtx-loader>
+			</ng-container>
+			<ng-container *ngIf="priorityVehicles.length === 0 && normalVehicles.length === 0 && !loading && !displayError">
+				<div class="image-with-text">
+					<img alt="No vehicle found" height="512" ngSrc="../../../assets/car.png" priority width="512" />
+					<h2>Nobeno vozilo še ni dodano.</h2>
+					<h3>Dodaj novo vozilo.</h3>
+				</div>
+			</ng-container>
+			<ng-container *ngIf="!loading && displayError">
+				<div class="image-with-text">
+					<img alt="Crying robot" height="512" ngSrc="../../../assets/not-found.png" priority width="512" />
+					<h2>Napaka {{ displayError }}.</h2>
+					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
+				</div>
+			</ng-container>
+			<button class="fixed-br" mat-fab routerLink="add">
+				<mat-icon>add</mat-icon>
+			</button>
+		</div>
+		<app-footer></app-footer>
+	</mat-drawer-content>
+</mat-drawer-container>
