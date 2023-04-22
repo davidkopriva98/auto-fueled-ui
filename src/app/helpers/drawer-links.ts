@@ -65,4 +65,8 @@ export class DrawerLinks {
 			this.getColourSeverityLink(vehicleId),
 		];
 	}
+
+	public static forEverythingTyre(vehicleId: number): DrawerLink[] {
+		return [this.getHomeLink(), this.getDifferentOptionsLink(vehicleId), this.getConsumptionLink(vehicleId)];
+	}
 }
