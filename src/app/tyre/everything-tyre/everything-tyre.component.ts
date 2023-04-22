@@ -45,8 +45,7 @@ export class EverythingTyreComponent implements OnInit, OnDestroy {
 				}
 			});
 
-		//TODO update with correct ones
-		this.links = DrawerLinks.forAllConsumption(this.vehicleId);
+		this.links = DrawerLinks.forEverythingTyre(this.vehicleId);
 	}
 
 	ngOnDestroy(): void {
