@@ -22,7 +22,7 @@
 						*ngFor="let tyre of tyres"
 						[disabled]="tyreChangeForm.value.toTyre && tyreChangeForm.value.toTyre.id === tyre.id"
 						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }}
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
 				<mat-error *ngIf="tyreChangeForm.controls.fromTyre.invalid"> Stara pnevmatika je obvezna.</mat-error>
@@ -34,7 +34,7 @@
 						*ngFor="let tyre of tyres"
 						[disabled]="tyreChangeForm.value.fromTyre && tyreChangeForm.value.fromTyre.id === tyre.id"
 						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }}
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
 				<mat-error *ngIf="tyreChangeForm.controls.fromTyre.invalid"> Nova pnevmatika je obvezna. </mat-error>
