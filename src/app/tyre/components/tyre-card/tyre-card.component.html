@@ -4,7 +4,23 @@
 		<p id="model">{{ tyre.model }}</p>
 		<mat-divider id="divider"></mat-divider>
 		<p id="size">{{ tyre.size }}</p>
-		<p id="type">{{ tyre.type | tyreTypeFriendlyName }}</p>
+		<div id="type">
+			<div [ngSwitch]="tyre.type" class="img-holder">
+				<ng-template [ngSwitchCase]="TyreType.SUMMER">
+					<img alt="Sun icon" fill ngSrc="assets/icons/summer.png" />
+				</ng-template>
+				<ng-template [ngSwitchCase]="TyreType.WINTER">
+					<img alt="Snow icon" fill ngSrc="assets/icons/winter.png" />
+				</ng-template>
+				<ng-template [ngSwitchCase]="TyreType.ALL_SEASON">
+					<img alt="Sun and snow icon" fill ngSrc="assets/icons/all-year.png" />
+				</ng-template>
+				<ng-template [ngSwitchCase]="TyreType.OTHER">
+					<img alt="Tyre icon" fill ngSrc="assets/icons/tyre.png" />
+				</ng-template>
+			</div>
+			{{ tyre.type! | tyreTypeFriendlyName }}
+		</div>
 		<p id="distance">Prevoženih {{ tyre.distanceDriven }} km</p>
 		<ng-container *ngIf="tyre.description">
 			<p id="description">{{ tyre.description }}</p>

@@ -26,6 +26,12 @@ mat-card {
 	p {
 		margin: 0;
 	}
+
+	.img-holder {
+		position: relative;
+		height: 24px;
+		width: 24px;
+	}
 }
 
 #make {
@@ -39,6 +45,12 @@ mat-card {
 }
 #description {
 	grid-area: description;
+}
+#type {
+	grid-area: type;
+	display: flex;
+	align-items: center;
+	column-gap: 0.5rem;
 }
 
 .tyre-actions {
