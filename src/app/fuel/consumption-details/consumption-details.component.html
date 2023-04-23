@@ -1,8 +1,8 @@
 <app-nav-bar
 	[consumptionId]="consumptionEntity?.id"
 	[showBack]="true"
-	[title]="title"
-	[vehicleId]="vehicleId"></app-nav-bar>
+	[vehicleId]="vehicleId"
+	title="Podrobnosti porabe"></app-nav-bar>
 <ng-container *ngIf="loading; else consumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>
@@ -76,18 +76,30 @@
 							<div *ngIf="consumptionEntity!.cityDriving">
 								<img alt="City image" class="button-img" src="assets/icons/city.png" />
 								<span>{{ consumptionEntity!.cityDriving }}%</span>
+								<span>
+									{{ Math.round((consumptionEntity!.cityDriving / 100) * consumptionEntity!.tripKilometres!) }}km
+								</span>
 							</div>
 							<div *ngIf="consumptionEntity!.ruralDriving">
 								<img alt="Rural image" class="button-img" src="assets/icons/hills.png" />
 								<span>{{ consumptionEntity!.ruralDriving }}%</span>
+								<span>
+									{{ Math.round((consumptionEntity!.ruralDriving / 100) * consumptionEntity!.tripKilometres!) }}km
+								</span>
 							</div>
 							<div *ngIf="consumptionEntity!.motorwayDriving">
 								<img alt="Motorway image" class="button-img" src="assets/icons/motorway.png" />
 								<span>{{ consumptionEntity!.motorwayDriving }}%</span>
+								<span>
+									{{ Math.round((consumptionEntity!.motorwayDriving / 100) * consumptionEntity!.tripKilometres!) }}km
+								</span>
 							</div>
 							<div *ngIf="lostDrivingLocationPercentage">
 								<img alt="Lost road image" class="button-img" src="assets/icons/road-lost.png" />
 								<span>{{ lostDrivingLocationPercentage }}%</span>
+								<span>
+									{{ Math.round((lostDrivingLocationPercentage / 100) * consumptionEntity!.tripKilometres!) }}km
+								</span>
 							</div>
 						</div>
 					</div>

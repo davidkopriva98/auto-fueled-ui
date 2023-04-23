@@ -17,7 +17,6 @@ import { ConsumptionIconColour } from '../helpers/consumption-icon-colour';
 	animations: [fadeSlideInOut],
 })
 export class ConsumptionDetailsComponent implements OnInit {
-	title = 'Podrobnosti porabe';
 	consumptionEntity?: Consumption;
 	selectedDrivingModes: string[] = [];
 	selectedDrivingLocations: string[] = [];
@@ -31,6 +30,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 	loading = true;
 	vehicleId?: number;
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
+	protected readonly Math = Math;
 	private consumptionId?: number;
 
 	constructor(
