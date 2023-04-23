@@ -26,6 +26,7 @@ import { InputLitresComponent } from './components/input-litres/input-litres.com
 import { InputLocationComponent } from './components/input-location/input-location.component';
 import { AddStopConsumptionBottomSheetComponent } from './components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { ConsumptionCardComponent } from './components/consumption-card/consumption-card.component';
+import { AddTripComponent } from './add-trip/add-trip.component';
 
 @NgModule({
 	declarations: [
@@ -49,6 +50,7 @@ import { ConsumptionCardComponent } from './components/consumption-card/consumpt
 		InputLocationComponent,
 		AddStopConsumptionBottomSheetComponent,
 		ConsumptionCardComponent,
+		AddTripComponent,
 	],
 	imports: [
 		CommonModule,
