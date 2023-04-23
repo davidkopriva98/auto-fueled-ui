@@ -14,7 +14,7 @@
 			color="{{ sliderColour }}"
 			discrete
 			min="0">
-			<input (valueChange)="cityValueChanged($event)" [value]="cityKilometres" matSliderThumb />
+			<input (valueChange)="cityValueChanged($event)" [(value)]="cityKilometres" matSliderThumb />
 		</mat-slider>
 		<button (click)="magicCorrectCity()" [disabled]="!enableCity" mat-icon-button type="button">
 			<mat-icon>auto_fix_normal</mat-icon>
@@ -31,7 +31,7 @@
 			color="{{ sliderColour }}"
 			discrete
 			min="0">
-			<input (valueChange)="ruralValueChanged($event)" [value]="ruralKilometres" matSliderThumb />
+			<input (valueChange)="ruralValueChanged($event)" [(value)]="ruralKilometres" matSliderThumb />
 		</mat-slider>
 		<button (click)="magicCorrectRural()" [disabled]="!enableRural" mat-icon-button type="button">
 			<mat-icon>auto_fix_normal</mat-icon>
@@ -48,7 +48,7 @@
 			color="{{ sliderColour }}"
 			discrete
 			min="0">
-			<input (valueChange)="motorwayValueChanged($event)" [value]="motorwayKilometres" matSliderThumb />
+			<input (valueChange)="motorwayValueChanged($event)" [(value)]="motorwayKilometres" matSliderThumb />
 		</mat-slider>
 		<button (click)="magicCorrectMotorway()" [disabled]="!enableMotorway" mat-icon-button type="button">
 			<mat-icon>auto_fix_normal</mat-icon>

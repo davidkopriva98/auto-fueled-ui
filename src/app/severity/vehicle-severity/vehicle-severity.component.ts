@@ -38,6 +38,7 @@ export class VehicleSeverityComponent implements OnInit {
 		this.severityApi.deleteSeverity(this.vehicleId!, severityId).subscribe({
 			next: () => {
 				this.snackbar.open('Barva izbrisana', 'OK');
+				this.getAllSeverities();
 			},
 			error: (err: HttpErrorResponse) => {
 				this.snackbar.open(`Napaka (${err.status}) pri brisanju barve`, 'OK');

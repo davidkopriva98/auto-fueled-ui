@@ -1,4 +1,4 @@
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { ActivatedRoute } from '@angular/router';
@@ -26,7 +26,7 @@ import { CommunicatorService } from '../services/communicator.service';
 	styleUrls: ['./all-consumption.component.scss'],
 	animations: [rotate, slideInOut, fadeInOut],
 })
-export class AllConsumptionComponent implements OnInit {
+export class AllConsumptionComponent implements OnInit, OnDestroy {
 	@ViewChild('scrollList', { static: false }) scrollList?: ElementRef;
 
 	title?: string;

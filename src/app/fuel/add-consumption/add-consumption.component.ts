@@ -19,6 +19,7 @@ import { CreateConsumption } from '../../entities/create-consumption';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { fadeSlideInOut, slideVertical } from '../../animations';
 import { Subscription } from 'rxjs';
+import { TripRestApiService } from '../services/trip-rest-api.service';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -29,6 +30,11 @@ import { Subscription } from 'rxjs';
 export class AddConsumptionComponent implements OnInit {
 	enterTripKilometres = false;
 	showAdvancedSettings = false;
+
+	loadingTrips = true;
+	loadingDangling = true;
+	loadingLatest = true;
+
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -76,46 +82,15 @@ export class AddConsumptionComponent implements OnInit {
 		private location: Location,
 		private snackBar: MatSnackBar,
 		private user: UserService,
-		private calcConsumptionService: CalculateConsumptionService
+		private calcConsumptionService: CalculateConsumptionService,
+		private tripRestApi: TripRestApiService
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = this.route.snapshot.params['vehicleId'];
 		if (this.vehicleId) {
-			this.stopRestApi.getDanglingStop(this.vehicleId).subscribe({
-				next: (response) => {
-					this.danglingStops = response;
-					if (response.length > 0) {
-						this.sumDanglingLitres = response.map((stop) => stop.litres).reduce((sum, current) => sum + current);
-					} else {
-						this.sumDanglingLitres = 0;
-					}
-					this.sumLitres = this.sumDanglingLitres;
-				},
-				error: (err: HttpErrorResponse) => {
-					console.error('Error while getting dangling stops.', err);
-					this.snackBar.open(`Napaka pri pridobivanju podatkov (${err.status})`, 'OK');
-					this.location.back();
-				},
-			});
-
-			this.consumptionRestApi.getLatestConsumptionByVehicleId(this.vehicleId).subscribe({
-				next: (response) => {
-					this.consumptionStopForm.controls.start.removeValidators(Validators.required);
-					this.previousFuel = response;
-					//previous data exists.
-					this.firstFuelling = false;
-					this.consumptionStopForm.controls.start.setValue(response.endKilometres ?? null);
-					if (response.endKilometres) {
-						this.consumptionStopForm.controls.end.addValidators(Validators.min(response.endKilometres));
-					}
-				},
-				error: (err) => {
-					//no data exists
-					//this.consumptionStopForm.controls.start.addValidators(Validators.required);
-					this.firstFuelling = true;
-					this.consumptionStopForm.controls.firstFuel.setValue(true);
-				},
-			});
+			this.getDanglingStops();
+			this.getLatestConsumption();
+			this.getTrips();
 
 			this.dateChangeSubscription = this.consumptionStopForm.controls.date.valueChanges.subscribe((value) => {
 				this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value!, new Date());
@@ -142,6 +117,7 @@ export class AddConsumptionComponent implements OnInit {
 			this.createConsumptionEntity();
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId!, this.consumption!).subscribe({
 				next: (response) => {
+					this.deleteUsedTrips();
 					this.stop!.partOfConsumptionId = response.id;
 					this.saveStop(response.id!);
 				},
@@ -205,7 +181,6 @@ export class AddConsumptionComponent implements OnInit {
 
 	calculateKilometres(): void {
 		const start = this.consumptionStopForm.controls.start.value!;
-		console.log(start);
 		if (this.enterTripKilometres) {
 			const trip = this.consumptionStopForm.controls.trip.value;
 			if (trip) {
@@ -213,7 +188,6 @@ export class AddConsumptionComponent implements OnInit {
 			}
 		} else {
 			const end = this.consumptionStopForm.controls.end.value;
-			console.log(end);
 			if (start && end) {
 				this.consumptionStopForm.controls.trip.setValue(end - start);
 			}
@@ -234,6 +208,89 @@ export class AddConsumptionComponent implements OnInit {
 				this.consumptionStopForm.controls.start.addValidators(Validators.required);
 			}
 		}
+	}
+
+	private deleteUsedTrips(): void {
+		this.tripRestApi.deleteAllVehicleTrips(this.vehicleId!).subscribe({
+			error: (err: HttpErrorResponse) => {
+				console.error('Error while deleting trips.', err);
+				this.snackBar.open(`Napaka pri brisanju uporabljenih poti - ${err.status}`, 'OK');
+			},
+		});
+	}
+
+	private getTrips(): void {
+		this.tripRestApi.getAllVehicleTrips(this.vehicleId!).subscribe({
+			next: (response) => {
+				let rural = 0;
+				let city = 0;
+				let motorway = 0;
+				let desc = '';
+
+				response.forEach((trip) => {
+					rural += trip.ruralDriving ?? 0;
+					city += trip.cityDriving ?? 0;
+					motorway += trip.motorwayDriving ?? 0;
+					desc += trip.description + ', ';
+				});
+				desc = desc.slice(0, -2);
+
+				setTimeout(() => {
+					this.consumptionStopForm.controls.cityDriving.setValue(city);
+					this.consumptionStopForm.controls.ruralDriving.setValue(rural);
+					this.consumptionStopForm.controls.motorwayDriving.setValue(motorway);
+					this.consumptionStopForm.controls.description.setValue(desc);
+					this.loadingTrips = false;
+				});
+			},
+			error: (err: HttpErrorResponse) => {
+				console.error('Error while getting dangling stops.', err);
+				this.snackBar.open(`Napaka pri pridobivanju podatkov (${err.status})`, 'OK');
+				this.location.back();
+			},
+		});
+	}
+
+	private getLatestConsumption(): void {
+		this.consumptionRestApi.getLatestConsumptionByVehicleId(this.vehicleId!).subscribe({
+			next: (response) => {
+				this.consumptionStopForm.controls.start.removeValidators(Validators.required);
+				this.previousFuel = response;
+				//previous data exists.
+				this.firstFuelling = false;
+				this.consumptionStopForm.controls.start.setValue(response.endKilometres ?? null);
+				if (response.endKilometres) {
+					this.consumptionStopForm.controls.end.addValidators(Validators.min(response.endKilometres));
+				}
+				setTimeout(() => (this.loadingLatest = false));
+			},
+			error: (err) => {
+				//no data exists
+				//this.consumptionStopForm.controls.start.addValidators(Validators.required);
+				this.firstFuelling = true;
+				this.consumptionStopForm.controls.firstFuel.setValue(true);
+			},
+		});
+	}
+
+	private getDanglingStops(): void {
+		this.stopRestApi.getDanglingStop(this.vehicleId!).subscribe({
+			next: (response) => {
+				this.danglingStops = response;
+				if (response.length > 0) {
+					this.sumDanglingLitres = response.map((stop) => stop.litres).reduce((sum, current) => sum + current);
+				} else {
+					this.sumDanglingLitres = 0;
+				}
+				this.sumLitres = this.sumDanglingLitres;
+				setTimeout(() => (this.loadingDangling = false));
+			},
+			error: (err: HttpErrorResponse) => {
+				console.error('Error while getting dangling stops.', err);
+				this.snackBar.open(`Napaka pri pridobivanju podatkov (${err.status})`, 'OK');
+				this.location.back();
+			},
+		});
 	}
 
 	private createStopEntity(): void {
