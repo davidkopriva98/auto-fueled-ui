@@ -39,7 +39,7 @@
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
-			<div #scrollList class="main-view" id="scroll-list">
+			<div [class.overflow-hidden]="loadingConsumptions || loadingStops" #scrollList class="main-view" id="scroll-list">
 				<div
 					*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
 					class="list list__fuel-consumption"
