@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output } from '@angular/core';
+import { Component, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { fadeInOut, fadeSlideInOut } from '../../../animations';
 import { BehaviorSubject } from 'rxjs';
@@ -9,7 +9,7 @@ import { BehaviorSubject } from 'rxjs';
 	styleUrls: ['./input-driving-location.component.scss'],
 	animations: [fadeSlideInOut, fadeInOut],
 })
-export class InputDrivingLocationComponent implements OnInit {
+export class InputDrivingLocationComponent implements OnChanges {
 	@Input() tripDistance?: number | null;
 	@Input() cityFormControl?: FormControl<number | null>;
 	@Input() ruralFormControl?: FormControl<number | null>;
@@ -27,14 +27,12 @@ export class InputDrivingLocationComponent implements OnInit {
 
 	private sliderSum = new Map<number, number>();
 
-	ngOnInit(): void {
-		this.cityValueChanged(this.cityFormControl?.value ?? 0);
-		this.ruralValueChanged(this.ruralFormControl?.value ?? 0);
-		this.motorwayValueChanged(this.motorwayFormControl?.value ?? 0);
-
-		this.enableCity = this.cityKilometres > 0;
-		this.enableRural = this.ruralKilometres > 0;
-		this.enableMotorway = this.motorwayKilometres > 0;
+	ngOnChanges(changes: SimpleChanges) {
+		if (changes['tripDistance']) {
+			if (this.tripDistance && this.tripDistance > 0) {
+				this.setDistances();
+			}
+		}
 	}
 
 	formatSliderLabel(value: number): string {
@@ -47,12 +45,14 @@ export class InputDrivingLocationComponent implements OnInit {
 		this.cityFormControl?.setValue(this.cityKilometres);
 		this.checkCorrectSum();
 	}
+
 	ruralValueChanged(newValue: number): void {
 		this.ruralKilometres = newValue;
 		this.sliderSum.set(1, newValue);
 		this.ruralFormControl?.setValue(this.ruralKilometres);
 		this.checkCorrectSum();
 	}
+
 	motorwayValueChanged(newValue: number): void {
 		this.motorwayKilometres = newValue;
 		this.sliderSum.set(2, newValue);
@@ -70,6 +70,7 @@ export class InputDrivingLocationComponent implements OnInit {
 		}
 		this.checkCorrectSum();
 	}
+
 	ruralChecked(checked: boolean): void {
 		if (checked) {
 			this.sliderSum.set(1, this.ruralKilometres);
@@ -80,6 +81,7 @@ export class InputDrivingLocationComponent implements OnInit {
 		}
 		this.checkCorrectSum();
 	}
+
 	motorwayChecked(checked: boolean): void {
 		if (checked) {
 			this.sliderSum.set(2, this.motorwayKilometres);
@@ -106,10 +108,21 @@ export class InputDrivingLocationComponent implements OnInit {
 		this.motorwayValueChanged(newMagicMotorway);
 	}
 
+	private setDistances(): void {
+		this.cityValueChanged(this.cityFormControl?.value ?? 0);
+		this.ruralValueChanged(this.ruralFormControl?.value ?? 0);
+		this.motorwayValueChanged(this.motorwayFormControl?.value ?? 0);
+
+		this.enableCity = this.cityKilometres > 0;
+		this.enableRural = this.ruralKilometres > 0;
+		this.enableMotorway = this.motorwayKilometres > 0;
+	}
+
 	private checkCorrectSum(): void {
 		if (
 			[...this.sliderSum.values()].reduce((previousValue, currentValue) => previousValue + currentValue) >
-			this.tripDistance!
+				this.tripDistance! &&
+			this.tripDistance
 		) {
 			this.hasErrors.next(true);
 			this.sliderColour = 'warn';
