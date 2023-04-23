@@ -20,7 +20,8 @@ router-outlet + * {
 	height: 5%;
 }
 
-.no-overflow {
+.no-overflow,
+.overflow-hidden {
 	overflow: hidden !important;
 }
 
