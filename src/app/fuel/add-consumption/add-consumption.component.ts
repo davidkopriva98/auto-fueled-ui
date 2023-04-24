@@ -268,6 +268,7 @@ export class AddConsumptionComponent implements OnInit {
 				//no data exists
 				//this.consumptionStopForm.controls.start.addValidators(Validators.required);
 				this.firstFuelling = true;
+				this.loadingLatest = false;
 				this.consumptionStopForm.controls.firstFuel.setValue(true);
 			},
 		});
