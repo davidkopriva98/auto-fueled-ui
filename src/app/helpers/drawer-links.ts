@@ -49,6 +49,14 @@ export class DrawerLinks {
 		};
 	}
 
+	public static getAnalyticsLink(vehicleId: number): DrawerLink {
+		return {
+			name: 'Statistika',
+			icon: 'query_stats',
+			route: `/vehicle/${vehicleId}/analytics`,
+		};
+	}
+
 	public static getEditVehicleLink(vehicleId: number): DrawerLink {
 		return {
 			name: 'Uredi vozilo',
@@ -62,6 +70,7 @@ export class DrawerLinks {
 			this.getHomeLink(),
 			this.getDifferentOptionsLink(vehicleId),
 			this.getMapLink(vehicleId),
+			this.getAnalyticsLink(vehicleId),
 			this.getColourSeverityLink(vehicleId),
 		];
 	}
