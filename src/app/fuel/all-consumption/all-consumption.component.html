@@ -1,16 +1,4 @@
 <app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
-<!-- TODO Move to new main component -->
-<!--<div *ngIf="isActive('fuel') && !hideDropdownButton" @fadeInOut id="vehicle-stats-w-button">
-	<app-vehicle-stats
-		*ngIf="vehicle && showStats"
-		@slideInOut
-		[vehicle]="vehicle"
-		class="mat-elevation-z6"></app-vehicle-stats>
-
-	<button (click)="showStats = !showStats" id="details-emerge" mat-mini-fab>
-		<mat-icon [@rotate]="showStats ? 'true' : 'false'">expand_more</mat-icon>
-	</button>
-</div>-->
 <mat-drawer-container class="apply-margin" hasBackdrop="true">
 	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
 		<ng-container *ngIf="vehicle">
@@ -39,7 +27,7 @@
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
-			<div [class.overflow-hidden]="loadingConsumptions || loadingStops" #scrollList class="main-view" id="scroll-list">
+			<div #scrollList [class.overflow-hidden]="loadingConsumptions || loadingStops" class="main-view" id="scroll-list">
 				<div
 					*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
 					class="list list__fuel-consumption"
