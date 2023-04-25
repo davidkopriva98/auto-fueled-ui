@@ -10,7 +10,7 @@ import { AddVehicleComponent } from './manage-vehicle/add-vehicle/add-vehicle.co
 import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { VehicleCardComponent } from './components/vehicle-card/vehicle-card.component';
-import { VehicleStatsComponent } from './components/vehicle-stats/vehicle-stats.component';
+import { VehicleAnalyticsComponent } from './vehicle-analytics/vehicle-analytics.component';
 import { VehicleInputOptionsComponent } from './vehicle-input-options/vehicle-input-options.component';
 
 @NgModule({
@@ -20,7 +20,7 @@ import { VehicleInputOptionsComponent } from './vehicle-input-options/vehicle-in
 		AddVehicleComponent,
 		EditVehicleComponent,
 		VehicleCardComponent,
-		VehicleStatsComponent,
+		VehicleAnalyticsComponent,
 		VehicleInputOptionsComponent,
 	],
 	imports: [
