@@ -1,8 +1,8 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { PetrolStation } from '../../../entities/petrol-station';
-import { map, Observable, startWith } from 'rxjs';
+import { map, Observable, startWith, Subscription } from 'rxjs';
 import * as countries from 'i18n-iso-countries';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
@@ -15,12 +15,13 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 	templateUrl: './input-location.component.html',
 	styleUrls: ['./input-location.component.scss'],
 })
-export class InputLocationComponent implements OnInit {
+export class InputLocationComponent implements OnInit, OnDestroy {
 	@Input() latitudeFormControl?: FormControl<number | null>;
 	@Input() longitudeFormControl?: FormControl<number | null>;
 	@Input() locationFormControl?: FormControl<string | null>;
 	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
 	@Input() countryCodeFormControl?: FormControl<Country | null>;
+	@Input() selectedPetrolStation?: EventEmitter<string>;
 	@Output() gpsDisabled = new EventEmitter<boolean>();
 	petrolStations: PetrolStation[] = [];
 	filteredPetrolStations?: Observable<PetrolStation[]>;
@@ -28,6 +29,8 @@ export class InputLocationComponent implements OnInit {
 	filteredCountriesOfficial?: Observable<Country[]>;
 	loadingCountry = false;
 	protected isGpsDisabled = false;
+
+	private petrolStationNameSubscription?: Subscription;
 
 	constructor(
 		private petrolStationApi: PetrolStationRestApiService,
@@ -42,6 +45,17 @@ export class InputLocationComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
+		this.petrolStationNameSubscription = this.selectedPetrolStation?.subscribe((value) => {
+			if (value !== undefined) {
+				const correctStation = this.petrolStations.find((petrolStation) =>
+					value.toUpperCase().includes(petrolStation.brand?.toUpperCase()!)
+				);
+				if (correctStation) {
+					this.petrolStationFormControl?.setValue(correctStation);
+				}
+			}
+		});
+
 		this.petrolStationApi.getAllPetrolStations().subscribe({
 			next: (response) => {
 				this.petrolStations = response;
@@ -63,6 +77,13 @@ export class InputLocationComponent implements OnInit {
 			})
 		);
 		this.getLocation();
+	}
+
+	ngOnDestroy(): void {
+		if (this.petrolStationNameSubscription) {
+			this.petrolStationNameSubscription.unsubscribe();
+			this.petrolStationNameSubscription = undefined;
+		}
 	}
 
 	getCountryFromLocation(lat: number, lon: number): void {
