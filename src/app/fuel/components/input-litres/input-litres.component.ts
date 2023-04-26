@@ -44,6 +44,7 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() longitude?: number;
 	@Input() vehicleId?: number;
 	@Output() calculateConsumption = new EventEmitter<undefined>();
+	@Output() selectedPetrolStation = new EventEmitter<string>();
 
 	private vehicle?: Vehicle;
 	private eventSubscription?: Subscription;
@@ -171,10 +172,12 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 			const dialogRef = this.dialog.open(SelectFuelStationDialogComponent, {
 				data: { nearestStations: fuelPrices },
 				maxWidth: '95vw',
+				disableClose: true,
 			});
 
-			dialogRef.afterClosed().subscribe((result) => {
+			dialogRef.afterClosed().subscribe((result: NearestFuelPrices) => {
 				if (result != undefined) {
+					this.selectedPetrolStation.emit(result.name);
 					this.showCorrectFuelPrice(result);
 				}
 			});
@@ -193,7 +196,7 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 			fuelPriceList.push(...this.getLpgFuelPrices(prices));
 		}
 		this.bottomSheet
-			.open(SelectFuelPriceBottomSheetComponent, { data: { prices: fuelPriceList } })
+			.open(SelectFuelPriceBottomSheetComponent, { data: { prices: fuelPriceList }, disableClose: true })
 			.afterDismissed()
 			.subscribe((response) => {
 				if (response != undefined) {
