@@ -36,6 +36,7 @@
 			<app-label-manage title="Litri"></app-label-manage>
 			<app-input-litres
 				(calculateConsumption)="calculateConsumption()"
+				(selectedPetrolStation)="petrolStationFromPrice.emit($event)"
 				[consumptionFormControl]="consumptionFormControl"
 				[disableOnlinePrice]="disableOnlinePrice"
 				[latitude]="consumptionStopForm.value.lat ?? undefined"
@@ -62,7 +63,8 @@
 				[latitudeFormControl]="consumptionStopForm.controls.lat"
 				[locationFormControl]="consumptionStopForm.controls.location"
 				[longitudeFormControl]="consumptionStopForm.controls.lon"
-				[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"></app-input-location>
+				[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"
+				[selectedPetrolStation]="petrolStationFromPrice"></app-input-location>
 
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
