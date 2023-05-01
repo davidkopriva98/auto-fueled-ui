@@ -48,31 +48,17 @@ export class ConvertTypesService {
 		originalConsumption: Consumption,
 		username: string
 	): CreateConsumption {
-		let city = undefined;
-		let rural = undefined;
-		let motorway = undefined;
-
-		if (formGroup.value.cityDriving) {
-			city = Math.round((formGroup.value.cityDriving * 100) / formGroup.value.trip!);
-		}
-		if (formGroup.value.ruralDriving) {
-			rural = Math.round((formGroup.value.ruralDriving * 100) / formGroup.value.trip!);
-		}
-		if (formGroup.value.motorwayDriving) {
-			motorway = Math.round((formGroup.value.motorwayDriving * 100) / formGroup.value.trip!);
-		}
-
 		return {
-			cityDriving: city,
+			cityDriving: formGroup.value.cityDriving ?? undefined,
 			consumption: formGroup.controls.consumption.value ?? undefined,
 			date: format(formGroup.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: formGroup.value.description ?? undefined,
 			ecoDriving: formGroup.value.ecoDriving,
 			endKilometres: formGroup.controls.end.value ?? undefined,
 			sumLitres: originalConsumption.sumLitres,
-			motorwayDriving: motorway,
+			motorwayDriving: formGroup.value.motorwayDriving ?? undefined,
 			normalDriving: formGroup.value.normalDriving ?? undefined,
-			ruralDriving: rural,
+			ruralDriving: formGroup.value.ruralDriving ?? undefined,
 			spiritedDriving: formGroup.value.spiritedDriving,
 			startKilometres: formGroup.controls.start.value ?? undefined,
 			stuckInQueues: formGroup.value.stuckInQueues,
