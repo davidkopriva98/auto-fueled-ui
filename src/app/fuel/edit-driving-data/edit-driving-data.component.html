@@ -9,6 +9,7 @@
 			<ul>
 				<li>{{ consumption!.date | dateFns : 'd. MMM, yyyy, HH:mm' }}</li>
 				<li>Prevoženih kilometrov: {{ consumption!.tripKilometres }}km</li>
+				<li>Poraba goriva: {{ consumption!.consumption }}l/100km</li>
 			</ul>
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
