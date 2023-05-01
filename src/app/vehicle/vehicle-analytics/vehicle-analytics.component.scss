@@ -9,13 +9,24 @@
 }
 
 .main-view {
-	display: flex;
+	display: grid;
 	@include limit-width(2rem);
-	grid-template: 'img data';
-	column-gap: 1rem;
+
+	@media screen and (min-width: 960px) {
+		grid-template: 'img data';
+		column-gap: 1rem;
+	}
+
+	grid-template: 'img' 'data';
 
 	img {
-		max-width: calc(35vw - 3rem);
+		@media screen and (min-width: 960px) {
+			max-width: calc(35vw - 3rem);
+		}
+		@media screen and (max-width: 959.98px) {
+			max-width: 100%;
+			max-height: 40vh;
+		}
 		object-fit: contain;
 	}
 
