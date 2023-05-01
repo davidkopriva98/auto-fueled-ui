@@ -20,6 +20,7 @@
 			<mat-icon>auto_fix_normal</mat-icon>
 		</button>
 	</div>
+	<div class="row">Mestna vožnja: {{ cityKilometres }} km.</div>
 	<div class="row">
 		<mat-checkbox (change)="ruralChecked($event.checked)" [(ngModel)]="enableRural"></mat-checkbox>
 		<div *ngIf="!enableRural" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
@@ -37,6 +38,7 @@
 			<mat-icon>auto_fix_normal</mat-icon>
 		</button>
 	</div>
+	<div class="row">Primestna vožnja: {{ ruralKilometres }} km.</div>
 	<div class="row">
 		<mat-checkbox (change)="motorwayChecked($event.checked)" [(ngModel)]="enableMotorway"></mat-checkbox>
 		<div *ngIf="!enableMotorway" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
@@ -54,5 +56,6 @@
 			<mat-icon>auto_fix_normal</mat-icon>
 		</button>
 	</div>
+	<div class="row">Avtocestna vožnja: {{ motorwayKilometres }} km.</div>
 	<mat-error *ngIf="sliderColour === 'warn'" @fadeSlideInOut>Vsota je večja kot {{ tripDistance }}km.</mat-error>
 </div>
