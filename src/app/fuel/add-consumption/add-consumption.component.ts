@@ -329,33 +329,17 @@ export class AddConsumptionComponent implements OnInit {
 			sumTotalPrice += danglingStopsCostMap.reduce((sum, current) => sum + current);
 		}
 
-		let city = undefined;
-		let rural = undefined;
-		let motorway = undefined;
-
-		if (this.consumptionStopForm.value.cityDriving) {
-			city = Math.round((this.consumptionStopForm.value.cityDriving * 100) / this.consumptionStopForm.value.trip!);
-		}
-		if (this.consumptionStopForm.value.ruralDriving) {
-			rural = Math.round((this.consumptionStopForm.value.ruralDriving * 100) / this.consumptionStopForm.value.trip!);
-		}
-		if (this.consumptionStopForm.value.motorwayDriving) {
-			motorway = Math.round(
-				(this.consumptionStopForm.value.motorwayDriving * 100) / this.consumptionStopForm.value.trip!
-			);
-		}
-
 		this.consumption = {
-			cityDriving: city,
+			cityDriving: this.consumptionStopForm.value.cityDriving ?? undefined,
 			consumption: this.consumptionFormControl.value ?? undefined,
 			date: format(this.consumptionStopForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.consumptionStopForm.value.description?.trim() ?? undefined,
 			ecoDriving: this.consumptionStopForm.value.ecoDriving,
 			endKilometres: this.consumptionStopForm.value.end ?? undefined,
 			sumLitres: sumLitres,
-			motorwayDriving: motorway,
+			motorwayDriving: this.consumptionStopForm.value.motorwayDriving ?? undefined,
 			normalDriving: this.consumptionStopForm.value.normalDriving ?? undefined,
-			ruralDriving: rural,
+			ruralDriving: this.consumptionStopForm.value.ruralDriving ?? undefined,
 			spiritedDriving: this.consumptionStopForm.value.spiritedDriving,
 			startKilometres: this.consumptionStopForm.value.start ?? undefined,
 			stuckInQueues: this.consumptionStopForm.value.stuckInQueues,

@@ -24,11 +24,11 @@ export class ConsumptionDetailsComponent implements OnInit {
 	sumCosts?: number;
 	previousConsumption?: number;
 	showMap = false;
-	lostDrivingLocationPercentage?: number;
+	lostDrivingLocation?: number;
 	severities: Severity[] = [];
 
 	loading = true;
-	vehicleId?: number;
+	vehicleId!: number;
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 	protected readonly Math = Math;
 	private consumptionId?: number;
@@ -52,7 +52,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 				this.consumptionEntity = response;
 				this.calculateSums();
 				this.showDrivingData();
-				this.checkForUnknownRoadPercentage();
+				this.checkForUnknownRoad();
 				setTimeout(() => (this.loading = false), 300);
 			},
 			error: (err: HttpErrorResponse) => {
@@ -83,13 +83,13 @@ export class ConsumptionDetailsComponent implements OnInit {
 		return this.consumptionEntity!.stopDtos.some((stop) => stop.latitude && stop.longitude);
 	}
 
-	private checkForUnknownRoadPercentage(): void {
+	private checkForUnknownRoad(): void {
 		const drivingLocationsSum =
 			(this.consumptionEntity!.cityDriving ?? 0) +
 			(this.consumptionEntity!.ruralDriving ?? 0) +
 			(this.consumptionEntity!.motorwayDriving ?? 0);
-		if (drivingLocationsSum > 0 && drivingLocationsSum < 97) {
-			this.lostDrivingLocationPercentage = 100 - drivingLocationsSum;
+		if (drivingLocationsSum > 0 && drivingLocationsSum < this.consumptionEntity!.tripKilometres! * 0.95) {
+			this.lostDrivingLocation = this.consumptionEntity!.tripKilometres! - drivingLocationsSum;
 		}
 	}
 
