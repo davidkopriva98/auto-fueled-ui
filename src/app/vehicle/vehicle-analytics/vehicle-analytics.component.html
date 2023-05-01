@@ -39,6 +39,15 @@
 					<span class="unit">&nbsp;l/100km</span>
 				</div>
 			</div>
+			<mat-divider></mat-divider>
+			<div class="icon-key-value">
+				<mat-icon fontSet="material-icons-outlined">local_gas_station</mat-icon>
+				<div class="key-value">
+					<span class="key">Število tankanj:</span>
+					<span class="value">{{ statistics?.numOfStops ?? '??' }}</span>
+					<span class="unit"></span>
+				</div>
+			</div>
 		</div>
 	</div>
 </ng-template>
