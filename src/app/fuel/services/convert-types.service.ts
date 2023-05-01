@@ -10,31 +10,17 @@ import { format } from 'date-fns';
 })
 export class ConvertTypesService {
 	convertConsumptionToFormGroup(consumption: Consumption, formGroup: FormGroup<ConsumptionForm>): void {
-		let city = null;
-		let rural = null;
-		let motorway = null;
-
-		if (consumption.cityDriving && consumption.tripKilometres) {
-			city = Math.round((consumption.cityDriving * consumption.tripKilometres) / 100);
-		}
-		if (consumption.ruralDriving && consumption.tripKilometres) {
-			rural = Math.round((consumption.ruralDriving * consumption.tripKilometres) / 100);
-		}
-		if (consumption.motorwayDriving && consumption.tripKilometres) {
-			motorway = Math.round((consumption.motorwayDriving * consumption.tripKilometres) / 100);
-		}
-
 		formGroup.setValue({
 			trip: consumption.tripKilometres ?? null,
 			date: new Date(consumption.date),
 			end: consumption.endKilometres,
 			consumption: consumption.consumption === undefined ? null : consumption.consumption,
-			cityDriving: city,
+			cityDriving: consumption.cityDriving ?? null,
 			description: consumption.description!,
 			ecoDriving: consumption.ecoDriving!,
-			motorwayDriving: motorway,
+			motorwayDriving: consumption.motorwayDriving ?? null,
 			normalDriving: consumption.normalDriving!,
-			ruralDriving: rural,
+			ruralDriving: consumption.ruralDriving ?? null,
 			spiritedDriving: consumption.spiritedDriving!,
 			start: consumption.startKilometres ?? null,
 			stuckInQueues: consumption.stuckInQueues!,

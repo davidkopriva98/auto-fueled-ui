@@ -167,6 +167,7 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 		if (fuelPrices == null) {
 			this.snackBar.open('Nobene črpalke ni v bližini.', 'OK');
 		} else if (fuelPrices.length === 1) {
+			this.selectedPetrolStation.emit(fuelPrices[0].name);
 			this.showCorrectFuelPrice(fuelPrices[0]);
 		} else if (fuelPrices.length > 1) {
 			const dialogRef = this.dialog.open(SelectFuelStationDialogComponent, {

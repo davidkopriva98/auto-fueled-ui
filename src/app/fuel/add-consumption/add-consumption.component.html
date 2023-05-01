@@ -72,24 +72,15 @@
 				[cityFormControl]="consumptionStopForm.controls.cityDriving"
 				[motorwayFormControl]="consumptionStopForm.controls.motorwayDriving"
 				[ruralFormControl]="consumptionStopForm.controls.ruralDriving"
-				[tripDistance]="consumptionStopForm.value.trip"></app-input-driving-location>
+				[tripDistance]="consumptionStopForm.value.trip!"></app-input-driving-location>
 
 			<div id="driving-data">
-				<p>Način vožnje</p>
-				<mat-button-toggle-group (change)="drivingModeChanged($event)" [value]="selectedDrivingModes" multiple>
-					<mat-button-toggle aria-label="Stuck in queues" value="queue">
-						<img alt="Traffic jam image" class="button-img" src="assets/icons/fleet.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Eco driving" value="eco">
-						<img alt="Eco image" class="button-img" src="assets/icons/eco.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Normal driving" value="normal">
-						<img alt="Car speed image" class="button-img" src="assets/icons/slow.png" />
-					</mat-button-toggle>
-					<mat-button-toggle aria-label="Spirited driving" value="spirited">
-						<img alt="Spinning wheel image" class="button-img" src="assets/icons/tyre.png" />
-					</mat-button-toggle>
-				</mat-button-toggle-group>
+				<app-input-driving-mode
+					[ecoDrivingControl]="consumptionStopForm.controls.ecoDriving"
+					[isFirstFuel]="consumptionStopForm.value.firstFuel!"
+					[normalDrivingControl]="consumptionStopForm.controls.normalDriving"
+					[spiritedDrivingControl]="consumptionStopForm.controls.spiritedDriving"
+					[stuckInQueuesControl]="consumptionStopForm.controls.stuckInQueues"></app-input-driving-mode>
 			</div>
 
 			<app-label-manage title="Ostali podatki"></app-label-manage>

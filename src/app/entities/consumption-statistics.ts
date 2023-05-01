@@ -5,4 +5,5 @@ export interface ConsumptionStatistics {
 	max?: number;
 	maxId?: number;
 	minId?: number;
+	numOfStops?: number;
 }

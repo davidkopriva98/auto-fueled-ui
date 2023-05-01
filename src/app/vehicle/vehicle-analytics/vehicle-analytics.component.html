@@ -23,20 +23,29 @@
 				</div>
 			</div>
 			<mat-divider></mat-divider>
-			<div class="icon-key-value">
+			<a [routerLink]="['..', 'fuel', statistics?.maxId]" class="icon-key-value">
 				<mat-icon>circle</mat-icon>
-				<div class="key-value">
+				<span class="key-value">
 					<span class="key">Najvišja poraba goriva:</span>
 					<span class="value">{{ (statistics?.max | number : '1.2-2') ?? '??' }}</span>
 					<span class="unit">&nbsp;l/100km</span>
-				</div>
-			</div>
-			<div class="icon-key-value">
+				</span>
+			</a>
+			<a [routerLink]="['..', 'fuel', statistics?.minId]" class="icon-key-value">
 				<mat-icon fontSet="material-icons-outlined">circle</mat-icon>
-				<div class="key-value">
+				<span class="key-value">
 					<span class="key">Najnižja poraba goriva:</span>
 					<span class="value">{{ (statistics?.min | number : '1.2-2') ?? '??' }}</span>
 					<span class="unit">&nbsp;l/100km</span>
+				</span>
+			</a>
+			<mat-divider></mat-divider>
+			<div class="icon-key-value">
+				<mat-icon fontSet="material-icons-outlined">local_gas_station</mat-icon>
+				<div class="key-value">
+					<span class="key">Število tankanj:</span>
+					<span class="value">{{ statistics?.numOfStops ?? '??' }}</span>
+					<span class="unit"></span>
 				</div>
 			</div>
 		</div>

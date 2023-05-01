@@ -1,5 +1,5 @@
 <app-nav-bar
-	[consumptionId]="consumptionEntity?.id"
+	[consumptionId]="consumptionEntity!.id!"
 	[showBack]="true"
 	[vehicleId]="vehicleId"
 	title="Podrobnosti porabe"></app-nav-bar>
@@ -75,31 +75,29 @@
 						<div id="locations">
 							<div *ngIf="consumptionEntity!.cityDriving">
 								<img alt="City image" class="button-img" src="assets/icons/city.png" />
-								<span>{{ consumptionEntity!.cityDriving }}%</span>
 								<span>
-									{{ Math.round((consumptionEntity!.cityDriving / 100) * consumptionEntity!.tripKilometres!) }}km
+									{{ Math.round((consumptionEntity!.cityDriving * 100) / consumptionEntity!.tripKilometres!) }}%
 								</span>
+								<span>{{ consumptionEntity!.cityDriving }}km</span>
 							</div>
 							<div *ngIf="consumptionEntity!.ruralDriving">
 								<img alt="Rural image" class="button-img" src="assets/icons/hills.png" />
-								<span>{{ consumptionEntity!.ruralDriving }}%</span>
 								<span>
-									{{ Math.round((consumptionEntity!.ruralDriving / 100) * consumptionEntity!.tripKilometres!) }}km
+									{{ Math.round((consumptionEntity!.ruralDriving * 100) / consumptionEntity!.tripKilometres!) }}%
 								</span>
+								<span>{{ consumptionEntity!.ruralDriving }}km</span>
 							</div>
 							<div *ngIf="consumptionEntity!.motorwayDriving">
 								<img alt="Motorway image" class="button-img" src="assets/icons/motorway.png" />
-								<span>{{ consumptionEntity!.motorwayDriving }}%</span>
 								<span>
-									{{ Math.round((consumptionEntity!.motorwayDriving / 100) * consumptionEntity!.tripKilometres!) }}km
+									{{ Math.round((consumptionEntity!.motorwayDriving * 100) / consumptionEntity!.tripKilometres!) }}%
 								</span>
+								<span>{{ consumptionEntity!.motorwayDriving }}km</span>
 							</div>
-							<div *ngIf="lostDrivingLocationPercentage">
+							<div *ngIf="lostDrivingLocation">
 								<img alt="Lost road image" class="button-img" src="assets/icons/road-lost.png" />
-								<span>{{ lostDrivingLocationPercentage }}%</span>
-								<span>
-									{{ Math.round((lostDrivingLocationPercentage / 100) * consumptionEntity!.tripKilometres!) }}km
-								</span>
+								<span> {{ Math.round((lostDrivingLocation * 100) / consumptionEntity!.tripKilometres!) }}% </span>
+								<span>{{ lostDrivingLocation }}km</span>
 							</div>
 						</div>
 					</div>
