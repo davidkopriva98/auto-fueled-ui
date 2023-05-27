@@ -1,10 +1,15 @@
-<app-nav-bar [showBack]="true" title="Vnesi novo točenje"></app-nav-bar>
+<app-nav-bar
+	(onSave)="saveConsumption()"
+	[hideAuthButtons]="true"
+	[showBack]="true"
+	[showSaveButton]="true"
+	title="Vnesi novo točenje"></app-nav-bar>
 <ng-container *ngIf="loadingDangling || loadingTrips || loadingLatest; else newConsumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #newConsumption>
 	<div class="form-wrapper">
-		<form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
+		<form #form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
 			<app-label-manage title="Datum in čas tankanja"></app-label-manage>
 			<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date"></app-input-date>
 			<app-label-manage title="Kilometri"></app-label-manage>

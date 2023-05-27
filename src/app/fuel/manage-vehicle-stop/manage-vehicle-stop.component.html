@@ -1,4 +1,9 @@
-<app-nav-bar [showBack]="true" title="Vnesi novo točenje"></app-nav-bar>
+<app-nav-bar
+	(onSave)="saveStop()"
+	[hideAuthButtons]="true"
+	[showBack]="true"
+	[showSaveButton]="true"
+	title="Vnesi novo točenje"></app-nav-bar>
 <div class="form-wrapper">
 	<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
 		<app-label-manage title="Datum in čas tankanja"></app-label-manage>
