@@ -9,7 +9,7 @@ import { FormControl } from '@angular/forms';
 })
 export class InputDrivingModeComponent {
 	@Input() isFirstFuel = true;
-	@Input() selectedDrivingModes?: string[];
+	@Input() selectedDrivingModes: string[] = [];
 	@Input() normalDrivingControl?: FormControl;
 	@Input() ecoDrivingControl?: FormControl;
 	@Input() stuckInQueuesControl?: FormControl;
