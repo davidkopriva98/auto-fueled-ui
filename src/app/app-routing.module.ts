@@ -34,8 +34,9 @@ const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/map',
-		loadChildren: () => import('./map/map.module').then((m) => m.MapModule),
+		loadComponent: () => import('./map/all-stops-map/all-stops-map.component').then((m) => m.AllStopsMapComponent),
 		canActivate: [AuthGuard],
+		title: 'Zemljevid točenj goriva - Autofueled',
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];
