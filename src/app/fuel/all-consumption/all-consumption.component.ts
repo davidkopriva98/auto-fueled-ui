@@ -19,6 +19,7 @@ import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-c
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { DrawerLink } from '../../entities/drawer-link';
 import { CommunicatorService } from '../services/communicator.service';
+import { ManageDefaultSortBottomSheetComponent } from '../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -29,7 +30,7 @@ import { CommunicatorService } from '../services/communicator.service';
 export class AllConsumptionComponent implements OnInit, OnDestroy {
 	@ViewChild('scrollList', { static: false }) scrollList?: ElementRef;
 
-	title?: string;
+	title = 'Poraba goriva';
 	vehicle?: Vehicle;
 	loadingConsumptions = true;
 	isSmallScreen = true;
@@ -38,8 +39,8 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
-	severities?: Severity[];
-	petrolStations?: PetrolStation[];
+	severities: Severity[] = [];
+	petrolStations: PetrolStation[] = [];
 	links: DrawerLink[] = [];
 	protected readonly DrawerLinks = DrawerLinks;
 	private vehicleId?: number;
@@ -122,6 +123,10 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 
 	getConsumptionByIndex(index: number): number | undefined {
 		return this.consumptions[index + 1]?.consumption;
+	}
+
+	openSortBottomSheet(): void {
+		this.bottomSheet.open(ManageDefaultSortBottomSheetComponent);
 	}
 
 	openBottomSheet(): void {
