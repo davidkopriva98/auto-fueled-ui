@@ -1,6 +1,5 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { ManageDefaultSortBottomSheetComponent } from '../manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { Location } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
 import { NavigationStatusService } from '../../services/navigation-status.service';
@@ -15,11 +14,13 @@ import { EditPartConsumptionBottomSheetComponent } from '../../fuel/components/e
 export class NavBarComponent implements OnInit, OnDestroy {
 	@Input() title?: string;
 	@Input() showBack = false;
-	@Input() showSortOption = false;
 	@Input() showApplicationName = false;
+	@Input() hideAuthButtons = false;
 	@Input() vehicleId?: number;
 	@Input() consumptionId?: number;
 	@Input() drawer?: MatDrawer;
+	@Input() showSaveButton = false;
+	@Output() onSave = new EventEmitter<unknown>();
 
 	showLoading = false;
 	private navigationSubscription?: Subscription;
@@ -45,10 +46,6 @@ export class NavBarComponent implements OnInit, OnDestroy {
 
 	goBack(): void {
 		this.location.back();
-	}
-
-	openSortBottomSheet(): void {
-		this.bottomSheet.open(ManageDefaultSortBottomSheetComponent);
 	}
 
 	openConsumptionEditBottomSheet(): void {
