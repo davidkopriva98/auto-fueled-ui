@@ -52,7 +52,7 @@ export class ChartsNavigationComponent implements OnInit {
 
 		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
 
-		this.links = DrawerLinks.forAllConsumption(this.vehicleId);
+		this.links = DrawerLinks.forCharts(this.vehicleId);
 
 		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 959px)');
 

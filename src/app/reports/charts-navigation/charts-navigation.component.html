@@ -8,20 +8,6 @@
 					<span>{{ link.name }}</span>
 				</a>
 			</ng-container>
-			<mat-divider></mat-divider>
-			<a mat-menu-item routerLink="{{ DrawerLinks.getPetrolStationLink().route }}">
-				<mat-icon>{{ DrawerLinks.getPetrolStationLink().icon }}</mat-icon>
-				<span>{{ DrawerLinks.getPetrolStationLink().name }}</span>
-			</a>
-			<mat-divider></mat-divider>
-			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicleId!).route }}">
-				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicleId!).icon }}</mat-icon>
-				<span>{{ DrawerLinks.getEditVehicleLink(vehicleId!).name }}</span>
-			</a>
-			<a disabled mat-menu-item>
-				<mat-icon>delete</mat-icon>
-				<span>Izbriši vozilo</span>
-			</a>
 			<mat-menu></mat-menu>
 		</ng-container>
 	</mat-drawer>

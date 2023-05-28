@@ -75,6 +75,16 @@ export class DrawerLinks {
 		];
 	}
 
+	public static forCharts(vehicleId: number): DrawerLink[] {
+		return [
+			this.getHomeLink(),
+			this.getDifferentOptionsLink(vehicleId),
+			this.getConsumptionLink(vehicleId),
+			this.getMapLink(vehicleId),
+			this.getAnalyticsLink(vehicleId),
+		];
+	}
+
 	public static forEverythingTyre(vehicleId: number): DrawerLink[] {
 		return [this.getHomeLink(), this.getDifferentOptionsLink(vehicleId), this.getConsumptionLink(vehicleId)];
 	}
