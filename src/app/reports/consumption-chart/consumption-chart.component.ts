@@ -57,7 +57,11 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 			if (cons) {
 				this.ngZone.run(() => {
 					this.snackbar
-						.open(`Poraba ${cons.consumption}.`, 'Odpri', { duration: 4000 })
+						.open(
+							`Poraba: ${cons.consumption}, dne: ${format(new Date(cons.date), 'eee MMM yyyy', { locale: sl })}`,
+							'Odpri',
+							{ duration: 4000 }
+						)
 						.onAction()
 						.subscribe((value) => {
 							void this.router.navigate([`/vehicle/${this.vehicleId}/fuel/${cons.id}`]);
