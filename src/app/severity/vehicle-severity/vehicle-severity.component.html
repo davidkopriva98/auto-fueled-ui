@@ -26,4 +26,7 @@
 	<button (click)="addNewColour()" class="fixed-br" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
+	<button (click)="magicSeverity()" *ngIf="severities.length === 0" id="autoSeverity" mat-mini-fab>
+		<mat-icon>auto_fix_normal</mat-icon>
+	</button>
 </div>
