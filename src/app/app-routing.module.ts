@@ -3,6 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
+import { ConsumptionChartComponent } from './reports/consumption-chart/consumption-chart.component';
+import { vehicleSeverityResolver } from './reports/resolvers/vehicle-severity.resolver';
+import { vehicleConsumptionResolver } from './reports/resolvers/vehicle-consumption.resolver';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -11,6 +14,11 @@ const routes: Routes = [
 		path: 'vehicle',
 		loadChildren: () => import('./vehicle/vehicle.module').then((m) => m.VehicleModule),
 		canActivate: [AuthGuard],
+	},
+	{
+		path: 'vehicle/:vehicleId',
+		pathMatch: 'full',
+		redirectTo: 'vehicle/:vehicleId/fuel',
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel',
@@ -37,6 +45,21 @@ const routes: Routes = [
 		loadComponent: () => import('./map/all-stops-map/all-stops-map.component').then((m) => m.AllStopsMapComponent),
 		canActivate: [AuthGuard],
 		title: 'Zemljevid točenj goriva - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/chart',
+		loadComponent: () =>
+			import('./reports/charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
+		canActivate: [AuthGuard],
+		title: 'Grafi - Autofueled',
+		children: [
+			{ path: '', pathMatch: 'full', redirectTo: 'consumption' },
+			{
+				path: 'consumption',
+				component: ConsumptionChartComponent,
+				resolve: { severity: vehicleSeverityResolver, consumption: vehicleConsumptionResolver },
+			},
+		],
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];
