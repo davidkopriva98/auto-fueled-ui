@@ -123,7 +123,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 						borderColor: 'rgba(75, 192, 192, 1)',
 						pointRadius: 0,
 						pointHitRadius: 0,
-						tension: 0.6,
+						tension: 0.4,
 						fill: false,
 					},
 				],
@@ -164,8 +164,8 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 				responsive: true,
 				scales: {
 					y: {
-						min: (minConsumption.consumption ?? 0) * 0.95,
-						max: (maxConsumption.consumption ?? 0) * 1.05,
+						min: (minConsumption.consumption ?? 0) * 0.93,
+						max: (maxConsumption.consumption ?? 0) * 1.03,
 					},
 					x: {
 						ticks: {
@@ -180,7 +180,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 
 	private getSeverityToGradient(): Gradient {
 		if (this.vehicleSeverities.length === 0) {
-			return { 0: 'rgba(75, 192, 192, 1)' };
+			return { 0: 'rgb(87,75,192)' };
 		} else {
 			let gradient: Gradient = {};
 			this.vehicleSeverities.forEach((severity) => {
@@ -193,7 +193,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 
 	private getGradient(): string | string[] {
 		if (this.vehicleSeverities.length === 0) {
-			return 'rgba(75, 192, 192, 1)';
+			return 'rgb(87,75,192)';
 		} else {
 			return this.vehicleConsumptions.map((consumption) => {
 				const correctSeverity = this.vehicleSeverities.find((value) => {
@@ -201,7 +201,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 					const newMax = value.max ?? Number.MAX_VALUE;
 					return consumption!.consumption! >= newMin && consumption!.consumption! < newMax;
 				});
-				return correctSeverity?.hex ?? 'rgba(75, 192, 192, 1)';
+				return correctSeverity?.hex ?? 'rgb(87,75,192)';
 			});
 		}
 	}
