@@ -60,6 +60,11 @@ const routes: Routes = [
 				component: ConsumptionChartComponent,
 				resolve: { severity: vehicleSeverityResolver, consumption: vehicleConsumptionResolver },
 			},
+			{
+				path: 'price-per-litre',
+				component: ConsumptionChartComponent,
+				resolve: { consumption: vehicleConsumptionResolver },
+			},
 		],
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
