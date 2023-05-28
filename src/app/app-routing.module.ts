@@ -28,7 +28,8 @@ const routes: Routes = [
 	{
 		path: 'vehicle/:vehicleId/severity',
 		canActivate: [AuthGuard],
-		loadChildren: () => import('./severity/vehicle-severity.module').then((m) => m.VehicleSeverityModule),
+		loadComponent: () =>
+			import('./severity/vehicle-severity/vehicle-severity.component').then((m) => m.VehicleSeverityComponent),
 	},
 	{
 		path: 'vehicle/:vehicleId/tyre',
