@@ -1,12 +1,13 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Consumption } from '../../entities/consumption';
 import { ActiveElement, Chart, ChartEvent } from 'chart.js/auto';
 import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
 import { Severity } from '../../entities/severity';
 import { Gradient } from 'chartjs-plugin-gradient/types/options';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-consumption-chart',
@@ -24,7 +25,12 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 
 	private chart?: Chart<'line', number[], string>;
 
-	constructor(private ngZone: NgZone, private route: ActivatedRoute) {}
+	constructor(
+		private ngZone: NgZone,
+		private route: ActivatedRoute,
+		private snackbar: MatSnackBar,
+		private router: Router
+	) {}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
@@ -43,6 +49,24 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		this.chart?.destroy();
 	}
 
+	openConsumption = (event: ChartEvent, elements: ActiveElement[], chart: Chart) => {
+		if (elements.length > 0) {
+			const index = elements[0].index;
+
+			const cons = this.vehicleConsumptions[index];
+			if (cons) {
+				this.ngZone.run(() => {
+					this.snackbar
+						.open(`Poraba ${cons.consumption}.`, 'Odpri', { duration: 4000 })
+						.onAction()
+						.subscribe((value) => {
+							void this.router.navigate([`/vehicle/${this.vehicleId}/fuel/${cons.id}`]);
+						});
+				});
+			}
+		}
+	};
+
 	private initChart(): void {
 		// Create the line chart
 
@@ -51,6 +75,16 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		});
 		const maxConsumption: Consumption = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
 			return (previousValue.consumption ?? 0) > (currentValue.consumption ?? 0) ? previousValue : currentValue;
+		});
+
+		const consumptionValues: number[] = this.vehicleConsumptions.map((consumption) => consumption.consumption!);
+		let floatingAverage: number[] = [];
+		consumptionValues.forEach((cons, index) => {
+			if (index === 0) {
+				floatingAverage.push(cons);
+			} else {
+				floatingAverage.push(Number((consumptionValues.slice(0, index).reduce((a, b) => a + b) / index).toFixed(2)));
+			}
 		});
 
 		const ctx = this.consumptionChart!.nativeElement.getContext('2d')!;
@@ -63,10 +97,10 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 				datasets: [
 					{
 						label: 'Poraba goriva',
-						data: this.vehicleConsumptions.map((consumption) => consumption.consumption!),
-						borderColor: this.getGradient(),
-						pointBackgroundColor: this.getGradient(),
-						fill: false,
+						data: consumptionValues,
+						showLine: true,
+						pointBorderColor: this.getGradient(),
+						pointBackgroundColor: 'rgb(255,255,255)',
 						tension: 0.5,
 						gradient: {
 							borderColor: {
@@ -74,20 +108,27 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 								colors: this.getSeverityToGradient(),
 							},
 						},
+						pointRadius: 5,
+						pointBorderWidth: 3,
+						pointHoverRadius: 6,
+						pointHoverBorderWidth: 4,
+					},
+					{
+						label: 'Povprečje',
+						data: floatingAverage,
+						borderColor: 'rgba(75, 192, 192, 1)',
+						pointRadius: 0,
+						pointHitRadius: 0,
+						tension: 0.6,
+						fill: false,
 					},
 				],
 			},
 			options: {
-				elements: {
-					point: {
-						radius: 5,
-						hoverRadius: 5,
-					},
-				},
 				transitions: {
 					zoom: {
 						animation: {
-							duration: 300,
+							duration: 1000,
 							easing: 'easeInOutCubic',
 						},
 					},
@@ -128,16 +169,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 						},
 					},
 				},
-				onClick(event: ChartEvent, elements: ActiveElement[], chart: Chart) {
-					if (elements.length > 0) {
-						const index = elements[0].index;
-						console.log(elements[0]);
-						/*const clickedData = this.vehicleConsumptions[index];
-
-						// Show alert dialog with the clicked data
-						alert(`Clicked on point: ${clickedData.consumption}`);*/
-					}
-				},
+				onClick: this.openConsumption,
 			},
 		});
 	}
