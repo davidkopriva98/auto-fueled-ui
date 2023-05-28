@@ -1,0 +1,42 @@
+<app-nav-bar [drawer]="drawer" title="Grafi"></app-nav-bar>
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<ng-container *ngIf="vehicleId">
+			<ng-container *ngFor="let link of links">
+				<a mat-menu-item routerLink="{{ link.route }}">
+					<mat-icon>{{ link.icon }}</mat-icon>
+					<span>{{ link.name }}</span>
+				</a>
+			</ng-container>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getPetrolStationLink().route }}">
+				<mat-icon>{{ DrawerLinks.getPetrolStationLink().icon }}</mat-icon>
+				<span>{{ DrawerLinks.getPetrolStationLink().name }}</span>
+			</a>
+			<mat-divider></mat-divider>
+			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicleId!).route }}">
+				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicleId!).icon }}</mat-icon>
+				<span>{{ DrawerLinks.getEditVehicleLink(vehicleId!).name }}</span>
+			</a>
+			<a disabled mat-menu-item>
+				<mat-icon>delete</mat-icon>
+				<span>Izbriši vozilo</span>
+			</a>
+			<mat-menu></mat-menu>
+		</ng-container>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="content-wrapper">
+			<div class="chart-container">
+				<router-outlet></router-outlet>
+			</div>
+			<nav [tabPanel]="tabPanel" class="inverted-indicator" mat-tab-nav-bar>
+				<a *ngFor="let chart of charts" [active]="activeLink == chart" mat-tab-link routerLink="{{ chart }}">
+					{{ chart | uppercase }}
+				</a>
+				<a disabled mat-tab-link>Disabled Link</a>
+			</nav>
+			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+		</div>
+	</mat-drawer-content>
+</mat-drawer-container>
