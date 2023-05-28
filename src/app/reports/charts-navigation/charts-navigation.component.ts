@@ -42,7 +42,7 @@ export class ChartsNavigationComponent implements OnInit {
 	isSmallScreen = true;
 	links: DrawerLink[] = [];
 	activeLink = 'consumption';
-	charts: string[] = ['consumption', 'price-per-litre'];
+	charts: string[] = ['consumption', 'fuel-price'];
 
 	protected readonly DrawerLinks = DrawerLinks;
 	protected vehicleId?: number;

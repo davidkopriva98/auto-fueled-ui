@@ -8,7 +8,7 @@ export class ChartTypePipe implements PipeTransform {
 	transform(value: string): string {
 		if (value === 'consumption') {
 			return 'poraba';
-		} else if (value === 'price-per-litre') {
+		} else if (value === 'fuel-price') {
 			return 'Cena goriva';
 		}
 		return '?';
