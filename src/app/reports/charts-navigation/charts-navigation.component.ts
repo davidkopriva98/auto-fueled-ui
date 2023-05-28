@@ -15,6 +15,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import gradient from 'chartjs-plugin-gradient';
+import { ChartTypePipe } from '../pipes/chart-type.pipe';
 
 @Component({
 	selector: 'app-charts-navigation',
@@ -32,6 +33,7 @@ import gradient from 'chartjs-plugin-gradient';
 		RouterLink,
 		MatTabsModule,
 		RouterOutlet,
+		ChartTypePipe,
 	],
 	templateUrl: './charts-navigation.component.html',
 	styleUrls: ['./charts-navigation.component.scss'],
@@ -40,7 +42,7 @@ export class ChartsNavigationComponent implements OnInit {
 	isSmallScreen = true;
 	links: DrawerLink[] = [];
 	activeLink = 'consumption';
-	charts: string[] = ['consumption'];
+	charts: string[] = ['consumption', 'price-per-litre'];
 
 	protected readonly DrawerLinks = DrawerLinks;
 	protected vehicleId?: number;
