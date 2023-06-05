@@ -17,7 +17,12 @@
 				<router-outlet></router-outlet>
 			</div>
 			<nav [tabPanel]="tabPanel" class="inverted-indicator" mat-tab-nav-bar>
-				<a *ngFor="let chart of charts" [active]="activeLink == chart" mat-tab-link routerLink="{{ chart }}">
+				<a
+					(click)="activeLink = chart"
+					*ngFor="let chart of charts"
+					[active]="activeLink == chart"
+					mat-tab-link
+					routerLink="{{ chart }}">
 					{{ chart | chartType | uppercase }}
 				</a>
 			</nav>
