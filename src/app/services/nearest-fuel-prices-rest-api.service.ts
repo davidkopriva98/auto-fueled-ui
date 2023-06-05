@@ -10,7 +10,7 @@ import { NearestFuelPrices } from '../entities/nearest-fuel-prices';
 export class NearestFuelPricesRestApiService {
 	constructor(private http: HttpClient) {}
 
-	getNearestFuelPrice(lat: number, lon: number, radius = 1500): Observable<NearestFuelPrices[]> {
+	getNearestFuelPrice(lat: number, lon: number, radius = 500): Observable<NearestFuelPrices[]> {
 		let params = new HttpParams();
 		params = params.set('lat', lat.toString()).set('lng', lon.toString()).set('radius', radius.toString());
 

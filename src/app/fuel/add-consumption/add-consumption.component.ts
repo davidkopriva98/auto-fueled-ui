@@ -1,7 +1,6 @@
-import { Component, EventEmitter, OnInit } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnInit, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionAndStopForm } from '../../entities/consumption-and-stop-form';
-import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
 import { Consumption } from '../../entities/consumption';
@@ -28,6 +27,8 @@ import { TripRestApiService } from '../services/trip-rest-api.service';
 	animations: [slideVertical, fadeSlideInOut],
 })
 export class AddConsumptionComponent implements OnInit {
+	@ViewChild('form') form?: ElementRef<HTMLFormElement>;
+
 	enterTripKilometres = false;
 	showAdvancedSettings = false;
 
@@ -101,15 +102,6 @@ export class AddConsumptionComponent implements OnInit {
 			this.snackBar.open(`Napačen URL naslov.`, 'OK');
 			this.location.back();
 		}
-	}
-
-	drivingModeChanged(event: MatButtonToggleChange): void {
-		this.selectedDrivingModes = event.value;
-
-		this.consumptionStopForm.controls.normalDriving.setValue(this.selectedDrivingModes.includes('normal'));
-		this.consumptionStopForm.controls.ecoDriving.setValue(this.selectedDrivingModes.includes('eco'));
-		this.consumptionStopForm.controls.stuckInQueues.setValue(this.selectedDrivingModes.includes('queue'));
-		this.consumptionStopForm.controls.spiritedDriving.setValue(this.selectedDrivingModes.includes('spirited'));
 	}
 
 	saveConsumption(): void {

@@ -7,11 +7,29 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatDialog } from '@angular/material/dialog';
 import { ColourSeverityDialogComponent } from '../components/colour-severity-dialog/colour-severity-dialog.component';
+import { ComponentsModule } from '../../components/components.module';
+import { NgForOf, NgIf, NgOptimizedImage } from '@angular/common';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { ColourCardComponent } from '../components/colour-card/colour-card.component';
+import { SkeletonColourCardComponent } from '../components/skeleton-colour-card/skeleton-colour-card.component';
+import { MaterialModule } from '../../material-module/material.module';
+import { QuickCreateSeverityDialogComponent } from '../components/quick-create-severity-dialog/quick-create-severity-dialog.component';
 
 @Component({
 	selector: 'app-vehicle-severity',
 	templateUrl: './vehicle-severity.component.html',
 	styleUrls: ['./vehicle-severity.component.scss'],
+	standalone: true,
+	imports: [
+		ComponentsModule,
+		NgIf,
+		NgForOf,
+		MtxLoaderModule,
+		ColourCardComponent,
+		SkeletonColourCardComponent,
+		MaterialModule,
+		NgOptimizedImage,
+	],
 })
 export class VehicleSeverityComponent implements OnInit {
 	loading = true;
@@ -65,6 +83,20 @@ export class VehicleSeverityComponent implements OnInit {
 		this.dialog
 			.open(ColourSeverityDialogComponent, {
 				data: { title: 'Uredi barvo', vehicleId: this.vehicleId!, severity: severity },
+			})
+			.afterClosed()
+			.subscribe((value) => {
+				if (value === true) {
+					this.loading = true;
+					this.getAllSeverities();
+				}
+			});
+	}
+
+	magicSeverity(): void {
+		this.dialog
+			.open(QuickCreateSeverityDialogComponent, {
+				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId! },
 			})
 			.afterClosed()
 			.subscribe((value) => {

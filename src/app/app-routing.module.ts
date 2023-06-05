@@ -3,6 +3,11 @@ import { RouterModule, Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { LoggedOut } from './logged-out/logged-out.component';
+import { ConsumptionChartComponent } from './reports/consumption-chart/consumption-chart.component';
+import { vehicleSeverityResolver } from './reports/resolvers/vehicle-severity.resolver';
+import { vehicleConsumptionResolver } from './reports/resolvers/vehicle-consumption.resolver';
+import { FuelPriceChartComponent } from './reports/fuel-price-chart/fuel-price-chart.component';
+import { vehicleStopResolver } from './reports/resolvers/vehicle-stop.resolver';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -13,6 +18,11 @@ const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
+		path: 'vehicle/:vehicleId',
+		pathMatch: 'full',
+		redirectTo: 'vehicle/:vehicleId/fuel',
+	},
+	{
 		path: 'vehicle/:vehicleId/fuel',
 		loadChildren: () => import('./fuel/fuel.module').then((m) => m.FuelModule),
 		canActivate: [AuthGuard],
@@ -20,7 +30,8 @@ const routes: Routes = [
 	{
 		path: 'vehicle/:vehicleId/severity',
 		canActivate: [AuthGuard],
-		loadChildren: () => import('./severity/vehicle-severity.module').then((m) => m.VehicleSeverityModule),
+		loadComponent: () =>
+			import('./severity/vehicle-severity/vehicle-severity.component').then((m) => m.VehicleSeverityComponent),
 	},
 	{
 		path: 'vehicle/:vehicleId/tyre',
@@ -34,8 +45,29 @@ const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/map',
-		loadChildren: () => import('./map/map.module').then((m) => m.MapModule),
+		loadComponent: () => import('./map/all-stops-map/all-stops-map.component').then((m) => m.AllStopsMapComponent),
 		canActivate: [AuthGuard],
+		title: 'Zemljevid točenj goriva - Autofueled',
+	},
+	{
+		path: 'vehicle/:vehicleId/chart',
+		loadComponent: () =>
+			import('./reports/charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
+		canActivate: [AuthGuard],
+		title: 'Grafi - Autofueled',
+		children: [
+			{ path: '', pathMatch: 'full', redirectTo: 'consumption' },
+			{
+				path: 'consumption',
+				component: ConsumptionChartComponent,
+				resolve: { severity: vehicleSeverityResolver, consumption: vehicleConsumptionResolver },
+			},
+			{
+				path: 'fuel-price',
+				component: FuelPriceChartComponent,
+				resolve: { stop: vehicleStopResolver },
+			},
+		],
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];

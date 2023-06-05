@@ -11,7 +11,7 @@ import { ConsumptionIconColour } from '../../helpers/consumption-icon-colour';
 })
 export class ConsumptionCardComponent implements OnInit {
 	@Input() consumption?: Consumption;
-	@Input() prevConsumption?: number;
+	@Input() prevConsumption?: number | undefined;
 	@Input() sortDescending = true;
 	@Input() severity?: Severity[];
 	@Input() petrolStations?: PetrolStation[];

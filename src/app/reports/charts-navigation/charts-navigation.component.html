@@ -1,0 +1,32 @@
+<app-nav-bar [drawer]="drawer" title="Grafi"></app-nav-bar>
+<mat-drawer-container class="apply-margin" hasBackdrop="true">
+	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
+		<ng-container *ngIf="vehicleId">
+			<ng-container *ngFor="let link of links">
+				<a mat-menu-item routerLink="{{ link.route }}">
+					<mat-icon>{{ link.icon }}</mat-icon>
+					<span>{{ link.name }}</span>
+				</a>
+			</ng-container>
+			<mat-menu></mat-menu>
+		</ng-container>
+	</mat-drawer>
+	<mat-drawer-content>
+		<div class="content-wrapper">
+			<div class="chart-container">
+				<router-outlet></router-outlet>
+			</div>
+			<nav [tabPanel]="tabPanel" class="inverted-indicator" mat-tab-nav-bar>
+				<a
+					(click)="activeLink = chart"
+					*ngFor="let chart of charts"
+					[active]="activeLink == chart"
+					mat-tab-link
+					routerLink="{{ chart }}">
+					{{ chart | chartType | uppercase }}
+				</a>
+			</nav>
+			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+		</div>
+	</mat-drawer-content>
+</mat-drawer-container>

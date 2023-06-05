@@ -1,4 +1,9 @@
-<app-nav-bar [showBack]="true" title="Začasni shrani pot"></app-nav-bar>
+<app-nav-bar
+	(onSave)="save()"
+	[hideAuthButtons]="true"
+	[showBack]="true"
+	[showSaveButton]="true"
+	title="Začasni shrani pot"></app-nav-bar>
 <div class="wrapper">
 	<form (submit)="save()" class="data" id="form">
 		<app-label-manage title="Podatki o vožnji"></app-label-manage>

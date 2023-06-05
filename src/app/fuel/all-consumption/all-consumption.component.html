@@ -1,4 +1,4 @@
-<app-nav-bar [drawer]="drawer" [showSortOption]="true" [title]="title" [vehicleId]="vehicle?.id"></app-nav-bar>
+<app-nav-bar [drawer]="drawer" [title]="title" [vehicleId]="vehicle?.id!"></app-nav-bar>
 <mat-drawer-container class="apply-margin" hasBackdrop="true">
 	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
 		<ng-container *ngIf="vehicle">
@@ -21,6 +21,11 @@
 			<a disabled mat-menu-item>
 				<mat-icon>delete</mat-icon>
 				<span>Izbriši vozilo</span>
+			</a>
+			<mat-divider></mat-divider>
+			<a (click)="openSortBottomSheet()" mat-menu-item>
+				<mat-icon>sort_by_alpha</mat-icon>
+				<span>Spremeni sortiranje</span>
 			</a>
 			<mat-menu></mat-menu>
 		</ng-container>

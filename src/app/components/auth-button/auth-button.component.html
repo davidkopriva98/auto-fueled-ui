@@ -1,5 +1,11 @@
 <ng-container *ngIf="auth.isAuthenticated$ | async; else loggedOut">
-	<button (click)="auth.logout({ logoutParams: { returnTo: redirectUrl } })" color="accent" mat-button>Odjava</button>
+	<button
+		(click)="auth.logout({ logoutParams: { returnTo: redirectUrl } })"
+		color="accent"
+		mat-icon-button
+		title="Odjava">
+		<mat-icon>logout</mat-icon>
+	</button>
 </ng-container>
 
 <ng-template #loggedOut>
