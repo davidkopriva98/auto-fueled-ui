@@ -14,13 +14,21 @@
 	@include list-wrapper();
 }
 
-.mat-drawer-content,
-.content-wrapper {
+.mat-drawer-content {
 	display: flex;
 	flex-direction: column;
+	overflow: hidden;
+}
+
+.content-wrapper {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr auto;
 	flex: 1;
+	max-height: 100%;
 }
 
 .chart-container {
-	flex: 1;
+	/*flex: 1;*/
+	overflow: hidden;
 }
