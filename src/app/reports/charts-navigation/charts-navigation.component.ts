@@ -57,9 +57,5 @@ export class ChartsNavigationComponent implements OnInit {
 		this.links = DrawerLinks.forCharts(this.vehicleId);
 
 		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 959px)');
-
-		this.route.url.subscribe((urls) => {
-			this.activeLink = this.route.children[0].snapshot.url[0].toString();
-		});
 	}
 }
