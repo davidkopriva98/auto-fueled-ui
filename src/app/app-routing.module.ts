@@ -7,6 +7,7 @@ import { ConsumptionChartComponent } from './reports/consumption-chart/consumpti
 import { vehicleSeverityResolver } from './reports/resolvers/vehicle-severity.resolver';
 import { vehicleConsumptionResolver } from './reports/resolvers/vehicle-consumption.resolver';
 import { FuelPriceChartComponent } from './reports/fuel-price-chart/fuel-price-chart.component';
+import { vehicleStopResolver } from './reports/resolvers/vehicle-stop.resolver';
 
 const routes: Routes = [
 	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
@@ -64,7 +65,7 @@ const routes: Routes = [
 			{
 				path: 'fuel-price',
 				component: FuelPriceChartComponent,
-				resolve: { consumption: vehicleConsumptionResolver },
+				resolve: { stop: vehicleStopResolver },
 			},
 		],
 	},
