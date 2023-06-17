@@ -64,12 +64,11 @@ export class AddConsumptionComponent implements OnInit {
 
 	firstFuelling = false;
 
-	selectedDrivingModes: string[] = [];
 	previousFuel?: Consumption;
 	triggerErrors = new EventEmitter<unknown>();
 	petrolStationFromPrice = new EventEmitter<string>();
 	disableOnlinePrice = false;
-	vehicleId?: number;
+	vehicleId!: number;
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
 	private consumption?: CreateConsumption;
