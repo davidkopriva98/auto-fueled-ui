@@ -2,7 +2,7 @@
 	<mat-form-field>
 		<mat-label>Litri goriva</mat-label>
 		<input
-			(change)="calculatePrices('l'); calculateConsumption.emit(); tryFuelPriceFetch()"
+			(change)="calculatePrices('l'); calculateConsumption.emit()"
 			[formControl]="litresFormControl!"
 			matInput
 			type="number" />
@@ -21,8 +21,8 @@
 			<mat-icon matIconPrefix>payments</mat-icon>
 			<mat-icon matIconSuffix>euro_symbol</mat-icon>
 		</mat-form-field>
-		<button (click)="fetchPricePerLitre()" [disabled]="disableOnlinePrice" mat-icon-button type="button">
-			<mat-icon fontSet="material-icons-outlined">cloud_download</mat-icon>
+		<button (click)="tryFuelPriceFetch()" [disabled]="disableOnlinePrice" mat-icon-button type="button">
+			<mat-icon fontSet="material-icons-outlined">travel_explore</mat-icon>
 		</button>
 	</div>
 	<mat-form-field>
