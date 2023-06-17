@@ -39,7 +39,7 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() consumptionFormControl?: FormControl<number | null>;
 	@Input() tripFormControl?: FormControl<number | null>;
 	@Input() triggerErrors?: EventEmitter<unknown>;
-	@Input() disableOnlinePrice = false;
+	@Input() disableOnlinePrice = true;
 	@Input() latitude?: number;
 	@Input() longitude?: number;
 	@Input() vehicleId?: number;
@@ -72,13 +72,14 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 			});
 		}
 		this.getVehicle();
+		this.disableOnlinePrice = this.latitude === undefined || this.longitude === undefined;
 	}
 
 	ngOnChanges(changes: SimpleChanges) {
 		if (changes['latitude']) {
-			this.tryFuelPriceFetch();
+			this.disableOnlinePrice = this.latitude === undefined || this.longitude === undefined;
 		} else if (changes['longitude']) {
-			this.tryFuelPriceFetch();
+			this.disableOnlinePrice = this.latitude === undefined || this.longitude === undefined;
 		}
 	}
 
@@ -112,7 +113,19 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 		}
 	}
 
-	fetchPricePerLitre(): void {
+	tryFuelPriceFetch(): void {
+		if (
+			!this.disableOnlinePrice &&
+			this.latitude &&
+			this.longitude &&
+			this.litresFormControl?.value &&
+			!this.pricePerLitreFormControl?.value
+		) {
+			this.fetchPricePerLitre();
+		}
+	}
+
+	private fetchPricePerLitre(): void {
 		if (this.latitude && this.longitude && !this.disableOnlinePrice && this.vehicle && this.vehicle.fuelType) {
 			this.fuelPricesApi.getNearestFuelPrice(this.latitude, this.longitude).subscribe({
 				next: (response) => {
@@ -125,18 +138,6 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 			});
 		} else {
 			this.snackBar.open('Avtomatsko pridobivanje cene ni možno.', 'OK');
-		}
-	}
-
-	tryFuelPriceFetch(): void {
-		if (
-			!this.disableOnlinePrice &&
-			this.latitude &&
-			this.longitude &&
-			this.litresFormControl?.value &&
-			!this.pricePerLitreFormControl?.value
-		) {
-			this.fetchPricePerLitre();
 		}
 	}
 
@@ -164,6 +165,12 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 	}
 
 	private selectFuelPrice(fuelPrices: NearestFuelPrices[]): void {
+		for (const fuelStation of fuelPrices) {
+			if (fuelStation.name.toLowerCase().includes('fe trading')) {
+				fuelStation.name = 'FE Trading - AVANTI';
+			}
+		}
+
 		if (fuelPrices == null) {
 			this.snackBar.open('Nobene črpalke ni v bližini.', 'OK');
 		} else if (fuelPrices.length === 1) {

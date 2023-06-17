@@ -63,7 +63,7 @@ app-label-manage:not(:first-child) {
 
 #driving-data {
 	grid-template-columns: 1fr;
-	grid-template-rows: repeat(4, auto);
+	grid-template-rows: repeat(2, auto);
 	position: relative;
 
 	p {

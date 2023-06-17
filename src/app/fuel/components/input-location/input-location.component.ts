@@ -22,6 +22,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
 	@Input() countryCodeFormControl?: FormControl<Country | null>;
 	@Input() selectedPetrolStation?: EventEmitter<string>;
+	@Input() autoGetLocation: boolean = true;
 	@Output() gpsDisabled = new EventEmitter<boolean>();
 	petrolStations: PetrolStation[] = [];
 	filteredPetrolStations?: Observable<PetrolStation[]>;
@@ -76,7 +77,10 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 				return name ? this.countryAutocompleteFilter(name as string) : this.countriesOfficial.slice();
 			})
 		);
-		this.getLocation();
+
+		if (this.autoGetLocation) {
+			this.getLocation();
+		}
 	}
 
 	ngOnDestroy(): void {

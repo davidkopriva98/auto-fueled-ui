@@ -2,7 +2,7 @@
 	<mat-form-field>
 		<mat-label>Litri goriva</mat-label>
 		<input
-			(change)="calculatePrices('l'); calculateConsumption.emit(); tryFuelPriceFetch()"
+			(change)="calculatePrices('l'); calculateConsumption.emit()"
 			[formControl]="litresFormControl!"
 			matInput
 			type="number" />
@@ -10,7 +10,18 @@
 		<span matSuffix>&nbsp; l &nbsp;</span>
 		<mat-error *ngIf="litresFormControl?.invalid"> Litri so obvezni. </mat-error>
 	</mat-form-field>
-	<div id="ppl">
+	<div id="button-wrapper">
+		<button
+			(click)="tryFuelPriceFetch()"
+			[disabled]="disableOnlinePrice"
+			color="primary"
+			mat-stroked-button
+			type="button">
+			<mat-icon fontSet="material-icons-outlined">travel_explore</mat-icon>
+			NAJDI ČRPALKO IN CENO
+		</button>
+	</div>
+	<div id="prices">
 		<mat-form-field>
 			<mat-label>Cena litra goriva</mat-label>
 			<input
@@ -21,20 +32,17 @@
 			<mat-icon matIconPrefix>payments</mat-icon>
 			<mat-icon matIconSuffix>euro_symbol</mat-icon>
 		</mat-form-field>
-		<button (click)="fetchPricePerLitre()" [disabled]="disableOnlinePrice" mat-icon-button type="button">
-			<mat-icon fontSet="material-icons-outlined">cloud_download</mat-icon>
-		</button>
+		<mat-form-field>
+			<mat-label>Skupna cena</mat-label>
+			<input
+				(change)="calculatePrices('p'); calculateConsumption.emit()"
+				[formControl]="totalCostFormControl!"
+				matInput
+				type="number" />
+			<mat-icon matIconPrefix>point_of_sale</mat-icon>
+			<mat-icon matIconSuffix>euro_symbol</mat-icon>
+		</mat-form-field>
 	</div>
-	<mat-form-field>
-		<mat-label>Skupna cena</mat-label>
-		<input
-			(change)="calculatePrices('p'); calculateConsumption.emit()"
-			[formControl]="totalCostFormControl!"
-			matInput
-			type="number" />
-		<mat-icon matIconPrefix>point_of_sale</mat-icon>
-		<mat-icon matIconSuffix>euro_symbol</mat-icon>
-	</mat-form-field>
 	<mat-form-field *ngIf="showConsumption">
 		<mat-label>Poraba goriva</mat-label>
 		<input [formControl]="consumptionFormControl!" matInput type="number" />
