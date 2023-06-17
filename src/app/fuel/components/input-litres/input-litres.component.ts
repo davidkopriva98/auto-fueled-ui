@@ -114,13 +114,7 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 	}
 
 	tryFuelPriceFetch(): void {
-		if (
-			!this.disableOnlinePrice &&
-			this.latitude &&
-			this.longitude &&
-			this.litresFormControl?.value &&
-			!this.pricePerLitreFormControl?.value
-		) {
+		if (!this.disableOnlinePrice && this.latitude && this.longitude && this.litresFormControl?.value) {
 			this.fetchPricePerLitre();
 		}
 	}
