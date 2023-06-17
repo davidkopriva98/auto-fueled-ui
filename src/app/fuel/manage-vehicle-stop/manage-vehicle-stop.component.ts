@@ -30,6 +30,8 @@ export class ManageVehicleStopComponent implements OnInit, OnDestroy {
 		countryCode: new FormControl<Country | null>(null),
 	});
 
+	petrolStationFromPrice = new EventEmitter<string>();
+
 	disableOnlinePrice = false;
 	triggerErrors = new EventEmitter<unknown>();
 	notifyFormIsSet = new EventEmitter<unknown>();

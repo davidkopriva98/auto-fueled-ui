@@ -11,6 +11,7 @@
 
 		<app-label-manage title="Litri"></app-label-manage>
 		<app-input-litres
+			(selectedPetrolStation)="petrolStationFromPrice.emit($event)"
 			[disableOnlinePrice]="disableOnlinePrice"
 			[latitude]="stopForm.value.lat ?? undefined"
 			[litresFormControl]="stopForm.controls.litres"
@@ -29,7 +30,8 @@
 			[latitudeFormControl]="stopForm.controls.lat"
 			[locationFormControl]="stopForm.controls.location"
 			[longitudeFormControl]="stopForm.controls.lon"
-			[petrolStationFormControl]="stopForm.controls.petrolStation"></app-input-location>
+			[petrolStationFormControl]="stopForm.controls.petrolStation"
+			[selectedPetrolStation]="petrolStationFromPrice"></app-input-location>
 	</form>
 </div>
 
