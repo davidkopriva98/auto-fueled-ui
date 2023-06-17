@@ -36,6 +36,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 	}
 
 	override ngOnInit() {
+		this.autoGetLocation = false;
 		this.loading = true;
 		super.ngOnInit();
 		this.consumptionId = +this.route.snapshot.params['consumptionId'];

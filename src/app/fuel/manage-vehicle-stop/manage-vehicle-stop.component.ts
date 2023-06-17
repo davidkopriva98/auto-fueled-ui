@@ -16,6 +16,8 @@ import { format, isSameHour } from 'date-fns';
 	styleUrls: ['./manage-vehicle-stop.component.scss'],
 })
 export class ManageVehicleStopComponent implements OnInit, OnDestroy {
+	autoGetLocation = true;
+
 	stopForm = new FormGroup<StopForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
 		litres: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
@@ -33,7 +35,7 @@ export class ManageVehicleStopComponent implements OnInit, OnDestroy {
 	notifyFormIsSet = new EventEmitter<unknown>();
 	loading = false;
 	protected stop?: Stop;
-	protected vehicleId?: number;
+	protected vehicleId!: number;
 
 	private dateChangeSubscription?: Subscription;
 
