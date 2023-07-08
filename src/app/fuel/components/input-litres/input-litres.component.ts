@@ -114,7 +114,7 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 	}
 
 	tryFuelPriceFetch(): void {
-		if (!this.disableOnlinePrice && this.latitude && this.longitude && this.litresFormControl?.value) {
+		if (!this.disableOnlinePrice && this.latitude && this.longitude /*&& this.litresFormControl?.value*/) {
 			this.fetchPricePerLitre();
 		}
 	}
@@ -123,7 +123,12 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 		if (this.latitude && this.longitude && !this.disableOnlinePrice && this.vehicle && this.vehicle.fuelType) {
 			this.fuelPricesApi.getNearestFuelPrice(this.latitude, this.longitude).subscribe({
 				next: (response) => {
-					this.selectFuelPrice(response);
+					if (response != null) {
+						this.selectFuelPrice(response);
+					} else {
+						console.error('No fuel station nearby found.');
+						this.snackBar.open(`V bližini ni bila najdena nobena črpalka.`, 'OK');
+					}
 				},
 				error: (err: HttpErrorResponse) => {
 					console.error('Error while getting fuel prices', err);
