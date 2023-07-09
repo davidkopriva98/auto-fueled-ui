@@ -1,13 +1,13 @@
 import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Consumption } from '../../entities/consumption';
 import { ActiveElement, Chart, ChartEvent } from 'chart.js/auto';
 import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
 import { Severity } from '../../entities/severity';
 import { Gradient } from 'chartjs-plugin-gradient/types/options';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 
 @Component({
 	selector: 'app-consumption-chart',
@@ -19,7 +19,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('consumptionChart') consumptionChart?: ElementRef<HTMLCanvasElement>;
 
-	vehicleConsumptions: Consumption[] = [];
+	vehicleConsumptions: ConsumptionBareBone[] = [];
 	protected vehicleSeverities: Severity[] = [];
 	protected vehicleId!: number;
 
@@ -74,10 +74,10 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 	private initChart(): void {
 		// Create the line chart
 
-		const minConsumption: Consumption = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
+		const minConsumption: ConsumptionBareBone = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
 			return (previousValue.consumption ?? 0) < (currentValue.consumption ?? 0) ? previousValue : currentValue;
 		});
-		const maxConsumption: Consumption = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
+		const maxConsumption: ConsumptionBareBone = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
 			return (previousValue.consumption ?? 0) > (currentValue.consumption ?? 0) ? previousValue : currentValue;
 		});
 

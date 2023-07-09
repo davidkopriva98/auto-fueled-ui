@@ -1,11 +1,8 @@
 import { ResolveFn } from '@angular/router';
 import { inject } from '@angular/core';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { Consumption } from '../../entities/consumption';
+import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 
-export const vehicleConsumptionResolver: ResolveFn<Consumption[]> = (route, state) => {
-	return inject(ConsumptionRestApiService).getAllConsumptionsByVehicleId(
-		+route.paramMap.get('vehicleId')!,
-		'ASCENDING'
-	);
+export const vehicleConsumptionResolver: ResolveFn<ConsumptionBareBone[]> = (route, state) => {
+	return inject(ConsumptionRestApiService).getAllBareBoneConsumptionsByVehicleId(+route.paramMap.get('vehicleId')!);
 };
