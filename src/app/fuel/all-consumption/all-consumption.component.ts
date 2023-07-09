@@ -36,16 +36,20 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	isSmallScreen = true;
 	loadingStops = true;
 	consumptions: Consumption[] = [];
+	allConsumptionCount = 0;
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
 	severities: Severity[] = [];
 	petrolStations: PetrolStation[] = [];
 	links: DrawerLink[] = [];
+	pageSize = 15;
+	page!: number;
 	protected readonly DrawerLinks = DrawerLinks;
 	private vehicleId?: number;
 	private subscription?: Subscription;
 	private previousScrollPosition?: number;
+	private firstLoad = true;
 
 	constructor(
 		private vehicleApi: VehicleRestApiService,
@@ -76,8 +80,10 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 
 		this.petrolStations = this.route.snapshot.data['petrolStations'];
 
+		this.page = this.scrollPosition.consumptionPagePosition.get(this.vehicleId!) ?? 0;
 		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId!);
 		this.scrollPosition.consumptionScrollPosition.clear();
+		this.scrollPosition.consumptionPagePosition.clear();
 
 		this.severityRestApi.getSeverities(this.vehicleId!).subscribe({
 			next: (value) => {
@@ -103,8 +109,15 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		});
 
 		this.subscription = this.defaultSort.defaultSort.subscribe((sort) => {
+			this.loadingConsumptions = true;
+			this.consumptions = [];
 			this.sortDescending = sort === 'DESCENDING';
-			this.fetchConsumptions(sort, true);
+
+			if (this.firstLoad) {
+				this.fetchConsumptions(sort, true, 0, (this.page + 1) * this.pageSize);
+			} else {
+				this.fetchConsumptions(sort);
+			}
 		});
 	}
 
@@ -114,6 +127,7 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 				this.vehicleId!,
 				(this.scrollList?.nativeElement as HTMLElement).scrollTop
 			);
+			this.scrollPosition.consumptionPagePosition.set(this.vehicleId!, this.page);
 		}
 		if (this.subscription) {
 			this.subscription.unsubscribe();
@@ -141,18 +155,32 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private fetchConsumptions(sort: string, scrollToElement = false): void {
-		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!, sort).subscribe({
+	fetchNewPage(): void {
+		this.page++;
+		this.fetchConsumptions(this.sortDescending ? 'DESCENDING' : 'ASCENDING');
+	}
+
+	private fetchConsumptions(
+		sort: string,
+		scrollToElement = false,
+		page: number | undefined = undefined,
+		pageSize: number | undefined = undefined
+	): void {
+		page = page ?? this.page;
+		pageSize = pageSize ?? this.pageSize;
+		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!, sort, page, pageSize).subscribe({
 			next: (response) => {
+				this.allConsumptionCount = response.allCount;
+				this.consumptions.push(...response.consumptionBasicDtos);
+
 				setTimeout(() => {
 					this.loadingConsumptions = false;
-					if (sort === 'ASCENDING') {
+					if (sort === 'ASCENDING' && scrollToElement) {
 						this.scrollBottom(scrollToElement);
-					} else {
+					} else if (sort === 'DESCENDING' && scrollToElement) {
 						this.scrollTop(scrollToElement);
 					}
 				}, 250);
-				this.consumptions = response;
 			},
 			error: (err) => {
 				//TODO
