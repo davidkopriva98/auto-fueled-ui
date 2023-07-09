@@ -9,4 +9,10 @@ export class ScrollPositionService {
 	get consumptionScrollPosition(): Map<number, number> {
 		return this._consumptionScrollPosition;
 	}
+
+	private _consumptionPagePosition = new Map<number, number>();
+
+	get consumptionPagePosition(): Map<number, number> {
+		return this._consumptionPagePosition;
+	}
 }
