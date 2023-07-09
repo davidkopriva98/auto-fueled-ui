@@ -5,6 +5,8 @@ import { Consumption } from '../entities/consumption';
 import { ConsumptionStatistics } from '../entities/consumption-statistics';
 import { environment } from '../../environments/environment';
 import { CreateConsumption } from '../entities/create-consumption';
+import { ConsumptionResponse } from '../entities/consumption-response';
+import { ConsumptionBareBone } from '../entities/consumption-bare-bone';
 
 @Injectable({
 	providedIn: 'root',
@@ -20,9 +22,26 @@ export class ConsumptionRestApiService {
 		return this.http.get<ConsumptionStatistics>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/statistics`);
 	}
 
-	getAllConsumptionsByVehicleId(vehicleId: number, sort: string): Observable<Consumption[]> {
+	getAllConsumptionsByVehicleId(
+		vehicleId: number,
+		sort: string,
+		page: number | undefined = undefined,
+		pageSize: number | undefined = undefined
+	): Observable<ConsumptionResponse> {
 		let params = new HttpParams().append('sortDirection', sort);
-		return this.http.get<Consumption[]>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, { params: params });
+		if (page !== undefined) {
+			params = params.append('page', page);
+			if (pageSize !== undefined) {
+				params = params.append('pageSize', pageSize);
+			}
+		}
+		return this.http.get<ConsumptionResponse>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, {
+			params: params,
+		});
+	}
+
+	getAllBareBoneConsumptionsByVehicleId(vehicleId: number): Observable<ConsumptionBareBone[]> {
+		return this.http.get<ConsumptionBareBone[]>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/barebone`);
 	}
 
 	getLatestConsumptionByVehicleId(vehicleId: number): Observable<Consumption> {

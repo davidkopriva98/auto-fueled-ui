@@ -47,6 +47,16 @@
 							class="consumption-card">
 						</app-consumption-card>
 					</ng-container>
+					<button
+						(click)="fetchNewPage()"
+						[disabled]="(page + 1) * pageSize > allConsumptionCount"
+						color="primary"
+						mat-button>
+						<ng-container *ngIf="(page + 1) * pageSize > allConsumptionCount; else loadNext">
+							Vsi podatki prikazani.
+						</ng-container>
+						<ng-template #loadNext> Naloži naslednjih {{ this.pageSize }} ... </ng-template>
+					</button>
 					<div *ngIf="!isSmallScreen" class="centre-divider"></div>
 				</div>
 				<ng-container *ngIf="loadingConsumptions || loadingStops">
