@@ -1,6 +1,6 @@
 {
   "name": "auto-fueled-ui",
-  "version": "2023.7.0",
+  "version": "2023.7.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -28,7 +28,7 @@
     "chartjs-plugin-zoom": "^2.0.1",
     "date-fns": "^2.30.0",
     "i18n-iso-countries": "^7.5.0",
-    "ngx-cookie-service": "^15.0.0",
+    "ngx-cookie-service": "^16.0.0",
     "ol": "^7.2.3-dev.1676908961360",
     "proj4": "^2.8.1",
     "round-to": "^6.0.0",
