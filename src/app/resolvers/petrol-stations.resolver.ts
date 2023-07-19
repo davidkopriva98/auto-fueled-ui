@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, Resolve, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { Observable } from 'rxjs';
 import { PetrolStation } from '../entities/petrol-station';
 import { PetrolStationRestApiService } from '../services/petrol-station-rest-api.service';
@@ -7,7 +7,7 @@ import { PetrolStationRestApiService } from '../services/petrol-station-rest-api
 @Injectable({
 	providedIn: 'root',
 })
-export class PetrolStationsResolver implements Resolve<PetrolStation[]> {
+export class PetrolStationsResolver  {
 	constructor(private petrolStationApi: PetrolStationRestApiService) {}
 	resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): Observable<PetrolStation[]> {
 		return this.petrolStationApi.getAllPetrolStations();
