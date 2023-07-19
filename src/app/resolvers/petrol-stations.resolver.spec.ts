@@ -1,16 +1,18 @@
 import { TestBed } from '@angular/core/testing';
+import { ResolveFn } from '@angular/router';
 
-import { PetrolStationsResolver } from './petrol-stations.resolver';
+import { petrolStationsResolver } from './petrol-stations.resolver';
+import { PetrolStation } from '../entities/petrol-station';
 
-describe('PetrolStationsResolver', () => {
-  let resolver: PetrolStationsResolver;
+describe('petrolStationsResolver', () => {
+	const executeResolver: ResolveFn<PetrolStation[]> = (...resolverParameters) =>
+		TestBed.runInInjectionContext(() => petrolStationsResolver(...resolverParameters));
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-    resolver = TestBed.inject(PetrolStationsResolver);
-  });
+	beforeEach(() => {
+		TestBed.configureTestingModule({});
+	});
 
-  it('should be created', () => {
-    expect(resolver).toBeTruthy();
-  });
+	it('should be created', () => {
+		expect(executeResolver).toBeTruthy();
+	});
 });

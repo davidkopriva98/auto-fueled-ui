@@ -9,8 +9,8 @@ import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-sto
 import { EditDrivingDataComponent } from './edit-driving-data/edit-driving-data.component';
 import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.component';
 import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-edit.component';
-import { PetrolStationsResolver } from '../resolvers/petrol-stations.resolver';
 import { AddTripComponent } from './add-trip/add-trip.component';
+import { petrolStationsResolver } from '../resolvers/petrol-stations.resolver';
 
 const routes: Routes = [
 	{
@@ -19,7 +19,7 @@ const routes: Routes = [
 		component: AllConsumptionComponent,
 		title: 'Poraba goriva - Autofueled',
 		resolve: {
-			petrolStations: PetrolStationsResolver,
+			petrolStations: petrolStationsResolver,
 		},
 	},
 	{
