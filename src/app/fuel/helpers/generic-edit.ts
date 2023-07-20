@@ -10,7 +10,8 @@ import { UserService } from '../../services/user.service';
 import { Consumption } from '../../entities/consumption';
 
 @Component({
-	template: ``,
+    template: ``,
+    standalone: true,
 })
 export class GenericEdit implements OnInit {
 	loading = true;

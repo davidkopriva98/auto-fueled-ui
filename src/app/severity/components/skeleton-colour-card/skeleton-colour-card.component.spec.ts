@@ -8,8 +8,8 @@ describe('SkeletonColourCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SkeletonColourCardComponent ]
-    })
+    imports: [SkeletonColourCardComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(SkeletonColourCardComponent);

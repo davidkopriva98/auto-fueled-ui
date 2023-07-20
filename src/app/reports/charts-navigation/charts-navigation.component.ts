@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { ComponentsModule } from '../../components/components.module';
+
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -16,13 +16,14 @@ import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import gradient from 'chartjs-plugin-gradient';
 import { ChartTypePipe } from '../pipes/chart-type.pipe';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-charts-navigation',
 	standalone: true,
 	imports: [
 		CommonModule,
-		ComponentsModule,
 		MatButtonModule,
 		MatDividerModule,
 		MatIconModule,
@@ -34,6 +35,8 @@ import { ChartTypePipe } from '../pipes/chart-type.pipe';
 		MatTabsModule,
 		RouterOutlet,
 		ChartTypePipe,
+		NavBarComponent,
+		MatBottomSheetModule,
 	],
 	templateUrl: './charts-navigation.component.html',
 	styleUrls: ['./charts-navigation.component.scss'],

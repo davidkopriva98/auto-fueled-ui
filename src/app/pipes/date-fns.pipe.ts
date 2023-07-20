@@ -3,7 +3,8 @@ import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
 
 @Pipe({
-	name: 'dateFns',
+    name: 'dateFns',
+    standalone: true,
 })
 export class DateFnsPipe implements PipeTransform {
 	transform(value: Date | string, formatting: string): string | null {

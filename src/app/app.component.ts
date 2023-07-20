@@ -2,15 +2,18 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@auth0/auth0-angular';
 import { UserService } from './services/user.service';
 import { CookieManagerService } from './services/cookie-manager.service';
-import { NavigationCancel, NavigationEnd, NavigationError, NavigationStart, Router } from '@angular/router';
+import { NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { NavigationStatusService } from './services/navigation-status.service';
 import sl from '@angular/common/locales/sl';
 import { registerLocaleData } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
+	standalone: true,
+	imports: [RouterOutlet],
 })
 export class AppComponent implements OnInit {
 	title = 'auto-fueled-ui';
@@ -21,21 +24,14 @@ export class AppComponent implements OnInit {
 		private cookieService: CookieManagerService,
 		private router: Router,
 		private navigationStatus: NavigationStatusService
-	) {}
+	) {
+		this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+			setTimeout(() => this.navigationStatus.loading.next(event instanceof NavigationStart));
+		});
+	}
 
 	ngOnInit(): void {
 		registerLocaleData(sl);
-		this.router.events.subscribe((event) => {
-			if (event instanceof NavigationStart) {
-				this.navigationStatus.loading.next(true);
-			} else if (
-				event instanceof NavigationEnd ||
-				event instanceof NavigationCancel ||
-				event instanceof NavigationError
-			) {
-				this.navigationStatus.loading.next(false);
-			}
-		});
 
 		this.authService.user$.subscribe((value) => {
 			if (value?.email) {
