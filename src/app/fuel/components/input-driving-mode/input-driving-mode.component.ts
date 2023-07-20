@@ -1,11 +1,13 @@
 import { Component, Input } from '@angular/core';
-import { MatButtonToggleChange } from '@angular/material/button-toggle';
+import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { FormControl } from '@angular/forms';
 
 @Component({
-	selector: 'app-input-driving-mode',
-	templateUrl: './input-driving-mode.component.html',
-	styleUrls: ['./input-driving-mode.component.scss'],
+    selector: 'app-input-driving-mode',
+    templateUrl: './input-driving-mode.component.html',
+    styleUrls: ['./input-driving-mode.component.scss'],
+    standalone: true,
+    imports: [MatButtonToggleModule],
 })
 export class InputDrivingModeComponent {
 	@Input() isFirstFuel = true;

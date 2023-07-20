@@ -1,20 +1,47 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { ActivatedRoute } from '@angular/router';
-import { Location } from '@angular/common';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Location, NgFor, NgIf } from '@angular/common';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreChangeForm } from '../entities/tyre-change-form';
 import { Tyre } from '../entities/tyre';
 import { TyreRestApiService } from '../services/tyre-rest-api.service';
 import { TyreChange } from '../entities/tyre-change';
 import { format } from 'date-fns';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatOptionModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-manage-tyre-change',
 	templateUrl: './manage-tyre-change.component.html',
 	styleUrls: ['./manage-tyre-change.component.scss'],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		LabelManageComponent,
+		InputDateComponent,
+		MatFormFieldModule,
+		MatInputModule,
+		NgIf,
+		MatSelectModule,
+		NgFor,
+		MatOptionModule,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class ManageTyreChangeComponent implements OnInit {
 	tyreChangeForm = new FormGroup<TyreChangeForm>({

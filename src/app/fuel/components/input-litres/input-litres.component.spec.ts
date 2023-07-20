@@ -8,8 +8,8 @@ describe('EnterLitresComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [InputLitresComponent],
-		}).compileComponents();
+    imports: [InputLitresComponent],
+}).compileComponents();
 
 		fixture = TestBed.createComponent(InputLitresComponent);
 		component = fixture.componentInstance;

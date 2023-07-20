@@ -1,12 +1,30 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationForm } from '../../entities/petrol-station-form';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { ImageUploadComponent } from '../../components/image-upload/image-upload.component';
+import { NgIf } from '@angular/common';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 
 @Component({
-	selector: 'app-manage-petrol-station.ts',
-	templateUrl: './manage-petrol-station.component.html',
-	styleUrls: ['./manage-petrol-station.component.scss'],
+    selector: 'app-manage-petrol-station.ts',
+    templateUrl: './manage-petrol-station.component.html',
+    styleUrls: ['./manage-petrol-station.component.scss'],
+    standalone: true,
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        ImageUploadComponent,
+        MatButtonModule,
+        MatIconModule,
+    ],
 })
 export class ManagePetrolStationComponent {
 	title?: string;

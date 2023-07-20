@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoggedOut } from './logged-out.component';
+import { LoggedOutComponent } from './logged-out.component';
 
 describe('LandingComponent', () => {
-	let component: LoggedOut;
-	let fixture: ComponentFixture<LoggedOut>;
+	let component: LoggedOutComponent;
+	let fixture: ComponentFixture<LoggedOutComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [LoggedOut],
+			imports: [LoggedOutComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(LoggedOut);
+		fixture = TestBed.createComponent(LoggedOutComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

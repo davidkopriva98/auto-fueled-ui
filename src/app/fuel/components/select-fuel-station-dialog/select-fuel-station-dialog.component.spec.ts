@@ -8,8 +8,8 @@ describe('SelectFuelStationDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SelectFuelStationDialogComponent ]
-    })
+    imports: [SelectFuelStationDialogComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(SelectFuelStationDialogComponent);

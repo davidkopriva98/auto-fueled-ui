@@ -8,8 +8,8 @@ describe('InputDrivingLocationComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ InputDrivingLocationComponent ]
-    })
+    imports: [InputDrivingLocationComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(InputDrivingLocationComponent);

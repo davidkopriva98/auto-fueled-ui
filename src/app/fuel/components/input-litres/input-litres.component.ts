@@ -11,7 +11,7 @@ import {
 	SimpleChanges,
 } from '@angular/core';
 import { roundTo } from 'round-to';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
 import { SelectFuelStationDialogComponent } from '../select-fuel-station-dialog/select-fuel-station-dialog.component';
@@ -24,12 +24,26 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../../entities/vehicle';
+import { MatButtonModule } from '@angular/material/button';
+import { NgIf } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
-	selector: 'app-input-litres',
-	templateUrl: './input-litres.component.html',
-	styleUrls: ['./input-litres.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-input-litres',
+    templateUrl: './input-litres.component.html',
+    styleUrls: ['./input-litres.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        MatFormFieldModule,
+        MatInputModule,
+        ReactiveFormsModule,
+        MatIconModule,
+        NgIf,
+        MatButtonModule,
+    ],
 })
 export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 	@Input() showConsumption = true;

@@ -8,8 +8,8 @@ describe('SelectStopToEditComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SelectStopToEditComponent ]
-    })
+    imports: [SelectStopToEditComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(SelectStopToEditComponent);

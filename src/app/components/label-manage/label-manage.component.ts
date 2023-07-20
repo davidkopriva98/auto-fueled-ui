@@ -1,13 +1,24 @@
 import { ChangeDetectionStrategy, Component, Input, Output } from '@angular/core';
 import { rotate } from '../../animations';
 import { BehaviorSubject } from 'rxjs';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { NgIf } from '@angular/common';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
-	selector: 'app-label-manage',
-	templateUrl: './label-manage.component.html',
-	styleUrls: ['./label-manage.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [rotate],
+    selector: 'app-label-manage',
+    templateUrl: './label-manage.component.html',
+    styleUrls: ['./label-manage.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [rotate],
+    standalone: true,
+    imports: [
+        MatDividerModule,
+        NgIf,
+        MatButtonModule,
+        MatIconModule,
+    ],
 })
 export class LabelManageComponent {
 	@Input() title?: string;
