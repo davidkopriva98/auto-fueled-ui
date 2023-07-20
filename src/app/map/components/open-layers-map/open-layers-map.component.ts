@@ -6,19 +6,20 @@ import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Point } from 'ol/geom';
 import { fromLonLat } from 'ol/proj';
-import { Stop } from '../../entities/stop';
+import { Stop } from '../../../entities/stop';
 import { Fill, Icon, Stroke, Style, Text } from 'ol/style';
 import proj4 from 'proj4';
 import CircleStyle from 'ol/style/Circle';
 import { boundingExtent } from 'ol/extent';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { DateFnsPipe } from '../../pipes/date-fns.pipe';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 
 @Component({
 	selector: 'app-open-layers-map',
 	templateUrl: './open-layers-map.component.html',
 	styleUrls: ['./open-layers-map.component.scss'],
 	providers: [DateFnsPipe],
+	standalone: true,
 })
 export class OpenLayersMapComponent implements OnChanges {
 	@Input() stops: Stop[] = [];
