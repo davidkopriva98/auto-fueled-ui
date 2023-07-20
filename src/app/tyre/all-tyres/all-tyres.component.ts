@@ -1,14 +1,28 @@
 import { Component, OnInit } from '@angular/core';
 import { Tyre } from '../entities/tyre';
-import { ActivatedRoute } from '@angular/router';
-import { Location } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Location, NgIf, NgFor } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreRestApiService } from '../services/tyre-rest-api.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { TyreCardComponent } from '../components/tyre-card/tyre-card.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
-	selector: 'app-all-tyres',
-	templateUrl: './all-tyres.component.html',
-	styleUrls: ['./all-tyres.component.scss'],
+    selector: 'app-all-tyres',
+    templateUrl: './all-tyres.component.html',
+    styleUrls: ['./all-tyres.component.scss'],
+    standalone: true,
+    imports: [
+        NgIf,
+        MtxLoaderModule,
+        NgFor,
+        TyreCardComponent,
+        MatButtonModule,
+        RouterLink,
+        MatIconModule,
+    ],
 })
 export class AllTyresComponent implements OnInit {
 	tyres: Tyre[] = [];

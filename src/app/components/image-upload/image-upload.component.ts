@@ -1,10 +1,19 @@
 import { Component, Input } from '@angular/core';
 import { FormControl } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { NgIf } from '@angular/common';
+import { DragAndDropDirective } from '../../directives/drag-and-drop.directive';
 
 @Component({
-	selector: 'app-image-upload',
-	templateUrl: './image-upload.component.html',
-	styleUrls: ['./image-upload.component.scss'],
+    selector: 'app-image-upload',
+    templateUrl: './image-upload.component.html',
+    styleUrls: ['./image-upload.component.scss'],
+    standalone: true,
+    imports: [
+        DragAndDropDirective,
+        NgIf,
+        MatButtonModule,
+    ],
 })
 export class ImageUploadComponent {
 	@Input() imageFormControl?: FormControl<string | ArrayBuffer | null>;

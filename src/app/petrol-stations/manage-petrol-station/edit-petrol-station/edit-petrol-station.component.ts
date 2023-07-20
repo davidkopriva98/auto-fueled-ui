@@ -2,13 +2,31 @@ import { Component, OnInit } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { ReactiveFormsModule } from '@angular/forms';
+import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 
 @Component({
-	selector: 'app-edit-petrol-station',
-	templateUrl: '../manage-petrol-station.component.html',
-	styleUrls: ['../manage-petrol-station.component.scss'],
+    selector: 'app-edit-petrol-station',
+    templateUrl: '../manage-petrol-station.component.html',
+    styleUrls: ['../manage-petrol-station.component.scss'],
+    standalone: true,
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        ImageUploadComponent,
+        MatButtonModule,
+        MatIconModule,
+    ],
 })
 export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
 	private petrolStationId?: number;

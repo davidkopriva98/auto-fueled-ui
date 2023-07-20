@@ -8,8 +8,8 @@ describe('EditDrivingDataComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EditDrivingDataComponent ]
-    })
+    imports: [EditDrivingDataComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(EditDrivingDataComponent);

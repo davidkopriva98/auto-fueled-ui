@@ -2,19 +2,46 @@ import { Component, OnInit } from '@angular/core';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
 import { Consumption } from '../../entities/consumption';
-import { Location } from '@angular/common';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { DecimalPipe, Location, NgFor, NgIf } from '@angular/common';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { fadeSlideInOut } from '../../animations';
 import { Severity } from '../../entities/severity';
 import { CommunicatorService } from '../services/communicator.service';
 import { ConsumptionIconColour } from '../helpers/consumption-icon-colour';
+import { DateFnsPipe } from '../../pipes/date-fns.pipe';
+import { OpenLayersMapComponent } from '../../map/components/open-layers-map/open-layers-map.component';
+import { StopInsetComponent } from '../components/stop-inset/stop-inset.component';
+import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { MatIconModule } from '@angular/material/icon';
+import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
+import { AlertComponent } from '../../components/alert/alert.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-consumption-details',
 	templateUrl: './consumption-details.component.html',
 	styleUrls: ['./consumption-details.component.scss'],
 	animations: [fadeSlideInOut],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		NgIf,
+		MtxLoaderModule,
+		AlertComponent,
+		LabelManageComponent,
+		MatIconModule,
+		MatButtonToggleModule,
+		NgFor,
+		StopInsetComponent,
+		OpenLayersMapComponent,
+		DecimalPipe,
+		DateFnsPipe,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class ConsumptionDetailsComponent implements OnInit {
 	consumptionEntity?: Consumption;

@@ -1,18 +1,27 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SeverityForm } from '../../../entities/severity-form';
 import { SeverityRestApiService } from '../../services/severity-rest-api.service';
 import { Severity } from '../../../entities/severity';
-import { MaterialModule } from '../../../material-module/material.module';
 import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
 	selector: 'app-colour-severity-dialog',
 	templateUrl: './colour-severity-dialog.component.html',
 	styleUrls: ['./colour-severity-dialog.component.scss'],
 	standalone: true,
-	imports: [MaterialModule, ReactiveFormsModule, MtxColorpickerModule],
+	imports: [
+		ReactiveFormsModule,
+		MtxColorpickerModule,
+		MatDialogModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatButtonModule,
+	],
 })
 export class ColourSeverityDialogComponent implements OnInit {
 	severityForm = new FormGroup<SeverityForm>({

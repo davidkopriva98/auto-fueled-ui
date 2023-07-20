@@ -1,16 +1,42 @@
 import { Component, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { ActivatedRoute, Params } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
-import { Location } from '@angular/common';
+import { Location, NgFor, NgIf } from '@angular/common';
 import { UserService } from '../../../services/user.service';
 import { Vehicle } from '../../../entities/vehicle';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
+import { MatOptionModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { ReactiveFormsModule } from '@angular/forms';
+import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-edit-vehicle',
 	templateUrl: '../manage-vehicle.component.html',
 	styleUrls: ['../manage-vehicle.component.scss'],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		MatFormFieldModule,
+		MatInputModule,
+		NgIf,
+		MatSelectModule,
+		NgFor,
+		MatOptionModule,
+		ImageUploadComponent,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class EditVehicleComponent extends ManageVehicleComponent implements OnInit {
 	vehicleId?: number;

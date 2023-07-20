@@ -8,8 +8,8 @@ describe('EditTyreComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ EditTyreComponent ]
-    })
+    imports: [EditTyreComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(EditTyreComponent);

@@ -1,7 +1,7 @@
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { fadeInOut, rotate, slideInOut } from '../../animations';
 import { Consumption } from '../../entities/consumption';
 import { Stop } from '../../entities/stop';
@@ -11,7 +11,7 @@ import { Subscription } from 'rxjs';
 import { SeverityRestApiService } from '../../severity/services/severity-rest-api.service';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { DefaultSortService } from '../../services/default-sort.service';
 import { ScrollPositionService } from '../../services/scroll-position.service';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -20,12 +20,39 @@ import { DrawerLinks } from '../../helpers/drawer-links';
 import { DrawerLink } from '../../entities/drawer-link';
 import { CommunicatorService } from '../services/communicator.service';
 import { ManageDefaultSortBottomSheetComponent } from '../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
+import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-card/skeleton-vehicle-card.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { MatButtonModule } from '@angular/material/button';
+import { ConsumptionCardComponent } from '../components/consumption-card/consumption-card.component';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 
 @Component({
 	selector: 'app-all-consumption',
 	templateUrl: './all-consumption.component.html',
 	styleUrls: ['./all-consumption.component.scss'],
 	animations: [rotate, slideInOut, fadeInOut],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		MatSidenavModule,
+		NgIf,
+		NgFor,
+		MatMenuModule,
+		RouterLink,
+		MatIconModule,
+		MatDividerModule,
+		ConsumptionCardComponent,
+		MatButtonModule,
+		MtxLoaderModule,
+		SkeletonVehicleCardComponent,
+		NgOptimizedImage,
+		MatBottomSheetModule,
+	],
 })
 export class AllConsumptionComponent implements OnInit, OnDestroy {
 	@ViewChild('scrollList', { static: false }) scrollList?: ElementRef;

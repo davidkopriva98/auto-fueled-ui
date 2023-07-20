@@ -8,8 +8,8 @@ describe('AllChangesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AllChangesComponent ]
-    })
+    imports: [AllChangesComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(AllChangesComponent);

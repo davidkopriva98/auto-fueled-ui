@@ -1,14 +1,46 @@
 import { Component, OnInit } from '@angular/core';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CookieManagerService } from '../../services/cookie-manager.service';
+import { FooterComponent } from '../../components/footer/footer.component';
+import { MatButtonModule } from '@angular/material/button';
+import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-card/skeleton-vehicle-card.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { MatDividerModule } from '@angular/material/divider';
+import { VehicleCardComponent } from '../components/vehicle-card/vehicle-card.component';
+import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-all-vehicles',
 	templateUrl: './all-vehicles.component.html',
 	styleUrls: ['./all-vehicles.component.scss'],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		MatSidenavModule,
+		MatMenuModule,
+		RouterLink,
+		MatIconModule,
+		NgIf,
+		NgFor,
+		VehicleCardComponent,
+		MatDividerModule,
+		MtxLoaderModule,
+		SkeletonVehicleCardComponent,
+		NgOptimizedImage,
+		MatButtonModule,
+		FooterComponent,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class AllVehiclesComponent implements OnInit {
 	priorityVehicles: Vehicle[] = [];
