@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { EverythingTyreComponent } from './everything-tyre/everything-tyre.component';
 import { AllTyresComponent } from './all-tyres/all-tyres.component';
@@ -9,7 +8,7 @@ import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
 import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
 import { EditTyreChangeComponent } from './manage-tyre-change/edit-tyre-change/edit-tyre-change.component';
 
-const routes: Routes = [
+export const tyreRoutes: Routes = [
 	{
 		path: '',
 		canActivate: [AuthGuard],
@@ -41,9 +40,3 @@ const routes: Routes = [
 		component: EditTyreChangeComponent,
 	},
 ];
-
-@NgModule({
-	imports: [RouterModule.forChild(routes)],
-	exports: [RouterModule],
-})
-export class TyreRoutingModule {}

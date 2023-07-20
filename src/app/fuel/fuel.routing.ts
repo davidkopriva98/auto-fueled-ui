@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AllConsumptionComponent } from './all-consumption/all-consumption.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { AuthGuard } from '@auth0/auth0-angular';
@@ -12,7 +11,7 @@ import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-
 import { AddTripComponent } from './add-trip/add-trip.component';
 import { petrolStationsResolver } from '../resolvers/petrol-stations.resolver';
 
-const routes: Routes = [
+export const fuelRoutes: Routes = [
 	{
 		path: '',
 		pathMatch: 'full',
@@ -71,9 +70,3 @@ const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 ];
-
-@NgModule({
-	imports: [RouterModule.forChild(routes)],
-	exports: [RouterModule],
-})
-export class FuelRoutingModule {}

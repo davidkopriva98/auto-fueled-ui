@@ -1,20 +1,19 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { AuthGuard } from '@auth0/auth0-angular';
-import { LoggedOut } from './logged-out/logged-out.component';
+import { LoggedOutComponent } from './logged-out/logged-out.component';
 import { ConsumptionChartComponent } from './reports/consumption-chart/consumption-chart.component';
 import { vehicleSeverityResolver } from './reports/resolvers/vehicle-severity.resolver';
 import { vehicleConsumptionResolver } from './reports/resolvers/vehicle-consumption.resolver';
 import { FuelPriceChartComponent } from './reports/fuel-price-chart/fuel-price-chart.component';
 import { vehicleStopResolver } from './reports/resolvers/vehicle-stop.resolver';
 
-const routes: Routes = [
-	{ path: 'logged-out', component: LoggedOut, title: 'Autofueled' },
+export const routes: Routes = [
+	{ path: 'logged-out', component: LoggedOutComponent, title: 'Autofueled' },
 	{ path: '', pathMatch: 'full', redirectTo: 'vehicle' },
 	{
 		path: 'vehicle',
-		loadChildren: () => import('./vehicle/vehicle.module').then((m) => m.VehicleModule),
+		loadChildren: () => import('./vehicle/vehicle.routing').then((r) => r.vehicleRoutes),
 		canActivate: [AuthGuard],
 	},
 	{
@@ -24,7 +23,7 @@ const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel',
-		loadChildren: () => import('./fuel/fuel.module').then((m) => m.FuelModule),
+		loadChildren: () => import('./fuel/fuel.routing').then((r) => r.fuelRoutes),
 		canActivate: [AuthGuard],
 	},
 	{
@@ -35,12 +34,12 @@ const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/tyre',
-		loadChildren: () => import('./tyre/tyre.module').then((m) => m.TyreModule),
+		loadChildren: () => import('./tyre/tyre.routing').then((r) => r.tyreRoutes),
 		canActivate: [AuthGuard],
 	},
 	{
 		path: 'petrol-station',
-		loadChildren: () => import('./petrol-stations/petrol-stations.module').then((m) => m.PetrolStationsModule),
+		loadChildren: () => import('./petrol-stations/petrol-stations.routing').then((r) => r.petrolStationRoutes),
 		canActivate: [AuthGuard],
 	},
 	{
@@ -71,9 +70,3 @@ const routes: Routes = [
 	},
 	{ path: '**', component: PageNotFoundComponent, title: 'Autofueled' },
 ];
-
-@NgModule({
-	imports: [RouterModule.forRoot(routes, { paramsInheritanceStrategy: 'always', useHash: true })],
-	exports: [RouterModule],
-})
-export class AppRoutingModule {}
