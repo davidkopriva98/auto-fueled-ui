@@ -10,6 +10,8 @@ import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.compo
 import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-edit.component';
 import { AddTripComponent } from './add-trip/add-trip.component';
 import { petrolStationsResolver } from '../resolvers/petrol-stations.resolver';
+import { severityResolver } from '../severity/resolvers/severity.resolver';
+import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
 
 export const fuelRoutes: Routes = [
 	{
@@ -19,6 +21,8 @@ export const fuelRoutes: Routes = [
 		title: 'Poraba goriva - Autofueled',
 		resolve: {
 			petrolStations: petrolStationsResolver,
+			severities: severityResolver,
+			vehicle: vehicleResolver,
 		},
 	},
 	{
