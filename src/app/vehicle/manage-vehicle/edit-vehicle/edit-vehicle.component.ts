@@ -1,6 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
-import { ActivatedRoute, Params } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
 import { Location, NgFor, NgIf } from '@angular/common';
@@ -39,13 +38,12 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 	],
 })
 export class EditVehicleComponent extends ManageVehicleComponent implements OnInit {
-	vehicleId?: number;
+	@Input({ required: true }) vehicleId!: number;
 	oldVehicle?: Vehicle;
 
 	constructor(
 		private snackBar: MatSnackBar,
 		private vehicleApi: VehicleRestApiService,
-		private route: ActivatedRoute,
 		private location: Location,
 		user: UserService
 	) {
@@ -53,19 +51,16 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 	}
 
 	override ngOnInit() {
-		this.route.params.subscribe((param: Params) => {
-			this.vehicleApi.getVehicle(param['vehicleId']).subscribe({
-				next: (response) => {
-					this.vehicleId = response.id;
-					this.oldVehicle = response;
-					this.title = `Uredi vozilo ${response.make} ${response.model}`;
-					this.vehicleForm.controls.image.setValue(response.image);
-					this.vehicleForm.controls.make.setValue(response.make);
-					this.vehicleForm.controls.model.setValue(response.model);
-					this.vehicleForm.controls.fuelType.setValue(response.fuelType ?? null);
-					this.image = response.image;
-				},
-			});
+		this.vehicleApi.getVehicle(this.vehicleId).subscribe({
+			next: (response) => {
+				this.oldVehicle = response;
+				this.title = `Uredi vozilo ${response.make} ${response.model}`;
+				this.vehicleForm.controls.image.setValue(response.image);
+				this.vehicleForm.controls.make.setValue(response.make);
+				this.vehicleForm.controls.model.setValue(response.model);
+				this.vehicleForm.controls.fuelType.setValue(response.fuelType ?? null);
+				this.image = response.image;
+			},
 		});
 		super.ngOnInit();
 	}

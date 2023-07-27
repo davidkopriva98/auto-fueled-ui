@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -17,12 +17,15 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { DrawerLink } from '../../entities/drawer-link';
+import { DrawerLinks } from '../../helpers/drawer-links';
 
 @Component({
 	selector: 'app-all-vehicles',
 	templateUrl: './all-vehicles.component.html',
 	styleUrls: ['./all-vehicles.component.scss'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		NavBarComponent,
 		MatSidenavModule,
@@ -43,10 +46,11 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 	],
 })
 export class AllVehiclesComponent implements OnInit {
-	priorityVehicles: Vehicle[] = [];
-	normalVehicles: Vehicle[] = [];
-	loading = true;
-	displayError?: number;
+	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);
+	normalVehicles: WritableSignal<Vehicle[]> = signal([]);
+	loading: WritableSignal<boolean> = signal(true);
+	displayError: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
+	drawerLinks: DrawerLink[] = [DrawerLinks.getPetrolStationLink()];
 
 	skeletonVehicles = new Array(20);
 
@@ -62,17 +66,17 @@ export class AllVehiclesComponent implements OnInit {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
+				this.priorityVehicles.set(response.filter((vehicle) => this.favouriteVehicleIds!.has(vehicle.id!)));
+				this.normalVehicles.set(response.filter((vehicle) => !this.favouriteVehicleIds!.has(vehicle.id!)));
 				setTimeout(() => {
-					this.loading = false;
+					this.loading.set(false);
 				}, 250);
-				this.priorityVehicles = response.filter((vehicle) => this.favouriteVehicleIds!.has(vehicle.id!));
-				this.normalVehicles = response.filter((vehicle) => !this.favouriteVehicleIds!.has(vehicle.id!));
 			},
 			error: (err: HttpErrorResponse) => {
 				console.error('Error while fetching vehicles', err);
 				this.snackbar.open(`Napaka (${err.status}) med pridobivanjem vozil.`, 'OK');
-				this.loading = false;
-				this.displayError = err.status;
+				this.displayError.set(err.status);
+				this.loading.set(false);
 			},
 		});
 	}
@@ -80,14 +84,19 @@ export class AllVehiclesComponent implements OnInit {
 	moveVehicle(vehicle: Vehicle): void {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		if (this.favouriteVehicleIds.has(vehicle.id!)) {
-			this.priorityVehicles.push(vehicle);
-			this.normalVehicles = this.normalVehicles.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id);
+			this.priorityVehicles.mutate((old) => old.push(vehicle));
+			this.normalVehicles.set(
+				this.normalVehicles()
+					.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id)
+					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`))
+			);
 		} else {
-			this.normalVehicles.push(vehicle);
-			this.priorityVehicles = this.priorityVehicles.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id);
+			this.normalVehicles.mutate((old) => old.push(vehicle));
+			this.priorityVehicles.set(
+				this.priorityVehicles()
+					.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id)
+					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`))
+			);
 		}
-		this.normalVehicles.sort((a, b) => {
-			return `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`);
-		});
 	}
 }
