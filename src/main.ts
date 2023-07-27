@@ -10,13 +10,18 @@ import { bootstrapApplication, BrowserModule } from '@angular/platform-browser';
 import { importProvidersFrom, LOCALE_ID } from '@angular/core';
 import { AuthHttpInterceptor, AuthModule } from '@auth0/auth0-angular';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter, withHashLocation, withRouterConfig } from '@angular/router';
+import { provideRouter, withComponentInputBinding, withHashLocation, withRouterConfig } from '@angular/router';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { sl } from 'date-fns/locale';
 
 bootstrapApplication(AppComponent, {
 	providers: [
-		provideRouter(routes, withHashLocation(), withRouterConfig({ paramsInheritanceStrategy: 'always' })),
+		provideRouter(
+			routes,
+			withHashLocation(),
+			withRouterConfig({ paramsInheritanceStrategy: 'always' }),
+			withComponentInputBinding()
+		),
 		importProvidersFrom(
 			BrowserModule,
 			ReactiveFormsModule,
