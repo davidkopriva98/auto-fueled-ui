@@ -10,8 +10,8 @@ import { UserService } from '../../services/user.service';
 import { Consumption } from '../../entities/consumption';
 
 @Component({
-    template: ``,
-    standalone: true,
+	template: ``,
+	standalone: true,
 })
 export class GenericEdit implements OnInit {
 	loading = true;
@@ -79,7 +79,7 @@ export class GenericEdit implements OnInit {
 	}
 
 	protected getConsumption(): void {
-		this.consumptionApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
+		this.consumptionApi.getConsumptionById(this.vehicleId!, this.consumptionId!).subscribe({
 			next: (response) => {
 				this.consumption = response;
 				this.convertConsumptionToData();

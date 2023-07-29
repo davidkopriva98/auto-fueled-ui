@@ -54,7 +54,7 @@ export class SelectStopToEditComponent implements OnInit {
 	}
 
 	private getConsumptionStops(): void {
-		this.consumptionApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
+		this.consumptionApi.getConsumptionById(this.vehicleId!, this.consumptionId!).subscribe({
 			next: (value) => {
 				this.stops = value.stopDtos;
 				this.loading = false;

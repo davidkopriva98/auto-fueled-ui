@@ -14,7 +14,7 @@ import { ConsumptionBareBone } from '../entities/consumption-bare-bone';
 export class ConsumptionRestApiService {
 	constructor(private http: HttpClient) {}
 
-	getConsumptionsById(vehicleId: number, consumptionId: number): Observable<Consumption> {
+	getConsumptionById(vehicleId: number, consumptionId: number): Observable<Consumption> {
 		return this.http.get<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumptionId}`);
 	}
 

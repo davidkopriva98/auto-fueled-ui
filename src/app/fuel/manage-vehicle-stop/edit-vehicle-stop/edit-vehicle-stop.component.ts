@@ -163,7 +163,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 				console.error('Error while loading stop', err);
 			},
 		});
-		this.consumptionApi.getConsumptionsById(this.vehicleId!, this.consumptionId!).subscribe({
+		this.consumptionApi.getConsumptionById(this.vehicleId!, this.consumptionId!).subscribe({
 			next: (value) => {
 				this.originalConsumption = value;
 			},
