@@ -1,16 +1,16 @@
 <app-nav-bar [showBack]="true" title="Statistika"></app-nav-bar>
-<ng-container *ngIf="loading; else analytics">
+<ng-container *ngIf="loading(); else analytics">
 	<mtx-loader></mtx-loader>
 </ng-container>
 <ng-template #analytics>
 	<div class="main-view">
-		<ng-container *ngIf="vehicle!.image"><img [src]="vehicle!.image" alt="Image of the vehicle" /></ng-container>
+		<ng-container *ngIf="vehicle()!.image"><img [src]="vehicle()!.image" alt="Image of the vehicle" /></ng-container>
 		<div class="data">
 			<div class="icon-key-value">
 				<mat-icon>water_drop</mat-icon>
 				<div class="key-value">
 					<span class="key">Povprečna poraba goriva:</span>
-					<span class="value">{{ (statistics?.average | number : '1.2-2') ?? '??' }}</span>
+					<span class="value">{{ (statistics()!.average | number : '1.2-2') ?? '??' }}</span>
 					<span class="unit">&nbsp;l/100km</span>
 				</div>
 			</div>
@@ -18,24 +18,24 @@
 				<mat-icon>vertical_align_center</mat-icon>
 				<div class="key-value">
 					<span class="key">Mediana:</span>
-					<span class="value">{{ (statistics?.median | number : '1.2-2') ?? '??' }}</span>
+					<span class="value">{{ (statistics()!.median | number : '1.2-2') ?? '??' }}</span>
 					<span class="unit">&nbsp;l/100km</span>
 				</div>
 			</div>
 			<mat-divider></mat-divider>
-			<a [routerLink]="['..', 'fuel', statistics?.maxId]" class="icon-key-value">
+			<a [routerLink]="['..', 'fuel', statistics()!.maxId]" class="icon-key-value">
 				<mat-icon>circle</mat-icon>
 				<span class="key-value">
 					<span class="key">Najvišja poraba goriva:</span>
-					<span class="value">{{ (statistics?.max | number : '1.2-2') ?? '??' }}</span>
+					<span class="value">{{ (statistics()!.max | number : '1.2-2') ?? '??' }}</span>
 					<span class="unit">&nbsp;l/100km</span>
 				</span>
 			</a>
-			<a [routerLink]="['..', 'fuel', statistics?.minId]" class="icon-key-value">
+			<a [routerLink]="['..', 'fuel', statistics()!.minId]" class="icon-key-value">
 				<mat-icon fontSet="material-icons-outlined">circle</mat-icon>
 				<span class="key-value">
 					<span class="key">Najnižja poraba goriva:</span>
-					<span class="value">{{ (statistics?.min | number : '1.2-2') ?? '??' }}</span>
+					<span class="value">{{ (statistics()!.min | number : '1.2-2') ?? '??' }}</span>
 					<span class="unit">&nbsp;l/100km</span>
 				</span>
 			</a>
@@ -44,7 +44,7 @@
 				<mat-icon fontSet="material-icons-outlined">local_gas_station</mat-icon>
 				<div class="key-value">
 					<span class="key">Število tankanj:</span>
-					<span class="value">{{ statistics?.numOfStops ?? '??' }}</span>
+					<span class="value">{{ statistics()!.numOfStops ?? '??' }}</span>
 					<span class="unit"></span>
 				</div>
 			</div>

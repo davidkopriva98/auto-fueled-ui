@@ -1,5 +1,4 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { AllConsumptionComponent } from './all-consumption/all-consumption.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
 import { AuthGuard } from '@auth0/auth0-angular';
@@ -9,17 +8,22 @@ import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-sto
 import { EditDrivingDataComponent } from './edit-driving-data/edit-driving-data.component';
 import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.component';
 import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-edit.component';
-import { PetrolStationsResolver } from '../resolvers/petrol-stations.resolver';
 import { AddTripComponent } from './add-trip/add-trip.component';
+import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stations.resolver';
+import { severityResolver } from '../severity/resolvers/severity.resolver';
+import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
+import { consumptionResolver } from './resolvers/consumption.resolver';
 
-const routes: Routes = [
+export const fuelRoutes: Routes = [
 	{
 		path: '',
 		pathMatch: 'full',
 		component: AllConsumptionComponent,
 		title: 'Poraba goriva - Autofueled',
 		resolve: {
-			petrolStations: PetrolStationsResolver,
+			petrolStations: petrolStationsResolver,
+			severities: severityResolver,
+			vehicle: vehicleResolver,
 		},
 	},
 	{
@@ -27,6 +31,9 @@ const routes: Routes = [
 		component: ConsumptionDetailsComponent,
 		canActivate: [AuthGuard],
 		title: 'Podrobnosti porabe - Autofueled',
+		resolve: {
+			consumption: consumptionResolver,
+		},
 	},
 	{
 		path: 'add/full',
@@ -71,9 +78,3 @@ const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 ];
-
-@NgModule({
-	imports: [RouterModule.forChild(routes)],
-	exports: [RouterModule],
-})
-export class FuelRoutingModule {}

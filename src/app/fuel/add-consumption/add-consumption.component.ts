@@ -1,13 +1,13 @@
 import { Component, ElementRef, EventEmitter, OnInit, ViewChild } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ConsumptionAndStopForm } from '../../entities/consumption-and-stop-form';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
 import { Consumption } from '../../entities/consumption';
 import { format, isSameHour } from 'date-fns';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { Stop } from '../../entities/stop';
 import { roundTo } from 'round-to';
@@ -19,12 +19,50 @@ import { CalculateConsumptionService } from '../../services/calculate-consumptio
 import { fadeSlideInOut, slideVertical } from '../../animations';
 import { Subscription } from 'rxjs';
 import { TripRestApiService } from '../services/trip-rest-api.service';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { TextFieldModule } from '@angular/cdk/text-field';
+import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
+import { InputDrivingLocationComponent } from '../components/input-driving-location/input-driving-location.component';
+import { InputLocationComponent } from '../components/input-location/input-location.component';
+import { InputLitresComponent } from '../components/input-litres/input-litres.component';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @Component({
 	selector: 'app-add-consumption',
 	templateUrl: './add-consumption.component.html',
 	styleUrls: ['./add-consumption.component.scss'],
 	animations: [slideVertical, fadeSlideInOut],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		NgIf,
+		MtxLoaderModule,
+		ReactiveFormsModule,
+		LabelManageComponent,
+		InputDateComponent,
+		MatFormFieldModule,
+		MatInputModule,
+		MatIconModule,
+		MatButtonModule,
+		InputLitresComponent,
+		InputLocationComponent,
+		InputDrivingLocationComponent,
+		InputDrivingModeComponent,
+		TextFieldModule,
+		MatSlideToggleModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatDialogModule,
+	],
 })
 export class AddConsumptionComponent implements OnInit {
 	@ViewChild('form') form?: ElementRef<HTMLFormElement>;

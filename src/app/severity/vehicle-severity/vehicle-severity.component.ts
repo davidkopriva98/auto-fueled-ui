@@ -4,16 +4,19 @@ import { take } from 'rxjs';
 import { Severity } from '../../entities/severity';
 import { SeverityRestApiService } from '../services/severity-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ColourSeverityDialogComponent } from '../components/colour-severity-dialog/colour-severity-dialog.component';
-import { ComponentsModule } from '../../components/components.module';
+
 import { NgForOf, NgIf, NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ColourCardComponent } from '../components/colour-card/colour-card.component';
 import { SkeletonColourCardComponent } from '../components/skeleton-colour-card/skeleton-colour-card.component';
-import { MaterialModule } from '../../material-module/material.module';
 import { QuickCreateSeverityDialogComponent } from '../components/quick-create-severity-dialog/quick-create-severity-dialog.component';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-vehicle-severity',
@@ -21,14 +24,18 @@ import { QuickCreateSeverityDialogComponent } from '../components/quick-create-s
 	styleUrls: ['./vehicle-severity.component.scss'],
 	standalone: true,
 	imports: [
-		ComponentsModule,
 		NgIf,
 		NgForOf,
 		MtxLoaderModule,
 		ColourCardComponent,
 		SkeletonColourCardComponent,
-		MaterialModule,
 		NgOptimizedImage,
+		NavBarComponent,
+		MatIconModule,
+		MatButtonModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatDialogModule,
 	],
 })
 export class VehicleSeverityComponent implements OnInit {

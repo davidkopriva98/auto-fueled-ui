@@ -8,8 +8,8 @@ describe('VehicleBottomSheetComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [ManageDefaultSortBottomSheetComponent],
-		}).compileComponents();
+    imports: [ManageDefaultSortBottomSheetComponent],
+}).compileComponents();
 
 		fixture = TestBed.createComponent(ManageDefaultSortBottomSheetComponent);
 		component = fixture.componentInstance;

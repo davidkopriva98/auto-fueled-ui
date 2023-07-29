@@ -1,14 +1,36 @@
 import { Component, OnInit } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { ReactiveFormsModule } from '@angular/forms';
+import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-edit-petrol-station',
 	templateUrl: '../manage-petrol-station.component.html',
 	styleUrls: ['../manage-petrol-station.component.scss'],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		MatFormFieldModule,
+		MatInputModule,
+		NgIf,
+		ImageUploadComponent,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
 	private petrolStationId?: number;
@@ -36,8 +58,9 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 					this.petrolStationForm.controls.image.setValue(response.image!);
 				}
 			},
-			error: (err) => {
-				//TODO
+			error: (err: HttpErrorResponse) => {
+				this.snackBar.open(`Napaka (${err.status}) pri pridobivanju postaje.`);
+				this.location.back();
 			},
 		});
 	}

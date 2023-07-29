@@ -1,4 +1,14 @@
-<mat-card [queryParams]="{ prevCons: prevConsumption }" [routerLink]="[consumption!.id]" class="custom-mat-card">
+<ng-container *ngIf="circlePosition !== undefined">
+	<div
+		[class.consumption-circle__left]="circlePosition === 'left'"
+		[class.consumption-circle__right]="circlePosition === 'right'"
+		class="consumption-circle"></div>
+</ng-container>
+<mat-card
+	[class.no-circle]="circlePosition === undefined"
+	[queryParams]="{ previousConsumption: prevConsumption }"
+	[routerLink]="[consumption!.id]"
+	class="custom-mat-card">
 	<div *ngIf="consumption?.firstFuel" id="banner">
 		<app-alert text="Prvo polno tankanje goriva!"></app-alert>
 	</div>

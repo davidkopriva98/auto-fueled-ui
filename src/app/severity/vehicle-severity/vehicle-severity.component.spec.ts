@@ -8,8 +8,8 @@ describe('VehicleSeverityComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VehicleSeverityComponent ]
-    })
+    imports: [VehicleSeverityComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(VehicleSeverityComponent);

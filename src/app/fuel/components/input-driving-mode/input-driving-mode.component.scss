@@ -1,3 +1,7 @@
+:host {
+	width: 100%;
+}
+
 #driving-data {
 	flex-direction: column;
 	display: flex;
@@ -9,6 +13,6 @@
 
 .button-img {
 	padding: 0.5rem;
-	max-width: 10vw;
-	max-height: 10vw;
+	max-width: 35px;
+	max-height: 35px;
 }

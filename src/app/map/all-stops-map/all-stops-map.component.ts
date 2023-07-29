@@ -4,17 +4,27 @@ import { Subscription } from 'rxjs';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { Stop } from '../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { NgIf } from '@angular/common';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { NgIf, NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { ComponentsModule } from '../../components/components.module';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { OpenLayersMapComponent } from '../components/open-layers-map/open-layers-map.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-all-stops-map',
 	templateUrl: './all-stops-map.component.html',
 	styleUrls: ['./all-stops-map.component.scss'],
 	standalone: true,
-	imports: [NgIf, MtxLoaderModule, ComponentsModule],
+	imports: [
+		NgIf,
+		MtxLoaderModule,
+		NavBarComponent,
+		OpenLayersMapComponent,
+		NgOptimizedImage,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class AllStopsMapComponent implements OnInit, OnDestroy {
 	stops: Stop[] = [];

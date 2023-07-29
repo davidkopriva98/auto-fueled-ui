@@ -8,8 +8,8 @@ describe('AllStopsMapComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AllStopsMapComponent ]
-    })
+    imports: [AllStopsMapComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(AllStopsMapComponent);

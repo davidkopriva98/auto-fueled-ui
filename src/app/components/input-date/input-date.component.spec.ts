@@ -8,8 +8,8 @@ describe('InputDateComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [InputDateComponent],
-		}).compileComponents();
+    imports: [InputDateComponent],
+}).compileComponents();
 
 		fixture = TestBed.createComponent(InputDateComponent);
 		component = fixture.componentInstance;

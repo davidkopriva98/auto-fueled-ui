@@ -12,13 +12,13 @@
 
 	@media screen and (min-width: 960px) {
 		.consumption-card:nth-child(odd) {
-			margin-right: 55%;
+			margin-right: calc(50% - 18px);
 		}
 		.consumption-card:nth-child(odd):not(:first-child) {
 			margin-top: -80px;
 		}
 		.consumption-card:nth-child(even) {
-			margin-left: 55%;
+			margin-left: calc(50% - 12px);
 			margin-top: -80px;
 		}
 	}

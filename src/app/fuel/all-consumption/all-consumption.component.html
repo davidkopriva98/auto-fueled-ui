@@ -1,4 +1,4 @@
-<app-nav-bar [drawer]="drawer" [title]="title" [vehicleId]="vehicle?.id!"></app-nav-bar>
+<app-nav-bar [drawer]="drawer" [title]="title" [vehicleId]="vehicleId"></app-nav-bar>
 <mat-drawer-container class="apply-margin" hasBackdrop="true">
 	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
 		<ng-container *ngIf="vehicle">
@@ -32,13 +32,11 @@
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
-			<div #scrollList [class.overflow-hidden]="loadingConsumptions || loadingStops" class="main-view" id="scroll-list">
-				<div
-					*ngIf="!loadingConsumptions && !loadingStops && consumptions.length > 0"
-					class="list list__fuel-consumption"
-					id="fuel-consumptions">
-					<ng-container *ngFor="let fuel of consumptions; index as index">
+			<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+				<div *ngIf="!loading() && consumptions().length > 0" class="list list__fuel-consumption" id="fuel-consumptions">
+					<ng-container *ngFor="let fuel of consumptions(); index as index">
 						<app-consumption-card
+							[circlePosition]="isSmallScreen() ? undefined : index % 2 === 0 ? 'right' : 'left'"
 							[consumption]="fuel"
 							[petrolStations]="petrolStations"
 							[prevConsumption]="getConsumptionByIndex(index)"
@@ -49,17 +47,17 @@
 					</ng-container>
 					<button
 						(click)="fetchNewPage()"
-						[disabled]="(page + 1) * pageSize > allConsumptionCount"
+						[disabled]="(page + 1) * pageSize > allConsumptionCount()"
 						color="primary"
 						mat-button>
-						<ng-container *ngIf="(page + 1) * pageSize > allConsumptionCount; else loadNext">
+						<ng-container *ngIf="(page + 1) * pageSize > allConsumptionCount(); else loadNext">
 							Vsi podatki prikazani.
 						</ng-container>
 						<ng-template #loadNext> Naloži naslednjih {{ this.pageSize }} ... </ng-template>
 					</button>
-					<div *ngIf="!isSmallScreen" class="centre-divider"></div>
+					<div *ngIf="!isSmallScreen()" class="centre-divider"></div>
 				</div>
-				<ng-container *ngIf="loadingConsumptions || loadingStops">
+				<ng-container *ngIf="loading()">
 					<mtx-loader>
 						<div class="list list__fuel-consumption no-overflow">
 							<ng-container *ngFor="let index of skeletonFuels">
@@ -68,7 +66,7 @@
 						</div>
 					</mtx-loader>
 				</ng-container>
-				<ng-container *ngIf="!loadingConsumptions && !loadingStops && consumptions.length === 0">
+				<ng-container *ngIf="!loading() && consumptions().length === 0">
 					<div class="image-with-text">
 						<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority width="512" />
 						<h2>Nobeno tankanje goriva še ni dodano.</h2>

@@ -1,26 +1,26 @@
 <app-nav-bar
-	[consumptionId]="consumptionEntity?.id!"
+	[consumptionId]="consumptionEntity.id!"
 	[showBack]="true"
 	[vehicleId]="vehicleId"
 	title="Podrobnosti porabe"></app-nav-bar>
-<ng-container *ngIf="loading; else consumption">
+<ng-container *ngIf="loading(); else consumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #consumption>
 	<div class="consumption-details-wrapper">
 		<div id="consumption-details">
-			<ng-container *ngIf="consumptionEntity?.firstFuel">
+			<ng-container *ngIf="consumptionEntity.firstFuel">
 				<app-alert text="Prvo polno tankanje vozila."></app-alert>
 			</ng-container>
 			<app-label-manage title="Datum in čas tankanja"></app-label-manage>
 			<div class="section" id="datetime">
 				<div class="icon-value" id="date">
 					<mat-icon>today</mat-icon>
-					<span>{{ consumptionEntity!.date | dateFns : 'd. MMM, yyyy' }}</span>
+					<span>{{ consumptionEntity.date | dateFns : 'd. MMM, yyyy' }}</span>
 				</div>
 				<div class="icon-value" id="time">
 					<mat-icon>schedule</mat-icon>
-					<span>{{ consumptionEntity!.date | dateFns : 'HH:mm' }}</span>
+					<span>{{ consumptionEntity.date | dateFns : 'HH:mm' }}</span>
 				</div>
 			</div>
 			<app-label-manage title="Kilometri"></app-label-manage>
@@ -29,28 +29,28 @@
 					<mat-icon>sports_score</mat-icon>
 					<div class="key-value">
 						<span class="key">Končni kilometri:</span>
-						<span class="value">{{ consumptionEntity?.endKilometres }}</span>
+						<span class="value">{{ consumptionEntity.endKilometres }}</span>
 						<span class="unit">&nbsp;km</span>
 					</div>
 				</div>
-				<div *ngIf="!consumptionEntity?.firstFuel" class="icon-key-value">
+				<div *ngIf="!consumptionEntity.firstFuel" class="icon-key-value">
 					<mat-icon>route</mat-icon>
 					<div class="key-value">
 						<span class="key">Prevoženi kilometri:</span>
-						<span class="value">{{ consumptionEntity?.tripKilometres }}</span>
+						<span class="value">{{ consumptionEntity.tripKilometres }}</span>
 						<span class="unit">&nbsp;km</span>
 					</div>
 				</div>
-				<div *ngIf="!consumptionEntity?.firstFuel" class="icon-key-value">
+				<div *ngIf="!consumptionEntity.firstFuel" class="icon-key-value">
 					<mat-icon>start</mat-icon>
 					<div class="key-value">
 						<span class="key">Začetni kilometri:</span>
-						<span class="value">{{ consumptionEntity?.startKilometres }}</span>
+						<span class="value">{{ consumptionEntity.startKilometres }}</span>
 						<span class="unit">&nbsp;km</span>
 					</div>
 				</div>
 			</div>
-			<ng-container *ngIf="!consumptionEntity?.firstFuel && !loading">
+			<ng-container *ngIf="!consumptionEntity.firstFuel && !loading()">
 				<app-label-manage title="Poraba"></app-label-manage>
 				<div class="section" id="consumption">
 					<div class="icon-key-value">
@@ -60,43 +60,43 @@
 						</mat-icon>
 						<div class="key-value">
 							<span class="key">Poraba goriva:</span>
-							<span class="value">{{ consumptionEntity?.consumption | number : '1.2' }}</span>
+							<span class="value">{{ consumptionEntity.consumption | number : '1.2' }}</span>
 							<span class="unit">&nbsp;l/100km</span>
 						</div>
 					</div>
 				</div>
 			</ng-container>
-			<ng-container *ngIf="!consumptionEntity?.firstFuel && (showLocation() || showDrivingStyle())">
+			<ng-container *ngIf="!consumptionEntity.firstFuel && (showLocation() || showDrivingStyle())">
 				<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
 				<ng-container *ngIf="showLocation()">
 					<div class="section">
 						<p>Lokacija vožnje</p>
 						<div id="locations">
-							<div *ngIf="consumptionEntity!.cityDriving">
+							<div *ngIf="consumptionEntity.cityDriving">
 								<img alt="City image" class="button-img" src="assets/icons/city.png" />
 								<span>
-									{{ Math.round((consumptionEntity!.cityDriving * 100) / consumptionEntity!.tripKilometres!) }}%
+									{{ Math.round((consumptionEntity.cityDriving * 100) / consumptionEntity.tripKilometres!) }}%
 								</span>
-								<span>{{ consumptionEntity!.cityDriving }}km</span>
+								<span>{{ consumptionEntity.cityDriving }}km</span>
 							</div>
-							<div *ngIf="consumptionEntity!.ruralDriving">
+							<div *ngIf="consumptionEntity.ruralDriving">
 								<img alt="Rural image" class="button-img" src="assets/icons/hills.png" />
 								<span>
-									{{ Math.round((consumptionEntity!.ruralDriving * 100) / consumptionEntity!.tripKilometres!) }}%
+									{{ Math.round((consumptionEntity.ruralDriving * 100) / consumptionEntity.tripKilometres!) }}%
 								</span>
-								<span>{{ consumptionEntity!.ruralDriving }}km</span>
+								<span>{{ consumptionEntity.ruralDriving }}km</span>
 							</div>
-							<div *ngIf="consumptionEntity!.motorwayDriving">
+							<div *ngIf="consumptionEntity.motorwayDriving">
 								<img alt="Motorway image" class="button-img" src="assets/icons/motorway.png" />
 								<span>
-									{{ Math.round((consumptionEntity!.motorwayDriving * 100) / consumptionEntity!.tripKilometres!) }}%
+									{{ Math.round((consumptionEntity.motorwayDriving * 100) / consumptionEntity.tripKilometres!) }}%
 								</span>
-								<span>{{ consumptionEntity!.motorwayDriving }}km</span>
+								<span>{{ consumptionEntity.motorwayDriving }}km</span>
 							</div>
 							<div *ngIf="lostDrivingLocation">
 								<img alt="Lost road image" class="button-img" src="assets/icons/road-lost.png" />
-								<span> {{ Math.round((lostDrivingLocation * 100) / consumptionEntity!.tripKilometres!) }}% </span>
+								<span> {{ Math.round((lostDrivingLocation * 100) / consumptionEntity.tripKilometres!) }}% </span>
 								<span>{{ lostDrivingLocation }}km</span>
 							</div>
 						</div>
@@ -126,7 +126,7 @@
 			</ng-container>
 			<app-label-manage title="Litri"></app-label-manage>
 			<div class="section" id="litres">
-				<ng-container *ngFor="let stop of consumptionEntity?.stopDtos">
+				<ng-container *ngFor="let stop of consumptionEntity.stopDtos">
 					<app-stop-inset [detailView]="true" [stop]="stop"></app-stop-inset>
 				</ng-container>
 				<div class="section" id="sum">
@@ -148,26 +148,25 @@
 					</div>
 				</div>
 			</div>
-			<ng-container *ngIf="consumptionEntity!.description">
+			<ng-container *ngIf="consumptionEntity.description">
 				<app-label-manage title="Podrobnejši opis"></app-label-manage>
 				<div class="section">
-					<span>{{ consumptionEntity!.description }}</span>
+					<span>{{ consumptionEntity.description }}</span>
 				</div>
 			</ng-container>
-			<ng-container *ngIf="hasGps()">
-				<app-label-manage (toggled)="showMap = $event" [showToggle]="true" title="Zemljevid"></app-label-manage>
-				<div *ngIf="showMap" @fadeSlideInOut class="no-overflow" id="map">
-					<app-open-layers-map [stops]="consumptionEntity!.stopDtos"></app-open-layers-map>
+			<ng-container *ngIf="showOptionForMap()">
+				<app-label-manage (toggled)="showMap.set($event)" [showToggle]="true" title="Zemljevid"></app-label-manage>
+				<div *ngIf="showMap()" @fadeSlideInOut class="no-overflow" id="map">
+					<app-open-layers-map [stops]="consumptionEntity.stopDtos"></app-open-layers-map>
 				</div>
 			</ng-container>
 			<div id="footer">
 				<span>
-					Zadnjič spremenil {{ consumptionEntity?.modifiedBy }}, dne
-					{{ consumptionEntity!.modifiedAt | dateFns : 'd.M.yy HH:mm' }}.
+					Zadnjič spremenil {{ consumptionEntity.modifiedBy }}, dne
+					{{ consumptionEntity.modifiedAt | dateFns : 'd.M.yy HH:mm' }}.
 				</span>
 				<span>
-					Ustvaril {{ consumptionEntity?.createdBy }}, dne
-					{{ consumptionEntity!.createdAt | dateFns : 'd.M.yy HH:mm' }}.
+					Ustvaril {{ consumptionEntity.createdBy }}, dne {{ consumptionEntity.createdAt | dateFns : 'd.M.yy HH:mm' }}.
 				</span>
 			</div>
 		</div>

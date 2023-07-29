@@ -8,8 +8,8 @@ describe('AddPetrolStationComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [AddPetrolStationComponent],
-		}).compileComponents();
+    imports: [AddPetrolStationComponent],
+}).compileComponents();
 
 		fixture = TestBed.createComponent(AddPetrolStationComponent);
 		component = fixture.componentInstance;

@@ -8,8 +8,8 @@ describe('SelectFuelPriceBottomSheetComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SelectFuelPriceBottomSheetComponent ]
-    })
+    imports: [SelectFuelPriceBottomSheetComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(SelectFuelPriceBottomSheetComponent);

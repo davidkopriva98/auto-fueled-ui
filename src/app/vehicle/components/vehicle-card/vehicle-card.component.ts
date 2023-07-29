@@ -2,12 +2,27 @@ import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output
 import { Vehicle } from '../../../entities/vehicle';
 import { SafeUrl } from '@angular/platform-browser';
 import { CookieManagerService } from '../../../services/cookie-manager.service';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { NgIf } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { MatRippleModule } from '@angular/material/core';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-	selector: 'app-vehicle-card',
-	templateUrl: './vehicle-card.component.html',
-	styleUrls: ['./vehicle-card.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-vehicle-card',
+    templateUrl: './vehicle-card.component.html',
+    styleUrls: ['./vehicle-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: true,
+    imports: [
+        MatCardModule,
+        MatRippleModule,
+        RouterLink,
+        NgIf,
+        MatButtonModule,
+        MatIconModule,
+    ],
 })
 export class VehicleCardComponent implements OnInit {
 	@Input() vehicle?: Vehicle;

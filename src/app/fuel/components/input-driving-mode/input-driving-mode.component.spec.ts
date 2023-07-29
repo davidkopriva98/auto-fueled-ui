@@ -8,8 +8,8 @@ describe('InputDrivingModeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ InputDrivingModeComponent ]
-    })
+    imports: [InputDrivingModeComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(InputDrivingModeComponent);

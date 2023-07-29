@@ -1,18 +1,41 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Location } from '@angular/common';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Location, NgFor, NgIf } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MatIconModule } from '@angular/material/icon';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { SkeletonPetrolStationCardComponent } from '../components/skeleton-petrol-station-card/skeleton-petrol-station-card.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { PetrolStationCardComponent } from '../components/petrol-station-card/petrol-station-card.component';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-all-petrol-stations',
 	templateUrl: './all-petrol-stations.component.html',
 	styleUrls: ['./all-petrol-stations.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		NgIf,
+		NgFor,
+		PetrolStationCardComponent,
+		MtxLoaderModule,
+		SkeletonPetrolStationCardComponent,
+		MatButtonModule,
+		RouterLink,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class AllPetrolStationsComponent implements OnInit {
 	petrolStations: PetrolStation[] = [];
-	loading = true;
+	loading: WritableSignal<boolean> = signal(true);
 
 	skeletonPetrolStation = new Array(80);
 
@@ -27,7 +50,7 @@ export class AllPetrolStationsComponent implements OnInit {
 			next: (response) => {
 				this.petrolStations = response;
 				setTimeout(() => {
-					this.loading = false;
+					this.loading.set(false);
 				}, 250);
 			},
 			error: (err: HttpErrorResponse) => {

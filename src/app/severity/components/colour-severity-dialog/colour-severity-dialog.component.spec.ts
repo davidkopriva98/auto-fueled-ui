@@ -8,8 +8,8 @@ describe('ColourSeverityDialogComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ColourSeverityDialogComponent ]
-    })
+    imports: [ColourSeverityDialogComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(ColourSeverityDialogComponent);

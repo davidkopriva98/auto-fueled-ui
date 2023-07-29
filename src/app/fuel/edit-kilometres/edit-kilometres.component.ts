@@ -1,20 +1,44 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ConvertTypesService } from '../services/convert-types.service';
 import { UserService } from '../../services/user.service';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { GenericEdit } from '../helpers/generic-edit';
-import { Validators } from '@angular/forms';
+import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { fadeSlideInOut } from '../../animations';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
 	selector: 'app-edit-kilometres',
 	templateUrl: './edit-kilometres.component.html',
 	styleUrls: ['./edit-kilometres.component.scss'],
 	animations: [fadeSlideInOut],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		NgIf,
+		MtxLoaderModule,
+		ReactiveFormsModule,
+		LabelManageComponent,
+		MatFormFieldModule,
+		MatInputModule,
+		MatIconModule,
+		MatSlideToggleModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatButtonModule,
+	],
 })
 export class EditKilometresComponent extends GenericEdit implements OnInit {
 	showAdvancedSettings = false;

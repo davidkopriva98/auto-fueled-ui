@@ -2,11 +2,15 @@ import { Component } from '@angular/core';
 import { MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { DefaultSortService } from '../../services/default-sort.service';
 import { CookieManagerService } from '../../services/cookie-manager.service';
+import { MatLineModule } from '@angular/material/core';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
-	selector: 'app-manage-default-sort-bottom-sheet',
-	templateUrl: './manage-default-sort-bottom-sheet.component.html',
-	styleUrls: ['./manage-default-sort-bottom-sheet.component.scss'],
+    selector: 'app-manage-default-sort-bottom-sheet',
+    templateUrl: './manage-default-sort-bottom-sheet.component.html',
+    styleUrls: ['./manage-default-sort-bottom-sheet.component.scss'],
+    standalone: true,
+    imports: [MatListModule, MatLineModule],
 })
 export class ManageDefaultSortBottomSheetComponent {
 	constructor(

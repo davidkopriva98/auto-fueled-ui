@@ -2,7 +2,8 @@ import { Directive, HostBinding, HostListener, Output } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 
 @Directive({
-	selector: '[appDragAndDrop]',
+    selector: '[appDragAndDrop]',
+    standalone: true,
 })
 export class DragAndDropDirective {
 	@HostBinding('class.is-dragover') fileOver?: boolean;

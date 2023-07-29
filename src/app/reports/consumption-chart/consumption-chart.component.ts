@@ -6,13 +6,13 @@ import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
 import { Severity } from '../../entities/severity';
 import { Gradient } from 'chartjs-plugin-gradient/types/options';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 
 @Component({
 	selector: 'app-consumption-chart',
 	standalone: true,
-	imports: [CommonModule],
+	imports: [CommonModule, MatSnackBarModule],
 	templateUrl: './consumption-chart.component.html',
 	styleUrls: ['./consumption-chart.component.scss'],
 })

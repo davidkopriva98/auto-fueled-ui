@@ -1,0 +1,21 @@
+@use 'sass:map';
+@use '@angular/material' as mat;
+
+@mixin colour($theme) {
+	$colour-config: mat.get-color-config($theme);
+
+	$primary-palette: map.get($colour-config, 'primary');
+	$accent-palette: map.get($colour-config, 'accent');
+
+	.autofueled {
+		--primary-colour: mat.get-color-from-palette($primary-palette, 500);
+		--accent-colour: mat.get-color-from-palette($accent-palette, 500);
+	}
+}
+
+@mixin extract-colours-theme($theme) {
+	$colour-config: mat.get-color-config($theme);
+	@if $colour-config != null {
+		@include colour($theme);
+	}
+}

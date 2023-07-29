@@ -1,16 +1,40 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
-import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Vehicle } from '../../entities/vehicle';
 import { DrawerLink } from '../../entities/drawer-link';
 import { View } from '../helpers/view';
 import { filter, Subscription } from 'rxjs';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { NgFor, NgIf } from '@angular/common';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-everything-tyre',
 	templateUrl: './everything-tyre.component.html',
 	styleUrls: ['./everything-tyre.component.scss'],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		MatSidenavModule,
+		NgIf,
+		NgFor,
+		MatMenuModule,
+		RouterLink,
+		MatIconModule,
+		MatDividerModule,
+		MatTabsModule,
+		RouterOutlet,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
 })
 export class EverythingTyreComponent implements OnInit, OnDestroy {
 	vehicle?: Vehicle;

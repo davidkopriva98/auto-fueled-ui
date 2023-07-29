@@ -8,8 +8,8 @@ describe('InputLocationComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			declarations: [InputLocationComponent],
-		}).compileComponents();
+    imports: [InputLocationComponent],
+}).compileComponents();
 
 		fixture = TestBed.createComponent(InputLocationComponent);
 		component = fixture.componentInstance;

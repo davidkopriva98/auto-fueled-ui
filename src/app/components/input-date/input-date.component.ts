@@ -1,12 +1,22 @@
 import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { getDate, getHours, getMinutes, getMonth, getYear, set } from 'date-fns';
 import { BehaviorSubject, Subscription } from 'rxjs';
+import { MatInputModule } from '@angular/material/input';
+import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
-	selector: 'app-input-date',
-	templateUrl: './input-date.component.html',
-	styleUrls: ['./input-date.component.scss'],
+    selector: 'app-input-date',
+    templateUrl: './input-date.component.html',
+    styleUrls: ['./input-date.component.scss'],
+    standalone: true,
+    imports: [
+        MatFormFieldModule,
+        MtxDatetimepickerModule,
+        MatInputModule,
+        ReactiveFormsModule,
+    ],
 })
 export class InputDateComponent implements OnInit, OnDestroy {
 	@Input() datetimeFormControl?: FormControl<Date | null>;

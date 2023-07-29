@@ -8,8 +8,8 @@ describe('OpenLayersMapComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ OpenLayersMapComponent ]
-    })
+    imports: [OpenLayersMapComponent]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(OpenLayersMapComponent);
