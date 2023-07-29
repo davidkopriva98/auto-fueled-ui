@@ -36,6 +36,7 @@
 				<div *ngIf="!loading() && consumptions().length > 0" class="list list__fuel-consumption" id="fuel-consumptions">
 					<ng-container *ngFor="let fuel of consumptions(); index as index">
 						<app-consumption-card
+							[circlePosition]="isSmallScreen() ? undefined : index % 2 === 0 ? 'right' : 'left'"
 							[consumption]="fuel"
 							[petrolStations]="petrolStations"
 							[prevConsumption]="getConsumptionByIndex(index)"
