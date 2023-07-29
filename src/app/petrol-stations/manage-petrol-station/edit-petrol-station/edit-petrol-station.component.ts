@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-edit-petrol-station',
@@ -57,8 +58,9 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 					this.petrolStationForm.controls.image.setValue(response.image!);
 				}
 			},
-			error: (err) => {
-				//TODO
+			error: (err: HttpErrorResponse) => {
+				this.snackBar.open(`Napaka (${err.status}) pri pridobivanju postaje.`);
+				this.location.back();
 			},
 		});
 	}
