@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationForm } from '../../entities/petrol-station-form';
 import { MatIconModule } from '@angular/material/icon';
@@ -11,20 +11,20 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 
 @Component({
-    selector: 'app-manage-petrol-station.ts',
-    templateUrl: './manage-petrol-station.component.html',
-    styleUrls: ['./manage-petrol-station.component.scss'],
-    standalone: true,
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        NgIf,
-        ImageUploadComponent,
-        MatButtonModule,
-        MatIconModule,
-    ],
+	selector: 'app-manage-petrol-station.ts',
+	templateUrl: './manage-petrol-station.component.html',
+	styleUrls: ['./manage-petrol-station.component.scss'],
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		MatFormFieldModule,
+		MatInputModule,
+		NgIf,
+		ImageUploadComponent,
+		MatButtonModule,
+		MatIconModule,
+	],
 })
 export class ManagePetrolStationComponent {
 	title?: string;
