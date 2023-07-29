@@ -2,7 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '@auth0/auth0-angular';
 import { UserService } from './services/user.service';
 import { CookieManagerService } from './services/cookie-manager.service';
-import { NavigationStart, Router, RouterOutlet } from '@angular/router';
+import {
+	NavigationCancel,
+	NavigationEnd,
+	NavigationError,
+	NavigationStart,
+	Router,
+	RouterOutlet,
+} from '@angular/router';
 import { NavigationStatusService } from './services/navigation-status.service';
 import sl from '@angular/common/locales/sl';
 import { registerLocaleData } from '@angular/common';
@@ -26,7 +33,15 @@ export class AppComponent implements OnInit {
 		private navigationStatus: NavigationStatusService
 	) {
 		this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
-			setTimeout(() => this.navigationStatus.loading.next(event instanceof NavigationStart));
+			if (event instanceof NavigationStart) {
+				this.navigationStatus.loading.next(true);
+			} else if (
+				event instanceof NavigationEnd ||
+				event instanceof NavigationCancel ||
+				event instanceof NavigationError
+			) {
+				this.navigationStatus.loading.next(false);
+			}
 		});
 	}
 
