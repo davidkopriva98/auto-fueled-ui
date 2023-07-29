@@ -8,27 +8,27 @@ import { StopInsetComponent } from '../stop-inset/stop-inset.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { AlertComponent } from '../../../components/alert/alert.component';
-import { NgIf, NgFor, DecimalPipe } from '@angular/common';
+import { DecimalPipe, NgFor, NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
-    selector: 'app-consumption-card',
-    templateUrl: './consumption-card.component.html',
-    styleUrls: ['./consumption-card.component.scss'],
-    standalone: true,
-    imports: [
-        MatCardModule,
-        RouterLink,
-        NgIf,
-        AlertComponent,
-        MatIconModule,
-        MatDividerModule,
-        NgFor,
-        StopInsetComponent,
-        DecimalPipe,
-        DateFnsPipe,
-    ],
+	selector: 'app-consumption-card',
+	templateUrl: './consumption-card.component.html',
+	styleUrls: ['./consumption-card.component.scss'],
+	standalone: true,
+	imports: [
+		MatCardModule,
+		RouterLink,
+		NgIf,
+		AlertComponent,
+		MatIconModule,
+		MatDividerModule,
+		NgFor,
+		StopInsetComponent,
+		DecimalPipe,
+		DateFnsPipe,
+	],
 })
 export class ConsumptionCardComponent implements OnInit {
 	@Input() consumption?: Consumption;
@@ -36,6 +36,7 @@ export class ConsumptionCardComponent implements OnInit {
 	@Input() sortDescending = true;
 	@Input() severity?: Severity[];
 	@Input() petrolStations?: PetrolStation[];
+	@Input() circlePosition: 'left' | 'right' | undefined = undefined;
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 
 	ngOnInit() {
