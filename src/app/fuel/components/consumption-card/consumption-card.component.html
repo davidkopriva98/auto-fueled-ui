@@ -1,4 +1,7 @@
-<mat-card [queryParams]="{ prevCons: prevConsumption }" [routerLink]="[consumption!.id]" class="custom-mat-card">
+<mat-card
+	[queryParams]="{ previousConsumption: prevConsumption }"
+	[routerLink]="[consumption!.id]"
+	class="custom-mat-card">
 	<div *ngIf="consumption?.firstFuel" id="banner">
 		<app-alert text="Prvo polno tankanje goriva!"></app-alert>
 	</div>
