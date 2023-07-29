@@ -10,7 +10,7 @@ import { Location, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-vehicle-data-options',
@@ -27,6 +27,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 		MatDividerModule,
 		MatCardModule,
 		NgOptimizedImage,
+		MatSnackBarModule,
 		MatBottomSheetModule,
 	],
 })
