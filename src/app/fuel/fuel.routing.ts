@@ -9,9 +9,10 @@ import { EditDrivingDataComponent } from './edit-driving-data/edit-driving-data.
 import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.component';
 import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-edit.component';
 import { AddTripComponent } from './add-trip/add-trip.component';
-import { petrolStationsResolver } from '../resolvers/petrol-stations.resolver';
+import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stations.resolver';
 import { severityResolver } from '../severity/resolvers/severity.resolver';
 import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
+import { consumptionResolver } from './resolvers/consumption.resolver';
 
 export const fuelRoutes: Routes = [
 	{
@@ -30,6 +31,9 @@ export const fuelRoutes: Routes = [
 		component: ConsumptionDetailsComponent,
 		canActivate: [AuthGuard],
 		title: 'Podrobnosti porabe - Autofueled',
+		resolve: {
+			consumption: consumptionResolver,
+		},
 	},
 	{
 		path: 'add/full',
