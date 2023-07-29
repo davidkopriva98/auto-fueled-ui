@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 
 import { DrawerLinks } from '../../helpers/drawer-links';
@@ -10,7 +10,6 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { DrawerLink } from '../../entities/drawer-link';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatTabsModule } from '@angular/material/tabs';
 import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
@@ -22,6 +21,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 @Component({
 	selector: 'app-charts-navigation',
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		CommonModule,
 		MatButtonModule,
@@ -42,15 +42,13 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 	styleUrls: ['./charts-navigation.component.scss'],
 })
 export class ChartsNavigationComponent implements OnInit {
-	isSmallScreen = true;
 	links: DrawerLink[] = [];
 	activeLink = 'consumption';
 	charts: string[] = ['consumption', 'fuel-price'];
 
-	protected readonly DrawerLinks = DrawerLinks;
 	protected vehicleId?: number;
 
-	constructor(private route: ActivatedRoute, private breakpointObserver: BreakpointObserver) {}
+	constructor(private route: ActivatedRoute) {}
 
 	ngOnInit(): void {
 		Chart.register([zoomPlugin, gradient]);
@@ -58,7 +56,5 @@ export class ChartsNavigationComponent implements OnInit {
 		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
 
 		this.links = DrawerLinks.forCharts(this.vehicleId);
-
-		this.isSmallScreen = this.breakpointObserver.isMatched('(max-width: 959px)');
 	}
 }
