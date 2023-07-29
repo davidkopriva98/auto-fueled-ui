@@ -5,6 +5,7 @@
 		class="consumption-circle"></div>
 </ng-container>
 <mat-card
+	[class.no-circle]="circlePosition === undefined"
 	[queryParams]="{ previousConsumption: prevConsumption }"
 	[routerLink]="[consumption!.id]"
 	class="custom-mat-card">

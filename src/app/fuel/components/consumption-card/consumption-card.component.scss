@@ -14,10 +14,12 @@
 
 	&__left {
 		order: 0;
+		margin-right: 8px;
 	}
 
 	&__right {
 		order: 2;
+		margin-left: 8px;
 	}
 }
 
@@ -26,6 +28,10 @@ mat-card {
 	flex: 1;
 	max-width: 594px;
 	order: 1;
+
+	&.no-circle {
+		max-width: unset;
+	}
 }
 
 #banner {
