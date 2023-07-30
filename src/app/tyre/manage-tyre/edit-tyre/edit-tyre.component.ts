@@ -18,6 +18,9 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatChipsModule } from '@angular/material/chips';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-edit-tyre',
@@ -40,6 +43,9 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		TyreTypeFriendlyNamePipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatChipsModule,
+		TyreLocationFriendlyNamePipe,
+		MatSlideToggleModule,
 	],
 })
 export class EditTyreComponent extends ManageTyreComponent {
@@ -97,8 +103,10 @@ export class EditTyreComponent extends ManageTyreComponent {
 					size: value.size ?? null,
 					distanceDriven: value.distanceDriven!,
 					model: value.model!,
+					retired: value.retired!,
 					description: value.description ?? null,
 					make: value.make!,
+					location: value.location?.split(',') ?? null,
 				});
 				this.loading = false;
 			},

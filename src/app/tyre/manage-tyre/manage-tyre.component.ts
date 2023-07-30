@@ -17,6 +17,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatChipsModule } from '@angular/material/chips';
+import { TyreLocation } from '../helpers/tyre-location';
+import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-manage-tyre',
@@ -39,6 +43,9 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		TyreTypeFriendlyNamePipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatChipsModule,
+		TyreLocationFriendlyNamePipe,
+		MatSlideToggleModule,
 	],
 })
 export class ManageTyreComponent implements OnInit {
@@ -47,6 +54,8 @@ export class ManageTyreComponent implements OnInit {
 		model: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		size: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		type: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
+		retired: new FormControl<boolean>(false, { nonNullable: true, validators: [Validators.required] }),
+		location: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		distanceDriven: new FormControl(
 			{ value: 0, disabled: true },
 			{ nonNullable: true, validators: [Validators.required] }
@@ -56,6 +65,7 @@ export class ManageTyreComponent implements OnInit {
 	loading = false;
 	protected vehicleId?: number;
 	protected readonly TyreType = TyreType;
+	protected readonly TyreLocation = TyreLocation;
 
 	constructor(
 		private user: UserService,
@@ -80,8 +90,10 @@ export class ManageTyreComponent implements OnInit {
 			make: this.tyreForm.value.make!,
 			type: this.tyreForm.value.type!,
 			size: this.tyreForm.value.size!,
+			retired: this.tyreForm.value.retired!,
 			description: this.tyreForm.value.description?.trim() ?? undefined,
 			model: this.tyreForm.value.model!,
+			location: this.tyreForm.value.location?.join()!,
 			distanceDriven: this.tyreForm.controls.distanceDriven.value!,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,

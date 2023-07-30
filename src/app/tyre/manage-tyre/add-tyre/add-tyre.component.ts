@@ -5,7 +5,6 @@ import { UserService } from '../../../services/user.service';
 import { ActivatedRoute } from '@angular/router';
 import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { HttpErrorResponse } from '@angular/common/http';
 import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,6 +16,10 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatChipsModule } from '@angular/material/chips';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-add-tyre',
@@ -39,6 +42,9 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		TyreTypeFriendlyNamePipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatChipsModule,
+		TyreLocationFriendlyNamePipe,
+		MatSlideToggleModule,
 	],
 })
 export class AddTyreComponent extends ManageTyreComponent {
