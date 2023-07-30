@@ -8,37 +8,58 @@
 			<mat-form-field>
 				<mat-label>Kilometri</mat-label>
 				<input formControlName="kilometres" matInput type="number" />
-				<mat-error *ngIf="tyreChangeForm.controls.kilometres.invalid"> Stara pnevmatika je obvezna.</mat-error>
+				<mat-error *ngIf="tyreChangeForm.controls.kilometres.invalid">
+					Vnos kilometrov ob menjavi je obvezen.
+				</mat-error>
 			</mat-form-field>
 		</div>
 
 		<app-label-manage title="Podatki o zamenjanih pnevmatikah"></app-label-manage>
 
-		<div id="tyre-change-info">
+		<div id="tyre-swap">
 			<mat-form-field>
 				<mat-label>Stara pnevmatika</mat-label>
-				<mat-select formControlName="fromTyre">
-					<mat-option
-						*ngFor="let tyre of tyres"
-						[disabled]="tyreChangeForm.value.toTyre && tyreChangeForm.value.toTyre.id === tyre.id"
-						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.size }}
+				<mat-select (valueChange)="fromTyre.set($event)" [value]="fromTyre()">
+					<mat-option *ngFor="let tyre of tyres" [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.location }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
-				<mat-error *ngIf="tyreChangeForm.controls.fromTyre.invalid"> Stara pnevmatika je obvezna.</mat-error>
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Nova pnevmatika</mat-label>
-				<mat-select formControlName="toTyre">
+				<mat-select (valueChange)="toTyre.set($event)" [value]="toTyre()">
 					<mat-option
 						*ngFor="let tyre of tyres"
-						[disabled]="tyreChangeForm.value.fromTyre && tyreChangeForm.value.fromTyre.id === tyre.id"
+						[disabled]="alreadyUsedTyres().has(tyre.id!) || fromTyre()?.id === tyre.id"
 						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.size }}
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.location }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
-				<mat-error *ngIf="tyreChangeForm.controls.fromTyre.invalid"> Nova pnevmatika je obvezna. </mat-error>
 			</mat-form-field>
+			<button
+				(click)="addTyreSwap()"
+				[disabled]="!fromTyre() || !toTyre()"
+				color="accent"
+				mat-raised-button
+				type="button">
+				Dodaj
+			</button>
+		</div>
+
+		<div class="tyre-swaps">
+			<ng-container *ngFor="let tyreSwap of tyreSwaps()">
+				<mat-card class="tyre-swap">
+					<img alt="Wheel - tyre" src="assets/wheel.png" />
+					<p>
+						Zamenjana pnevmatika: {{ tyreSwap.fromTyre.make }} {{ tyreSwap.fromTyre.model }} -
+						{{ tyreSwap.fromTyre.location }}
+					</p>
+					<p>
+						Nova pnevmatika: {{ tyreSwap.toTyre.make }} {{ tyreSwap.toTyre.model }} - {{ tyreSwap.toTyre.location }}
+					</p>
+					<button (click)="removeTyreSwap(tyreSwap)" mat-icon-button type="button"><mat-icon>close</mat-icon></button>
+				</mat-card>
+			</ng-container>
 		</div>
 
 		<app-label-manage title="Ostali podatki"></app-label-manage>
