@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { TyreChange } from '../../entities/tyre-change';
 import { UserService } from '../../../services/user.service';
@@ -19,6 +19,8 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { Tyre } from '../../entities/tyre';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
 	selector: 'app-edit-tyre-change',
@@ -40,12 +42,15 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatCardModule,
 	],
 })
 export class EditTyreChangeComponent extends ManageTyreChangeComponent {
+	@Input({ required: true }) override vehicleId!: number;
+	@Input() override tyres: Tyre[] = [];
+
 	private tyreChangeId?: number;
 	private originalTyreChange?: TyreChange;
-	private numOfTyreUpdates = 0;
 	private newTyreChange?: TyreChange;
 
 	constructor(
@@ -56,7 +61,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 		snackbar: MatSnackBar,
 		private tyreChangeApi: TyreChangeRestApiService
 	) {
-		super(user, tyreApi, route, location, snackbar);
+		super(user, route, location, snackbar);
 	}
 
 	override ngOnInit() {
@@ -73,22 +78,13 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 		}
 	}
 
-	override tyreUpdated() {
-		if (this.numOfTyreUpdates > 0) {
-			this.location.back();
-		} else {
-			this.numOfTyreUpdates++;
-			this.updateTyreDistance(this.newTyreChange!.fromTyre!.id!, this.newTyreChange!.kilometres);
-		}
-	}
-
 	override saveTyreChange() {
 		if (this.tyreChangeForm.valid) {
 			this.newTyreChange = this.createTyreChangeEntity();
 			this.newTyreChange.id = this.tyreChangeId!;
 			this.tyreChangeApi.updateTyreChange(this.vehicleId!, this.tyreChangeId!, this.newTyreChange).subscribe({
 				next: (response) => {
-					this.updateTyreDistance(this.originalTyreChange!.fromTyre!.id!, this.originalTyreChange!.kilometres * -1);
+					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {
 					this.snackbar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
@@ -107,10 +103,9 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 				this.tyreChangeForm.setValue({
 					date: new Date(value.date),
 					description: value.description ?? null,
-					fromTyre: this.tyres.find((tyre) => tyre.id === value.fromTyre.id)!,
-					toTyre: this.tyres.find((tyre) => tyre.id === value.toTyre.id)!,
 					kilometres: value.kilometres,
 				});
+				this.tyreSwaps.set(value.tyreSwaps ?? []);
 				this.loading = false;
 			},
 			error: (err) => {

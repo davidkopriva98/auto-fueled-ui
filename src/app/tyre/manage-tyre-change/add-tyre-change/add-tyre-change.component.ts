@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { UserService } from '../../../services/user.service';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
@@ -18,6 +18,8 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { Tyre } from '../../entities/tyre';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
 	selector: 'app-add-tyre-change',
@@ -39,9 +41,13 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatCardModule,
 	],
 })
 export class AddTyreChangeComponent extends ManageTyreChangeComponent {
+	@Input({ required: true }) override vehicleId!: number;
+	@Input() override tyres: Tyre[] = [];
+
 	constructor(
 		user: UserService,
 		tyreApi: TyreRestApiService,
@@ -50,7 +56,7 @@ export class AddTyreChangeComponent extends ManageTyreChangeComponent {
 		snackbar: MatSnackBar,
 		private tyreChangeApi: TyreChangeRestApiService
 	) {
-		super(user, tyreApi, route, location, snackbar);
+		super(user, route, location, snackbar);
 	}
 
 	override ngOnInit() {
@@ -58,16 +64,12 @@ export class AddTyreChangeComponent extends ManageTyreChangeComponent {
 		super.ngOnInit();
 	}
 
-	override tyreUpdated() {
-		this.location.back();
-	}
-
 	override saveTyreChange() {
 		if (this.tyreChangeForm.valid) {
 			const entity = this.createTyreChangeEntity();
 			this.tyreChangeApi.createTyreChange(this.vehicleId!, entity).subscribe({
 				next: (response) => {
-					this.updateTyreDistance(entity.fromTyre!.id!, entity.kilometres);
+					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {
 					this.snackbar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');

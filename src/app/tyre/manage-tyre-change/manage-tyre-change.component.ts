@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { ActivatedRoute } from '@angular/router';
 import { Location, NgFor, NgIf } from '@angular/common';
@@ -6,10 +6,8 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreChangeForm } from '../entities/tyre-change-form';
 import { Tyre } from '../entities/tyre';
-import { TyreRestApiService } from '../services/tyre-rest-api.service';
 import { TyreChange } from '../entities/tyre-change';
 import { format } from 'date-fns';
-import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
@@ -20,6 +18,8 @@ import { InputDateComponent } from '../../components/input-date/input-date.compo
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { TyreSwap } from '../entities/tyre-swap';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -41,35 +41,37 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatCardModule,
 	],
 })
 export class ManageTyreChangeComponent implements OnInit {
+	vehicleId!: number;
+	tyres: Tyre[] = [];
+
 	tyreChangeForm = new FormGroup<TyreChangeForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
 		kilometres: new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }),
-		fromTyre: new FormControl<Tyre | null>(null, { nonNullable: true, validators: [Validators.required] }),
-		toTyre: new FormControl<Tyre | null>(null, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl<string | null>(null),
 	});
-	tyres: Tyre[] = [];
-	title: string = '';
 
+	title: string = '';
 	loading = false;
-	protected vehicleId?: number;
+
+	fromTyre: WritableSignal<Tyre | undefined> = signal(undefined);
+	toTyre: WritableSignal<Tyre | undefined> = signal(undefined);
+	tyreSwaps: WritableSignal<TyreSwap[]> = signal([]);
+	alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
 
 	constructor(
 		private user: UserService,
-		private tyreApi: TyreRestApiService,
 		public route: ActivatedRoute,
 		public location: Location,
 		public snackbar: MatSnackBar
 	) {}
 
 	ngOnInit(): void {
-		if (this.route.snapshot.paramMap.has('vehicleId')) {
-			this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
-			this.getTyres();
-		} else {
+		this.vehicleId = +this.vehicleId;
+		if (!this.vehicleId) {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
 			this.location.back();
 		}
@@ -77,46 +79,34 @@ export class ManageTyreChangeComponent implements OnInit {
 
 	saveTyreChange(): void {}
 
-	tyreUpdated(): void {}
+	addTyreSwap(): void {
+		const tyreSwap: TyreSwap = {
+			fromTyre: this.fromTyre()!,
+			toTyre: this.toTyre()!,
+		};
+		this.tyreSwaps.mutate((array) => array.push(tyreSwap));
+		this.alreadyUsedTyres.mutate((array) => array.add(this.fromTyre()!.id!));
+		this.alreadyUsedTyres.mutate((array) => array.add(this.toTyre()!.id!));
+		this.fromTyre.set(undefined);
+		this.toTyre.set(undefined);
+	}
+
+	removeTyreSwap(tyreSwap: TyreSwap): void {
+		this.alreadyUsedTyres.mutate((ids) => ids.delete(tyreSwap.fromTyre.id!));
+		this.alreadyUsedTyres.mutate((ids) => ids.delete(tyreSwap.toTyre.id!));
+		this.tyreSwaps.update((data) =>
+			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id))
+		);
+	}
 
 	protected createTyreChangeEntity(): TyreChange {
 		return {
 			date: format(this.tyreChangeForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.tyreChangeForm.value.description ?? undefined,
-			fromTyre: { id: this.tyreChangeForm.value.fromTyre!.id },
+			tyreSwaps: this.tyreSwaps(),
 			kilometres: this.tyreChangeForm.value.kilometres!,
-			toTyre: { id: this.tyreChangeForm.value.toTyre!.id },
 			createdBy: this.user.email,
 			modifiedBy: this.user.email,
 		};
-	}
-
-	protected updateTyreDistance(tyreId: number, distanceToAdd: number): void {
-		this.tyreApi.updateTyreDistance(this.vehicleId!, tyreId, distanceToAdd).subscribe({
-			next: () => {
-				this.tyreUpdated();
-			},
-			error: (err: HttpErrorResponse) => {
-				this.snackbar.open(`Napaka pri shranjevanju prevoženih kilometrov (${err.status})`, 'OK');
-				console.warn(err);
-				this.location.back();
-			},
-		});
-	}
-
-	private getTyres(): void {
-		this.tyreApi.getTyres(this.vehicleId!).subscribe({
-			next: (value) => {
-				this.tyres = value;
-				setTimeout(() => {
-					this.loading = false;
-				}, 300);
-			},
-			error: (err) => {
-				this.location.back();
-				this.snackbar.open(`Napaka med pridobivanjem prevmatik (${err.status})`, 'OK');
-				console.error('Error while getting tyres', err);
-			},
-		});
 	}
 }
