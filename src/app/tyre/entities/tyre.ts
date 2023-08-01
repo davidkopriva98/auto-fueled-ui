@@ -6,6 +6,8 @@ export interface Tyre {
 	model?: string;
 	size?: string;
 	type?: TyreType;
+	location?: string;
+	retired: boolean;
 	description?: string;
 	distanceDriven?: number;
 	vehicleId?: number;
