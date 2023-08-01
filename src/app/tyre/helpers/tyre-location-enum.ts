@@ -1,4 +1,4 @@
-export enum TyreLocation {
+export enum TyreLocationEnum {
 	FRONT = 'front',
 	FRONT_RIGHT = 'front right',
 	FRONT_LEFT = 'front left',
