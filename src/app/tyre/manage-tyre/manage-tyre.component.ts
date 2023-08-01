@@ -18,7 +18,7 @@ import { LabelManageComponent } from '../../components/label-manage/label-manage
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
-import { TyreLocation } from '../helpers/tyre-location';
+import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
@@ -65,7 +65,7 @@ export class ManageTyreComponent implements OnInit {
 	loading = false;
 	protected vehicleId?: number;
 	protected readonly TyreType = TyreType;
-	protected readonly TyreLocation = TyreLocation;
+	protected readonly TyreLocation = TyreLocationEnum;
 
 	constructor(
 		private user: UserService,
