@@ -1,32 +1,56 @@
 import { Component, Input } from '@angular/core';
 import { Tyre } from '../../entities/tyre';
-import { TyreType } from '../../helpers/tyre-type';
 import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf } from '@angular/common';
+import { KeyValuePipe, NgForOf, NgIf, UpperCasePipe } from '@angular/common';
 import { TyreIconComponent } from '../tyre-icon/tyre-icon.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
+import { SplitPipe } from '../../pipes/split.pipe';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { TyreRestApiService } from '../../services/tyre-rest-api.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-    selector: 'app-tyre-card',
-    templateUrl: './tyre-card.component.html',
-    styleUrls: ['./tyre-card.component.scss'],
-    standalone: true,
-    imports: [
-        MatCardModule,
-        MatDividerModule,
-        TyreIconComponent,
-        NgIf,
-        MatButtonModule,
-        RouterLink,
-        MatIconModule,
-        TyreTypeFriendlyNamePipe,
-    ],
+	selector: 'app-tyre-card',
+	templateUrl: './tyre-card.component.html',
+	styleUrls: ['./tyre-card.component.scss'],
+	standalone: true,
+	imports: [
+		MatCardModule,
+		MatDividerModule,
+		TyreIconComponent,
+		NgIf,
+		MatButtonModule,
+		RouterLink,
+		MatIconModule,
+		TyreTypeFriendlyNamePipe,
+		SplitPipe,
+		KeyValuePipe,
+		TyreLocationFriendlyNamePipe,
+		NgForOf,
+		MatSnackBarModule,
+		UpperCasePipe,
+	],
 })
 export class TyreCardComponent {
-	@Input() tyre!: Tyre;
-	protected readonly TyreType = TyreType;
+	@Input({ required: true }) tyre!: Tyre;
+
+	constructor(private tyreApi: TyreRestApiService, private snackbar: MatSnackBar) {}
+
+	retireTyre(): void {
+		this.tyre.retired = !this.tyre.retired;
+		this.tyreApi.updateTyre(this.tyre.vehicleId!, this.tyre.id!, this.tyre).subscribe({
+			next: () => {
+				this.snackbar.open('Pnevmatika posodobljena');
+			},
+			error: (err: HttpErrorResponse) => {
+				this.snackbar.open(`Napaka ${err.status} pri posodabljanju pnevmatike.`, 'OK');
+				console.error(err);
+			},
+		});
+	}
 }
