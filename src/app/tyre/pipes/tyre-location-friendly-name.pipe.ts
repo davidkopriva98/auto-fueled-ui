@@ -1,24 +1,26 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TyreLocation } from '../helpers/tyre-location';
+import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 
 @Pipe({
 	name: 'tyreLocationFriendlyName',
 	standalone: true,
 })
 export class TyreLocationFriendlyNamePipe implements PipeTransform {
-	transform(value: TyreLocation): string {
-		switch (value) {
-			case TyreLocation.FRONT:
+	transform(value: string): string {
+		const enumValue = <TyreLocationEnum>value.toLowerCase();
+
+		switch (enumValue) {
+			case TyreLocationEnum.FRONT.valueOf():
 				return 'Spredaj';
-			case TyreLocation.FRONT_RIGHT:
+			case TyreLocationEnum.FRONT_RIGHT.valueOf():
 				return 'Spredaj desno';
-			case TyreLocation.FRONT_LEFT:
+			case TyreLocationEnum.FRONT_LEFT.valueOf():
 				return 'Spredaj levo';
-			case TyreLocation.REAR:
+			case TyreLocationEnum.REAR.valueOf():
 				return 'Zadaj';
-			case TyreLocation.REAR_LEFT:
+			case TyreLocationEnum.REAR_LEFT.valueOf():
 				return 'Zadaj levo';
-			case TyreLocation.REAR_RIGHT:
+			case TyreLocationEnum.REAR_RIGHT.valueOf():
 				return 'Zadaj desno';
 			default:
 				return '????';
