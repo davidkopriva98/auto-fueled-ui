@@ -93,7 +93,7 @@ export class ManageTyreComponent implements OnInit {
 			retired: this.tyreForm.value.retired!,
 			description: this.tyreForm.value.description?.trim() ?? undefined,
 			model: this.tyreForm.value.model!,
-			location: this.tyreForm.value.location?.join()!,
+			location: this.tyreForm.value.location!,
 			distanceDriven: this.tyreForm.controls.distanceDriven.value!,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,

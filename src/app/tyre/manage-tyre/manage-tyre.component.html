@@ -34,7 +34,7 @@
 				<mat-error *ngIf="tyreForm.controls.type?.invalid"> Vrsta je obvezna. </mat-error>
 			</mat-form-field>
 			<p>Lokacije pnevmatike</p>
-			<mat-chip-listbox class="tyre-location" formControlName="location" multiple>
+			<mat-chip-listbox class="tyre-location" formControlName="location">
 				<ng-container *ngFor="let location of TyreLocation | keyvalue">
 					<mat-chip-option [value]="location.key">
 						{{ location.value.valueOf() | tyreLocationFriendlyName }}
