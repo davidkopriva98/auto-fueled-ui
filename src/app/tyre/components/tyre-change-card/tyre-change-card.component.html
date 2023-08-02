@@ -1,23 +1,34 @@
 <mat-card class="custom-mat-card custom-mat-card__no-pointer">
-	<div class="tyre-change-data">
+	<div class="tyre-change">
 		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
-		<p id="kilometres">Stanje števca {{ tyreChange.kilometres }} km</p>
-		<mat-divider id="divider"></mat-divider>
-		<div id="fromTyre">
-			Zamenjano iz
-			<app-tyre-icon [type]="tyreChange.fromTyre.type"></app-tyre-icon>
-			{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }}
+		<p id="kilometres">Zamenjano pri: {{ tyreChange.kilometres }} kilometrih</p>
+		<mat-divider id="divider1"></mat-divider>
+		<div id="swaps">
+			<h3>Pnevmatike:</h3>
+			<ng-container *ngFor="let swap of tyreChange.tyreSwaps">
+				<div class="swap mat-elevation-z2">
+					<p>Lokacija: {{ swap.fromTyre.location ?? '' | tyreLocationFriendlyName }}</p>
+					<div class="tyres">
+						<p>
+							Iz:
+							<app-tyre-icon [type]="swap.fromTyre.type!"></app-tyre-icon>
+							{{ swap.fromTyre.make }} {{ swap.fromTyre.model }}
+						</p>
+						<p>
+							V:
+							<app-tyre-icon [type]="swap.toTyre.type!"></app-tyre-icon>
+							{{ swap.toTyre.make }} {{ swap.toTyre.model }}
+						</p>
+					</div>
+				</div>
+			</ng-container>
 		</div>
-		<div id="toTyre">
-			Zamenjano v
-			<app-tyre-icon [type]="tyreChange.toTyre.type"></app-tyre-icon>
-			{{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }}
+		<mat-divider id="divider2"></mat-divider>
+		<div id="descriptionction">
+			<ng-container *ngIf="tyreChange.description">
+				<p id="description">Opis: {{ tyreChange.description }}</p>
+			</ng-container>
+			<a [routerLink]="['edit', tyreChange.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
 		</div>
-		<ng-container *ngIf="tyreChange.description">
-			<p id="description">Opis: {{ tyreChange.description }}</p>
-		</ng-container>
-	</div>
-	<div class="tyre-actions">
-		<a [routerLink]="['edit', tyreChange.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
 	</div>
 </mat-card>
