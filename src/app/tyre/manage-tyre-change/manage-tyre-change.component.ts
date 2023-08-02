@@ -1,7 +1,7 @@
-import { Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { ActivatedRoute } from '@angular/router';
-import { Location, NgFor, NgIf } from '@angular/common';
+import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreChangeForm } from '../entities/tyre-change-form';
@@ -21,6 +21,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { TyreSwap } from '../entities/tyre-swap';
 import { MatCardModule } from '@angular/material/card';
 import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
+import { TyreResponse } from '../entities/tyre-response';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -43,11 +44,13 @@ import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.servi
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatCardModule,
+		NgOptimizedImage,
 	],
 })
 export class ManageTyreChangeComponent implements OnInit {
-	vehicleId!: number;
-	tyres: Tyre[] = [];
+	@Input({ required: true }) vehicleId!: number;
+	@Input() tyres!: TyreResponse;
+	activeTyres: Tyre[] = [];
 	previousKilometres: WritableSignal<number | undefined> = signal(undefined);
 
 	tyreChangeForm = new FormGroup<TyreChangeForm>({
@@ -78,6 +81,8 @@ export class ManageTyreChangeComponent implements OnInit {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
 			this.location.back();
 		}
+
+		this.activeTyres = this.tyres.active;
 
 		this.tyreChangeApi.getTyreChanges(this.vehicleId).subscribe((response) => {
 			if (response.length > 0) {

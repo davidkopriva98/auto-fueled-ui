@@ -1,10 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { TyreChange } from '../../entities/tyre-change';
 import { UserService } from '../../../services/user.service';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
-import { Location, NgFor, NgIf } from '@angular/common';
+import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TyreChangeRestApiService } from '../../services/tyre-change-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -19,7 +19,6 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { Tyre } from '../../entities/tyre';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
@@ -43,12 +42,10 @@ import { MatCardModule } from '@angular/material/card';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatCardModule,
+		NgOptimizedImage,
 	],
 })
 export class EditTyreChangeComponent extends ManageTyreChangeComponent {
-	@Input({ required: true }) override vehicleId!: number;
-	@Input() override tyres: Tyre[] = [];
-
 	private tyreChangeId?: number;
 	private originalTyreChange?: TyreChange;
 	private newTyreChange?: TyreChange;
@@ -59,9 +56,9 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 		route: ActivatedRoute,
 		location: Location,
 		snackbar: MatSnackBar,
-		private tyreChangeApi: TyreChangeRestApiService
+		tyreChangeApi: TyreChangeRestApiService
 	) {
-		super(user, route, location, snackbar);
+		super(user, route, location, snackbar, tyreChangeApi);
 	}
 
 	override ngOnInit() {
