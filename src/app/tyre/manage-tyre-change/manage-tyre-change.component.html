@@ -21,7 +21,7 @@
 			<mat-form-field>
 				<mat-label>Stara pnevmatika</mat-label>
 				<mat-select (valueChange)="fromTyre.set($event)" [value]="fromTyre()">
-					<mat-option *ngFor="let tyre of tyres" [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
+					<mat-option *ngFor="let tyre of activeTyres" [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
 						{{ tyre.make }} {{ tyre.model }} - {{ tyre.location }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
@@ -30,7 +30,7 @@
 				<mat-label>Nova pnevmatika</mat-label>
 				<mat-select (valueChange)="toTyre.set($event)" [value]="toTyre()">
 					<mat-option
-						*ngFor="let tyre of tyres"
+						*ngFor="let tyre of activeTyres"
 						[disabled]="alreadyUsedTyres().has(tyre.id!) || fromTyre()?.id === tyre.id"
 						[value]="tyre">
 						{{ tyre.make }} {{ tyre.model }} - {{ tyre.location }} - {{ tyre.size }}
@@ -50,14 +50,16 @@
 		<div class="tyre-swaps">
 			<ng-container *ngFor="let tyreSwap of tyreSwaps()">
 				<mat-card class="tyre-swap">
-					<img alt="Wheel - tyre" src="assets/wheel.png" />
-					<p>
-						Zamenjana pnevmatika: {{ tyreSwap.fromTyre.make }} {{ tyreSwap.fromTyre.model }} -
-						{{ tyreSwap.fromTyre.location }}
-					</p>
-					<p>
-						Nova pnevmatika: {{ tyreSwap.toTyre.make }} {{ tyreSwap.toTyre.model }} - {{ tyreSwap.toTyre.location }}
-					</p>
+					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
+					<div>
+						<p>
+							Zamenjana pnevmatika: {{ tyreSwap.fromTyre.make }} {{ tyreSwap.fromTyre.model }} -
+							{{ tyreSwap.fromTyre.location }}
+						</p>
+						<p>
+							Nova pnevmatika: {{ tyreSwap.toTyre.make }} {{ tyreSwap.toTyre.model }} - {{ tyreSwap.toTyre.location }}
+						</p>
+					</div>
 					<button (click)="removeTyreSwap(tyreSwap)" mat-icon-button type="button"><mat-icon>close</mat-icon></button>
 				</mat-card>
 			</ng-container>

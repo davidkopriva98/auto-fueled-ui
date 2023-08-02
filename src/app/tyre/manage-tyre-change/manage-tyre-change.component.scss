@@ -33,7 +33,7 @@ mat-form-field {
 	display: flex;
 	flex-direction: row;
 	column-gap: 1rem;
-	flex-wrap: wrap;
+	//flex-wrap: wrap;
 	padding: 1rem;
 	justify-content: space-between;
 	align-items: center;
@@ -45,5 +45,11 @@ mat-form-field {
 	img {
 		width: 26px;
 		height: 26px;
+	}
+
+	div {
+		display: flex;
+		column-gap: 1rem;
+		flex-wrap: wrap;
 	}
 }
