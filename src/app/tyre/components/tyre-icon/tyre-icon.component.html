@@ -1,14 +1,14 @@
 <div [ngSwitch]="type" class="img-holder">
 	<ng-template [ngSwitchCase]="TyreType.SUMMER">
-		<img alt="Sun icon" fill ngSrc="assets/icons/summer.png" />
+		<img alt="Sun icon" height="512" ngSrc="assets/icons/summer.png" width="512" />
 	</ng-template>
 	<ng-template [ngSwitchCase]="TyreType.WINTER">
-		<img alt="Snow icon" fill ngSrc="assets/icons/winter.png" />
+		<img alt="Snow icon" height="512" ngSrc="assets/icons/winter.png" width="512" />
 	</ng-template>
 	<ng-template [ngSwitchCase]="TyreType.ALL_SEASON">
-		<img alt="Sun and snow icon" fill ngSrc="assets/icons/all-year.png" />
+		<img alt="Sun and snow icon" height="512" ngSrc="assets/icons/all-year.png" width="512" />
 	</ng-template>
 	<ng-template [ngSwitchCase]="TyreType.OTHER">
-		<img alt="Tyre icon" fill ngSrc="assets/icons/tyre.png" />
+		<img alt="Tyre icon" height="256" ngSrc="assets/icons/tyre.png" width="256" />
 	</ng-template>
 </div>
