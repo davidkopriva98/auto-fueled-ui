@@ -11,6 +11,7 @@
 				<mat-error *ngIf="tyreChangeForm.controls.kilometres.invalid">
 					Vnos kilometrov ob menjavi je obvezen.
 				</mat-error>
+				<mat-hint *ngIf="previousKilometres()">Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
 			</mat-form-field>
 		</div>
 

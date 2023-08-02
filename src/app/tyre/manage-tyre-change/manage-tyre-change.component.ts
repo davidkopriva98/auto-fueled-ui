@@ -20,6 +20,7 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { TyreSwap } from '../entities/tyre-swap';
 import { MatCardModule } from '@angular/material/card';
+import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -47,6 +48,7 @@ import { MatCardModule } from '@angular/material/card';
 export class ManageTyreChangeComponent implements OnInit {
 	vehicleId!: number;
 	tyres: Tyre[] = [];
+	previousKilometres: WritableSignal<number | undefined> = signal(undefined);
 
 	tyreChangeForm = new FormGroup<TyreChangeForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
@@ -63,10 +65,11 @@ export class ManageTyreChangeComponent implements OnInit {
 	alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
 
 	constructor(
-		private user: UserService,
+		public user: UserService,
 		public route: ActivatedRoute,
 		public location: Location,
-		public snackbar: MatSnackBar
+		public snackbar: MatSnackBar,
+		public tyreChangeApi: TyreChangeRestApiService
 	) {}
 
 	ngOnInit(): void {
@@ -75,6 +78,12 @@ export class ManageTyreChangeComponent implements OnInit {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
 			this.location.back();
 		}
+
+		this.tyreChangeApi.getTyreChanges(this.vehicleId).subscribe((response) => {
+			if (response.length > 0) {
+				this.previousKilometres.set(response[0].kilometres);
+			}
+		});
 	}
 
 	saveTyreChange(): void {}
