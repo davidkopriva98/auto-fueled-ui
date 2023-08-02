@@ -36,7 +36,13 @@ export class AllTyresComponent implements OnInit {
 		this.getTyres();
 	}
 
-	getTyres(): void {
+	reloadTyres(really: boolean): void {
+		if (really) {
+			this.getTyres();
+		}
+	}
+
+	private getTyres(): void {
 		this.tyreApi.getTyres(this.vehicleId!).subscribe({
 			next: (value) => {
 				this.activeTyres.set(value.active);

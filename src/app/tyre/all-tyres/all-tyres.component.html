@@ -6,14 +6,15 @@
 		<div class="data">
 			<h2>Pnevmatike v uporabi:</h2>
 			<ng-container *ngFor="let tyre of activeTyres()">
-				<app-tyre-card (fetchData)="getTyres()" [tyre]="tyre"></app-tyre-card>
+				<app-tyre-card (fetchData)="reloadTyres($event)" [tyre]="tyre"></app-tyre-card>
 			</ng-container>
 			<ng-container *ngIf="activeTyres().length === 0"> Nobena pnevmatika še ni bila dodana! </ng-container>
-			<h2>Upokojene pnevmatike:</h2>
-			<ng-container *ngFor="let tyre of retiredTyres()">
-				<app-tyre-card (fetchData)="getTyres()" [tyre]="tyre"></app-tyre-card>
+			<ng-container *ngIf="retiredTyres().length !== 0">
+				<h2>Upokojene pnevmatike:</h2>
 			</ng-container>
-			<ng-container *ngIf="retiredTyres().length === 0"> Nobena pnevmatika še ni bila upokojena! </ng-container>
+			<ng-container *ngFor="let tyre of retiredTyres()">
+				<app-tyre-card (fetchData)="reloadTyres($event)" [tyre]="tyre"></app-tyre-card>
+			</ng-container>
 		</div>
 	</div>
 </ng-template>
