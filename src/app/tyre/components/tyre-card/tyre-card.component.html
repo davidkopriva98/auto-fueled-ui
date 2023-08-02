@@ -6,7 +6,7 @@
 			<p id="size">Dimenzija: {{ tyre.size }}</p>
 			<div id="type">
 				Sezona:
-				<app-tyre-icon [type]="tyre.type"></app-tyre-icon>
+				<app-tyre-icon [type]="tyre.type!"></app-tyre-icon>
 				{{ tyre.type! | tyreTypeFriendlyName }}
 			</div>
 			<p id="distance">Prevoženih {{ tyre.distanceDriven }} km</p>
