@@ -1,10 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreForm } from '../entities/tyre-form';
 import { TyreType } from '../helpers/tyre-type';
 import { Tyre } from '../entities/tyre';
 import { UserService } from '../../services/user.service';
-import { ActivatedRoute } from '@angular/router';
 import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TyreTypeFriendlyNamePipe } from '../pipes/tyre-type-friendly-name.pipe';
@@ -49,6 +48,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 	],
 })
 export class ManageTyreComponent implements OnInit {
+	@Input({ required: true }) vehicleId!: number;
+
 	tyreForm = new FormGroup<TyreForm>({
 		make: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		model: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
@@ -56,28 +57,20 @@ export class ManageTyreComponent implements OnInit {
 		type: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		retired: new FormControl<boolean>(false, { nonNullable: true, validators: [Validators.required] }),
 		location: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
-		distanceDriven: new FormControl(
-			{ value: 0, disabled: true },
-			{ nonNullable: true, validators: [Validators.required] }
-		),
+		distanceDriven: new FormControl(0, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl(null),
 	});
 	loading = false;
-	protected vehicleId?: number;
+
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
 
-	constructor(
-		private user: UserService,
-		public route: ActivatedRoute,
-		public location: Location,
-		public snackbar: MatSnackBar
-	) {}
+	constructor(private user: UserService, public location: Location, public snackbar: MatSnackBar) {}
 
 	ngOnInit(): void {
-		if (this.route.snapshot.paramMap.has('vehicleId')) {
-			this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
-		} else {
+		this.vehicleId = +this.vehicleId!;
+
+		if (this.vehicleId === undefined) {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
 			this.location.back();
 		}

@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ManageTyreComponent } from '../manage-tyre.component';
 import { UserService } from '../../../services/user.service';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
-import { ActivatedRoute } from '@angular/router';
 import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Tyre } from '../../entities/tyre';
@@ -49,30 +48,23 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 	],
 })
 export class EditTyreComponent extends ManageTyreComponent {
-	private tyreId?: number;
+	@Input({ required: true }) tyreId!: number;
 	private originalTyre?: Tyre;
 
-	constructor(
-		user: UserService,
-		private tyreApi: TyreRestApiService,
-		route: ActivatedRoute,
-		location: Location,
-		snackbar: MatSnackBar
-	) {
-		super(user, route, location, snackbar);
+	constructor(user: UserService, private tyreApi: TyreRestApiService, location: Location, snackbar: MatSnackBar) {
+		super(user, location, snackbar);
 	}
 
 	override ngOnInit() {
 		this.loading = true;
 		super.ngOnInit();
 
-		if (this.route.snapshot.paramMap.has('tyreId')) {
-			this.tyreId = +this.route.snapshot.paramMap.get('tyreId')!;
-			this.getTyre();
-		} else {
+		this.tyreId = +this.tyreId;
+		if (this.tyreId === undefined) {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
 			this.location.back();
 		}
+		this.getTyre();
 	}
 
 	override saveTyre() {

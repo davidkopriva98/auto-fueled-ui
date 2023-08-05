@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { ManageTyreComponent } from '../manage-tyre.component';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 import { UserService } from '../../../services/user.service';
-import { ActivatedRoute } from '@angular/router';
 import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
@@ -48,14 +47,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 	],
 })
 export class AddTyreComponent extends ManageTyreComponent {
-	constructor(
-		user: UserService,
-		private tyreApi: TyreRestApiService,
-		route: ActivatedRoute,
-		location: Location,
-		snackbar: MatSnackBar
-	) {
-		super(user, route, location, snackbar);
+	constructor(user: UserService, private tyreApi: TyreRestApiService, location: Location, snackbar: MatSnackBar) {
+		super(user, location, snackbar);
 	}
 
 	override saveTyre() {
