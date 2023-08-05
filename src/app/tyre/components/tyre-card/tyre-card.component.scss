@@ -35,10 +35,13 @@ mat-card {
 
 	.__title {
 		font-weight: bolder;
-	}
+		display: flex;
+		justify-content: space-between;
 
-	#retired {
-		color: red;
+		#old {
+			color: red;
+			font-weight: normal;
+		}
 	}
 
 	#type {

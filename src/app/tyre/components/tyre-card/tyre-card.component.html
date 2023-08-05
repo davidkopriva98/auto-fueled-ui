@@ -1,6 +1,12 @@
 <mat-card class="custom-mat-card custom-mat-card__no-pointer">
 	<div class="tyre-data">
-		<div class="__title">{{ tyre.make }} {{ tyre.model }}</div>
+		<div class="__title">
+			{{ tyre.make }} {{ tyre.model }}
+
+			<ng-container *ngIf="tyre.retired">
+				<p id="old">Zavržena guma!</p>
+			</ng-container>
+		</div>
 		<mat-divider></mat-divider>
 		<div class="__data">
 			<p id="size">Dimenzija: {{ tyre.size }}</p>
@@ -16,24 +22,16 @@
 					{{ location | tyreLocationFriendlyName }}
 				</ng-container>
 			</p>
+			<ng-container *ngIf="tyre.description">
+				<p id="description">{{ tyre.description }}</p>
+			</ng-container>
 		</div>
-		<ng-container *ngIf="tyre.retired || tyre.description">
-			<mat-divider></mat-divider>
-			<div class="__other">
-				<ng-container *ngIf="tyre.retired">
-					<p id="retired">Pnevmatika se več ne uporablja!</p>
-				</ng-container>
-				<ng-container *ngIf="tyre.description">
-					<p id="description">{{ tyre.description }}</p>
-				</ng-container>
-			</div>
-		</ng-container>
 		<mat-divider></mat-divider>
 		<div class="__actions">
 			<a [routerLink]="['..', 'edit', tyre.id]" color="accent" mat-raised-button>UREDI</a>
-			<button (click)="retireTyre()" color="warn" mat-raised-button>
-				<ng-container *ngIf="tyre.retired"> {{ 'Odupokoji' | uppercase }} </ng-container>
-				<ng-container *ngIf="!tyre.retired"> {{ 'Upokoji' | uppercase }} </ng-container>
+			<button (click)="retireTyre()" color="primary" mat-raised-button>
+				<ng-container *ngIf="tyre.retired"> {{ 'razveljavi: zavrži' | uppercase }} </ng-container>
+				<ng-container *ngIf="!tyre.retired"> {{ 'zavrži' | uppercase }} </ng-container>
 			</button>
 		</div>
 	</div>
