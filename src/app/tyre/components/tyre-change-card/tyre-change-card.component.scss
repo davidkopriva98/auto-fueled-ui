@@ -13,11 +13,11 @@ mat-card {
 		'divider2 divider2'
 		'descriptionaction descriptionaction';
 	@media screen and (min-width: 960px) {
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(3, 1fr);
 		grid-template-areas:
-			'date kilometres'
-			'divider divider'
-			'fromTyre toTyre';
+			'date kilometres descriptionaction'
+			'divider1 divider1 divider1'
+			'swaps swaps swaps';
 	}
 	row-gap: 0.5rem;
 
@@ -42,6 +42,9 @@ mat-card {
 
 	#divider2 {
 		grid-area: divider2;
+		@media screen and (min-width: 960px) {
+			display: none;
+		}
 	}
 
 	#descriptionaction {
