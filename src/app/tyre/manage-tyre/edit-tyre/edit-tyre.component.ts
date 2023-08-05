@@ -1,8 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ManageTyreComponent } from '../manage-tyre.component';
 import { UserService } from '../../../services/user.service';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
-import { ActivatedRoute } from '@angular/router';
 import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Tyre } from '../../entities/tyre';
@@ -18,6 +17,9 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatChipsModule } from '@angular/material/chips';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-edit-tyre',
@@ -40,33 +42,29 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		TyreTypeFriendlyNamePipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatChipsModule,
+		TyreLocationFriendlyNamePipe,
+		MatSlideToggleModule,
 	],
 })
 export class EditTyreComponent extends ManageTyreComponent {
-	private tyreId?: number;
+	@Input({ required: true }) tyreId!: number;
 	private originalTyre?: Tyre;
 
-	constructor(
-		user: UserService,
-		private tyreApi: TyreRestApiService,
-		route: ActivatedRoute,
-		location: Location,
-		snackbar: MatSnackBar
-	) {
-		super(user, route, location, snackbar);
+	constructor(user: UserService, private tyreApi: TyreRestApiService, location: Location, snackbar: MatSnackBar) {
+		super(user, location, snackbar);
 	}
 
 	override ngOnInit() {
 		this.loading = true;
 		super.ngOnInit();
 
-		if (this.route.snapshot.paramMap.has('tyreId')) {
-			this.tyreId = +this.route.snapshot.paramMap.get('tyreId')!;
-			this.getTyre();
-		} else {
+		this.tyreId = +this.tyreId;
+		if (this.tyreId === undefined) {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
 			this.location.back();
 		}
+		this.getTyre();
 	}
 
 	override saveTyre() {
@@ -97,8 +95,10 @@ export class EditTyreComponent extends ManageTyreComponent {
 					size: value.size ?? null,
 					distanceDriven: value.distanceDriven!,
 					model: value.model!,
+					retired: value.retired!,
 					description: value.description ?? null,
 					make: value.make!,
+					location: value.location ?? null,
 				});
 				this.loading = false;
 			},

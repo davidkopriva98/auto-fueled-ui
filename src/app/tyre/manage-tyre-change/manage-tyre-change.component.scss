@@ -22,3 +22,34 @@ mat-form-field {
 .fixed-br {
 	z-index: 5;
 }
+
+.tyre-swaps {
+	display: flex;
+	flex-direction: column;
+	row-gap: 1rem;
+}
+
+.tyre-swap {
+	display: flex;
+	flex-direction: row;
+	column-gap: 1rem;
+	//flex-wrap: wrap;
+	padding: 1rem;
+	justify-content: space-between;
+	align-items: center;
+
+	p {
+		margin: 0;
+	}
+
+	img {
+		width: 26px;
+		height: 26px;
+	}
+
+	div {
+		display: flex;
+		column-gap: 1rem;
+		flex-wrap: wrap;
+	}
+}

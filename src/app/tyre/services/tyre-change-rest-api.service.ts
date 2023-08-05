@@ -11,17 +11,17 @@ export class TyreChangeRestApiService {
 	constructor(private http: HttpClient) {}
 
 	getTyreChanges(vehicleId: number): Observable<TyreChange[]> {
-		return this.http.get<TyreChange[]>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-replace`);
+		return this.http.get<TyreChange[]>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change`);
 	}
 	getTyreChange(vehicleId: number, tyreChangeId: number): Observable<TyreChange> {
-		return this.http.get<TyreChange>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-replace/${tyreChangeId}`);
+		return this.http.get<TyreChange>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change/${tyreChangeId}`);
 	}
 	createTyreChange(vehicleId: number, tyreChange: TyreChange): Observable<TyreChange> {
-		return this.http.post<TyreChange>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-replace`, tyreChange);
+		return this.http.post<TyreChange>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change`, tyreChange);
 	}
 	updateTyreChange(vehicleId: number, tyreChangeId: number, tyreChange: TyreChange): Observable<TyreChange> {
 		return this.http.put<TyreChange>(
-			`${environment.apiUrl}/vehicle/${vehicleId}/tyre-replace/${tyreChangeId}`,
+			`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change/${tyreChangeId}`,
 			tyreChange
 		);
 	}

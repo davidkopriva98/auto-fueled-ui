@@ -1,19 +1,16 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TyreType } from '../../helpers/tyre-type';
-import { NgSwitch, NgSwitchCase, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, NgSwitch, NgSwitchCase } from '@angular/common';
 
 @Component({
-    selector: 'app-tyre-icon',
-    templateUrl: './tyre-icon.component.html',
-    styleUrls: ['./tyre-icon.component.scss'],
-    standalone: true,
-    imports: [
-        NgSwitch,
-        NgSwitchCase,
-        NgOptimizedImage,
-    ],
+	selector: 'app-tyre-icon',
+	templateUrl: './tyre-icon.component.html',
+	styleUrls: ['./tyre-icon.component.scss'],
+	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [NgSwitch, NgSwitchCase, NgOptimizedImage],
 })
 export class TyreIconComponent {
-	@Input() type?: TyreType;
+	@Input({ required: true }) type!: TyreType;
 	protected readonly TyreType = TyreType;
 }

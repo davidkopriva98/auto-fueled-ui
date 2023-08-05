@@ -13,6 +13,7 @@ import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@a
 import { provideRouter, withComponentInputBinding, withHashLocation, withRouterConfig } from '@angular/router';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { sl } from 'date-fns/locale';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 
 bootstrapApplication(AppComponent, {
 	providers: [
@@ -69,6 +70,7 @@ bootstrapApplication(AppComponent, {
 			provide: MAT_DATE_LOCALE,
 			useValue: sl,
 		},
+		{ provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 4000 } },
 		provideAnimations(),
 		provideHttpClient(withInterceptorsFromDi()),
 	],

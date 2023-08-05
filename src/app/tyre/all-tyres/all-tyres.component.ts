@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { Tyre } from '../entities/tyre';
-import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Location, NgIf, NgFor } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreRestApiService } from '../services/tyre-rest-api.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,49 +10,45 @@ import { TyreCardComponent } from '../components/tyre-card/tyre-card.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
-    selector: 'app-all-tyres',
-    templateUrl: './all-tyres.component.html',
-    styleUrls: ['./all-tyres.component.scss'],
-    standalone: true,
-    imports: [
-        NgIf,
-        MtxLoaderModule,
-        NgFor,
-        TyreCardComponent,
-        MatButtonModule,
-        RouterLink,
-        MatIconModule,
-    ],
+	selector: 'app-all-tyres',
+	templateUrl: './all-tyres.component.html',
+	styleUrls: ['./all-tyres.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: true,
+	imports: [NgIf, MtxLoaderModule, NgFor, TyreCardComponent, MatButtonModule, RouterLink, MatIconModule],
 })
 export class AllTyresComponent implements OnInit {
-	tyres: Tyre[] = [];
-	loading = true;
-	private vehicleId?: number;
+	activeTyres: WritableSignal<Tyre[]> = signal([]);
+	retiredTyres: WritableSignal<Tyre[]> = signal([]);
 
-	constructor(
-		private route: ActivatedRoute,
-		private location: Location,
-		private tyreApi: TyreRestApiService,
-		protected snackbar: MatSnackBar
-	) {}
+	loading: WritableSignal<boolean> = signal(true);
+	@Input({ required: true }) vehicleId!: number;
+
+	constructor(private location: Location, private tyreApi: TyreRestApiService, protected snackbar: MatSnackBar) {}
 
 	ngOnInit(): void {
-		if (this.route.snapshot.paramMap.has('vehicleId')) {
-			this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
-			this.getTyres();
-		} else {
+		this.vehicleId = +this.vehicleId;
+		if (this.vehicleId == null) {
 			console.error('Route has no vehicle id.');
 			this.snackbar.open('Zgodila se je napaka.');
 			this.location.back();
+		}
+		this.getTyres();
+	}
+
+	reloadTyres(really: boolean): void {
+		if (really) {
+			this.getTyres();
 		}
 	}
 
 	private getTyres(): void {
 		this.tyreApi.getTyres(this.vehicleId!).subscribe({
 			next: (value) => {
-				this.tyres = value;
+				this.activeTyres.set(value.active);
+				this.retiredTyres.set(value.retired);
 				setTimeout(() => {
-					this.loading = false;
+					this.loading.set(false);
 				}, 300);
 			},
 			error: (err) => {

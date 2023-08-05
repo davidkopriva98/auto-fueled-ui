@@ -6,49 +6,47 @@ mat-card {
 
 .tyre-data {
 	flex: 1;
-	display: grid;
-	grid-auto-rows: auto;
-	grid-template-columns: repeat(2, 1fr);
-	grid-template-areas:
-		'make model'
-		'size type'
-		'divider divider'
-		'distance description';
+	display: flex;
+	flex-direction: column;
+
 	@media screen and (min-width: 960px) {
-		grid-template-columns: repeat(4, 1fr);
-		grid-template-areas:
-			'make model size type'
-			'divider divider divider divider'
-			'distance description description description';
+		.__data {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			grid-auto-rows: 1fr;
+
+			& > * {
+				margin-left: auto;
+				margin-right: auto;
+			}
+		}
 	}
 	row-gap: 0.5rem;
 
 	p {
 		margin: 0;
 	}
-}
 
-#make {
-	grid-area: make;
-}
-#model {
-	grid-area: model;
-}
-#divider {
-	grid-area: divider;
-}
-#description {
-	grid-area: description;
-}
-#type {
-	grid-area: type;
-	display: flex;
-	align-items: center;
-	column-gap: 0.5rem;
-}
+	.__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-evenly;
+	}
 
-.tyre-actions {
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	.__title {
+		font-weight: bolder;
+		display: flex;
+		justify-content: space-between;
+
+		#old {
+			color: red;
+			font-weight: normal;
+		}
+	}
+
+	#type {
+		display: flex;
+		align-items: center;
+		column-gap: 0.5rem;
+	}
 }
