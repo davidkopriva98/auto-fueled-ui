@@ -46,7 +46,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
-import { NewConsumptionEntity } from '../entities/new-consumption-entity';
+import { ConsumptionAndStopEntity } from '../entities/consumption-and-stop-entity';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -164,7 +164,7 @@ export class AddConsumptionComponent implements OnInit {
 			this.createStopEntity();
 			this.createConsumptionEntity();
 
-			const newConsumptionEntity: NewConsumptionEntity = {
+			const newConsumptionEntity: ConsumptionAndStopEntity = {
 				consumptionDto: this.consumption!,
 				stopDto: this.stop!,
 				danglingStopIds: this.danglingStops.map((stop) => stop.id!),
