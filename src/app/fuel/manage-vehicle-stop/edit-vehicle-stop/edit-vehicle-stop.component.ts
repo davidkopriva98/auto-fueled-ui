@@ -1,10 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../../services/user.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 import { Country } from '../../../entities/country';
 import * as countries from 'i18n-iso-countries';
@@ -22,6 +22,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-edit-vehicle-stop',
@@ -40,11 +41,13 @@ import { MatDialogModule } from '@angular/material/dialog';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
+		MtxLoaderModule,
+		NgIf,
 	],
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit, OnDestroy {
-	private stopId?: number;
-	private consumptionId?: number;
+	@Input({ required: true }) stopId!: number;
+	@Input({ required: true }) consumptionId!: number;
 	private originalStop?: Stop;
 	private originalConsumption?: Consumption;
 
@@ -61,10 +64,10 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 
 	override ngOnInit() {
 		this.autoGetLocation = false;
-		this.loading = true;
+		this.loadingData.set(true);
 		super.ngOnInit();
-		this.consumptionId = +this.route.snapshot.params['consumptionId'];
-		this.stopId = +this.route.snapshot.params['stopId'];
+		this.consumptionId = +this.consumptionId;
+		this.stopId = +this.stopId;
 		this.getStopAndConsumption();
 	}
 
@@ -72,6 +75,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
 			if (this.stop) {
+				this.savingInProgress.set(true);
 				this.stop.id = this.stopId!;
 				this.stop.createdBy = this.originalStop!.createdBy;
 				this.stop.partOfConsumptionId = this.originalStop!.partOfConsumptionId;
@@ -153,7 +157,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 					totalPrice: value.totalPrice ?? null,
 				});
 				setTimeout(() => {
-					this.loading = false;
+					this.loadingData.set(false);
 					this.notifyFormIsSet.emit();
 				}, 300);
 			},

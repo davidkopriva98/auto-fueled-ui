@@ -64,12 +64,18 @@ export const fuelRoutes: Routes = [
 		component: EditDrivingDataComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje lokacije in načina vožnje',
+		resolve: {
+			consumption: consumptionResolver,
+		},
 	},
 	{
 		path: ':consumptionId/edit/distance',
 		component: EditKilometresComponent,
 		title: 'Urejanje kilometrov',
 		canActivate: [AuthGuard],
+		resolve: {
+			consumption: consumptionResolver,
+		},
 	},
 	{
 		path: ':consumptionId/edit/stop',

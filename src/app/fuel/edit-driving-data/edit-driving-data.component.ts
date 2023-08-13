@@ -60,6 +60,7 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 
 	save(): void {
 		if (this.consumptionForm!.valid && !this.sliderHasErrors) {
+			this.savingInProgress.set(true);
 			this.updateConsumption();
 		} else {
 			let errors = this.consumptionForm!.errors ?? 'vsota kilometrov';
@@ -71,6 +72,6 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 		this.convertTypes.convertConsumptionToFormGroup(this.consumption!, this.consumptionForm!);
 		this.convertTypes.convertConsumptionToDrivingModes(this.consumption!, this.selectedDrivingModes);
 		this.consumptionForm.controls.description.setValue(this.consumption!.description ?? null);
-		setTimeout(() => (this.loading = false), 300);
+		setTimeout(() => this.loadingData.set(false), 300);
 	}
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TripForm } from '../entities/trip-form';
 import { atLeastOneValidator } from '../helpers/validators';
@@ -17,6 +17,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-add-trip',
@@ -37,11 +38,15 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatButtonModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MtxLoaderModule,
 	],
 })
 export class AddTripComponent implements OnInit {
+	@Input({ required: true }) vehicleId!: number;
+
 	sliderHasErrors = false;
 	tripDistance?: number;
+	savingInProgress = signal<boolean>(false);
 
 	tripForm: FormGroup<TripForm> = new FormGroup<TripForm>(
 		{
@@ -53,8 +58,6 @@ export class AddTripComponent implements OnInit {
 		{ validators: [atLeastOneValidator] }
 	);
 
-	private vehicleId?: number;
-
 	constructor(
 		private tripApi: TripRestApiService,
 		private route: ActivatedRoute,
@@ -64,9 +67,8 @@ export class AddTripComponent implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		if (this.route.snapshot.paramMap.has('vehicleId')) {
-			this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
-		} else {
+		this.vehicleId = +this.vehicleId;
+		if (!this.vehicleId) {
 			this.snackbar.open('Napaka - manjka številka vozila', 'OK');
 			this.location.back();
 		}
@@ -74,6 +76,7 @@ export class AddTripComponent implements OnInit {
 
 	save(): void {
 		if (this.tripForm.valid) {
+			this.savingInProgress.set(true);
 			const entity = this.createTripEntity();
 			this.tripApi.createNewTrip(this.vehicleId!, entity).subscribe({
 				next: () => {

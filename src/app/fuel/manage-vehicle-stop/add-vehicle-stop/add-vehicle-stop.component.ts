@@ -4,7 +4,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../../services/user.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,6 +16,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-add-vehicle-stop',
@@ -34,6 +35,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
+		MtxLoaderModule,
+		NgIf,
 	],
 })
 export class AddVehicleStopComponent extends ManageVehicleStopComponent implements OnInit, OnDestroy {
@@ -51,6 +54,7 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent implemen
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
 			if (this.stop) {
+				this.savingInProgress.set(true);
 				this.stopApi.saveStop(this.vehicleId!, this.stop!).subscribe({
 					next: (response) => {
 						this.location.back();

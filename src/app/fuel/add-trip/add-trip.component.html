@@ -1,46 +1,54 @@
 <app-nav-bar
 	(onSave)="save()"
+	[disableSaveButton]="savingInProgress()"
 	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
 	title="Začasni shrani pot"></app-nav-bar>
-<div class="wrapper">
-	<form (submit)="save()" class="data" id="form">
-		<app-label-manage title="Podatki o vožnji"></app-label-manage>
+<ng-container *ngIf="savingInProgress(); else newTrip">
+	<mtx-loader> </mtx-loader>
+</ng-container>
+<ng-template #newTrip>
+	<div class="wrapper">
+		<form (submit)="save()" class="data" id="form">
+			<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
-		<mat-form-field>
-			<mat-label>Trip kilometri</mat-label>
-			<input [(ngModel)]="tripDistance" [ngModelOptions]="{ standalone: true }" matInput required type="number" />
-			<span matSuffix>&nbsp; km&nbsp;</span>
-			<mat-icon matIconPrefix>route</mat-icon>
-			<mat-error>Potrebno je vnesti kilometre</mat-error>
-		</mat-form-field>
+			<mat-form-field>
+				<mat-label>Trip kilometri</mat-label>
+				<input [(ngModel)]="tripDistance" [ngModelOptions]="{ standalone: true }" matInput required type="number" />
+				<span matSuffix>&nbsp; km&nbsp;</span>
+				<mat-icon matIconPrefix>route</mat-icon>
+				<mat-error>Potrebno je vnesti kilometre</mat-error>
+			</mat-form-field>
 
-		<app-input-driving-location
-			(hasErrors)="sliderHasErrors = $event"
-			[cityFormControl]="tripForm.controls.cityDriving"
-			[motorwayFormControl]="tripForm.controls.motorwayDriving"
-			[ruralFormControl]="tripForm.controls.ruralDriving"
-			[tripDistance]="tripDistance"></app-input-driving-location>
+			<app-input-driving-location
+				(hasErrors)="sliderHasErrors = $event"
+				[cityFormControl]="tripForm.controls.cityDriving"
+				[motorwayFormControl]="tripForm.controls.motorwayDriving"
+				[ruralFormControl]="tripForm.controls.ruralDriving"
+				[tripDistance]="tripDistance"></app-input-driving-location>
 
-		<mat-error *ngIf="tripForm.hasError('distanceRequired') && tripForm.touched">
-			Potrebno je nastaviti lokacijo poti.
-		</mat-error>
+			<mat-error *ngIf="tripForm.hasError('distanceRequired') && tripForm.touched">
+				Potrebno je nastaviti lokacijo poti.
+			</mat-error>
 
-		<app-label-manage title="Ostali podatki"></app-label-manage>
-		<mat-form-field>
-			<mat-label>Opis</mat-label>
-			<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
-			<textarea
-				#autosize="cdkTextareaAutosize"
-				#input
-				[formControl]="tripForm.controls.description"
-				cdkAutosizeMaxRows="10"
-				cdkAutosizeMinRows="2"
-				cdkTextareaAutosize
-				matInput
-				maxlength="255"></textarea>
-		</mat-form-field>
-	</form>
-</div>
-<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+			<app-label-manage title="Ostali podatki"></app-label-manage>
+			<mat-form-field>
+				<mat-label>Opis</mat-label>
+				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+				<textarea
+					#autosize="cdkTextareaAutosize"
+					#input
+					[formControl]="tripForm.controls.description"
+					cdkAutosizeMaxRows="10"
+					cdkAutosizeMinRows="2"
+					cdkTextareaAutosize
+					matInput
+					maxlength="255"></textarea>
+			</mat-form-field>
+		</form>
+	</div>
+	<button [disabled]="savingInProgress()" class="fixed-br" form="form" mat-fab type="submit">
+		<mat-icon>save</mat-icon>
+	</button>
+</ng-template>
