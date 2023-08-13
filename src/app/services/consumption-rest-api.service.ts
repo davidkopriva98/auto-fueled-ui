@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment';
 import { CreateConsumption } from '../entities/create-consumption';
 import { ConsumptionResponse } from '../entities/consumption-response';
 import { ConsumptionBareBone } from '../entities/consumption-bare-bone';
-import { NewConsumptionEntity } from '../fuel/entities/new-consumption-entity';
+import { ConsumptionAndStopEntity } from '../fuel/entities/consumption-and-stop-entity';
 
 @Injectable({
 	providedIn: 'root',
@@ -49,7 +49,7 @@ export class ConsumptionRestApiService {
 		return this.http.get<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/latest`);
 	}
 
-	saveNewConsumption(vehicleId: number, consumption: NewConsumptionEntity): Observable<Consumption> {
+	saveNewConsumption(vehicleId: number, consumption: ConsumptionAndStopEntity): Observable<Consumption> {
 		return this.http.post<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, consumption);
 	}
 
