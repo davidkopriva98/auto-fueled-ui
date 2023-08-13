@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
@@ -18,6 +18,8 @@ import { LabelManageComponent } from '../../components/label-manage/label-manage
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { NgIf } from '@angular/common';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -36,10 +38,17 @@ import { MatDialogModule } from '@angular/material/dialog';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
+		MtxLoaderModule,
+		NgIf,
 	],
 	providers: [],
 })
 export class ManageVehicleStopComponent implements OnInit, OnDestroy {
+	@Input({ required: true }) vehicleId!: number;
+
+	loadingData = signal(false);
+	savingInProgress = signal(false);
+
 	autoGetLocation = true;
 
 	stopForm = new FormGroup<StopForm>({
@@ -59,16 +68,14 @@ export class ManageVehicleStopComponent implements OnInit, OnDestroy {
 	disableOnlinePrice = false;
 	triggerErrors = new EventEmitter<unknown>();
 	notifyFormIsSet = new EventEmitter<unknown>();
-	loading = false;
 	protected stop?: Stop;
-	protected vehicleId!: number;
 
 	private dateChangeSubscription?: Subscription;
 
 	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar, private user: UserService) {}
 
 	ngOnInit(): void {
-		this.vehicleId = this.route.snapshot.params['vehicleId'];
+		this.vehicleId = +this.vehicleId;
 
 		this.dateChangeSubscription = this.stopForm.controls.date.valueChanges.subscribe((value) => {
 			this.disableOnlinePrice = !isSameHour(this.stopForm.controls.date.value!, new Date());

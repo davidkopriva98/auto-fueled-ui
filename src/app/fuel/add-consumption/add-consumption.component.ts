@@ -1,4 +1,15 @@
-import { Component, ElementRef, EventEmitter, OnInit, ViewChild } from '@angular/core';
+import {
+	Component,
+	computed,
+	ElementRef,
+	EventEmitter,
+	Input,
+	OnInit,
+	Signal,
+	signal,
+	ViewChild,
+	WritableSignal,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ConsumptionAndStopForm } from '../../entities/consumption-and-stop-form';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
@@ -35,6 +46,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
+import { ConsumptionAndStopEntity } from '../entities/consumption-and-stop-entity';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -66,13 +78,18 @@ import { MatDialogModule } from '@angular/material/dialog';
 })
 export class AddConsumptionComponent implements OnInit {
 	@ViewChild('form') form?: ElementRef<HTMLFormElement>;
+	@Input({ required: true }) vehicleId!: number;
 
 	enterTripKilometres = false;
 	showAdvancedSettings = false;
 
-	loadingTrips = true;
-	loadingDangling = true;
-	loadingLatest = true;
+	loadingTrips: WritableSignal<boolean> = signal(true);
+	loadingDangling: WritableSignal<boolean> = signal(true);
+	loadingLatest: WritableSignal<boolean> = signal(true);
+	savingInProgress: WritableSignal<boolean> = signal(false);
+	loading: Signal<boolean> = computed(
+		() => this.loadingLatest() || this.loadingDangling() || this.loadingLatest() || this.savingInProgress()
+	);
 
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
@@ -106,7 +123,6 @@ export class AddConsumptionComponent implements OnInit {
 	triggerErrors = new EventEmitter<unknown>();
 	petrolStationFromPrice = new EventEmitter<string>();
 	disableOnlinePrice = false;
-	vehicleId!: number;
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
 	private consumption?: CreateConsumption;
@@ -125,7 +141,8 @@ export class AddConsumptionComponent implements OnInit {
 		private tripRestApi: TripRestApiService
 	) {}
 	ngOnInit(): void {
-		this.vehicleId = this.route.snapshot.params['vehicleId'];
+		this.vehicleId = +this.vehicleId;
+
 		if (this.vehicleId) {
 			this.getDanglingStops();
 			this.getLatestConsumption();
@@ -136,20 +153,26 @@ export class AddConsumptionComponent implements OnInit {
 			});
 		} else {
 			console.error('Vehicle id not defined in URL.');
-			this.snackBar.open(`Napačen URL naslov.`, 'OK');
+			this.snackBar.open(`Manjkajoči podatki v URL naslovu.`, 'OK');
 			this.location.back();
 		}
 	}
 
 	saveConsumption(): void {
 		if (this.consumptionStopForm.valid) {
+			this.savingInProgress.set(true);
 			this.createStopEntity();
 			this.createConsumptionEntity();
-			this.consumptionRestApi.saveNewConsumption(this.vehicleId!, this.consumption!).subscribe({
+
+			const newConsumptionEntity: ConsumptionAndStopEntity = {
+				consumptionDto: this.consumption!,
+				stopDto: this.stop!,
+				danglingStopIds: this.danglingStops.map((stop) => stop.id!),
+			};
+
+			this.consumptionRestApi.saveNewConsumption(this.vehicleId, newConsumptionEntity).subscribe({
 				next: (response) => {
-					this.deleteUsedTrips();
-					this.stop!.partOfConsumptionId = response.id;
-					this.saveStop(response.id!);
+					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {
 					this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
@@ -159,44 +182,6 @@ export class AddConsumptionComponent implements OnInit {
 		} else {
 			this.triggerErrors.emit();
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
-		}
-	}
-
-	saveStop(consumptionId: number): void {
-		if (this.stop) {
-			this.stopRestApi.saveStop(this.vehicleId!, this.stop).subscribe({
-				next: (response) => {
-					if (this.danglingStops.length > 0) {
-						this.updateStops(consumptionId);
-					} else {
-						this.location.back();
-					}
-				},
-				error: (err) => {
-					this.snackBar.open(`Napaka pri shranjevanju (${err.status}). Kontaktiraj podporo.`, 'OK');
-					console.error('Error while saving stop.', err);
-				},
-			});
-		}
-	}
-
-	updateStops(consumptionId: number): void {
-		if (this.danglingStops.length > 0) {
-			this.stopRestApi
-				.updateMultipleStops(
-					this.vehicleId!,
-					consumptionId,
-					this.danglingStops.map((stop) => stop.id!)
-				)
-				.subscribe({
-					next: (response) => {
-						this.location.back();
-					},
-					error: (err) => {
-						this.snackBar.open(`Napaka pri posodabljanju (${err.status})`, 'OK');
-						console.error('Error while updating stops.', err);
-					},
-				});
 		}
 	}
 
@@ -240,15 +225,6 @@ export class AddConsumptionComponent implements OnInit {
 		}
 	}
 
-	private deleteUsedTrips(): void {
-		this.tripRestApi.deleteAllVehicleTrips(this.vehicleId!).subscribe({
-			error: (err: HttpErrorResponse) => {
-				console.error('Error while deleting trips.', err);
-				this.snackBar.open(`Napaka pri brisanju uporabljenih poti - ${err.status}`, 'OK');
-			},
-		});
-	}
-
 	private getTrips(): void {
 		this.tripRestApi.getAllVehicleTrips(this.vehicleId!).subscribe({
 			next: (response) => {
@@ -270,7 +246,7 @@ export class AddConsumptionComponent implements OnInit {
 					this.consumptionStopForm.controls.ruralDriving.setValue(rural);
 					this.consumptionStopForm.controls.motorwayDriving.setValue(motorway);
 					this.consumptionStopForm.controls.description.setValue(desc);
-					this.loadingTrips = false;
+					this.loadingTrips.set(false);
 				});
 			},
 			error: (err: HttpErrorResponse) => {
@@ -292,13 +268,13 @@ export class AddConsumptionComponent implements OnInit {
 				if (response.endKilometres) {
 					this.consumptionStopForm.controls.end.addValidators(Validators.min(response.endKilometres));
 				}
-				setTimeout(() => (this.loadingLatest = false));
+				setTimeout(() => this.loadingLatest.set(false));
 			},
 			error: (err) => {
 				//no data exists
 				//this.consumptionStopForm.controls.start.addValidators(Validators.required);
 				this.firstFuelling = true;
-				this.loadingLatest = false;
+				this.loadingLatest.set(false);
 				this.consumptionStopForm.controls.firstFuel.setValue(true);
 			},
 		});
@@ -314,7 +290,7 @@ export class AddConsumptionComponent implements OnInit {
 					this.sumDanglingLitres = 0;
 				}
 				this.sumLitres = this.sumDanglingLitres;
-				setTimeout(() => (this.loadingDangling = false));
+				setTimeout(() => this.loadingDangling.set(false));
 			},
 			error: (err: HttpErrorResponse) => {
 				console.error('Error while getting dangling stops.', err);

@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Stop } from '../entities/stop';
 import { environment } from '../../environments/environment';
+import { ConsumptionAndStopEntity } from '../fuel/entities/consumption-and-stop-entity';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,11 +27,15 @@ export class StopRestApiService {
 	updateStop(vehicleId: number, stopId: number, stop: Stop): Observable<Stop> {
 		return this.http.put<Stop>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/${stopId}`, stop);
 	}
-
-	updateMultipleStops(vehicleId: number, consumptionId: number, ids: number[]): Observable<number> {
-		return this.http.put<number>(
-			`${environment.apiUrl}/vehicle/${vehicleId}/stop/connect/consumption/${consumptionId}`,
-			{ stopIds: ids }
+	updateStopAndConsumption(
+		vehicleId: number,
+		stopId: number,
+		consumptionId: number,
+		stopAndConsumption: ConsumptionAndStopEntity
+	): Observable<HttpResponse<any>> {
+		return this.http.put<any>(
+			`${environment.apiUrl}/vehicle/${vehicleId}/stop/${stopId}/with-consumption/${consumptionId}`,
+			stopAndConsumption
 		);
 	}
 }

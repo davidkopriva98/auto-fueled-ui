@@ -33,16 +33,12 @@ export class CookieManagerService {
 
 	addVehicleToFavourite(id: number): void {
 		this._favouriteVehicles.add(id);
-		this.cookie.set('favouriteVehicles', [...this.favouriteVehicles].join(';'), 90);
+		this.addVehiclesToCookie();
 	}
 
 	removeVehicleFromFavourite(id: number): void {
 		this._favouriteVehicles.delete(id);
-		if (this._favouriteVehicles.size === 0) {
-			this.cookie.delete('favouriteVehicles');
-		} else {
-			this.cookie.set('favouriteVehicles', [...this.favouriteVehicles].join(';'), 90);
-		}
+		this.addVehiclesToCookie();
 	}
 
 	init(): void {
@@ -55,5 +51,14 @@ export class CookieManagerService {
 			);
 		}
 		this.sortConsumptionAscending = this.cookie.check('sortConsumptionAscending');
+		this.addVehiclesToCookie();
+	}
+
+	private addVehiclesToCookie(): void {
+		if (this._favouriteVehicles.size === 0) {
+			this.cookie.delete('favouriteVehicles');
+		} else {
+			this.cookie.set('favouriteVehicles', [...this.favouriteVehicles].join(';'), 90);
+		}
 	}
 }

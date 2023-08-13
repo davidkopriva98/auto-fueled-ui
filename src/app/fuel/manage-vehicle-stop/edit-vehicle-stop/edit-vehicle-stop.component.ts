@@ -1,10 +1,10 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../../services/user.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Location } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 import { Country } from '../../../entities/country';
 import * as countries from 'i18n-iso-countries';
@@ -22,6 +22,9 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
+import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
 
 @Component({
 	selector: 'app-edit-vehicle-stop',
@@ -40,11 +43,13 @@ import { MatDialogModule } from '@angular/material/dialog';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
+		MtxLoaderModule,
+		NgIf,
 	],
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit, OnDestroy {
-	private stopId?: number;
-	private consumptionId?: number;
+	@Input({ required: true }) stopId!: number;
+	@Input({ required: true }) consumptionId!: number;
 	private originalStop?: Stop;
 	private originalConsumption?: Consumption;
 
@@ -54,34 +59,42 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 		user: UserService,
 		private stopApi: StopRestApiService,
 		private consumptionApi: ConsumptionRestApiService,
-		private location: Location
+		private location: Location,
+		private calculateConsumption: CalculateConsumptionService
 	) {
 		super(route, snackBar, user);
 	}
 
 	override ngOnInit() {
 		this.autoGetLocation = false;
-		this.loading = true;
+		this.loadingData.set(true);
 		super.ngOnInit();
-		this.consumptionId = +this.route.snapshot.params['consumptionId'];
-		this.stopId = +this.route.snapshot.params['stopId'];
+		this.consumptionId = +this.consumptionId;
+		this.stopId = +this.stopId;
 		this.getStopAndConsumption();
 	}
 
 	override saveStop(): void {
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
+			const consumption: CreateConsumption = this.updateConsumptionEntity();
 			if (this.stop) {
+				this.savingInProgress.set(true);
 				this.stop.id = this.stopId!;
 				this.stop.createdBy = this.originalStop!.createdBy;
 				this.stop.partOfConsumptionId = this.originalStop!.partOfConsumptionId;
-				this.stopApi.updateStop(this.vehicleId!, this.stop!.id!, this.stop!).subscribe({
+				const updateEntity: ConsumptionAndStopEntity = {
+					stopDto: this.stop!,
+					consumptionDto: consumption,
+				};
+				this.stopApi.updateStopAndConsumption(this.vehicleId, this.stopId, this.consumptionId, updateEntity).subscribe({
 					next: (response) => {
-						this.updateConsumption();
+						this.location.back();
 					},
 					error: (err: HttpErrorResponse) => {
 						this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
 						console.warn(err);
+						this.savingInProgress.set(false);
 					},
 				});
 			}
@@ -91,7 +104,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 		}
 	}
 
-	private updateConsumption(): void {
+	private updateConsumptionEntity(): CreateConsumption {
 		let sumLitres = this.stop!.litres;
 		let sumTotalPrice = this.stop!.totalPrice ?? 0;
 
@@ -100,9 +113,11 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 			sumTotalPrice += stop.totalPrice ?? 0;
 		});
 
-		const consumption: CreateConsumption = {
+		const newConsumption = this.calculateConsumption.calculate(this.originalConsumption!.tripKilometres!, sumLitres);
+
+		return {
 			cityDriving: this.originalConsumption!.cityDriving,
-			consumption: this.originalConsumption!.consumption,
+			consumption: newConsumption,
 			createdBy: this.originalConsumption!.createdBy,
 			date: this.stop!.date,
 			description: this.originalConsumption!.description,
@@ -121,15 +136,6 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.originalConsumption!.tripKilometres,
 		};
-		this.consumptionApi.updateConsumption(this.vehicleId!, consumption).subscribe({
-			next: (response) => {
-				this.location.back();
-			},
-			error: (err: HttpErrorResponse) => {
-				this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
-				console.warn(err);
-			},
-		});
 	}
 
 	private getStopAndConsumption(): void {
@@ -153,7 +159,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 					totalPrice: value.totalPrice ?? null,
 				});
 				setTimeout(() => {
-					this.loading = false;
+					this.loadingData.set(false);
 					this.notifyFormIsSet.emit();
 				}, 300);
 			},

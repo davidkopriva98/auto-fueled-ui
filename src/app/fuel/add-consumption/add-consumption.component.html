@@ -1,10 +1,11 @@
 <app-nav-bar
 	(onSave)="saveConsumption()"
+	[disableSaveButton]="loading()"
 	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
 	title="Vnesi novo točenje"></app-nav-bar>
-<ng-container *ngIf="loadingDangling || loadingTrips || loadingLatest; else newConsumption">
+<ng-container *ngIf="loading(); else newConsumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #newConsumption>
@@ -127,5 +128,5 @@
 		</form>
 	</div>
 
-	<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+	<button [disabled]="loading()" class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
 </ng-template>

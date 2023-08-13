@@ -1,5 +1,10 @@
-<app-nav-bar [showBack]="true" title="Uredi kilometre"></app-nav-bar>
-<ng-container *ngIf="loading; else editDistanceData">
+<app-nav-bar
+	[disableSaveButton]="savingInProgress() || loadingData()"
+	[hideAuthButtons]="true"
+	[showBack]="true"
+	[showSaveButton]="true"
+	title="Uredi kilometre"></app-nav-bar>
+<ng-container *ngIf="loadingData(); else editDistanceData">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #editDistanceData>

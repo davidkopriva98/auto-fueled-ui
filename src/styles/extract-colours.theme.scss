@@ -6,10 +6,12 @@
 
 	$primary-palette: map.get($colour-config, 'primary');
 	$accent-palette: map.get($colour-config, 'accent');
+	$warn-palette: map.get($colour-config, 'warn');
 
 	.autofueled {
-		--primary-colour: mat.get-color-from-palette($primary-palette, 500);
-		--accent-colour: mat.get-color-from-palette($accent-palette, 500);
+		--primary-colour: #{mat.get-color-from-palette($primary-palette, 500)};
+		--accent-colour: #{mat.get-color-from-palette($accent-palette, 500)};
+		--warn-colour: #{mat.get-color-from-palette($warn-palette, 500)};
 	}
 }
 

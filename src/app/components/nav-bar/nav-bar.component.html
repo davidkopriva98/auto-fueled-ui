@@ -21,7 +21,7 @@
 		</button>
 	</ng-container>
 	<ng-container *ngIf="showSaveButton">
-		<button (click)="onSave.emit()" color="accent" mat-button>Shrani</button>
+		<button (click)="onSave.emit()" [disabled]="disableSaveButton" color="accent" mat-button>Shrani</button>
 	</ng-container>
 	<ng-container *ngIf="!hideAuthButtons">
 		<app-auth-button></app-auth-button>

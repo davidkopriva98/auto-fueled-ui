@@ -56,6 +56,7 @@ export class EditKilometresComponent extends GenericEdit implements OnInit {
 
 	save(): void {
 		if (this.consumptionForm!.valid) {
+			this.savingInProgress.set(true);
 			this.updateConsumption();
 		} else {
 			let errors = this.consumptionForm!.errors;
@@ -95,11 +96,6 @@ export class EditKilometresComponent extends GenericEdit implements OnInit {
 			this.consumptionForm.controls.start.removeValidators(Validators.required);
 			this.consumptionForm.controls.consumption.setValue(null);
 		} else {
-			console.log(
-				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres),
-				this.consumptionForm!.value.trip!,
-				this.consumption!.sumLitres
-			);
 			this.consumptionForm!.controls.consumption.setValue(
 				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres)
 			);
@@ -109,6 +105,6 @@ export class EditKilometresComponent extends GenericEdit implements OnInit {
 
 	protected override convertConsumptionToData(): void {
 		this.convertTypes.convertConsumptionToFormGroup(this.consumption!, this.consumptionForm!);
-		setTimeout(() => (this.loading = false), 300);
+		setTimeout(() => this.loadingData.set(false), 300);
 	}
 }

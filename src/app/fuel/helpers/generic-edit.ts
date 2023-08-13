@@ -1,6 +1,6 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionForm } from '../../entities/consumption-form';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
@@ -14,8 +14,13 @@ import { Consumption } from '../../entities/consumption';
 	standalone: true,
 })
 export class GenericEdit implements OnInit {
-	loading = true;
-	consumption?: Consumption;
+	@Input({ required: true }) consumptionId!: number;
+	@Input({ required: true }) vehicleId!: number;
+	@Input({ required: true }) consumption!: Consumption;
+
+	loadingData = signal(true);
+	savingInProgress = signal(false);
+
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -32,8 +37,6 @@ export class GenericEdit implements OnInit {
 		description: new FormControl(null),
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
-	protected consumptionId?: number;
-	protected vehicleId?: number;
 
 	constructor(
 		private route: ActivatedRoute,
@@ -45,18 +48,16 @@ export class GenericEdit implements OnInit {
 	) {}
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((param) => {
-			if (param.has('vehicleId') && param.has('consumptionId')) {
-				this.vehicleId = +param.get('vehicleId')!;
-				this.consumptionId = +param.get('consumptionId')!;
+		this.vehicleId = +this.vehicleId;
+		this.consumptionId = +this.consumptionId;
 
-				this.getConsumption();
-			} else {
-				console.error('Route has no vehicle or consumption id.');
-				this.snackbar.open('Nekaj je bilo narobe.');
-				this.location.back();
-			}
-		});
+		if (!this.vehicleId || !this.consumptionId) {
+			console.error('Route has no vehicle or consumption id.');
+			this.snackbar.open('Nekaj je bilo narobe.');
+			this.location.back();
+		}
+
+		this.convertConsumptionToData();
 	}
 
 	protected updateConsumption(): void {
@@ -74,20 +75,6 @@ export class GenericEdit implements OnInit {
 				this.snackbar.open(`Napaka med posodobljanjem porabe (${err.status})`, 'OK');
 				console.error('Error while updating consumption', err);
 				this.location.back();
-			},
-		});
-	}
-
-	protected getConsumption(): void {
-		this.consumptionApi.getConsumptionById(this.vehicleId!, this.consumptionId!).subscribe({
-			next: (response) => {
-				this.consumption = response;
-				this.convertConsumptionToData();
-			},
-			error: (err) => {
-				this.location.back();
-				this.snackbar.open(`Napaka med pridobivanjem porabe (${err.status})`, 'OK');
-				console.error('Error while getting consumption', err);
 			},
 		});
 	}

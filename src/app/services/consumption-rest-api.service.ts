@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Consumption } from '../entities/consumption';
 import { ConsumptionStatistics } from '../entities/consumption-statistics';
@@ -7,6 +7,7 @@ import { environment } from '../../environments/environment';
 import { CreateConsumption } from '../entities/create-consumption';
 import { ConsumptionResponse } from '../entities/consumption-response';
 import { ConsumptionBareBone } from '../entities/consumption-bare-bone';
+import { ConsumptionAndStopEntity } from '../fuel/entities/consumption-and-stop-entity';
 
 @Injectable({
 	providedIn: 'root',
@@ -48,7 +49,7 @@ export class ConsumptionRestApiService {
 		return this.http.get<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/latest`);
 	}
 
-	saveNewConsumption(vehicleId: number, consumption: CreateConsumption): Observable<Consumption> {
+	saveNewConsumption(vehicleId: number, consumption: ConsumptionAndStopEntity): Observable<Consumption> {
 		return this.http.post<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption`, consumption);
 	}
 
@@ -57,5 +58,11 @@ export class ConsumptionRestApiService {
 			`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumption.id}`,
 			consumption
 		);
+	}
+
+	deleteConsumption(vehicleId: number, consumptionId: number): Observable<HttpResponse<any>> {
+		return this.http.delete(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumptionId}`, {
+			observe: 'response',
+		});
 	}
 }

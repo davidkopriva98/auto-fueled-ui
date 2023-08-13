@@ -1,38 +1,44 @@
 <app-nav-bar
 	(onSave)="saveStop()"
+	[disableSaveButton]="savingInProgress()"
 	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
 	title="Vnesi novo točenje"></app-nav-bar>
-<div class="form-wrapper">
-	<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
-		<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-		<app-input-date [dateIsSet]="notifyFormIsSet" [datetimeFormControl]="stopForm.controls.date"></app-input-date>
+<ng-container *ngIf="loadingData() || savingInProgress(); else newStop">
+	<mtx-loader> </mtx-loader>
+</ng-container>
+<ng-template #newStop>
+	<div class="form-wrapper">
+		<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
+			<app-label-manage title="Datum in čas tankanja"></app-label-manage>
+			<app-input-date [dateIsSet]="notifyFormIsSet" [datetimeFormControl]="stopForm.controls.date"></app-input-date>
 
-		<app-label-manage title="Litri"></app-label-manage>
-		<app-input-litres
-			(selectedPetrolStation)="petrolStationFromPrice.emit($event)"
-			[disableOnlinePrice]="disableOnlinePrice"
-			[latitude]="stopForm.value.lat ?? undefined"
-			[litresFormControl]="stopForm.controls.litres"
-			[longitude]="stopForm.value.lon ?? undefined"
-			[pricePerLitreFormControl]="stopForm.controls.pricePerLitre"
-			[showConsumption]="false"
-			[totalCostFormControl]="stopForm.controls.totalPrice"
-			[triggerErrors]="triggerErrors"
-			[vehicleId]="vehicleId"></app-input-litres>
+			<app-label-manage title="Litri"></app-label-manage>
+			<app-input-litres
+				(selectedPetrolStation)="petrolStationFromPrice.emit($event)"
+				[disableOnlinePrice]="disableOnlinePrice"
+				[latitude]="stopForm.value.lat ?? undefined"
+				[litresFormControl]="stopForm.controls.litres"
+				[longitude]="stopForm.value.lon ?? undefined"
+				[pricePerLitreFormControl]="stopForm.controls.pricePerLitre"
+				[showConsumption]="false"
+				[totalCostFormControl]="stopForm.controls.totalPrice"
+				[triggerErrors]="triggerErrors"
+				[vehicleId]="vehicleId"></app-input-litres>
 
-		<app-label-manage title="Lokacija"></app-label-manage>
+			<app-label-manage title="Lokacija"></app-label-manage>
 
-		<app-input-location
-			[autoGetLocation]="autoGetLocation"
-			[countryCodeFormControl]="stopForm.controls.countryCode"
-			[latitudeFormControl]="stopForm.controls.lat"
-			[locationFormControl]="stopForm.controls.location"
-			[longitudeFormControl]="stopForm.controls.lon"
-			[petrolStationFormControl]="stopForm.controls.petrolStation"
-			[selectedPetrolStation]="petrolStationFromPrice"></app-input-location>
-	</form>
-</div>
+			<app-input-location
+				[autoGetLocation]="autoGetLocation"
+				[countryCodeFormControl]="stopForm.controls.countryCode"
+				[latitudeFormControl]="stopForm.controls.lat"
+				[locationFormControl]="stopForm.controls.location"
+				[longitudeFormControl]="stopForm.controls.lon"
+				[petrolStationFormControl]="stopForm.controls.petrolStation"
+				[selectedPetrolStation]="petrolStationFromPrice"></app-input-location>
+		</form>
+	</div>
 
-<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+	<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+</ng-template>
