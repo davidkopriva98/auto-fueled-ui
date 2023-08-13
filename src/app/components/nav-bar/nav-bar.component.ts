@@ -12,18 +12,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 @Component({
-    selector: 'app-nav-bar',
-    templateUrl: './nav-bar.component.html',
-    styleUrls: ['./nav-bar.component.scss'],
-    standalone: true,
-    imports: [
-        MatToolbarModule,
-        NgIf,
-        MatButtonModule,
-        MatIconModule,
-        AuthButtonComponent,
-        MatProgressBarModule,
-    ],
+	selector: 'app-nav-bar',
+	templateUrl: './nav-bar.component.html',
+	styleUrls: ['./nav-bar.component.scss'],
+	standalone: true,
+	imports: [MatToolbarModule, NgIf, MatButtonModule, MatIconModule, AuthButtonComponent, MatProgressBarModule],
 })
 export class NavBarComponent implements OnInit, OnDestroy {
 	@Input() title?: string;
@@ -34,6 +27,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
 	@Input() consumptionId?: number;
 	@Input() drawer?: MatDrawer;
 	@Input() showSaveButton = false;
+	@Input() disableSaveButton = false;
 	@Output() onSave = new EventEmitter<unknown>();
 
 	showLoading = false;
