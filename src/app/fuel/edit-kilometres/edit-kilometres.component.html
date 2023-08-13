@@ -4,7 +4,7 @@
 	[showBack]="true"
 	[showSaveButton]="true"
 	title="Uredi kilometre"></app-nav-bar>
-<ng-container *ngIf="loadingData; else editDistanceData">
+<ng-container *ngIf="loadingData(); else editDistanceData">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #editDistanceData>
