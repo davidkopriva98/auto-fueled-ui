@@ -12,7 +12,7 @@ export class NominatimRestApiService {
 
 	getCountryFromLatLon(lat: number, lon: number): Observable<NominatimReverse> {
 		return this.http.get<NominatimReverse>(
-			`${environment.nominatimUrl}/reverse.php?lat=${lat}&lon=${lon}&zoom=5&format=jsonv2&accept-language=sl`
+			`${environment.nominatimUrl}/reverse.php?lat=${lat}&lon=${lon}&zoom=10&format=jsonv2&accept-language=sl`
 		);
 	}
 }
