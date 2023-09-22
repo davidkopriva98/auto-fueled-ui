@@ -130,10 +130,10 @@ mat-divider {
 	overflow-y: hidden;
 	overflow-x: auto;
 	flex-direction: row-reverse;
+	column-gap: 0.5rem;
 
 	img {
 		max-width: 32px;
 		max-height: 32px;
-		padding-right: 1rem;
 	}
 }
