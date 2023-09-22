@@ -12,30 +12,30 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatOptionModule } from '@angular/material/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { NgIf, NgFor, AsyncPipe } from '@angular/common';
+import { AsyncPipe, NgFor, NgIf } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
-    selector: 'app-input-location',
-    templateUrl: './input-location.component.html',
-    styleUrls: ['./input-location.component.scss'],
-    standalone: true,
-    imports: [
-        MatFormFieldModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatIconModule,
-        MatButtonModule,
-        NgIf,
-        MatAutocompleteModule,
-        NgFor,
-        MatOptionModule,
-        MatProgressSpinnerModule,
-        AsyncPipe,
-    ],
+	selector: 'app-input-location',
+	templateUrl: './input-location.component.html',
+	styleUrls: ['./input-location.component.scss'],
+	standalone: true,
+	imports: [
+		MatFormFieldModule,
+		MatInputModule,
+		ReactiveFormsModule,
+		MatIconModule,
+		MatButtonModule,
+		NgIf,
+		MatAutocompleteModule,
+		NgFor,
+		MatOptionModule,
+		MatProgressSpinnerModule,
+		AsyncPipe,
+	],
 })
 export class InputLocationComponent implements OnInit, OnDestroy {
 	@Input() latitudeFormControl?: FormControl<number | null>;
@@ -120,6 +120,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 					country_code: response.address.country_code,
 					country: response.address.country,
 				});
+				this.locationFormControl?.setValue(response.address.city);
 				this.loadingCountry = false;
 			},
 			error: (err) => {
