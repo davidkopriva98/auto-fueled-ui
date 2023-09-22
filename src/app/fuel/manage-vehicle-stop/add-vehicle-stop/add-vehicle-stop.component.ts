@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../../services/user.service';
@@ -39,7 +39,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 		NgIf,
 	],
 })
-export class AddVehicleStopComponent extends ManageVehicleStopComponent implements OnInit, OnDestroy {
+export class AddVehicleStopComponent extends ManageVehicleStopComponent implements OnInit {
 	constructor(
 		route: ActivatedRoute,
 		snackBar: MatSnackBar,
@@ -48,6 +48,7 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent implemen
 		private location: Location
 	) {
 		super(route, snackBar, user);
+		this.title.set('Vnesi novo točenje');
 	}
 
 	override saveStop(): void {

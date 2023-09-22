@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../../services/user.service';
@@ -47,7 +47,7 @@ import { CalculateConsumptionService } from '../../../services/calculate-consump
 		NgIf,
 	],
 })
-export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit, OnDestroy {
+export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit {
 	@Input({ required: true }) stopId!: number;
 	@Input({ required: true }) consumptionId!: number;
 	private originalStop?: Stop;
@@ -63,10 +63,11 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 		private calculateConsumption: CalculateConsumptionService
 	) {
 		super(route, snackBar, user);
+		this.autoGetLocation = false;
+		this.title.set('Uredi obstoječe točenje');
 	}
 
 	override ngOnInit() {
-		this.autoGetLocation = false;
 		this.loadingData.set(true);
 		super.ngOnInit();
 		this.consumptionId = +this.consumptionId;
@@ -158,9 +159,9 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 					pricePerLitre: value.pricePerLitre ?? null,
 					totalPrice: value.totalPrice ?? null,
 				});
+				this.checkIfOnlinePriceAllowed();
 				setTimeout(() => {
 					this.loadingData.set(false);
-					this.notifyFormIsSet.emit();
 				}, 300);
 			},
 			error: (err) => {

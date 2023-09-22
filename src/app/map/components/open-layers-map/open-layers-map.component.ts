@@ -117,7 +117,7 @@ export class OpenLayersMapComponent implements OnChanges {
 		});
 		this.stops.forEach((stop) => {
 			const feature = new Feature({
-				petrolStationBrand: stop.petrolStationDto!.brand,
+				petrolStationBrand: stop.petrolStationDto?.brand ?? 'Ni podatka',
 				date: stop.date,
 				geometry: new Point(fromLonLat([stop.longitude!, stop.latitude!])),
 			});

@@ -4,11 +4,9 @@ import {
 	Component,
 	EventEmitter,
 	Input,
-	OnChanges,
 	OnDestroy,
 	OnInit,
 	Output,
-	SimpleChanges,
 } from '@angular/core';
 import { roundTo } from 'round-to';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -31,21 +29,14 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
-    selector: 'app-input-litres',
-    templateUrl: './input-litres.component.html',
-    styleUrls: ['./input-litres.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [
-        MatFormFieldModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatIconModule,
-        NgIf,
-        MatButtonModule,
-    ],
+	selector: 'app-input-litres',
+	templateUrl: './input-litres.component.html',
+	styleUrls: ['./input-litres.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: true,
+	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, NgIf, MatButtonModule],
 })
-export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
+export class InputLitresComponent implements OnInit, OnDestroy {
 	@Input() showConsumption = true;
 	@Input() litresFormControl?: FormControl<number | null>;
 	@Input() pricePerLitreFormControl?: FormControl<number | null>;
@@ -86,15 +77,6 @@ export class InputLitresComponent implements OnInit, OnDestroy, OnChanges {
 			});
 		}
 		this.getVehicle();
-		this.disableOnlinePrice = this.latitude === undefined || this.longitude === undefined;
-	}
-
-	ngOnChanges(changes: SimpleChanges) {
-		if (changes['latitude']) {
-			this.disableOnlinePrice = this.latitude === undefined || this.longitude === undefined;
-		} else if (changes['longitude']) {
-			this.disableOnlinePrice = this.latitude === undefined || this.longitude === undefined;
-		}
 	}
 
 	calculatePrices(changed: 'ppl' | 'l' | 'p'): void {
