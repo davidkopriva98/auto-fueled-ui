@@ -4,17 +4,17 @@
 	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
-	title="Vnesi novo točenje"></app-nav-bar>
+	[title]="title()" />
 <ng-container *ngIf="loadingData() || savingInProgress(); else newStop">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #newStop>
 	<div class="form-wrapper">
 		<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
-			<app-label-manage title="Datum in čas tankanja"></app-label-manage>
-			<app-input-date [dateIsSet]="notifyFormIsSet" [datetimeFormControl]="stopForm.controls.date"></app-input-date>
+			<app-label-manage title="Datum in čas tankanja" />
+			<app-input-date [datetimeFormControl]="stopForm.controls.date" />
 
-			<app-label-manage title="Litri"></app-label-manage>
+			<app-label-manage title="Litri" />
 			<app-input-litres
 				(selectedPetrolStation)="petrolStationFromPrice.emit($event)"
 				[disableOnlinePrice]="disableOnlinePrice"
@@ -25,9 +25,9 @@
 				[showConsumption]="false"
 				[totalCostFormControl]="stopForm.controls.totalPrice"
 				[triggerErrors]="triggerErrors"
-				[vehicleId]="vehicleId"></app-input-litres>
+				[vehicleId]="vehicleId" />
 
-			<app-label-manage title="Lokacija"></app-label-manage>
+			<app-label-manage title="Lokacija" />
 
 			<app-input-location
 				[autoGetLocation]="autoGetLocation"
@@ -36,7 +36,7 @@
 				[locationFormControl]="stopForm.controls.location"
 				[longitudeFormControl]="stopForm.controls.lon"
 				[petrolStationFormControl]="stopForm.controls.petrolStation"
-				[selectedPetrolStation]="petrolStationFromPrice"></app-input-location>
+				[selectedPetrolStation]="petrolStationFromPrice" />
 		</form>
 	</div>
 

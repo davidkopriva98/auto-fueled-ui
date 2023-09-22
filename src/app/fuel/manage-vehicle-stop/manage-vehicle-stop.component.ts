@@ -1,10 +1,9 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
 import { Country } from '../../entities/country';
 import { Stop } from '../../entities/stop';
-import { Subscription } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../services/user.service';
@@ -20,6 +19,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NgIf } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -43,11 +43,12 @@ import { NgIf } from '@angular/common';
 	],
 	providers: [],
 })
-export class ManageVehicleStopComponent implements OnInit, OnDestroy {
+export class ManageVehicleStopComponent implements OnInit {
 	@Input({ required: true }) vehicleId!: number;
 
 	loadingData = signal(false);
 	savingInProgress = signal(false);
+	title: WritableSignal<string> = signal('Vnesi podatke o točenju');
 
 	autoGetLocation = true;
 
@@ -67,26 +68,24 @@ export class ManageVehicleStopComponent implements OnInit, OnDestroy {
 
 	disableOnlinePrice = false;
 	triggerErrors = new EventEmitter<unknown>();
-	notifyFormIsSet = new EventEmitter<unknown>();
 	protected stop?: Stop;
 
-	private dateChangeSubscription?: Subscription;
+	private destroy = inject(DestroyRef);
 
 	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar, private user: UserService) {}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
 
-		this.dateChangeSubscription = this.stopForm.controls.date.valueChanges.subscribe((value) => {
-			this.disableOnlinePrice = !isSameHour(this.stopForm.controls.date.value!, new Date());
+		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+			this.checkIfOnlinePriceAllowed();
 		});
-	}
-
-	ngOnDestroy(): void {
-		if (this.dateChangeSubscription) {
-			this.dateChangeSubscription.unsubscribe();
-			this.dateChangeSubscription = undefined;
-		}
+		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+			this.checkIfOnlinePriceAllowed();
+		});
+		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+			this.checkIfOnlinePriceAllowed();
+		});
 	}
 
 	saveStop(): void {}
@@ -109,5 +108,12 @@ export class ManageVehicleStopComponent implements OnInit, OnDestroy {
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,
 		};
+	}
+
+	protected checkIfOnlinePriceAllowed(): void {
+		this.disableOnlinePrice =
+			!isSameHour(this.stopForm.controls.date.value!, new Date()) &&
+			this.stopForm.value.lat != null &&
+			this.stopForm.value.lon != null;
 	}
 }
