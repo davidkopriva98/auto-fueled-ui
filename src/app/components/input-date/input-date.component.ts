@@ -1,36 +1,30 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { getDate, getHours, getMinutes, getMonth, getYear, set } from 'date-fns';
-import { BehaviorSubject, Subscription } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { MatInputModule } from '@angular/material/input';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'app-input-date',
-    templateUrl: './input-date.component.html',
-    styleUrls: ['./input-date.component.scss'],
-    standalone: true,
-    imports: [
-        MatFormFieldModule,
-        MtxDatetimepickerModule,
-        MatInputModule,
-        ReactiveFormsModule,
-    ],
+	selector: 'app-input-date',
+	templateUrl: './input-date.component.html',
+	styleUrls: ['./input-date.component.scss'],
+	standalone: true,
+	imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule],
 })
-export class InputDateComponent implements OnInit, OnDestroy {
-	@Input() datetimeFormControl?: FormControl<Date | null>;
-	@Input() dateIsSet?: EventEmitter<unknown>;
+export class InputDateComponent implements OnInit {
+	@Input({ required: true }) datetimeFormControl!: FormControl<Date | null>;
 	@Input() disabled?: BehaviorSubject<boolean>;
 
 	dateFormControl: FormControl<Date> = new FormControl<Date>(new Date(), { nonNullable: true });
 	timeFormControl: FormControl<Date> = new FormControl<Date>(new Date(), { nonNullable: true });
 
-	private disabledSubscription?: Subscription;
-	private dateSubscription?: Subscription;
+	private destroy = inject(DestroyRef);
 
 	ngOnInit(): void {
-		this.disabledSubscription = this.disabled?.subscribe((value) => {
+		this.disabled?.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
 			if (value) {
 				this.dateFormControl.disable();
 				this.timeFormControl.disable();
@@ -39,26 +33,15 @@ export class InputDateComponent implements OnInit, OnDestroy {
 				this.timeFormControl.enable();
 			}
 		});
-		this.dateSubscription = this.dateIsSet?.subscribe(() => {
-			this.dateFormControl.setValue(this.datetimeFormControl?.value!);
-			this.timeFormControl.setValue(this.datetimeFormControl?.value!);
-		});
-	}
-
-	ngOnDestroy(): void {
-		if (this.disabledSubscription) {
-			this.disabledSubscription.unsubscribe();
-			this.disabledSubscription = undefined;
-		}
-		if (this.dateSubscription) {
-			this.dateSubscription.unsubscribe();
-			this.dateSubscription = undefined;
+		if (this.datetimeFormControl.value != null) {
+			this.dateFormControl.setValue(this.datetimeFormControl.value);
+			this.timeFormControl.setValue(this.datetimeFormControl.value);
 		}
 	}
 
 	dateChanged() {
-		this.datetimeFormControl!.setValue(
-			set(this.datetimeFormControl!.value!, {
+		this.datetimeFormControl.setValue(
+			set(this.datetimeFormControl.value!, {
 				date: getDate(this.dateFormControl.value),
 				month: getMonth(this.dateFormControl.value),
 				year: getYear(this.dateFormControl.value),
@@ -66,8 +49,8 @@ export class InputDateComponent implements OnInit, OnDestroy {
 		);
 	}
 	timeChanged() {
-		this.datetimeFormControl!.setValue(
-			set(this.datetimeFormControl!.value!, {
+		this.datetimeFormControl.setValue(
+			set(this.datetimeFormControl.value!, {
 				hours: getHours(this.timeFormControl.value),
 				minutes: getMinutes(this.timeFormControl.value),
 				seconds: 0,
