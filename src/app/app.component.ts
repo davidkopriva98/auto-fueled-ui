@@ -14,6 +14,7 @@ import { NavigationStatusService } from './services/navigation-status.service';
 import sl from '@angular/common/locales/sl';
 import { registerLocaleData } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIconRegistry } from '@angular/material/icon';
 
 @Component({
 	selector: 'app-root',
@@ -30,8 +31,10 @@ export class AppComponent implements OnInit {
 		private userService: UserService,
 		private cookieService: CookieManagerService,
 		private router: Router,
-		private navigationStatus: NavigationStatusService
+		private navigationStatus: NavigationStatusService,
+		private iconRegistry: MatIconRegistry
 	) {
+		this.iconRegistry.setDefaultFontSetClass('material-icons-outlined');
 		this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
 			if (event instanceof NavigationStart) {
 				this.navigationStatus.loading.next(true);
