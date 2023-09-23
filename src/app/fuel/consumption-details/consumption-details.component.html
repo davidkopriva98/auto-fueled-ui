@@ -157,7 +157,7 @@
 			<ng-container *ngIf="showOptionForMap()">
 				<app-label-manage (toggled)="showMap.set($event)" [showToggle]="true" title="Zemljevid"></app-label-manage>
 				<div *ngIf="showMap()" @fadeSlideInOut class="no-overflow" id="map">
-					<app-open-layers-map [stops]="consumptionEntity.stopDtos"></app-open-layers-map>
+					<app-open-layers-map [stops]="consumptionEntity.stopDtos" disableOpenLink="true"></app-open-layers-map>
 				</div>
 			</ng-container>
 			<div id="footer">

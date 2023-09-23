@@ -79,7 +79,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 			}
 		});
 
-		this.petrolStationApi.getAllPetrolStations().subscribe({
+		this.petrolStationApi.getAllPetrolStations(false).subscribe({
 			next: (response) => {
 				this.petrolStations = response;
 
@@ -120,7 +120,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 					country_code: response.address.country_code,
 					country: response.address.country,
 				});
-				this.locationFormControl?.setValue(response.address.city);
+				this.locationFormControl?.setValue(response.name);
 				this.loadingCountry = false;
 			},
 			error: (err) => {

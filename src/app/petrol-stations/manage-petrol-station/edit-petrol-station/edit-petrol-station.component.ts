@@ -13,6 +13,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { HttpErrorResponse } from '@angular/common/http';
+import { UserService } from '../../../services/user.service';
+import { PetrolStation } from '../../../entities/petrol-station';
 
 @Component({
 	selector: 'app-edit-petrol-station',
@@ -34,14 +36,16 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
 	private petrolStationId?: number;
+	private originalPetrolStation?: PetrolStation;
 
 	constructor(
 		private snackBar: MatSnackBar,
 		private petrolStationApi: PetrolStationRestApiService,
 		private location: Location,
-		private route: ActivatedRoute
+		private route: ActivatedRoute,
+		user: UserService
 	) {
-		super();
+		super(user);
 	}
 
 	ngOnInit() {
@@ -51,6 +55,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 
 		this.petrolStationApi.getPetrolStation(this.petrolStationId!).subscribe({
 			next: (response) => {
+				this.originalPetrolStation = response;
 				this.title = `Uredi ${response.brand} črpalko`;
 				this.petrolStationForm.controls.brand.setValue(response.brand!);
 				if (response.image) {
@@ -68,6 +73,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 	override savePetrolStation() {
 		if (this.petrolStationForm.valid) {
 			super.createPetrolStation();
+			this.newPetrolStation!.createdBy = this.originalPetrolStation?.createdBy ?? this.user.email;
 			this.petrolStationApi.updatePetrolStation(this.petrolStationId!, this.newPetrolStation!).subscribe({
 				next: () => {
 					this.location.back();

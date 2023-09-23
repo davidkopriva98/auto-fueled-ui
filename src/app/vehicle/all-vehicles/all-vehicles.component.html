@@ -12,7 +12,7 @@
 	<mat-drawer-content>
 		<div class="main-view">
 			<div *ngIf="!loading()" class="lists-wrapper">
-				<div class="list list__vehicle">
+				<div [class.no-padding-empty-list]="priorityVehicles().length === 0" class="list list__vehicle">
 					<ng-container *ngFor="let vehicle of priorityVehicles()">
 						<app-vehicle-card
 							(changedFavourite)="moveVehicle($event)"
@@ -23,7 +23,7 @@
 				<ng-container *ngIf="normalVehicles().length > 0 && priorityVehicles().length > 0">
 					<mat-divider></mat-divider>
 				</ng-container>
-				<div class="list list__vehicle">
+				<div [class.no-padding-empty-list]="normalVehicles().length === 0" class="list list__vehicle">
 					<ng-container *ngFor="let vehicle of normalVehicles()">
 						<app-vehicle-card
 							(changedFavourite)="moveVehicle($event)"
@@ -56,7 +56,7 @@
 					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
 				</div>
 			</ng-container>
-			<button class="fixed-br" mat-fab routerLink="add">
+			<button class="fixed-br" mat-mini-fab routerLink="add">
 				<mat-icon>add</mat-icon>
 			</button>
 		</div>

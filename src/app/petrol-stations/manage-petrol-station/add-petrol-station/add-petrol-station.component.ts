@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-add-petrol-station',
@@ -35,9 +36,10 @@ export class AddPetrolStationComponent extends ManagePetrolStationComponent impl
 	constructor(
 		private snackBar: MatSnackBar,
 		private petrolStationApi: PetrolStationRestApiService,
-		private location: Location
+		private location: Location,
+		user: UserService
 	) {
-		super();
+		super(user);
 	}
 
 	ngOnInit() {

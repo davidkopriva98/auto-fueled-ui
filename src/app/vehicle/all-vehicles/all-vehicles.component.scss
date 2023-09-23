@@ -22,6 +22,10 @@
 	display: flex;
 }
 
+.no-padding-empty-list {
+	padding: 0;
+}
+
 .lists-wrapper {
 	@include list-wrapper();
 	width: 100vw;

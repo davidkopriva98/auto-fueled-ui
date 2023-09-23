@@ -1,5 +1,3 @@
 import { Country } from './country';
 
-export interface NominatimReverseAddress extends Country {
-	city: string;
-}
+export interface NominatimReverseAddress extends Country {}
