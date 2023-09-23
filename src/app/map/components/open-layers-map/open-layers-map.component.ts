@@ -13,6 +13,7 @@ import CircleStyle from 'ol/style/Circle';
 import { boundingExtent } from 'ol/extent';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { Router } from '@angular/router';
 
 @Component({
 	selector: 'app-open-layers-map',
@@ -23,6 +24,7 @@ import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 })
 export class OpenLayersMapComponent implements OnChanges {
 	@Input() stops: Stop[] = [];
+	@Input() disableOpenLink: 'true' | 'false' = 'false';
 
 	private map?: Map;
 	private centre = [0.0, 0.0];
@@ -54,7 +56,12 @@ export class OpenLayersMapComponent implements OnChanges {
 		fill: this.outerCircleFill,
 	});
 
-	constructor(private snackbar: MatSnackBar, private ngZone: NgZone, private date: DateFnsPipe) {}
+	constructor(
+		private snackbar: MatSnackBar,
+		private ngZone: NgZone,
+		private date: DateFnsPipe,
+		private router: Router
+	) {}
 
 	ngOnChanges(changes: SimpleChanges) {
 		if (changes['stops']) {
@@ -117,6 +124,8 @@ export class OpenLayersMapComponent implements OnChanges {
 		});
 		this.stops.forEach((stop) => {
 			const feature = new Feature({
+				consumptionId: stop.partOfConsumptionId,
+				vehicleId: stop.vehicleId,
 				petrolStationBrand: stop.petrolStationDto?.brand ?? 'Ni podatka',
 				date: stop.date,
 				geometry: new Point(fromLonLat([stop.longitude!, stop.latitude!])),
@@ -179,12 +188,32 @@ export class OpenLayersMapComponent implements OnChanges {
 					} else {
 						const feature = features[0];
 						this.ngZone.run(() => {
-							this.snackbar.open(
-								`${feature.get('petrolStationBrand')}, ${this.date.transform(
-									feature.get('date'),
-									'd.M.yy'
-								)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`
-							);
+							if (this.disableOpenLink === 'true') {
+								this.snackbar.open(
+									`${feature.get('petrolStationBrand')}, ${this.date.transform(
+										feature.get('date'),
+										'd.M.yy'
+									)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`
+								);
+							} else {
+								this.snackbar
+									.open(
+										`${feature.get('petrolStationBrand')}, ${this.date.transform(
+											feature.get('date'),
+											'd.M.yy'
+										)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`,
+										'ODPRI'
+									)
+									.onAction()
+									.subscribe(() => {
+										void this.router.navigate([
+											'/vehicle',
+											feature.get('vehicleId'),
+											'fuel',
+											feature.get('consumptionId'),
+										]);
+									});
+							}
 						});
 					}
 				}
