@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PetrolStation } from '../entities/petrol-station';
 import { environment } from '../../environments/environment';
@@ -14,12 +14,12 @@ export class PetrolStationRestApiService {
 		return this.http.get<PetrolStation>(`${environment.apiUrl}/petrol-station/${petrolStationId}`);
 	}
 
-	getAllBasicPetrolStations(): Observable<PetrolStation[]> {
-		return this.http.get<PetrolStation[]>(`${environment.apiUrl}/petrol-station/basic`);
-	}
-
-	getAllPetrolStations(): Observable<PetrolStation[]> {
-		return this.http.get<PetrolStation[]>(`${environment.apiUrl}/petrol-station`);
+	getAllPetrolStations(sortOnlyByBrand?: boolean): Observable<PetrolStation[]> {
+		let params: HttpParams = new HttpParams();
+		if (sortOnlyByBrand !== undefined && !sortOnlyByBrand) {
+			params = params.set('sortOnlyByBrand', false);
+		}
+		return this.http.get<PetrolStation[]>(`${environment.apiUrl}/petrol-station`, { params: params });
 	}
 
 	createPetrolStation(petrolStation: PetrolStation): Observable<PetrolStation> {
