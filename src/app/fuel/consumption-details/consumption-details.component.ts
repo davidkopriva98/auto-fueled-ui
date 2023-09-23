@@ -102,9 +102,9 @@ export class ConsumptionDetailsComponent implements OnInit {
 
 	private enableShowLocation(): boolean {
 		return (
-			this.consumptionEntity.cityDriving !== 0 ||
-			this.consumptionEntity.ruralDriving !== 0 ||
-			this.consumptionEntity.motorwayDriving !== 0
+			(this.consumptionEntity.cityDriving !== 0 && this.consumptionEntity.cityDriving != null) ||
+			(this.consumptionEntity.ruralDriving !== 0 && this.consumptionEntity.ruralDriving != null) ||
+			(this.consumptionEntity.motorwayDriving !== 0 && this.consumptionEntity.motorwayDriving != null)
 		);
 	}
 
