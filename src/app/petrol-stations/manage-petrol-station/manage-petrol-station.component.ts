@@ -9,6 +9,7 @@ import { NgIf } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { UserService } from '../../services/user.service';
 
 @Component({
 	selector: 'app-manage-petrol-station.ts',
@@ -34,8 +35,9 @@ export class ManagePetrolStationComponent {
 		brand: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
 		image: new FormControl(null),
 	});
-
 	newPetrolStation?: PetrolStation;
+
+	constructor(public user: UserService) {}
 
 	savePetrolStation(): void {}
 
@@ -43,6 +45,8 @@ export class ManagePetrolStationComponent {
 		this.newPetrolStation = {
 			image: this.petrolStationForm.controls.image.value,
 			brand: this.petrolStationForm.controls.brand.value,
+			createdBy: this.user.email!,
+			modifiedBy: this.user.email!,
 		};
 	}
 }
