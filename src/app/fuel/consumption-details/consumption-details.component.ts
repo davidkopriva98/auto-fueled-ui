@@ -70,7 +70,7 @@ export class ConsumptionDetailsComponent implements OnInit {
 
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 	protected readonly Math = Math;
-
+	protected readonly stop = stop;
 	private sumsCalculated: WritableSignal<boolean> = signal(false);
 	private drivingDataDisplayed: WritableSignal<boolean> = signal(false);
 	private unknownRoadCalculated: WritableSignal<boolean> = signal(false);
@@ -98,6 +98,20 @@ export class ConsumptionDetailsComponent implements OnInit {
 		this.calculateSums();
 		this.showDrivingData();
 		this.checkForUnknownRoad();
+	}
+
+	hasFuelCost(): boolean {
+		return this.consumptionEntity.stopDtos.every((value) => value.pricePerLitre);
+	}
+
+	priceOfKilometre(): number {
+		return (
+			(this.consumptionEntity.stopDtos
+				.map((value) => value.pricePerLitre!)
+				.reduce((previousValue, currentValue) => previousValue + currentValue) /
+				this.consumptionEntity.stopDtos.length) *
+			this.consumptionEntity.consumption!
+		);
 	}
 
 	private enableShowLocation(): boolean {
