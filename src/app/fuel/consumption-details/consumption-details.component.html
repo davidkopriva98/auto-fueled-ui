@@ -49,6 +49,14 @@
 						<span class="unit">&nbsp;km</span>
 					</div>
 				</div>
+				<div *ngIf="consumptionEntity.consumption && hasFuelCost()" class="icon-key-value">
+					<mat-icon>currency_exchange</mat-icon>
+					<div class="key-value">
+						<span class="key">Cena kilometra:</span>
+						<span class="value">{{ priceOfKilometre() | number : '1.1-1' }}</span>
+						<span class="unit">&nbsp; centov</span>
+					</div>
+				</div>
 			</div>
 			<ng-container *ngIf="!consumptionEntity.firstFuel && !loading()">
 				<app-label-manage title="Poraba"></app-label-manage>
@@ -138,7 +146,7 @@
 							<span class="unit">&nbsp;l</span>
 						</div>
 					</div>
-					<div class="icon-key-value">
+					<div *ngIf="sumCosts != undefined && sumCosts > 0" class="icon-key-value">
 						<mat-icon>euro</mat-icon>
 						<div class="key-value">
 							<span class="key">Skupaj znesek:</span>
