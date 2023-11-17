@@ -54,12 +54,12 @@
 					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
 					<div>
 						<p>
-							Zamenjana pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
-							{{ tyreChangeDetail.fromTyre.position }}
+							Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
+							{{ tyreChangeDetail.fromTyre.position }} - {{ tyreChangeDetail.fromTyre.size }}
 						</p>
 						<p>
 							Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
-							{{ tyreChangeDetail.toTyre.position }}
+							{{ tyreChangeDetail.toTyre.position }} - {{ tyreChangeDetail.toTyre.size }}
 						</p>
 					</div>
 					<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
