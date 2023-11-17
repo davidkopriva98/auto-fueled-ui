@@ -16,7 +16,7 @@
 			</ng-container>
 			<p id="distance">Prevoženih {{ tyre.distanceDriven }} km</p>
 			<p id="location">
-				Lokacija pnevmatike:
+				Lokacija:
 				<ng-container *ngFor="let location of tyre.position ?? '' | split">
 					{{ location | tyreLocationFriendlyName }}
 				</ng-container>
@@ -36,9 +36,9 @@
 			<a [disabled]="tyre.retired" [routerLink]="['..', 'edit', tyre.id]" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</a>
-			<button (click)="retireTyre()" [disabled]="tyre.onVehicle ?? false" color="primary" mat-raised-button>
-				<ng-container *ngIf="tyre.retired"> {{ 'razveljavi: zavrži' | uppercase }} </ng-container>
-				<ng-container *ngIf="!tyre.retired"> {{ 'zavrži' | uppercase }} </ng-container>
+			<button (click)="retireTyre()" [disabled]="tyre.onVehicle" color="warn" mat-icon-button>
+				<mat-icon *ngIf="!tyre.retired">delete</mat-icon>
+				<mat-icon *ngIf="tyre.retired">delete_forever</mat-icon>
 			</button>
 		</div>
 	</div>
