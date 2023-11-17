@@ -98,7 +98,8 @@ export class EditTyreComponent extends ManageTyreComponent {
 					retired: value.retired!,
 					description: value.description ?? null,
 					make: value.make!,
-					location: value.location ?? null,
+					position: value.position ?? null,
+					onVehicle: value.onVehicle ?? false,
 				});
 				this.loading = false;
 			},

@@ -27,6 +27,11 @@ mat-form-field {
 	padding-bottom: 22px;
 }
 
-mat-slide-toggle {
+#sliders {
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+	row-gap: 1rem;
+	justify-content: space-evenly;
 	padding-bottom: 1rem;
 }
