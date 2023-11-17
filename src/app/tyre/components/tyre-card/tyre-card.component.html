@@ -1,35 +1,42 @@
-<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+<mat-card [class.highlight]="tyre.onVehicle" class="custom-mat-card custom-mat-card__no-pointer">
 	<div class="tyre-data">
 		<div class="__title">
 			{{ tyre.make }} {{ tyre.model }}
 
-			<ng-container *ngIf="tyre.retired">
-				<p id="old">Zavržena guma!</p>
-			</ng-container>
+			<div id="type">
+				<app-tyre-icon [type]="tyre.type!"></app-tyre-icon>
+				{{ tyre.type! | tyreTypeFriendlyName }}
+			</div>
 		</div>
 		<mat-divider></mat-divider>
 		<div class="__data">
 			<p id="size">Dimenzija: {{ tyre.size }}</p>
-			<div id="type">
-				Sezona:
-				<app-tyre-icon [type]="tyre.type!"></app-tyre-icon>
-				{{ tyre.type! | tyreTypeFriendlyName }}
-			</div>
+			<ng-container *ngIf="tyre.retired">
+				<p id="retired">Zavržena guma!</p>
+			</ng-container>
 			<p id="distance">Prevoženih {{ tyre.distanceDriven }} km</p>
 			<p id="location">
 				Lokacija pnevmatike:
-				<ng-container *ngFor="let location of tyre.location ?? '' | split">
+				<ng-container *ngFor="let location of tyre.position ?? '' | split">
 					{{ location | tyreLocationFriendlyName }}
 				</ng-container>
 			</p>
+			<ng-container *ngIf="tyre.onVehicle">
+				<p id="on-vehicle">
+					Guma trenutno na vozilu
+					<mat-icon>task_alt</mat-icon>
+				</p>
+			</ng-container>
 			<ng-container *ngIf="tyre.description">
 				<p id="description">{{ tyre.description }}</p>
 			</ng-container>
 		</div>
 		<mat-divider></mat-divider>
 		<div class="__actions">
-			<a [routerLink]="['..', 'edit', tyre.id]" color="accent" mat-raised-button>UREDI</a>
-			<button (click)="retireTyre()" color="primary" mat-raised-button>
+			<a [disabled]="tyre.retired" [routerLink]="['..', 'edit', tyre.id]" mat-icon-button>
+				<mat-icon>edit</mat-icon>
+			</a>
+			<button (click)="retireTyre()" [disabled]="tyre.onVehicle ?? false" color="primary" mat-raised-button>
 				<ng-container *ngIf="tyre.retired"> {{ 'razveljavi: zavrži' | uppercase }} </ng-container>
 				<ng-container *ngIf="!tyre.retired"> {{ 'zavrži' | uppercase }} </ng-container>
 			</button>
