@@ -5,11 +5,12 @@ export interface Tyre {
 	make?: string;
 	model?: string;
 	size?: string;
-	type?: TyreType;
-	location?: string;
-	retired: boolean;
-	description?: string;
 	distanceDriven?: number;
+	description?: string;
+	position?: string;
+	onVehicle: boolean;
+	type?: TyreType;
+	retired: boolean;
 	vehicleId?: number;
 
 	createdBy?: string;
