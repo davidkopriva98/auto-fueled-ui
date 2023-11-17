@@ -86,6 +86,9 @@ export class ManageTyreChangeComponent implements OnInit {
 
 		this.activeTyres = this.tyres.active;
 		this.activeTyresOnVehicle = this.activeTyres.filter((tyre) => tyre.onVehicle);
+		if (this.activeTyresOnVehicle.length === 0) {
+			this.activeTyresOnVehicle = this.activeTyres;
+		}
 
 		this.tyreChangeApi.getTyreChanges(this.vehicleId).subscribe((response) => {
 			if (response.length > 0) {
