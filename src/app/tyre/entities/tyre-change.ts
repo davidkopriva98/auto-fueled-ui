@@ -1,12 +1,12 @@
-import { TyreSwap } from './tyre-swap';
+import { TyreChangeDetails } from './tyre-change-details';
 
 export interface TyreChange {
 	id?: number;
 	date: string;
-	kilometres: number;
+	odo: number;
 	vehicleId?: number;
 	description?: string;
-	tyreSwaps?: TyreSwap[];
+	tyreChangeDetails?: TyreChangeDetails[];
 
 	createdBy?: string;
 	modifiedBy?: string;

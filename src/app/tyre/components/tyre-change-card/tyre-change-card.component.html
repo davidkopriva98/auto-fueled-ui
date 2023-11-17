@@ -1,13 +1,13 @@
 <mat-card class="custom-mat-card custom-mat-card__no-pointer">
 	<div class="tyre-change">
 		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
-		<p id="kilometres">Zamenjano pri: {{ tyreChange.kilometres }} kilometrih</p>
+		<p id="kilometres">Zamenjano pri: {{ tyreChange.odo }} kilometrih</p>
 		<mat-divider id="divider1"></mat-divider>
 		<div id="swaps">
 			<h3>Pnevmatike:</h3>
-			<ng-container *ngFor="let swap of tyreChange.tyreSwaps">
+			<ng-container *ngFor="let swap of tyreChange.tyreChangeDetails">
 				<div class="swap mat-elevation-z2">
-					<p>Lokacija: {{ swap.fromTyre.location ?? '' | tyreLocationFriendlyName }}</p>
+					<p>Lokacija: {{ swap.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
 					<div class="tyres">
 						<p>
 							Iz:

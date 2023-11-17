@@ -100,9 +100,9 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 				this.tyreChangeForm.setValue({
 					date: new Date(value.date),
 					description: value.description ?? null,
-					kilometres: value.kilometres,
+					odo: value.odo,
 				});
-				this.tyreSwaps.set(value.tyreSwaps ?? []);
+				this.tyreChangeDetails.set(value.tyreChangeDetails ?? []);
 				this.loading = false;
 			},
 			error: (err) => {
