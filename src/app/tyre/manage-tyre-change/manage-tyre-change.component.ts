@@ -18,7 +18,7 @@ import { InputDateComponent } from '../../components/input-date/input-date.compo
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { TyreSwap } from '../entities/tyre-swap';
+import { TyreChangeDetails } from '../entities/tyre-change-details';
 import { MatCardModule } from '@angular/material/card';
 import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
 import { TyreResponse } from '../entities/tyre-response';
@@ -51,20 +51,22 @@ export class ManageTyreChangeComponent implements OnInit {
 	@Input({ required: true }) vehicleId!: number;
 	@Input() tyres!: TyreResponse;
 	activeTyres: Tyre[] = [];
+	activeTyresOnVehicle: Tyre[] = [];
 	previousKilometres: WritableSignal<number | undefined> = signal(undefined);
 
 	tyreChangeForm = new FormGroup<TyreChangeForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
-		kilometres: new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }),
+		odo: new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl<string | null>(null),
 	});
 
 	title: string = '';
 	loading = false;
 
-	fromTyre: WritableSignal<Tyre | undefined> = signal(undefined);
-	toTyre: WritableSignal<Tyre | undefined> = signal(undefined);
-	tyreSwaps: WritableSignal<TyreSwap[]> = signal([]);
+	showSelectTyres: WritableSignal<boolean> = signal(true);
+	fromTyre: Tyre | undefined = undefined;
+	toTyre: Tyre | undefined = undefined;
+	tyreChangeDetails: WritableSignal<TyreChangeDetails[]> = signal([]);
 	alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
 
 	constructor(
@@ -83,32 +85,51 @@ export class ManageTyreChangeComponent implements OnInit {
 		}
 
 		this.activeTyres = this.tyres.active;
+		this.activeTyresOnVehicle = this.activeTyres.filter((tyre) => tyre.onVehicle);
 
 		this.tyreChangeApi.getTyreChanges(this.vehicleId).subscribe((response) => {
 			if (response.length > 0) {
-				this.previousKilometres.set(response[0].kilometres);
+				this.previousKilometres.set(response.at(-1)!.odo);
+				this.tyreChangeForm.controls.odo.addValidators(Validators.min(this.previousKilometres()!));
 			}
 		});
 	}
 
 	saveTyreChange(): void {}
 
-	addTyreSwap(): void {
-		const tyreSwap: TyreSwap = {
-			fromTyre: this.fromTyre()!,
-			toTyre: this.toTyre()!,
-		};
-		this.tyreSwaps.mutate((array) => array.push(tyreSwap));
-		this.alreadyUsedTyres.mutate((array) => array.add(this.fromTyre()!.id!));
-		this.alreadyUsedTyres.mutate((array) => array.add(this.toTyre()!.id!));
-		this.fromTyre.set(undefined);
-		this.toTyre.set(undefined);
+	setFromTyre(tyre: Tyre): void {
+		if (this.toTyre) {
+			this.addTyreChangeDetail(tyre, this.toTyre!);
+		} else {
+			this.fromTyre = tyre;
+		}
 	}
 
-	removeTyreSwap(tyreSwap: TyreSwap): void {
+	setToTyre(tyre: Tyre): void {
+		if (this.fromTyre) {
+			this.addTyreChangeDetail(this.fromTyre!, tyre);
+		} else {
+			this.toTyre = tyre;
+		}
+	}
+
+	addTyreChangeDetail(from: Tyre, to: Tyre): void {
+		const tyreSwap: TyreChangeDetails = {
+			fromTyre: from,
+			toTyre: to,
+		};
+		this.tyreChangeDetails.mutate((array) => array.push(tyreSwap));
+		this.alreadyUsedTyres.mutate((array) => array.add(from.id!));
+		this.alreadyUsedTyres.mutate((array) => array.add(to.id!));
+		this.showSelectTyres.set(false);
+		this.fromTyre = undefined;
+		this.toTyre = undefined;
+	}
+
+	removeTyreDetail(tyreSwap: TyreChangeDetails): void {
 		this.alreadyUsedTyres.mutate((ids) => ids.delete(tyreSwap.fromTyre.id!));
 		this.alreadyUsedTyres.mutate((ids) => ids.delete(tyreSwap.toTyre.id!));
-		this.tyreSwaps.update((data) =>
+		this.tyreChangeDetails.update((data) =>
 			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id))
 		);
 	}
@@ -117,8 +138,8 @@ export class ManageTyreChangeComponent implements OnInit {
 		return {
 			date: format(this.tyreChangeForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.tyreChangeForm.value.description ?? undefined,
-			tyreSwaps: this.tyreSwaps(),
-			kilometres: this.tyreChangeForm.value.kilometres!,
+			tyreChangeDetails: this.tyreChangeDetails(),
+			odo: this.tyreChangeForm.value.odo!,
 			createdBy: this.user.email,
 			modifiedBy: this.user.email,
 		};
