@@ -8,9 +8,12 @@
 			<ng-container *ngFor="let tyre of activeTyres()">
 				<app-tyre-card (fetchData)="reloadTyres($event)" [tyre]="tyre"></app-tyre-card>
 			</ng-container>
-			<ng-container *ngIf="activeTyres().length === 0"> Nobena pnevmatika še ni bila dodana! </ng-container>
+			<ng-container *ngIf="activeTyres().length === 0" id="no-tyres">
+				Nobena pnevmatika še ni bila dodana!
+			</ng-container>
+
 			<ng-container *ngIf="retiredTyres().length !== 0">
-				<h2>Upokojene pnevmatike:</h2>
+				<h2>Stare pnevmatike:</h2>
 			</ng-container>
 			<ng-container *ngFor="let tyre of retiredTyres()">
 				<app-tyre-card (fetchData)="reloadTyres($event)" [tyre]="tyre"></app-tyre-card>
