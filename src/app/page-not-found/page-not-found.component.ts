@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { NgOptimizedImage } from '@angular/common';
+import { Location, NgOptimizedImage } from '@angular/common';
 import { NavBarComponent } from '../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
@@ -12,4 +12,10 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 	standalone: true,
 	imports: [NavBarComponent, NgOptimizedImage, MatButtonModule, RouterLink, MatBottomSheetModule],
 })
-export class PageNotFoundComponent {}
+export class PageNotFoundComponent {
+	location = inject(Location);
+
+	navigateBack(): void {
+		this.location.back();
+	}
+}
