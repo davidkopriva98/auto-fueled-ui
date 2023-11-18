@@ -8,7 +8,7 @@ import { UserService } from '../../services/user.service';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { GenericEdit } from '../helpers/generic-edit';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
-import { fadeSlideInOut } from '../../animations';
+import { fadeSlideInOut } from '../../animations/animations';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';

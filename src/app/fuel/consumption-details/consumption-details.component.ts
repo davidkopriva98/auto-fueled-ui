@@ -11,7 +11,7 @@ import {
 import { Consumption } from '../../entities/consumption';
 import { DecimalPipe, Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { fadeSlideInOut } from '../../animations';
+import { fadeSlideInOut } from '../../animations/animations';
 import { Severity } from '../../entities/severity';
 import { CommunicatorService } from '../services/communicator.service';
 import { ConsumptionIconColour } from '../helpers/consumption-icon-colour';

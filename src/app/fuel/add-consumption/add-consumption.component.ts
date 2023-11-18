@@ -27,7 +27,7 @@ import { Country } from '../../entities/country';
 import { UserService } from '../../services/user.service';
 import { CreateConsumption } from '../../entities/create-consumption';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
-import { fadeSlideInOut, slideVertical } from '../../animations';
+import { fadeSlideInOut, slideVertical } from '../../animations/animations';
 import { Subscription } from 'rxjs';
 import { TripRestApiService } from '../services/trip-rest-api.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
