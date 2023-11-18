@@ -31,7 +31,7 @@
 						*ngFor="let tyre of activeTyresOnVehicle"
 						[disabled]="alreadyUsedTyres().has(tyre.id!)"
 						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position }} - {{ tyre.size }}
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
 			</mat-form-field>
@@ -42,7 +42,7 @@
 						*ngFor="let tyre of activeTyres"
 						[disabled]="alreadyUsedTyres().has(tyre.id!) || fromTyre?.id === tyre.id"
 						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position }} - {{ tyre.size }}
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
 			</mat-form-field>
@@ -55,11 +55,11 @@
 					<div>
 						<p>
 							Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
-							{{ tyreChangeDetail.fromTyre.position }} - {{ tyreChangeDetail.fromTyre.size }}
+							{{ tyreChangeDetail.fromTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.fromTyre.size }}
 						</p>
 						<p>
 							Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
-							{{ tyreChangeDetail.toTyre.position }} - {{ tyreChangeDetail.toTyre.size }}
+							{{ tyreChangeDetail.toTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.toTyre.size }}
 						</p>
 					</div>
 					<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
