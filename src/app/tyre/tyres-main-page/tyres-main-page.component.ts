@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { ActivatedRoute, NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
@@ -17,10 +17,11 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
-	selector: 'app-everything-tyre',
-	templateUrl: './everything-tyre.component.html',
-	styleUrls: ['./everything-tyre.component.scss'],
+	selector: 'app-tyres-main-page',
+	templateUrl: './tyres-main-page.component.html',
+	styleUrls: ['./tyres-main-page.component.scss'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		NavBarComponent,
 		MatSidenavModule,
@@ -36,7 +37,7 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 		MatBottomSheetModule,
 	],
 })
-export class EverythingTyreComponent implements OnInit, OnDestroy {
+export class TyresMainPageComponent implements OnInit, OnDestroy {
 	vehicle?: Vehicle;
 	links: DrawerLink[] = [];
 	active?: View;
