@@ -1,34 +1,31 @@
-<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+<mat-card class="custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
 	<div class="tyre-change">
 		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
-		<p id="kilometres">Zamenjano pri: {{ tyreChange.odo }} kilometrih</p>
-		<mat-divider id="divider1"></mat-divider>
-		<div id="swaps">
-			<h3>Pnevmatike:</h3>
-			<ng-container *ngFor="let swap of tyreChange.tyreChangeDetails">
-				<div class="swap mat-elevation-z2">
-					<p>Lokacija: {{ swap.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
+		<p id="odo">Zamenjano pri: {{ tyreChange.odo }} kilometrih</p>
+		<ng-container *ngIf="tyreChange.description">
+			{{ tyreChange.description }}
+		</ng-container>
+		<mat-divider></mat-divider>
+		<div id="change-details">
+			<h3>Zamenjane pnevmatike:</h3>
+			<ng-container *ngFor="let tyreChange of tyreChange.tyreChangeDetails">
+				<mat-card class="custom-mat-card__no-pointer change-detail mat-elevation-z2">
+					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
 					<div class="tyres">
+						<p id="position">Pozicija: {{ tyreChange.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
 						<p>
-							Iz:
-							<app-tyre-icon [type]="swap.fromTyre.type!"></app-tyre-icon>
-							{{ swap.fromTyre.make }} {{ swap.fromTyre.model }}
+							Stara pnevmatika:
+							<app-tyre-icon [type]="tyreChange.fromTyre.type!"></app-tyre-icon>
+							{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }} - {{ tyreChange.fromTyre.size }}
 						</p>
 						<p>
-							V:
-							<app-tyre-icon [type]="swap.toTyre.type!"></app-tyre-icon>
-							{{ swap.toTyre.make }} {{ swap.toTyre.model }}
+							Nova pnevmatika:
+							<app-tyre-icon [type]="tyreChange.toTyre.type!"></app-tyre-icon>
+							{{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }} - {{ tyreChange.toTyre.size }}
 						</p>
 					</div>
-				</div>
+				</mat-card>
 			</ng-container>
-		</div>
-		<mat-divider id="divider2"></mat-divider>
-		<div id="descriptionaction">
-			<ng-container *ngIf="tyreChange.description">
-				<p id="description">Opis: {{ tyreChange.description }}</p>
-			</ng-container>
-			<a [routerLink]="['edit', tyreChange.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
 		</div>
 	</div>
 </mat-card>
