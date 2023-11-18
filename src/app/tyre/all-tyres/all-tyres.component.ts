@@ -30,7 +30,7 @@ export class AllTyresComponent implements OnInit {
 		this.vehicleId = +this.vehicleId;
 		if (this.vehicleId == null) {
 			console.error('Route has no vehicle id.');
-			this.snackbar.open('Zgodila se je napaka.');
+			this.snackbar.open('Zgodila se je napaka. Neveljaven URL naslov.');
 			this.location.back();
 		}
 		this.getTyres();

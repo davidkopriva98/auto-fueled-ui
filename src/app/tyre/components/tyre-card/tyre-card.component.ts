@@ -1,4 +1,4 @@
-import { Component, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, Output } from '@angular/core';
 import { Tyre } from '../../entities/tyre';
 import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
 import { MatIconModule } from '@angular/material/icon';
@@ -20,6 +20,7 @@ import { BehaviorSubject } from 'rxjs';
 	templateUrl: './tyre-card.component.html',
 	styleUrls: ['./tyre-card.component.scss'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatCardModule,
 		MatDividerModule,

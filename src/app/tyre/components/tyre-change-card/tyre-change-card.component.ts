@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TyreChange } from '../../entities/tyre-change';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { RouterLink } from '@angular/router';
@@ -15,6 +15,7 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 	templateUrl: './tyre-change-card.component.html',
 	styleUrls: ['./tyre-change-card.component.scss'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatCardModule,
 		MatIconModule,

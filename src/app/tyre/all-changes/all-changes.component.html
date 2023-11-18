@@ -1,10 +1,10 @@
-<ng-container *ngIf="loading; else showTyreChanges">
+<ng-container *ngIf="loading(); else showTyreChanges">
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #showTyreChanges>
 	<div class="wrapper">
 		<div class="data">
-			<ng-container *ngFor="let tyreChange of tyreChanges">
+			<ng-container *ngFor="let tyreChange of tyreChanges()">
 				<app-tyre-change-card [tyreChange]="tyreChange"></app-tyre-change-card>
 			</ng-container>
 		</div>

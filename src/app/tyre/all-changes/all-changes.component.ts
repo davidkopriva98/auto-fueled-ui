@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Location, NgIf, NgFor } from '@angular/common';
+import { Location, NgFor, NgIf } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreChange } from '../entities/tyre-change';
 import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
@@ -10,23 +10,16 @@ import { TyreChangeCardComponent } from '../components/tyre-change-card/tyre-cha
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
-    selector: 'app-all-changes',
-    templateUrl: './all-changes.component.html',
-    styleUrls: ['./all-changes.component.scss'],
-    standalone: true,
-    imports: [
-        NgIf,
-        MtxLoaderModule,
-        NgFor,
-        TyreChangeCardComponent,
-        MatButtonModule,
-        RouterLink,
-        MatIconModule,
-    ],
+	selector: 'app-all-changes',
+	templateUrl: './all-changes.component.html',
+	styleUrls: ['./all-changes.component.scss'],
+	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [NgIf, MtxLoaderModule, NgFor, TyreChangeCardComponent, MatButtonModule, RouterLink, MatIconModule],
 })
 export class AllChangesComponent implements OnInit {
-	tyreChanges: TyreChange[] = [];
-	loading = true;
+	tyreChanges: WritableSignal<TyreChange[]> = signal([]);
+	loading: WritableSignal<boolean> = signal(true);
 	private vehicleId?: number;
 
 	constructor(
@@ -42,7 +35,7 @@ export class AllChangesComponent implements OnInit {
 			this.getTyreChanges();
 		} else {
 			console.error('Route has no vehicle id.');
-			this.snackbar.open('Zgodila se je napaka.');
+			this.snackbar.open('Zgodila se je napaka. Neveljaven URL naslov');
 			this.location.back();
 		}
 	}
@@ -50,9 +43,9 @@ export class AllChangesComponent implements OnInit {
 	private getTyreChanges(): void {
 		this.tyreChangeApi.getTyreChanges(this.vehicleId!).subscribe({
 			next: (value) => {
-				this.tyreChanges = value;
+				this.tyreChanges.set(value);
 				setTimeout(() => {
-					this.loading = false;
+					this.loading.set(false);
 				}, 300);
 			},
 			error: (err) => {

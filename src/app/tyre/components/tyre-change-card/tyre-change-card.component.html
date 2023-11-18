@@ -1,4 +1,4 @@
-<mat-card class="custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
+<mat-card class="custom-mat-card custom-mat-card__no-pointer">
 	<div class="tyre-change">
 		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
 		<p id="odo">Zamenjano pri: {{ tyreChange.odo }} kilometrih</p>
@@ -9,7 +9,8 @@
 		<div id="change-details">
 			<h3>Zamenjane pnevmatike:</h3>
 			<ng-container *ngFor="let tyreChange of tyreChange.tyreChangeDetails">
-				<mat-card class="custom-mat-card__no-pointer change-detail mat-elevation-z2">
+				<mat-card
+					class="custom-mat-card custom-mat-card__no-pointer change-detail mat-elevation-z2 custom-mat-card__no-hover">
 					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
 					<div class="tyres">
 						<p id="position">Pozicija: {{ tyreChange.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
