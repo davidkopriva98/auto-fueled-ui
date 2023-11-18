@@ -37,7 +37,7 @@
 			mat-icon-button
 			matSuffix
 			type="button">
-			<mat-icon fontSet="material-icons-outlined">cancel</mat-icon>
+			<mat-icon>cancel</mat-icon>
 		</button>
 		<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPetrolStationBrand" autoActiveFirstOption>
 			<mat-option *ngFor="let petrolStation of filteredPetrolStations | async" [value]="petrolStation">
@@ -54,7 +54,7 @@
 			mat-icon-button
 			matSuffix
 			type="button">
-			<mat-icon fontSet="material-icons-outlined">cancel</mat-icon>
+			<mat-icon>cancel</mat-icon>
 		</button>
 		<mat-spinner *ngIf="loadingCountry" [diameter]="24" color="primary" matSuffix></mat-spinner>
 		<mat-autocomplete #auto1="matAutocomplete" [displayWith]="displayCountry" autoActiveFirstOption>

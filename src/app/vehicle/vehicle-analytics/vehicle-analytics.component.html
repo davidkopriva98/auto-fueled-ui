@@ -24,7 +24,7 @@
 			</div>
 			<mat-divider></mat-divider>
 			<a [routerLink]="['..', 'fuel', statistics()!.maxId]" class="icon-key-value">
-				<mat-icon fontSet="material-icons">circle</mat-icon>
+				<mat-icon class="fill">circle</mat-icon>
 				<span class="key-value">
 					<span class="key">Najvišja poraba goriva:</span>
 					<span class="value">{{ (statistics()!.max | number : '1.2-2') ?? '??' }}</span>
@@ -41,7 +41,7 @@
 			</a>
 			<mat-divider></mat-divider>
 			<div class="icon-key-value">
-				<mat-icon fontSet="material-icons-outlined">local_gas_station</mat-icon>
+				<mat-icon>local_gas_station</mat-icon>
 				<div class="key-value">
 					<span class="key">Število tankanj:</span>
 					<span class="value">{{ statistics()!.numOfStops ?? '??' }}</span>
