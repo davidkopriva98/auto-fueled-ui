@@ -19,6 +19,7 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { DrawerLink } from '../../entities/drawer-link';
 import { DrawerLinks } from '../../helpers/drawer-links';
+import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -44,6 +45,7 @@ import { DrawerLinks } from '../../helpers/drawer-links';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 	],
+	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
 export class AllVehiclesComponent implements OnInit {
 	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);

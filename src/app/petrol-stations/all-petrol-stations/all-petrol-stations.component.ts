@@ -12,6 +12,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { PetrolStationCardComponent } from '../components/petrol-station-card/petrol-station-card.component';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-all-petrol-stations',
@@ -32,6 +33,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 	],
+	animations: [ITEMS_ANIMATION, LIST_ANIMATION(50)],
 })
 export class AllPetrolStationsComponent implements OnInit {
 	petrolStations: PetrolStation[] = [];

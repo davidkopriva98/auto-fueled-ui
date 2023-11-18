@@ -34,7 +34,7 @@ export class AppComponent implements OnInit {
 		private navigationStatus: NavigationStatusService,
 		private iconRegistry: MatIconRegistry
 	) {
-		this.iconRegistry.setDefaultFontSetClass('material-icons-outlined');
+		this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
 		this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
 			if (event instanceof NavigationStart) {
 				this.navigationStatus.loading.next(true);

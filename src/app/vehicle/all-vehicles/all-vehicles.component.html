@@ -12,21 +12,27 @@
 	<mat-drawer-content>
 		<div class="main-view">
 			<div *ngIf="!loading()" class="lists-wrapper">
-				<div [class.no-padding-empty-list]="priorityVehicles().length === 0" class="list list__vehicle">
-					<ng-container *ngFor="let vehicle of priorityVehicles()">
+				<div
+					*ngIf="priorityVehicles().length > 0 || normalVehicles().length > 0"
+					@list
+					[class.no-padding-empty-list]="priorityVehicles().length === 0 || normalVehicles().length === 0"
+					class="list list__vehicle">
+					<ng-container *ngFor="let vehicle of priorityVehicles(); let i = index">
 						<app-vehicle-card
 							(changedFavourite)="moveVehicle($event)"
+							@items
 							[vehicle]="vehicle"
 							class="vehicle-card"></app-vehicle-card>
 					</ng-container>
-				</div>
-				<ng-container *ngIf="normalVehicles().length > 0 && priorityVehicles().length > 0">
-					<mat-divider></mat-divider>
-				</ng-container>
-				<div [class.no-padding-empty-list]="normalVehicles().length === 0" class="list list__vehicle">
-					<ng-container *ngFor="let vehicle of normalVehicles()">
+
+					<ng-container *ngIf="normalVehicles().length > 0 && priorityVehicles().length > 0">
+						<mat-divider @items id="divider"></mat-divider>
+					</ng-container>
+
+					<ng-container *ngFor="let vehicle of normalVehicles(); let i = index">
 						<app-vehicle-card
 							(changedFavourite)="moveVehicle($event)"
+							@items
 							[vehicle]="vehicle"
 							class="vehicle-card"></app-vehicle-card>
 					</ng-container>

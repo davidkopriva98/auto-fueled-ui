@@ -37,9 +37,7 @@
 		<ng-container *ngIf="!consumption?.firstFuel">
 			<mat-divider id="divider2"></mat-divider>
 			<div *ngIf="!consumption?.firstFuel" id="consumption">
-				<mat-icon
-					[style.color]="ConsumptionIconColour.getColour(severity, consumption, prevConsumption)"
-					fontSet="material-icons">
+				<mat-icon [style.color]="ConsumptionIconColour.getColour(severity, consumption, prevConsumption)" class="fill">
 					water_drop
 				</mat-icon>
 				&nbsp;

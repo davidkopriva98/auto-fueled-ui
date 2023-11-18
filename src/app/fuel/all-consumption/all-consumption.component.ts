@@ -13,7 +13,7 @@ import {
 } from '@angular/core';
 import { Vehicle } from '../../entities/vehicle';
 import { RouterLink } from '@angular/router';
-import { fadeInOut, rotate, slideInOut } from '../../animations';
+import { fadeInOut, rotate, slideInOut } from '../../animations/animations';
 import { Consumption } from '../../entities/consumption';
 import { Stop } from '../../entities/stop';
 import { Severity } from '../../entities/severity';
@@ -41,12 +41,13 @@ import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-all-consumption',
 	templateUrl: './all-consumption.component.html',
 	styleUrls: ['./all-consumption.component.scss'],
-	animations: [rotate, slideInOut, fadeInOut],
+	animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 	imports: [

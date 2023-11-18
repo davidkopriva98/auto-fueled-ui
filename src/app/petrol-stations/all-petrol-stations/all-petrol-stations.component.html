@@ -1,8 +1,8 @@
 <app-nav-bar [showBack]="true" title="Bencinske postaje"></app-nav-bar>
 <div class="main-view">
-	<div *ngIf="!loading()" class="list list__petrol-stations">
+	<div *ngIf="!loading()" @list class="list list__petrol-stations">
 		<ng-container *ngFor="let petrolStation of petrolStations">
-			<app-petrol-station-card [petrolStation]="petrolStation"></app-petrol-station-card>
+			<app-petrol-station-card @items [petrolStation]="petrolStation"></app-petrol-station-card>
 		</ng-container>
 		<ng-container *ngIf="petrolStations.length === 0"> Nobena bencinska postaja ne obstaja. </ng-container>
 	</div>

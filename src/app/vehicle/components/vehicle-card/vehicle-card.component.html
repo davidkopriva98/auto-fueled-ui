@@ -7,10 +7,7 @@
 			<span>{{ vehicle?.make }} {{ vehicle?.model }}</span>
 		</mat-card-title>
 		<button (click)="$event.stopPropagation(); toggleFavourite()" id="favourite-button" mat-icon-button type="button">
-			<mat-icon>
-				<ng-container *ngIf="isFavourite; else notFavourite"> star </ng-container>
-				<ng-template #notFavourite> star_border </ng-template>
-			</mat-icon>
+			<mat-icon [class.fill]="isFavourite">star</mat-icon>
 		</button>
 	</mat-card-header>
 </mat-card>

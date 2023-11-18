@@ -4,7 +4,7 @@
 	<mat-divider id="second"></mat-divider>
 	<ng-container *ngIf="showToggle">
 		<button (click)="toggled.next(!toggled.getValue())" mat-icon-button type="button">
-			<mat-icon [@rotate]="toggled.getValue()" fontSet="material-icons-outlined">expand_circle_down</mat-icon>
+			<mat-icon [@rotate]="toggled.getValue()">expand_circle_down</mat-icon>
 		</button>
 	</ng-container>
 	<ng-container *ngIf="showAddButton">

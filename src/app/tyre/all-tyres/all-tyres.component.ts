@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { TyreCardComponent } from '../components/tyre-card/tyre-card.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-all-tyres',
@@ -25,6 +26,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 		MatIconModule,
 		NgOptimizedImage,
 	],
+	animations: [ITEMS_ANIMATION, LIST_ANIMATION(200)],
 })
 export class AllTyresComponent implements OnInit {
 	activeTyres: WritableSignal<Tyre[]> = signal([]);

@@ -1,6 +1,6 @@
 import { Component, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormControl, ReactiveFormsModule, FormsModule } from '@angular/forms';
-import { fadeInOut, fadeSlideInOut } from '../../../animations';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { fadeInOut, fadeSlideInOut } from '../../../animations/animations';
 import { BehaviorSubject } from 'rxjs';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,21 +10,21 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NgIf } from '@angular/common';
 
 @Component({
-    selector: 'app-input-driving-location',
-    templateUrl: './input-driving-location.component.html',
-    styleUrls: ['./input-driving-location.component.scss'],
-    animations: [fadeSlideInOut, fadeInOut],
-    standalone: true,
-    imports: [
-        NgIf,
-        MatCheckboxModule,
-        ReactiveFormsModule,
-        FormsModule,
-        MatSliderModule,
-        MatButtonModule,
-        MatIconModule,
-        MatFormFieldModule,
-    ],
+	selector: 'app-input-driving-location',
+	templateUrl: './input-driving-location.component.html',
+	styleUrls: ['./input-driving-location.component.scss'],
+	animations: [fadeSlideInOut, fadeInOut],
+	standalone: true,
+	imports: [
+		NgIf,
+		MatCheckboxModule,
+		ReactiveFormsModule,
+		FormsModule,
+		MatSliderModule,
+		MatButtonModule,
+		MatIconModule,
+		MatFormFieldModule,
+	],
 })
 export class InputDrivingLocationComponent implements OnChanges {
 	@Input() tripDistance?: number | null;

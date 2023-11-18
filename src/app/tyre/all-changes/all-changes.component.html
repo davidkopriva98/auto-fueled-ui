@@ -3,7 +3,7 @@
 </ng-container>
 <ng-template #showTyreChanges>
 	<div class="wrapper">
-		<div class="data">
+		<div @list class="data">
 			<ng-container *ngIf="tyreChanges().length === 0">
 				<div class="image-with-text" id="no-tyre-changes">
 					<img alt="No colour severity" height="512" ngSrc="assets/tyre-change.png" priority width="512" />
@@ -11,7 +11,7 @@
 				</div>
 			</ng-container>
 			<ng-container *ngFor="let tyreChange of tyreChanges()">
-				<app-tyre-change-card [tyreChange]="tyreChange"></app-tyre-change-card>
+				<app-tyre-change-card @items [tyreChange]="tyreChange"></app-tyre-change-card>
 			</ng-container>
 		</div>
 	</div>

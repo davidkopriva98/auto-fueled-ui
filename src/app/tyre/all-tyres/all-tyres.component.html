@@ -3,7 +3,7 @@
 </ng-container>
 <ng-template #showTyres>
 	<div class="wrapper">
-		<div class="data">
+		<div @list class="data">
 			<ng-container *ngIf="activeTyres().length === 0">
 				<div class="image-with-text" id="no-tyres">
 					<img alt="No colour severity" height="512" ngSrc="assets/wheel.png" priority width="512" />
@@ -14,14 +14,14 @@
 			<ng-container *ngIf="activeTyres().length > 0">
 				<h2>Pnevmatike v uporabi:</h2>
 				<ng-container *ngFor="let tyre of activeTyres()">
-					<app-tyre-card (fetchData)="reloadTyres($event)" [tyre]="tyre"></app-tyre-card>
+					<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre"></app-tyre-card>
 				</ng-container>
 			</ng-container>
 
 			<ng-container *ngIf="retiredTyres().length !== 0">
 				<h2>Stare pnevmatike:</h2>
 				<ng-container *ngFor="let tyre of retiredTyres()">
-					<app-tyre-card (fetchData)="reloadTyres($event)" [tyre]="tyre"></app-tyre-card>
+					<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre"></app-tyre-card>
 				</ng-container>
 			</ng-container>
 		</div>

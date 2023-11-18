@@ -10,19 +10,12 @@ import { MatRippleModule } from '@angular/material/core';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
-    selector: 'app-vehicle-card',
-    templateUrl: './vehicle-card.component.html',
-    styleUrls: ['./vehicle-card.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [
-        MatCardModule,
-        MatRippleModule,
-        RouterLink,
-        NgIf,
-        MatButtonModule,
-        MatIconModule,
-    ],
+	selector: 'app-vehicle-card',
+	templateUrl: './vehicle-card.component.html',
+	styleUrls: ['./vehicle-card.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	standalone: true,
+	imports: [MatCardModule, MatRippleModule, RouterLink, NgIf, MatButtonModule, MatIconModule],
 })
 export class VehicleCardComponent implements OnInit {
 	@Input() vehicle?: Vehicle;
