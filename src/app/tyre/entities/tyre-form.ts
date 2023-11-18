@@ -6,7 +6,7 @@ export interface TyreForm {
 	model: FormControl<string | null>;
 	size: FormControl<string | null>;
 	retired: FormControl<boolean>;
-	position: FormControl<string | null>;
+	position: FormControl<string[]>;
 	onVehicle: FormControl<boolean>;
 	type: FormControl<TyreType | null>;
 	description: FormControl<string | null>;
