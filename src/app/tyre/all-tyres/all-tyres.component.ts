@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { Tyre } from '../entities/tyre';
 import { RouterLink } from '@angular/router';
-import { Location, NgFor, NgIf } from '@angular/common';
+import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreRestApiService } from '../services/tyre-rest-api.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,7 +15,16 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 	styleUrls: ['./all-tyres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
-	imports: [NgIf, MtxLoaderModule, NgFor, TyreCardComponent, MatButtonModule, RouterLink, MatIconModule],
+	imports: [
+		NgIf,
+		MtxLoaderModule,
+		NgFor,
+		TyreCardComponent,
+		MatButtonModule,
+		RouterLink,
+		MatIconModule,
+		NgOptimizedImage,
+	],
 })
 export class AllTyresComponent implements OnInit {
 	activeTyres: WritableSignal<Tyre[]> = signal([]);

@@ -22,6 +22,7 @@ import { TyreChangeDetails } from '../entities/tyre-change-details';
 import { MatCardModule } from '@angular/material/card';
 import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
 import { TyreResponse } from '../entities/tyre-response';
+import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -45,6 +46,7 @@ import { TyreResponse } from '../entities/tyre-response';
 		MatBottomSheetModule,
 		MatCardModule,
 		NgOptimizedImage,
+		TyreLocationFriendlyNamePipe,
 	],
 })
 export class ManageTyreChangeComponent implements OnInit {
