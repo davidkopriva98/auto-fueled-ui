@@ -20,6 +20,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
 
 @Component({
 	selector: 'app-edit-tyre-change',
@@ -43,6 +44,7 @@ import { MatCardModule } from '@angular/material/card';
 		MatBottomSheetModule,
 		MatCardModule,
 		NgOptimizedImage,
+		TyreLocationFriendlyNamePipe,
 	],
 })
 export class EditTyreChangeComponent extends ManageTyreChangeComponent {
@@ -100,9 +102,9 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 				this.tyreChangeForm.setValue({
 					date: new Date(value.date),
 					description: value.description ?? null,
-					kilometres: value.kilometres,
+					odo: value.odo,
 				});
-				this.tyreSwaps.set(value.tyreSwaps ?? []);
+				this.tyreChangeDetails.set(value.tyreChangeDetails ?? []);
 				this.loading = false;
 			},
 			error: (err) => {

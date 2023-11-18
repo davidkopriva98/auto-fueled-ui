@@ -23,13 +23,13 @@ mat-form-field {
 	z-index: 5;
 }
 
-.tyre-swaps {
+.tyre-change-details {
 	display: flex;
 	flex-direction: column;
 	row-gap: 1rem;
 }
 
-.tyre-swap {
+.tyre-change-detail {
 	display: flex;
 	flex-direction: row;
 	column-gap: 1rem;
@@ -50,6 +50,18 @@ mat-form-field {
 	div {
 		display: flex;
 		column-gap: 1rem;
+		flex: 1;
+		justify-content: space-around;
 		flex-wrap: wrap;
+	}
+}
+
+#tyre-swap-inputs {
+	display: grid;
+	gap: 1rem;
+	grid-template-columns: 1fr;
+
+	@media screen and (min-width: 960px) {
+		grid-template-columns: 1fr 1fr;
 	}
 }

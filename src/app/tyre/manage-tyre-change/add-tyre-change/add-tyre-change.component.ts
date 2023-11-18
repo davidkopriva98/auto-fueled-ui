@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { UserService } from '../../../services/user.service';
-import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
 import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -19,6 +18,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
 
 @Component({
 	selector: 'app-add-tyre-change',
@@ -42,12 +42,12 @@ import { MatCardModule } from '@angular/material/card';
 		MatBottomSheetModule,
 		MatCardModule,
 		NgOptimizedImage,
+		TyreLocationFriendlyNamePipe,
 	],
 })
 export class AddTyreChangeComponent extends ManageTyreChangeComponent {
 	constructor(
 		user: UserService,
-		tyreApi: TyreRestApiService,
 		route: ActivatedRoute,
 		location: Location,
 		snackbar: MatSnackBar,

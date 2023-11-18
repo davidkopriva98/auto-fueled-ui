@@ -56,11 +56,13 @@ export class ManageTyreComponent implements OnInit {
 		size: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		type: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
 		retired: new FormControl<boolean>(false, { nonNullable: true, validators: [Validators.required] }),
-		location: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
+		position: new FormControl([], { nonNullable: true, validators: [Validators.required] }),
+		onVehicle: new FormControl(false, { nonNullable: true, validators: [Validators.required] }),
 		distanceDriven: new FormControl(0, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl(null),
 	});
 	loading = false;
+	allowMultipleLocations = false;
 
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
@@ -86,7 +88,8 @@ export class ManageTyreComponent implements OnInit {
 			retired: this.tyreForm.value.retired!,
 			description: this.tyreForm.value.description?.trim() ?? undefined,
 			model: this.tyreForm.value.model!,
-			location: this.tyreForm.value.location!,
+			position: this.tyreForm.value.position!.join(','),
+			onVehicle: this.tyreForm.value.onVehicle!,
 			distanceDriven: this.tyreForm.controls.distanceDriven.value!,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,

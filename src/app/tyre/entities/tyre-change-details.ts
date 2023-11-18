@@ -1,9 +1,8 @@
-import { TyreChange } from './tyre-change';
 import { Tyre } from './tyre';
 
-export interface TyreSwap {
+export interface TyreChangeDetails {
 	id?: number;
-	tyreChange?: TyreChange;
+	tyreChangeId?: number;
 	fromTyre: Tyre;
 	toTyre: Tyre;
 

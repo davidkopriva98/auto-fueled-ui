@@ -6,17 +6,17 @@
 		<div id="tyre-info">
 			<mat-form-field>
 				<mat-label>Znamka</mat-label>
-				<input formControlName="make" matInput type="text" />
+				<input formControlName="make" matInput placeholder="Pirelli" type="text" />
 				<mat-error *ngIf="tyreForm.controls.make?.invalid"> Znamka je obvezna.</mat-error>
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Model</mat-label>
-				<input formControlName="model" matInput type="text" />
+				<input formControlName="model" matInput placeholder="Angel Scooter Max" type="text" />
 				<mat-error *ngIf="tyreForm.controls.model?.invalid"> Model je obvezen. </mat-error>
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Velikost</mat-label>
-				<input formControlName="size" matInput type="text" />
+				<input formControlName="size" matInput placeholder="110/70R18" type="text" />
 				<mat-error *ngIf="tyreForm.controls.size?.invalid"> Velikost je obvezna. </mat-error>
 			</mat-form-field>
 		</div>
@@ -33,19 +33,22 @@
 				</mat-select>
 				<mat-error *ngIf="tyreForm.controls.type?.invalid"> Vrsta je obvezna. </mat-error>
 			</mat-form-field>
-			<p>Lokacije pnevmatike</p>
-			<mat-chip-listbox class="tyre-location" formControlName="location">
+			<p>Pozicija pnevmatike</p>
+			<mat-chip-listbox [multiple]="allowMultipleLocations" class="tyre-location" formControlName="position">
 				<ng-container *ngFor="let location of TyreLocation | keyvalue">
-					<mat-chip-option [value]="location.key">
+					<mat-chip-option [value]="location.value.valueOf()">
 						{{ location.value.valueOf() | tyreLocationFriendlyName }}
 					</mat-chip-option>
 				</ng-container>
 			</mat-chip-listbox>
 			<mat-form-field>
-				<mat-label>Opis</mat-label>
+				<mat-label>Podrobnosti</mat-label>
 				<input formControlName="description" matInput type="text" />
 			</mat-form-field>
-			<mat-slide-toggle formControlName="retired">Guma več ni v uporabi</mat-slide-toggle>
+			<div id="sliders">
+				<mat-slide-toggle formControlName="retired">Pnevmatika več ni v uporabi</mat-slide-toggle>
+				<mat-slide-toggle formControlName="onVehicle">Pnevmatika je na vozilu</mat-slide-toggle>
+			</div>
 			<mat-form-field>
 				<mat-label>Prevoženi kilometri</mat-label>
 				<input formControlName="distanceDriven" matInput />

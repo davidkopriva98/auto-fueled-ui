@@ -4,6 +4,10 @@
 
 .main-view {
 	@include list-wrapper();
+
+	nav {
+		background-color: #fff;
+	}
 }
 
 .mat-drawer-content {

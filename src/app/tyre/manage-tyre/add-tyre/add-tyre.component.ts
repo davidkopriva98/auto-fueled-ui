@@ -49,6 +49,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 export class AddTyreComponent extends ManageTyreComponent {
 	constructor(user: UserService, private tyreApi: TyreRestApiService, location: Location, snackbar: MatSnackBar) {
 		super(user, location, snackbar);
+		this.allowMultipleLocations = true;
 	}
 
 	override saveTyre() {

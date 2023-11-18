@@ -7,60 +7,64 @@
 			<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date"></app-input-date>
 			<mat-form-field>
 				<mat-label>Kilometri</mat-label>
-				<input formControlName="kilometres" matInput type="number" />
-				<mat-error *ngIf="tyreChangeForm.controls.kilometres.invalid">
+				<input formControlName="odo" matInput type="number" />
+				<mat-error *ngIf="tyreChangeForm.controls.odo.hasError('required')">
 					Vnos kilometrov ob menjavi je obvezen.
+				</mat-error>
+				<mat-error *ngIf="tyreChangeForm.controls.odo.hasError('min')">
+					Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)
 				</mat-error>
 				<mat-hint *ngIf="previousKilometres()">Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
 			</mat-form-field>
 		</div>
 
-		<app-label-manage title="Podatki o zamenjanih pnevmatikah"></app-label-manage>
+		<app-label-manage
+			(addClick)="showSelectTyres.set(true)"
+			[showAddButton]="true"
+			title="Podatki o zamenjanih pnevmatikah" />
 
-		<div id="tyre-swap">
+		<div *ngIf="showSelectTyres()" id="tyre-swap-inputs">
 			<mat-form-field>
 				<mat-label>Stara pnevmatika</mat-label>
-				<mat-select (valueChange)="fromTyre.set($event)" [value]="fromTyre()">
-					<mat-option *ngFor="let tyre of activeTyres" [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.location }} - {{ tyre.size }}
+				<mat-select (valueChange)="setFromTyre($event)" [value]="fromTyre">
+					<mat-option
+						*ngFor="let tyre of activeTyresOnVehicle"
+						[disabled]="alreadyUsedTyres().has(tyre.id!)"
+						[value]="tyre">
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Nova pnevmatika</mat-label>
-				<mat-select (valueChange)="toTyre.set($event)" [value]="toTyre()">
+				<mat-select (valueChange)="setToTyre($event)" [value]="toTyre">
 					<mat-option
 						*ngFor="let tyre of activeTyres"
-						[disabled]="alreadyUsedTyres().has(tyre.id!) || fromTyre()?.id === tyre.id"
+						[disabled]="alreadyUsedTyres().has(tyre.id!) || fromTyre?.id === tyre.id"
 						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.location }} - {{ tyre.size }}
+						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
 					</mat-option>
 				</mat-select>
 			</mat-form-field>
-			<button
-				(click)="addTyreSwap()"
-				[disabled]="!fromTyre() || !toTyre()"
-				color="accent"
-				mat-raised-button
-				type="button">
-				Dodaj
-			</button>
 		</div>
 
-		<div class="tyre-swaps">
-			<ng-container *ngFor="let tyreSwap of tyreSwaps()">
-				<mat-card class="tyre-swap">
+		<div class="tyre-change-details">
+			<ng-container *ngFor="let tyreChangeDetail of tyreChangeDetails()">
+				<mat-card class="tyre-change-detail">
 					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
 					<div>
 						<p>
-							Zamenjana pnevmatika: {{ tyreSwap.fromTyre.make }} {{ tyreSwap.fromTyre.model }} -
-							{{ tyreSwap.fromTyre.location }}
+							Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
+							{{ tyreChangeDetail.fromTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.fromTyre.size }}
 						</p>
 						<p>
-							Nova pnevmatika: {{ tyreSwap.toTyre.make }} {{ tyreSwap.toTyre.model }} - {{ tyreSwap.toTyre.location }}
+							Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
+							{{ tyreChangeDetail.toTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.toTyre.size }}
 						</p>
 					</div>
-					<button (click)="removeTyreSwap(tyreSwap)" mat-icon-button type="button"><mat-icon>close</mat-icon></button>
+					<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
+						<mat-icon>close</mat-icon>
+					</button>
 				</mat-card>
 			</ng-container>
 		</div>

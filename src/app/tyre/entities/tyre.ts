@@ -2,14 +2,15 @@ import { TyreType } from '../helpers/tyre-type';
 
 export interface Tyre {
 	id?: number;
-	make?: string;
-	model?: string;
-	size?: string;
-	type?: TyreType;
-	location?: string;
-	retired: boolean;
+	make: string;
+	model: string;
+	size: string;
+	distanceDriven: number;
 	description?: string;
-	distanceDriven?: number;
+	position: string;
+	onVehicle: boolean;
+	type: TyreType;
+	retired: boolean;
 	vehicleId?: number;
 
 	createdBy?: string;
