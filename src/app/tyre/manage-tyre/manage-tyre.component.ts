@@ -62,6 +62,7 @@ export class ManageTyreComponent implements OnInit {
 		description: new FormControl(null),
 	});
 	loading = false;
+	allowMultipleLocations = false;
 
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
