@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Vehicle } from '../entities/vehicle';
 import { environment } from '../../environments/environment';
@@ -10,8 +10,8 @@ import { environment } from '../../environments/environment';
 export class VehicleRestApiService {
 	constructor(private http: HttpClient) {}
 
-	getAllVehicles(): Observable<Vehicle[]> {
-		return this.http.get<Vehicle[]>(`${environment.apiUrl}/vehicle`);
+	getAllVehicles(): Observable<HttpResponse<Vehicle[]>> {
+		return this.http.get<Vehicle[]>(`${environment.apiUrl}/vehicle`, { observe: 'response' });
 	}
 
 	getVehicle(id: number): Observable<Vehicle> {

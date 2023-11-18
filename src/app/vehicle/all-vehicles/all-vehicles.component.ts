@@ -66,8 +66,8 @@ export class AllVehiclesComponent implements OnInit {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
-				this.priorityVehicles.set(response.filter((vehicle) => this.favouriteVehicleIds!.has(vehicle.id!)));
-				this.normalVehicles.set(response.filter((vehicle) => !this.favouriteVehicleIds!.has(vehicle.id!)));
+				this.priorityVehicles.set(response.body!.filter((vehicle) => this.favouriteVehicleIds!.has(vehicle.id!)));
+				this.normalVehicles.set(response.body!.filter((vehicle) => !this.favouriteVehicleIds!.has(vehicle.id!)));
 				setTimeout(() => {
 					this.loading.set(false);
 				}, 250);
