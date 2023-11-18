@@ -1,9 +1,18 @@
 <mat-card class="custom-mat-card custom-mat-card__no-pointer">
-	<div class="tyre-change">
+	<div [class.description]="tyreChange.description" class="tyre-change">
+		<img alt="Tyre change" height="512" id="tyre-change-icon" ngSrc="assets/tyre-change.png" width="512" />
 		<p id="date"><mat-icon>today</mat-icon>{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}</p>
 		<p id="odo">Zamenjano pri: {{ tyreChange.odo }} kilometrih</p>
+		<div id="actions">
+			<a [disabled]="true" [routerLink]="['edit', tyreChange.id]" mat-icon-button>
+				<mat-icon>edit</mat-icon>
+			</a>
+			<button [disabled]="true" color="warn" mat-icon-button>
+				<mat-icon>delete</mat-icon>
+			</button>
+		</div>
 		<ng-container *ngIf="tyreChange.description">
-			{{ tyreChange.description }}
+			<p id="description">{{ tyreChange.description }}</p>
 		</ng-container>
 		<mat-divider></mat-divider>
 		<div id="change-details">
@@ -11,20 +20,18 @@
 			<ng-container *ngFor="let tyreChange of tyreChange.tyreChangeDetails">
 				<mat-card
 					class="custom-mat-card custom-mat-card__no-pointer change-detail mat-elevation-z2 custom-mat-card__no-hover">
-					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
-					<div class="tyres">
-						<p id="position">Pozicija: {{ tyreChange.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
-						<p>
-							Stara pnevmatika:
-							<app-tyre-icon [type]="tyreChange.fromTyre.type!"></app-tyre-icon>
-							{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }} - {{ tyreChange.fromTyre.size }}
-						</p>
-						<p>
-							Nova pnevmatika:
-							<app-tyre-icon [type]="tyreChange.toTyre.type!"></app-tyre-icon>
-							{{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }} - {{ tyreChange.toTyre.size }}
-						</p>
-					</div>
+					<img alt="Tyre" height="512" ngSrc="assets/wheel.png" width="512" />
+					<p id="position">Pozicija: {{ tyreChange.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
+					<p>
+						Stara pnevmatika:
+						<app-tyre-icon [type]="tyreChange.fromTyre.type!"></app-tyre-icon>
+						{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }} - {{ tyreChange.fromTyre.size }}
+					</p>
+					<p>
+						Nova pnevmatika:
+						<app-tyre-icon [type]="tyreChange.toTyre.type!"></app-tyre-icon>
+						{{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }} - {{ tyreChange.toTyre.size }}
+					</p>
 				</mat-card>
 			</ng-container>
 		</div>
