@@ -45,8 +45,12 @@ mat-button-toggle-group[aria-disabled='true'] {
 	cursor: pointer;
 	transition: 300ms background-color ease-in-out;
 
-	&:hover {
-		background-color: rgba(0, 0, 0, 0.04);
+	&:not(&__no-hover) {
+		@media (hover: hover) {
+			&:hover {
+				background-color: rgba(0, 0, 0, 0.01);
+			}
+		}
 	}
 
 	&__no-pointer {
