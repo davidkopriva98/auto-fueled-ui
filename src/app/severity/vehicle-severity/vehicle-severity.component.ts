@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { take } from 'rxjs';
 import { Severity } from '../../entities/severity';
@@ -17,12 +17,14 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-vehicle-severity',
 	templateUrl: './vehicle-severity.component.html',
 	styleUrls: ['./vehicle-severity.component.scss'],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		NgIf,
 		NgForOf,
@@ -37,9 +39,10 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatBottomSheetModule,
 		MatDialogModule,
 	],
+	animations: [ITEMS_ANIMATION, LIST_ANIMATION(200)],
 })
 export class VehicleSeverityComponent implements OnInit {
-	loading = true;
+	loading: WritableSignal<boolean> = signal(true);
 	severities: Severity[] = [];
 	skeletonSeverities = new Array(20);
 
@@ -80,7 +83,7 @@ export class VehicleSeverityComponent implements OnInit {
 			.afterClosed()
 			.subscribe((value) => {
 				if (value === true) {
-					this.loading = true;
+					this.loading.set(true);
 					this.getAllSeverities();
 				}
 			});
@@ -94,7 +97,7 @@ export class VehicleSeverityComponent implements OnInit {
 			.afterClosed()
 			.subscribe((value) => {
 				if (value === true) {
-					this.loading = true;
+					this.loading.set(true);
 					this.getAllSeverities();
 				}
 			});
@@ -108,7 +111,7 @@ export class VehicleSeverityComponent implements OnInit {
 			.afterClosed()
 			.subscribe((value) => {
 				if (value === true) {
-					this.loading = true;
+					this.loading.set(true);
 					this.getAllSeverities();
 				}
 			});
@@ -119,11 +122,11 @@ export class VehicleSeverityComponent implements OnInit {
 			next: (value) => {
 				this.severities = value;
 				setTimeout(() => {
-					this.loading = false;
+					this.loading.set(false);
 				}, 300);
 			},
 			error: (err: HttpErrorResponse) => {
-				this.loading = false;
+				this.loading.set(false);
 				console.error('Error while getting severities', err);
 				this.snackbar.open(`Napaka med pridobivanjem barvne lestvice (${err.status})`, 'OK');
 			},

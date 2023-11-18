@@ -33,9 +33,14 @@
 	<mat-drawer-content>
 		<div class="content-wrapper">
 			<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
-				<div *ngIf="!loading() && consumptions().length > 0" class="list list__fuel-consumption" id="fuel-consumptions">
+				<div
+					*ngIf="!loading() && consumptions().length > 0"
+					@list
+					class="list list__fuel-consumption"
+					id="fuel-consumptions">
 					<ng-container *ngFor="let fuel of consumptions(); index as index">
 						<app-consumption-card
+							@items
 							[circlePosition]="isSmallScreen() ? undefined : index % 2 === 0 ? 'right' : 'left'"
 							[consumption]="fuel"
 							[petrolStations]="petrolStations"

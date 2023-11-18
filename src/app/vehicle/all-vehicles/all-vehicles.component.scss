@@ -41,3 +41,14 @@
 		grid-column-gap: 1rem;
 	}
 }
+
+@media screen and (min-width: 960px) {
+	.list__vehicle {
+		grid-template-columns: 1fr 1fr;
+		grid-column-gap: 1rem;
+
+		#divider {
+			grid-column: 1/3;
+		}
+	}
+}
