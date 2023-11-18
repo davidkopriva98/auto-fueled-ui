@@ -15,12 +15,7 @@
 				<p id="retired">Zavržena guma!</p>
 			</ng-container>
 			<p id="distance">Prevoženih {{ tyre.distanceDriven }} km</p>
-			<p id="location">
-				Lokacija:
-				<ng-container *ngFor="let location of tyre.position ?? '' | split">
-					{{ location | tyreLocationFriendlyName }}
-				</ng-container>
-			</p>
+			<p id="location">Pozicija: {{ tyre.position | tyreLocationFriendlyName }}</p>
 			<ng-container *ngIf="tyre.onVehicle">
 				<p id="on-vehicle">
 					Guma trenutno na vozilu
@@ -33,12 +28,15 @@
 		</div>
 		<mat-divider></mat-divider>
 		<div class="__actions">
-			<a [disabled]="tyre.retired" [routerLink]="['..', 'edit', tyre.id]" mat-icon-button>
+			<a [routerLink]="['..', 'edit', tyre.id]" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</a>
-			<button (click)="retireTyre()" [disabled]="tyre.onVehicle" color="warn" mat-icon-button>
-				<mat-icon *ngIf="!tyre.retired">delete</mat-icon>
-				<mat-icon *ngIf="tyre.retired">delete_forever</mat-icon>
+			<button [disabled]="true" color="warn" mat-icon-button>
+				<mat-icon>delete</mat-icon>
+			</button>
+			<button (click)="retireTyre()" [disabled]="tyre.onVehicle" mat-icon-button>
+				<mat-icon *ngIf="!tyre.retired">archive</mat-icon>
+				<mat-icon *ngIf="tyre.retired">unarchive</mat-icon>
 			</button>
 		</div>
 	</div>

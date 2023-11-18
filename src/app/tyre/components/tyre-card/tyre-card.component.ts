@@ -57,4 +57,8 @@ export class TyreCardComponent {
 			},
 		});
 	}
+
+	deleteTyre(): void {
+		//todo
+	}
 }
