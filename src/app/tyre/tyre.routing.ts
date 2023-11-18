@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { AuthGuard } from '@auth0/auth0-angular';
-import { EverythingTyreComponent } from './everything-tyre/everything-tyre.component';
+import { TyresMainPageComponent } from './tyres-main-page/tyres-main-page.component';
 import { AllTyresComponent } from './all-tyres/all-tyres.component';
 import { AllChangesComponent } from './all-changes/all-changes.component';
 import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
@@ -13,7 +13,7 @@ export const tyreRoutes: Routes = [
 	{
 		path: '',
 		canActivate: [AuthGuard],
-		component: EverythingTyreComponent,
+		component: TyresMainPageComponent,
 		title: 'Pnevmatike',
 		children: [
 			{ path: '', pathMatch: 'full', redirectTo: 'changes' },
