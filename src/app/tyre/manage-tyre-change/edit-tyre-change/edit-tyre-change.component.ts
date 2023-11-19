@@ -103,6 +103,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 					date: new Date(value.date),
 					description: value.description ?? null,
 					odo: value.odo,
+					location: value.location ?? null,
 				});
 				this.tyreChangeDetails.set(value.tyreChangeDetails ?? []);
 				this.loading = false;

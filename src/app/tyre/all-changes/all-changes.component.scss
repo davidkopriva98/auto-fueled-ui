@@ -5,12 +5,15 @@
 	@include manage-host();
 }
 
-.wrapper {
+.list-wrapper {
 	@include form-wrapper();
+
+	& > * {
+		@include limit-width(0rem);
+	}
 }
 
-.data {
+.list__tyre-changes {
 	@include form-flex();
-	@include limit-width(2rem);
 	row-gap: 0.5rem;
 }

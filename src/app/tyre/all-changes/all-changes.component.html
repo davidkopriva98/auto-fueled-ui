@@ -2,8 +2,8 @@
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #showTyreChanges>
-	<div class="wrapper">
-		<div @list class="data">
+	<div class="list-wrapper">
+		<div @list class="list__tyre-changes">
 			<ng-container *ngIf="tyreChanges().length === 0">
 				<div class="image-with-text" id="no-tyre-changes">
 					<img alt="No colour severity" height="512" ngSrc="assets/tyre-change.png" priority width="512" />

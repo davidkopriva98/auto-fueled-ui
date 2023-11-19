@@ -2,8 +2,8 @@
 	<mtx-loader> </mtx-loader>
 </ng-container>
 <ng-template #showTyres>
-	<div class="wrapper">
-		<div @list class="data">
+	<div class="list-wrapper">
+		<div @list class="list__tyre">
 			<ng-container *ngIf="activeTyres().length === 0">
 				<div class="image-with-text" id="no-tyres">
 					<img alt="No colour severity" height="512" ngSrc="assets/wheel.png" priority width="512" />
@@ -19,7 +19,7 @@
 			</ng-container>
 
 			<ng-container *ngIf="retiredTyres().length !== 0">
-				<h2>Stare pnevmatike:</h2>
+				<h2 @items>Stare pnevmatike:</h2>
 				<ng-container *ngFor="let tyre of retiredTyres()">
 					<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre"></app-tyre-card>
 				</ng-container>
