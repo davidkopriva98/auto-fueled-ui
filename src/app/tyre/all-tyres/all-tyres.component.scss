@@ -5,12 +5,11 @@
 	@include manage-host();
 }
 
-.wrapper {
+.list-wrapper {
 	@include form-wrapper();
 }
 
-.data {
-	//@include form-flex();
+.list__tyre {
 	@include limit-width(0rem);
 	display: grid;
 	grid-template-columns: 1fr;
