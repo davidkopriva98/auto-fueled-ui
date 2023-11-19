@@ -60,6 +60,7 @@ export class ManageTyreChangeComponent implements OnInit {
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
 		odo: new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl<string | null>(null),
+		location: new FormControl<string | null>(null, [Validators.maxLength(255)]),
 	});
 
 	title: string = '';
@@ -143,6 +144,7 @@ export class ManageTyreChangeComponent implements OnInit {
 		return {
 			date: format(this.tyreChangeForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.tyreChangeForm.value.description ?? undefined,
+			location: this.tyreChangeForm.value.location ?? undefined,
 			tyreChangeDetails: this.tyreChangeDetails(),
 			odo: this.tyreChangeForm.value.odo!,
 			createdBy: this.user.email,

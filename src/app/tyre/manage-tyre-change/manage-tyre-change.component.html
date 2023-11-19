@@ -74,7 +74,30 @@
 		<div id="other-tyre-info">
 			<mat-form-field>
 				<mat-label>Opis</mat-label>
-				<input formControlName="description" matInput type="text" />
+				<textarea
+					#autosize="cdkTextareaAutosize"
+					cdkAutosizeMaxRows="10"
+					cdkAutosizeMinRows="2"
+					cdkTextareaAutosize
+					formControlName="description"
+					matInput
+					maxlength="255"></textarea>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Lokacija</mat-label>
+				<textarea
+					#autosize="cdkTextareaAutosize"
+					#locationInput
+					cdkAutosizeMaxRows="10"
+					cdkAutosizeMinRows="2"
+					cdkTextareaAutosize
+					formControlName="location"
+					matInput
+					maxlength="255"></textarea>
+				<mat-hint align="end">{{ locationInput.value.length }}/255</mat-hint>
+				<mat-error *ngIf="tyreChangeForm.controls.location.hasError('maxLength')">
+					Največja dovoljena dolžina je 255 znakov.
+				</mat-error>
 			</mat-form-field>
 		</div>
 	</form>

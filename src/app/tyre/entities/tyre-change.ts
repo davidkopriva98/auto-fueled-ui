@@ -6,6 +6,7 @@ export interface TyreChange {
 	odo: number;
 	vehicleId?: number;
 	description?: string;
+	location?: string;
 	tyreChangeDetails?: TyreChangeDetails[];
 
 	createdBy?: string;
