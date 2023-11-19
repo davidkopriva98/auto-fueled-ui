@@ -28,6 +28,9 @@ export const ITEMS_ANIMATION = trigger('items', [
 	]),
 ]);
 
-export function LIST_ANIMATION(delay = 300): AnimationTriggerMetadata {
-	return trigger('list', [transition(':enter', [query('@items', stagger(delay, animateChild()))])]);
+export function LIST_ANIMATION(delay = 200): AnimationTriggerMetadata {
+	return trigger('list', [
+		transition(':enter', [query('@items', stagger(delay, animateChild()))]),
+		transition(':leave', [query('@items', stagger(delay, animateChild()))]),
+	]);
 }
