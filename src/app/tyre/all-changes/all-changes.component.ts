@@ -26,7 +26,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 		MatIconModule,
 		NgOptimizedImage,
 	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION(200)],
+	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class AllChangesComponent implements OnInit {
 	tyreChanges: WritableSignal<TyreChange[]> = signal([]);

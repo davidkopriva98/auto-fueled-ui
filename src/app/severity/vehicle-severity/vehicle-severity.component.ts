@@ -39,7 +39,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 		MatBottomSheetModule,
 		MatDialogModule,
 	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION(200)],
+	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class VehicleSeverityComponent implements OnInit {
 	loading: WritableSignal<boolean> = signal(true);
