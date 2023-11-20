@@ -182,3 +182,14 @@ a.fixed-br {
 		z-index: 5;
 	}
 }
+
+.mtx-popover-panel {
+	width: min(90vw, 592px);
+	max-height: 85vh;
+}
+
+.button-img {
+	padding: 0.5rem;
+	max-width: 35px;
+	max-height: 35px;
+}
