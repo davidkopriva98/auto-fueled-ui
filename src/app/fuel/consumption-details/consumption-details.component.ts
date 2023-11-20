@@ -25,6 +25,7 @@ import { AlertComponent } from '../../components/alert/alert.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { LocationsComponent } from '../components/locations/locations.component';
 
 @Component({
 	selector: 'app-consumption-details',
@@ -48,6 +49,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		DateFnsPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		LocationsComponent,
 	],
 })
 export class ConsumptionDetailsComponent implements OnInit {
