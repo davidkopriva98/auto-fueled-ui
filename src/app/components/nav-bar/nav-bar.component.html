@@ -20,6 +20,26 @@
 			<mat-icon>edit</mat-icon>
 		</button>
 	</ng-container>
+	<ng-container *ngIf="showTripButton">
+		<button
+			#popoverTrigger="mtxPopoverTrigger"
+			[mtxPopoverTriggerFor]="popover"
+			color="accent"
+			mat-icon-button
+			mtxPopoverTriggerOn="click">
+			<mat-icon>swap_driving_apps</mat-icon>
+		</button>
+	</ng-container>
+	<mtx-popover
+		#popover="mtxPopover"
+		[closeOnBackdropClick]="true"
+		[closeOnPanelClick]="false"
+		[elevation]="8"
+		[position]="['below', 'before']">
+		<ng-template mtxPopoverContent>
+			<app-trips-popover [vehicleId]="vehicleId!" />
+		</ng-template>
+	</mtx-popover>
 	<ng-container *ngIf="showSaveButton">
 		<button (click)="onSave.emit()" [disabled]="disableSaveButton" color="accent" mat-button>Shrani</button>
 	</ng-container>
@@ -27,4 +47,4 @@
 		<app-auth-button></app-auth-button>
 	</ng-container>
 </mat-toolbar>
-<mat-progress-bar *ngIf="showLoading" color="accent" mode="indeterminate"></mat-progress-bar>
+<mat-progress-bar *ngIf="showLoading()" color="accent" mode="indeterminate"></mat-progress-bar>
