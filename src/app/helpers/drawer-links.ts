@@ -65,6 +65,14 @@ export class DrawerLinks {
 		};
 	}
 
+	public static getCreateVehicleLink(): DrawerLink {
+		return {
+			name: 'Novo vozilo',
+			icon: 'add',
+			route: `/vehicle/add`,
+		};
+	}
+
 	public static forAllConsumption(vehicleId: number): DrawerLink[] {
 		return [
 			this.getHomeLink(),
