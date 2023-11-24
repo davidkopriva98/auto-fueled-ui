@@ -11,8 +11,8 @@
 		<span matListItemTitle>Delno tankanje</span>
 		<span matLine>Rezervoar ni poln.</span>
 	</a>
-	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'trip']" mat-list-item>
-		<span matListItemTitle>Začasno shrani pot</span>
-		<span matLine>Dodaj pot, ki se bo samodejno prištela k tankanju.</span>
+	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['/vehicle', data.id, 'trip', 'add']" mat-list-item>
+		<span matListItemTitle>Začasno shrani vožnjo</span>
+		<span matLine>Dodaj vožnjo, ki se bo samodejno prištela k tankanju.</span>
 	</a>
 </mat-nav-list>
