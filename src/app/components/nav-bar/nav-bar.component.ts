@@ -1,4 +1,14 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	EventEmitter,
+	Input,
+	OnDestroy,
+	OnInit,
+	Output,
+	signal,
+	WritableSignal,
+} from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { Location, NgIf } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
@@ -10,13 +20,25 @@ import { AuthButtonComponent } from '../auth-button/auth-button.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { MtxPopoverModule } from '@ng-matero/extensions/popover';
+import { TripsPopoverComponent } from '../../fuel/components/trips-popover/trips-popover.component';
 
 @Component({
 	selector: 'app-nav-bar',
 	templateUrl: './nav-bar.component.html',
 	styleUrls: ['./nav-bar.component.scss'],
 	standalone: true,
-	imports: [MatToolbarModule, NgIf, MatButtonModule, MatIconModule, AuthButtonComponent, MatProgressBarModule],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		MatToolbarModule,
+		NgIf,
+		MatButtonModule,
+		MatIconModule,
+		AuthButtonComponent,
+		MatProgressBarModule,
+		MtxPopoverModule,
+		TripsPopoverComponent,
+	],
 })
 export class NavBarComponent implements OnInit, OnDestroy {
 	@Input() title?: string;
@@ -28,9 +50,10 @@ export class NavBarComponent implements OnInit, OnDestroy {
 	@Input() drawer?: MatDrawer;
 	@Input() showSaveButton = false;
 	@Input() disableSaveButton = false;
+	@Input() showTripButton = false;
 	@Output() onSave = new EventEmitter<unknown>();
 
-	showLoading = false;
+	showLoading: WritableSignal<boolean> = signal(false);
 	private navigationSubscription?: Subscription;
 
 	constructor(
@@ -41,7 +64,7 @@ export class NavBarComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.navigationSubscription = this.navigationStatus.loading.subscribe((value) => {
-			this.showLoading = value;
+			this.showLoading.set(value);
 		});
 	}
 
