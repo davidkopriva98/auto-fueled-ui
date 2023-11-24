@@ -21,7 +21,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MtxPopoverModule } from '@ng-matero/extensions/popover';
-import { TripsPopoverComponent } from '../../fuel/components/trips-popover/trips-popover.component';
+import { TripsPopoverComponent } from '../../trip/components/trips-popover/trips-popover.component';
 
 @Component({
 	selector: 'app-nav-bar',

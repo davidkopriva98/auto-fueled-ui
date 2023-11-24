@@ -29,7 +29,7 @@ import { CreateConsumption } from '../../entities/create-consumption';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { fadeSlideInOut, slideVertical } from '../../animations/animations';
 import { Subscription } from 'rxjs';
-import { TripRestApiService } from '../services/trip-rest-api.service';
+import { TripRestApiService } from '../../trip/services/trip-rest-api.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
