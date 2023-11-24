@@ -1,61 +1,62 @@
-<h4>Lokacija vožnje</h4>
-<div id="locations">
-	<div *ngIf="tripDistance == null" id="disable-all">
-		<p>Najprej vnesite kilometre!</p>
+<ng-container *ngIf="!typingTrip() && tripDistance != null">
+	<h4>Lokacije vožnje</h4>
+	<div id="locations">
+		<ng-container *ngIf="tripDistance && tripDistance > 0">
+			<div @fadeInOut class="row">
+				<mat-checkbox (change)="cityChecked($event.checked)" [(ngModel)]="enableCity"></mat-checkbox>
+				<div *ngIf="!enableCity" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
+				<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
+				<mat-slider
+					[disabled]="!enableCity"
+					[displayWith]="formatSliderLabel"
+					[max]="tripDistance"
+					color="{{ sliderColour }}"
+					discrete
+					min="0">
+					<input (valueChange)="cityValueChanged($event)" [(value)]="cityKilometres" matSliderThumb />
+				</mat-slider>
+				<button (click)="magicCorrectCity()" [disabled]="!enableCity" mat-icon-button type="button">
+					<mat-icon>auto_fix_normal</mat-icon>
+				</button>
+			</div>
+			<div @fadeInOut class="row">Mestna vožnja: {{ cityKilometres }} km.</div>
+			<div @fadeInOut class="row">
+				<mat-checkbox (change)="ruralChecked($event.checked)" [(ngModel)]="enableRural"></mat-checkbox>
+				<div *ngIf="!enableRural" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
+				<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
+				<mat-slider
+					[disabled]="!enableRural"
+					[displayWith]="formatSliderLabel"
+					[max]="tripDistance"
+					color="{{ sliderColour }}"
+					discrete
+					min="0">
+					<input (valueChange)="ruralValueChanged($event)" [(value)]="ruralKilometres" matSliderThumb />
+				</mat-slider>
+				<button (click)="magicCorrectRural()" [disabled]="!enableRural" mat-icon-button type="button">
+					<mat-icon>auto_fix_normal</mat-icon>
+				</button>
+			</div>
+			<div @fadeInOut class="row">Primestna vožnja: {{ ruralKilometres }} km.</div>
+			<div @fadeInOut class="row">
+				<mat-checkbox (change)="motorwayChecked($event.checked)" [(ngModel)]="enableMotorway"></mat-checkbox>
+				<div *ngIf="!enableMotorway" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
+				<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
+				<mat-slider
+					[disabled]="!enableMotorway"
+					[displayWith]="formatSliderLabel"
+					[max]="tripDistance"
+					color="{{ sliderColour }}"
+					discrete
+					min="0">
+					<input (valueChange)="motorwayValueChanged($event)" [(value)]="motorwayKilometres" matSliderThumb />
+				</mat-slider>
+				<button (click)="magicCorrectMotorway()" [disabled]="!enableMotorway" mat-icon-button type="button">
+					<mat-icon>auto_fix_normal</mat-icon>
+				</button>
+			</div>
+			<div @fadeInOut class="row">Avtocestna vožnja: {{ motorwayKilometres }} km.</div>
+			<mat-error *ngIf="sliderColour === 'warn'" @fadeSlideInOut>Vsota je večja kot {{ tripDistance }}km.</mat-error>
+		</ng-container>
 	</div>
-	<div class="row">
-		<mat-checkbox (change)="cityChecked($event.checked)" [(ngModel)]="enableCity"></mat-checkbox>
-		<div *ngIf="!enableCity" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
-		<img alt="City image" class="button-img" src="assets/icons/city.png" />
-		<mat-slider
-			[disabled]="!enableCity"
-			[displayWith]="formatSliderLabel"
-			[max]="tripDistance"
-			color="{{ sliderColour }}"
-			discrete
-			min="0">
-			<input (valueChange)="cityValueChanged($event)" [(value)]="cityKilometres" matSliderThumb />
-		</mat-slider>
-		<button (click)="magicCorrectCity()" [disabled]="!enableCity" mat-icon-button type="button">
-			<mat-icon>auto_fix_normal</mat-icon>
-		</button>
-	</div>
-	<div class="row">Mestna vožnja: {{ cityKilometres }} km.</div>
-	<div class="row">
-		<mat-checkbox (change)="ruralChecked($event.checked)" [(ngModel)]="enableRural"></mat-checkbox>
-		<div *ngIf="!enableRural" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
-		<img alt="Rural image" class="button-img" src="assets/icons/hills.png" />
-		<mat-slider
-			[disabled]="!enableRural"
-			[displayWith]="formatSliderLabel"
-			[max]="tripDistance"
-			color="{{ sliderColour }}"
-			discrete
-			min="0">
-			<input (valueChange)="ruralValueChanged($event)" [(value)]="ruralKilometres" matSliderThumb />
-		</mat-slider>
-		<button (click)="magicCorrectRural()" [disabled]="!enableRural" mat-icon-button type="button">
-			<mat-icon>auto_fix_normal</mat-icon>
-		</button>
-	</div>
-	<div class="row">Primestna vožnja: {{ ruralKilometres }} km.</div>
-	<div class="row">
-		<mat-checkbox (change)="motorwayChecked($event.checked)" [(ngModel)]="enableMotorway"></mat-checkbox>
-		<div *ngIf="!enableMotorway" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
-		<img alt="Motorway image" class="button-img" src="assets/icons/motorway.png" />
-		<mat-slider
-			[disabled]="!enableMotorway"
-			[displayWith]="formatSliderLabel"
-			[max]="tripDistance"
-			color="{{ sliderColour }}"
-			discrete
-			min="0">
-			<input (valueChange)="motorwayValueChanged($event)" [(value)]="motorwayKilometres" matSliderThumb />
-		</mat-slider>
-		<button (click)="magicCorrectMotorway()" [disabled]="!enableMotorway" mat-icon-button type="button">
-			<mat-icon>auto_fix_normal</mat-icon>
-		</button>
-	</div>
-	<div class="row">Avtocestna vožnja: {{ motorwayKilometres }} km.</div>
-	<mat-error *ngIf="sliderColour === 'warn'" @fadeSlideInOut>Vsota je večja kot {{ tripDistance }}km.</mat-error>
-</div>
+</ng-container>
