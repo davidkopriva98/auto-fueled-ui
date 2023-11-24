@@ -8,7 +8,6 @@ import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-sto
 import { EditDrivingDataComponent } from './edit-driving-data/edit-driving-data.component';
 import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.component';
 import { SelectStopToEditComponent } from './select-stop-to-edit/select-stop-to-edit.component';
-import { AddTripComponent } from './add-trip/add-trip.component';
 import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stations.resolver';
 import { severityResolver } from '../severity/resolvers/severity.resolver';
 import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
@@ -46,12 +45,6 @@ export const fuelRoutes: Routes = [
 		component: AddVehicleStopComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje tankanja - Autofueled',
-	},
-	{
-		path: 'add/trip',
-		component: AddTripComponent,
-		canActivate: [AuthGuard],
-		title: 'Začasni shrani pot - Autofueled',
 	},
 	{
 		path: ':consumptionId/edit/stop/:stopId',

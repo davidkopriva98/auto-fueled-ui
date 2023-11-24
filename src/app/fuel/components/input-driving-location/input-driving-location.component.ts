@@ -1,4 +1,13 @@
-import { Component, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	Input,
+	OnChanges,
+	Output,
+	signal,
+	Signal,
+	SimpleChanges,
+} from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { fadeInOut, fadeSlideInOut } from '../../../animations/animations';
 import { BehaviorSubject } from 'rxjs';
@@ -7,7 +16,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { NgIf } from '@angular/common';
+import { NgIf, NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -15,6 +24,7 @@ import { NgIf } from '@angular/common';
 	styleUrls: ['./input-driving-location.component.scss'],
 	animations: [fadeSlideInOut, fadeInOut],
 	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		NgIf,
 		MatCheckboxModule,
@@ -24,13 +34,15 @@ import { NgIf } from '@angular/common';
 		MatButtonModule,
 		MatIconModule,
 		MatFormFieldModule,
+		NgOptimizedImage,
 	],
 })
 export class InputDrivingLocationComponent implements OnChanges {
-	@Input() tripDistance?: number | null;
+	@Input() tripDistance?: number;
 	@Input() cityFormControl?: FormControl<number | null>;
 	@Input() ruralFormControl?: FormControl<number | null>;
 	@Input() motorwayFormControl?: FormControl<number | null>;
+	@Input() typingTrip: Signal<boolean> = signal(false);
 	@Output() hasErrors = new BehaviorSubject(false);
 
 	cityKilometres = 0;

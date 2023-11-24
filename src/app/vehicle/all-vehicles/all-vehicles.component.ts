@@ -52,7 +52,7 @@ export class AllVehiclesComponent implements OnInit {
 	normalVehicles: WritableSignal<Vehicle[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
 	displayError: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
-	drawerLinks: DrawerLink[] = [DrawerLinks.getPetrolStationLink()];
+	drawerLinks: DrawerLink[] = [DrawerLinks.getPetrolStationLink(), DrawerLinks.getCreateVehicleLink()];
 
 	skeletonVehicles = new Array(20);
 

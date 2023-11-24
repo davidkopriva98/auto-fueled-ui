@@ -4,18 +4,25 @@
 	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
-	title="Začasni shrani pot"></app-nav-bar>
-<ng-container *ngIf="savingInProgress(); else newTrip">
+	[title]="title"></app-nav-bar>
+<ng-container *ngIf="savingInProgress(); else trip">
 	<mtx-loader> </mtx-loader>
 </ng-container>
-<ng-template #newTrip>
+<ng-template #trip>
 	<div class="wrapper">
 		<form (submit)="save()" class="data" id="form">
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
 			<mat-form-field>
 				<mat-label>Trip kilometri</mat-label>
-				<input [(ngModel)]="tripDistance" [ngModelOptions]="{ standalone: true }" matInput required type="number" />
+				<input
+					#tripDistanceElement
+					[(ngModel)]="tripDistance"
+					[ngModelOptions]="{ standalone: true }"
+					matInput
+					min="0"
+					required
+					type="number" />
 				<span matSuffix>&nbsp; km&nbsp;</span>
 				<mat-icon matIconPrefix>route</mat-icon>
 				<mat-error>Potrebno je vnesti kilometre</mat-error>
@@ -26,7 +33,8 @@
 				[cityFormControl]="tripForm.controls.cityDriving"
 				[motorwayFormControl]="tripForm.controls.motorwayDriving"
 				[ruralFormControl]="tripForm.controls.ruralDriving"
-				[tripDistance]="tripDistance"></app-input-driving-location>
+				[tripDistance]="tripDistance"
+				[typingTrip]="typing"></app-input-driving-location>
 
 			<mat-error *ngIf="tripForm.hasError('distanceRequired') && tripForm.touched">
 				Potrebno je nastaviti lokacijo poti.

@@ -13,8 +13,8 @@ import {
 import { NavigationStatusService } from './services/navigation-status.service';
 import sl from '@angular/common/locales/sl';
 import { registerLocaleData } from '@angular/common';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconRegistry } from '@angular/material/icon';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-root',

@@ -1,0 +1,16 @@
+:host {
+	flex: 1;
+}
+
+div#locations {
+	display: grid;
+	grid-template-rows: auto;
+	grid-auto-columns: 1fr;
+	grid-auto-flow: column;
+
+	& > div {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+}

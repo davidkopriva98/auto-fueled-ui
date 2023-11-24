@@ -33,7 +33,7 @@
 					@items
 					class="custom-mat-card custom-mat-card__no-pointer change-detail mat-elevation-z2 custom-mat-card__no-hover">
 					<img alt="Tyre" height="512" ngSrc="assets/wheel.png" width="512" />
-					<p id="position">Pozicija: {{ tyreChange.fromTyre.position ?? '' | tyreLocationFriendlyName }}</p>
+					<p id="position">Pozicija: {{ tyreChange.fromTyre.position | tyreLocationFriendlyName }}</p>
 					<p>
 						Stara pnevmatika:
 						<app-tyre-icon [type]="tyreChange.fromTyre.type!"></app-tyre-icon>
