@@ -19,14 +19,14 @@
 		</div>
 
 		<app-label-manage
-			(addClick)="showSelectTyres.set(true)"
-			[showAddButton]="true"
+			(magicClicked)="magicChangeTyres()"
+			[showMagicButton]="true"
 			title="Podatki o zamenjanih pnevmatikah" />
 
-		<div *ngIf="showSelectTyres()" id="tyre-swap-inputs">
+		<div formGroupName="fromTo" id="tyre-swap-inputs">
 			<mat-form-field>
 				<mat-label>Stara pnevmatika</mat-label>
-				<mat-select (valueChange)="setFromTyre($event)" [value]="fromTyre">
+				<mat-select formControlName="fromTyre">
 					<mat-option
 						*ngFor="let tyre of activeTyresOnVehicle"
 						[disabled]="alreadyUsedTyres().has(tyre.id!)"
@@ -37,10 +37,10 @@
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Nova pnevmatika</mat-label>
-				<mat-select (valueChange)="setToTyre($event)" [value]="toTyre">
+				<mat-select formControlName="toTyre">
 					<mat-option
-						*ngFor="let tyre of activeTyres"
-						[disabled]="alreadyUsedTyres().has(tyre.id!) || fromTyre?.id === tyre.id"
+						*ngFor="let tyre of activeTyresNotOnVehicle"
+						[disabled]="alreadyUsedTyres().has(tyre.id!) || tyreChangeForm.value.fromTo?.fromTyre?.id === tyre.id"
 						[value]="tyre">
 						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
 					</mat-option>
@@ -48,9 +48,9 @@
 			</mat-form-field>
 		</div>
 
-		<div class="tyre-change-details">
+		<div *ngIf="tyreChangeDetails().length > 0" @list class="tyre-change-details">
 			<ng-container *ngFor="let tyreChangeDetail of tyreChangeDetails()">
-				<mat-card class="tyre-change-detail">
+				<mat-card @items class="tyre-change-detail">
 					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
 					<div>
 						<p>

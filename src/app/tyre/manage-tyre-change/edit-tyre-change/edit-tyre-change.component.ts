@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { TyreChange } from '../../entities/tyre-change';
 import { UserService } from '../../../services/user.service';
-import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 import { ActivatedRoute } from '@angular/router';
 import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -46,6 +45,7 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 		NgOptimizedImage,
 		TyreLocationFriendlyNamePipe,
 	],
+	providers: [TyreLocationFriendlyNamePipe],
 })
 export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 	private tyreChangeId?: number;
@@ -54,7 +54,6 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 
 	constructor(
 		user: UserService,
-		tyreApi: TyreRestApiService,
 		route: ActivatedRoute,
 		location: Location,
 		snackbar: MatSnackBar,
@@ -99,7 +98,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 		this.tyreChangeApi.getTyreChange(this.vehicleId!, this.tyreChangeId!).subscribe({
 			next: (value) => {
 				this.originalTyreChange = value;
-				this.tyreChangeForm.setValue({
+				this.tyreChangeForm.patchValue({
 					date: new Date(value.date),
 					description: value.description ?? null,
 					odo: value.odo,
