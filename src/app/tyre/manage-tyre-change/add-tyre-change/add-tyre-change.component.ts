@@ -44,6 +44,7 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 		NgOptimizedImage,
 		TyreLocationFriendlyNamePipe,
 	],
+	providers: [TyreLocationFriendlyNamePipe],
 })
 export class AddTyreChangeComponent extends ManageTyreChangeComponent {
 	constructor(

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, DestroyRef, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { ActivatedRoute } from '@angular/router';
 import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
@@ -23,6 +23,8 @@ import { MatCardModule } from '@angular/material/card';
 import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
 import { TyreResponse } from '../entities/tyre-response';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -48,12 +50,15 @@ import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-na
 		NgOptimizedImage,
 		TyreLocationFriendlyNamePipe,
 	],
+	providers: [TyreLocationFriendlyNamePipe],
+	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
 export class ManageTyreChangeComponent implements OnInit {
 	@Input({ required: true }) vehicleId!: number;
 	@Input() tyres!: TyreResponse;
 	activeTyres: Tyre[] = [];
 	activeTyresOnVehicle: Tyre[] = [];
+	activeTyresNotOnVehicle: Tyre[] = [];
 	previousKilometres: WritableSignal<number | undefined> = signal(undefined);
 
 	tyreChangeForm = new FormGroup<TyreChangeForm>({
@@ -61,16 +66,19 @@ export class ManageTyreChangeComponent implements OnInit {
 		odo: new FormControl<number | null>(null, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl<string | null>(null),
 		location: new FormControl<string | null>(null, [Validators.maxLength(255)]),
+		fromTo: new FormGroup({
+			fromTyre: new FormControl<Tyre | undefined>(undefined, { nonNullable: true }),
+			toTyre: new FormControl<Tyre | undefined>(undefined, { nonNullable: true }),
+		}),
 	});
 
 	title: string = '';
 	loading = false;
 
-	showSelectTyres: WritableSignal<boolean> = signal(true);
-	fromTyre: Tyre | undefined = undefined;
-	toTyre: Tyre | undefined = undefined;
 	tyreChangeDetails: WritableSignal<TyreChangeDetails[]> = signal([]);
 	alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
+	private destroy = inject(DestroyRef);
+	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
 
 	constructor(
 		public user: UserService,
@@ -93,31 +101,23 @@ export class ManageTyreChangeComponent implements OnInit {
 			this.activeTyresOnVehicle = this.activeTyres;
 		}
 
+		this.activeTyresNotOnVehicle = this.activeTyres.filter((tyre) => !tyre.onVehicle);
+
 		this.tyreChangeApi.getTyreChanges(this.vehicleId).subscribe((response) => {
 			if (response.length > 0) {
-				this.previousKilometres.set(response.at(-1)!.odo);
+				this.previousKilometres.set(response.at(0)!.odo);
 				this.tyreChangeForm.controls.odo.addValidators(Validators.min(this.previousKilometres()!));
+			}
+		});
+
+		this.tyreChangeForm.controls.fromTo.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((newValues) => {
+			if (newValues.fromTyre != undefined && newValues.toTyre != undefined) {
+				this.addTyreChangeDetail(newValues.fromTyre, newValues.toTyre);
 			}
 		});
 	}
 
 	saveTyreChange(): void {}
-
-	setFromTyre(tyre: Tyre): void {
-		if (this.toTyre) {
-			this.addTyreChangeDetail(tyre, this.toTyre!);
-		} else {
-			this.fromTyre = tyre;
-		}
-	}
-
-	setToTyre(tyre: Tyre): void {
-		if (this.fromTyre) {
-			this.addTyreChangeDetail(this.fromTyre!, tyre);
-		} else {
-			this.toTyre = tyre;
-		}
-	}
 
 	addTyreChangeDetail(from: Tyre, to: Tyre): void {
 		const tyreSwap: TyreChangeDetails = {
@@ -127,9 +127,35 @@ export class ManageTyreChangeComponent implements OnInit {
 		this.tyreChangeDetails.mutate((array) => array.push(tyreSwap));
 		this.alreadyUsedTyres.mutate((array) => array.add(from.id!));
 		this.alreadyUsedTyres.mutate((array) => array.add(to.id!));
-		this.showSelectTyres.set(false);
-		this.fromTyre = undefined;
-		this.toTyre = undefined;
+
+		this.tyreChangeForm.controls.fromTo.reset();
+	}
+
+	magicChangeTyres(): void {
+		if (
+			this.activeTyresOnVehicle.length === this.activeTyresNotOnVehicle.length &&
+			this.activeTyresOnVehicle.length > 0
+		) {
+			if (this.alreadyUsedTyres().size === 0) {
+				this.activeTyresOnVehicle.forEach((oldTyre) => {
+					const newTyre = this.activeTyresNotOnVehicle.filter((tyre) => tyre.position == oldTyre.position);
+
+					if (newTyre.length === 1) {
+						this.addTyreChangeDetail(oldTyre, newTyre[0]);
+					} else {
+						this.snackbar.open(
+							'Najdenih več kot 1 pnevmatika s pozicijo ' +
+								this.tyreLocationFriendlyNamePipe.transform(oldTyre.position),
+							'OK'
+						);
+					}
+				});
+			} else {
+				this.snackbar.open('Odstranite že dodane zamenjave pnevmatik.', 'OK');
+			}
+		} else {
+			this.snackbar.open('Najdenih ni bilo nobenih prevmatik.', 'OK');
+		}
 	}
 
 	removeTyreDetail(tyreSwap: TyreChangeDetails): void {
