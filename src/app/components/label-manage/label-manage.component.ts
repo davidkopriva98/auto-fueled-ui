@@ -18,7 +18,8 @@ import { MatDividerModule } from '@angular/material/divider';
 export class LabelManageComponent {
 	@Input() title?: string;
 	@Input() showToggle = false;
+	@Input() showMagicButton = false;
+	@Input() disable: boolean = false;
 	@Output() toggled = new BehaviorSubject<boolean>(false);
-	@Input() showAddButton = false;
-	@Output() addClick = new EventEmitter<unknown>();
+	@Output() magicClicked = new EventEmitter<unknown>();
 }

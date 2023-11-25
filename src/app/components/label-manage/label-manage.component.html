@@ -3,16 +3,16 @@
 	<h3>{{ title }}</h3>
 	<mat-divider id="second"></mat-divider>
 	<ng-container *ngIf="showToggle">
-		<button (click)="toggled.next(!toggled.getValue())" mat-icon-button type="button">
+		<button (click)="toggled.next(!toggled.getValue())" [disabled]="disable" mat-icon-button type="button">
 			<mat-icon [@rotate]="toggled.getValue()">expand_circle_down</mat-icon>
 		</button>
 	</ng-container>
-	<ng-container *ngIf="showAddButton">
-		<button (click)="addClick.emit()" mat-icon-button type="button">
-			<mat-icon>add_circle_outline</mat-icon>
+	<ng-container *ngIf="showMagicButton">
+		<button (click)="magicClicked.emit()" [disabled]="disable" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
 		</button>
 	</ng-container>
-	<ng-container *ngIf="showToggle || showAddButton">
+	<ng-container *ngIf="showToggle || showMagicButton">
 		<mat-divider id="third"></mat-divider>
 	</ng-container>
 </div>
