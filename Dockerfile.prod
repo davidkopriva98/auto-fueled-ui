@@ -1,12 +1,15 @@
-FROM node:18-alpine
+FROM node:18-alpine AS build
 # Set the working directory
 WORKDIR /app
-# Copy package.json and package-lock.json
-COPY package*.json ./
+# Copy application
+COPY . .
 # Install dependencies
 RUN npm install -g @angular/cli
 RUN npm ci
+# Build production version of UI
+RUN ng build
+# Serve the app using Nginx
+FROM nginx:1.25.3-alpine
 # Copy the rest of the application code
-COPY . .
-# Build the application
-CMD ng serve --host 0.0.0.0 --live-reload false -c production
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY --from=build /app/dist/auto-fueled-ui/ /usr/share/nginx/html
