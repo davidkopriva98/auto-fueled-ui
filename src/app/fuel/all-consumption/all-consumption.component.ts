@@ -3,6 +3,7 @@ import {
 	Component,
 	computed,
 	ElementRef,
+	inject,
 	Input,
 	OnDestroy,
 	OnInit,
@@ -24,7 +25,6 @@ import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { DefaultSortService } from '../../services/default-sort.service';
 import { ScrollPositionService } from '../../services/scroll-position.service';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { DrawerLink } from '../../entities/drawer-link';
@@ -40,8 +40,9 @@ import { MatMenuModule } from '@angular/material/menu';
 import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
+import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -65,6 +66,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 		SkeletonVehicleCardComponent,
 		NgOptimizedImage,
 		MatBottomSheetModule,
+		BottomAllAppsButtonComponent,
 	],
 })
 export class AllConsumptionComponent implements OnInit, OnDestroy {
@@ -77,7 +79,6 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	loadingConsumptions: WritableSignal<boolean> = signal(true);
 	loadingDanglingStops: WritableSignal<boolean> = signal(true);
 	loading: Signal<boolean> = computed(() => this.loadingConsumptions() || this.loadingDanglingStops());
-	isSmallScreen: WritableSignal<boolean> = signal(true);
 	consumptions: WritableSignal<Consumption[]> = signal([]);
 	allConsumptionCount: WritableSignal<number> = signal(0);
 
@@ -88,25 +89,18 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	links: DrawerLink[] = [];
 	pageSize = 15;
 	page!: number;
+
+	protected deviceSize = inject(DeviceSizeService);
 	protected readonly DrawerLinks = DrawerLinks;
+	private consumptionRestApi = inject(ConsumptionRestApiService);
+	private stopRestApi = inject(StopRestApiService);
+	private bottomSheet = inject(MatBottomSheet);
+	private defaultSort = inject(DefaultSortService);
+	private scrollPosition = inject(ScrollPositionService);
+	private communicator = inject(CommunicatorService);
 	private subscription?: Subscription;
 	private previousScrollPosition?: number;
 	private firstLoad = true;
-
-	constructor(
-		private consumptionRestApi: ConsumptionRestApiService,
-		private stopRestApi: StopRestApiService,
-		private bottomSheet: MatBottomSheet,
-		private defaultSort: DefaultSortService,
-		private scrollPosition: ScrollPositionService,
-		private breakpointObserver: BreakpointObserver,
-		private communicator: CommunicatorService
-	) {
-		this.breakpointObserver
-			.observe('(max-width: 959px)')
-			.pipe(takeUntilDestroyed())
-			.subscribe((result) => this.isSmallScreen.set(result.matches));
-	}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;

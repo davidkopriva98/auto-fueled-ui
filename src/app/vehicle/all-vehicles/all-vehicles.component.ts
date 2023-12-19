@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -20,6 +20,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { DrawerLink } from '../../entities/drawer-link';
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -44,6 +45,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 		FooterComponent,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		BottomAllAppsButtonComponent,
 	],
 	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
@@ -56,13 +58,11 @@ export class AllVehiclesComponent implements OnInit {
 
 	skeletonVehicles = new Array(20);
 
-	private favouriteVehicleIds?: Set<number>;
+	private vehiclesApi = inject(VehicleRestApiService);
+	private snackbar = inject(MatSnackBar);
+	private cookie = inject(CookieManagerService);
 
-	constructor(
-		private vehiclesApi: VehicleRestApiService,
-		private snackbar: MatSnackBar,
-		private cookie: CookieManagerService
-	) {}
+	private favouriteVehicleIds?: Set<number>;
 
 	ngOnInit(): void {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
