@@ -7,18 +7,23 @@ import { DrawerLink } from '../../entities/drawer-link';
 import { DrawerLinks } from '../../helpers/drawer-links';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '@auth0/auth0-angular';
+import { redirectUrl } from '../../helpers/redirect-url';
 
 @Component({
 	selector: 'app-all-apps',
 	standalone: true,
-	imports: [CommonModule, MatCardModule, RouterLink, NgOptimizedImage],
+	imports: [CommonModule, MatCardModule, RouterLink, NgOptimizedImage, MatButtonModule, MatIconModule],
 	templateUrl: './all-apps.component.html',
 	styleUrls: ['./all-apps.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AllAppsComponent implements OnInit {
 	protected links: DrawerLink[] = [];
-
+	protected auth = inject(AuthService);
+	protected readonly redirectUrl = redirectUrl;
 	private data = inject<{ mode: string; vehicleId: number }>(MAT_BOTTOM_SHEET_DATA);
 	private router = inject(Router);
 	private bottomSheet = inject(MatBottomSheetRef);
