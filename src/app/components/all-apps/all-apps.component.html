@@ -1,0 +1,12 @@
+<div>
+	<ng-container *ngFor="let link of links">
+		<mat-card class="custom-mat-card image-button">
+			<a [routerLink]="link.route">
+				<div class="image-wrapper">
+					<img [ngSrc]="link.image" alt="Icon" fill />
+				</div>
+				<span>{{ link.name }}</span>
+			</a>
+		</mat-card>
+	</ng-container>
+</div>
