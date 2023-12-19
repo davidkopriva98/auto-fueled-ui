@@ -1,7 +1,10 @@
 <div>
 	<ng-container *ngFor="let link of links">
-		<mat-card class="custom-mat-card image-button">
-			<a [replaceUrl]="link.replaceUrl" [routerLink]="link.routerLink">
+		<mat-card [class.disabled]="link.disabled" class="custom-mat-card image-button">
+			<a
+				[replaceUrl]="link.replaceUrl"
+				[routerLink]="link.disabled ? undefined : link.routerLink"
+				routerLinkActive="active">
 				<div class="image-wrapper">
 					<img [ngSrc]="link.imageSrc" alt="Icon" fill />
 				</div>

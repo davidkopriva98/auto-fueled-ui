@@ -33,4 +33,15 @@ div {
 	span {
 		padding-top: 1rem;
 	}
+
+	&.disabled {
+		user-select: none;
+		touch-action: none;
+		pointer-events: none;
+		cursor: default !important;
+
+		img {
+			filter: grayscale(100%);
+		}
+	}
 }
