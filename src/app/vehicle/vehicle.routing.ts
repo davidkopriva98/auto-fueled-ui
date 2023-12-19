@@ -3,7 +3,6 @@ import { AllVehiclesComponent } from './all-vehicles/all-vehicles.component';
 import { AddVehicleComponent } from './manage-vehicle/add-vehicle/add-vehicle.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle.component';
-import { VehicleDataOptionsComponent } from './vehicle-data-options/vehicle-data-options.component';
 import { VehicleAnalyticsComponent } from './vehicle-analytics/vehicle-analytics.component';
 
 export const vehicleRoutes: Routes = [
@@ -19,12 +18,6 @@ export const vehicleRoutes: Routes = [
 		component: EditVehicleComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje vozila - Autofueled',
-	},
-	{
-		path: ':vehicleId/options',
-		component: VehicleDataOptionsComponent,
-		canActivate: [AuthGuard],
-		title: 'Opcije vozila - Autofueled',
 	},
 	{
 		path: ':vehicleId/analytics',
