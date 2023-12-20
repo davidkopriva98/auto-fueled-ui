@@ -1,7 +1,9 @@
 @import 'styles/scrollbar.override';
 @import 'styles/nav-tabs.override';
 @import 'styles/mat-icon.override';
+@import 'styles/bottom-sheet.override';
 @import 'styles/keyframes';
+@import 'styles/mat-tabs.override';
 @import 'node_modules/ol/ol.css';
 
 html,
@@ -158,11 +160,16 @@ app-nav-bar + form {
 		flex-direction: column;
 		row-gap: 0.5rem;
 		min-width: 15vw;
+		max-width: 20vw;
 
 		& > a {
 			padding-left: calc(16px + 1rem);
 			padding-right: calc(16px + 1rem);
 		}
+	}
+
+	&.medium-size > .mat-drawer-inner-container {
+		max-width: 40vw;
 	}
 }
 
