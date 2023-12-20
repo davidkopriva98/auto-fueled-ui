@@ -1,4 +1,4 @@
-import { computed, inject, Injectable, Signal, signal, WritableSignal } from '@angular/core';
+import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 
@@ -6,18 +6,18 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 	providedIn: 'root',
 })
 export class DeviceSizeService {
+	isMediumScreen: WritableSignal<boolean> = signal(false);
+	isSmallScreen: WritableSignal<boolean> = signal(true);
 	private breakpointObserver = inject(BreakpointObserver);
 
 	constructor() {
 		this.breakpointObserver
-			.observe('(max-width: 959px)')
+			.observe('(max-width: 959.98px)')
 			.pipe(takeUntilDestroyed())
-			.subscribe((result) => this._isSmallScreen.set(result.matches));
-	}
-
-	private _isSmallScreen: WritableSignal<boolean> = signal(true);
-
-	get isSmallScreen(): Signal<boolean> {
-		return computed(() => this._isSmallScreen());
+			.subscribe((result) => this.isSmallScreen.set(result.matches));
+		this.breakpointObserver
+			.observe('(min-width: 960px) and (max-width: 1279.98px)')
+			.pipe(takeUntilDestroyed())
+			.subscribe((result) => this.isMediumScreen.set(result.matches));
 	}
 }
