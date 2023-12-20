@@ -3,9 +3,9 @@ import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { AllAppsComponent } from '../all-apps/all-apps.component';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { AllAppsBottomSheetComponent } from '../all-apps-bottom-sheet/all-apps-bottom-sheet.component';
 
 @Component({
 	selector: 'app-bottom-all-apps-button',
@@ -32,7 +32,7 @@ export class BottomAllAppsButtonComponent {
 	}
 
 	openAllApps(): void {
-		this.bottomSheet.open(AllAppsComponent, {
+		this.bottomSheet.open(AllAppsBottomSheetComponent, {
 			restoreFocus: false,
 			disableClose: false,
 			panelClass: 'curved-sheet',
