@@ -21,6 +21,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { DeviceSizeService } from '../../services/device-size.service';
+import { VehicleIdName } from '../../helpers/vehicle-id-name';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -67,6 +68,7 @@ export class AllVehiclesComponent implements OnInit {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
+				VehicleIdName.store(response.body ?? []);
 				this.priorityVehicles.set(response.body!.filter((vehicle) => this.favouriteVehicleIds!.has(vehicle.id!)));
 				this.normalVehicles.set(response.body!.filter((vehicle) => !this.favouriteVehicleIds!.has(vehicle.id!)));
 				setTimeout(() => {
