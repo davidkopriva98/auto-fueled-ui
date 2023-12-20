@@ -1,5 +1,8 @@
 export interface DrawerLink {
-	route: string;
+	routerLink: string;
 	icon: string;
+	imageSrc: string;
 	name: string;
+	replaceUrl: boolean;
+	disabled?: boolean;
 }
