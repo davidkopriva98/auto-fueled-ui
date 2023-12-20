@@ -1,4 +1,9 @@
-<app-nav-bar [drawer]="drawer" [showTripButton]="true" [vehicleId]="vehicleId" subtitle="Poraba goriva"></app-nav-bar>
+<app-nav-bar
+	[allowFairlyLights]="true"
+	[drawer]="drawer"
+	[showTripButton]="true"
+	[vehicleId]="vehicleId"
+	subtitle="Poraba goriva"></app-nav-bar>
 <mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
 	<mat-drawer
 		#drawer
@@ -63,7 +68,12 @@
 					</div>
 				</ng-container>
 				<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
-					<mat-icon>add</mat-icon>
+					<ng-container *ngIf="isChristmasTime(); else normal">
+						<img alt="Add" src="assets/icons/santa-claus-sled.png" />
+					</ng-container>
+					<ng-template #normal>
+						<mat-icon>add</mat-icon>
+					</ng-template>
 				</button>
 			</div>
 		</div>

@@ -39,3 +39,17 @@ h1 {
 		color: #ffd740;
 	}
 }
+
+mat-toolbar {
+	position: relative;
+}
+
+#fairly-lights {
+	width: 100%;
+	position: absolute;
+	top: -5px;
+	height: 35px;
+	background-image: url('/assets/fairly-lights.gif');
+	background-size: contain;
+	pointer-events: none;
+}

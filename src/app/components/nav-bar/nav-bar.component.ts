@@ -26,6 +26,7 @@ import { TripsPopoverComponent } from '../../trip/components/trips-popover/trips
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
+import { isChristmasTime } from '../../helpers/christmas-time';
 
 @Component({
 	selector: 'app-nav-bar',
@@ -55,11 +56,13 @@ export class NavBarComponent implements OnInit {
 	@Input() showSaveButton = false;
 	@Input() disableSaveButton = false;
 	@Input() showTripButton = false;
+	@Input() allowFairlyLights = false;
 	@Output() onSave = new EventEmitter<unknown>();
 
 	showLoading: WritableSignal<boolean> = signal(false);
 	protected deviceSize = inject(DeviceSizeService);
 	protected showMenuBurger: Signal<boolean>;
+	protected readonly isChristmasTime = isChristmasTime;
 	private bottomSheet = inject(MatBottomSheet);
 	private location = inject(Location);
 	private navigationStatus = inject(NavigationStatusService);

@@ -43,6 +43,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
+import { isChristmasTime } from '../../helpers/christmas-time';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -229,4 +230,6 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 			}
 		});
 	}
+
+	protected readonly isChristmasTime = isChristmasTime;
 }
