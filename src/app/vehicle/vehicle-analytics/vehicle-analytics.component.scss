@@ -39,28 +39,3 @@
 		row-gap: 1rem;
 	}
 }
-
-.shortcut {
-	display: flex;
-	justify-content: center;
-}
-
-.image-button {
-	.image-wrapper {
-		height: 80px;
-		width: 80px;
-		overflow: hidden;
-		position: relative;
-	}
-	a {
-		display: flex;
-		flex-direction: column;
-		padding: 2rem 2rem 1rem;
-		align-items: center;
-		color: rgba(0, 0, 0, 0.87) !important;
-		text-decoration: none !important;
-	}
-	span {
-		padding-top: 1rem;
-	}
-}
