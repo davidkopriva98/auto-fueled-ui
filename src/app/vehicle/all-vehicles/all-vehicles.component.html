@@ -1,13 +1,13 @@
 <app-nav-bar [drawer]="drawer" [showApplicationName]="true"></app-nav-bar>
-<mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
-		<ng-container *ngFor="let link of drawerLinks">
-			<a mat-menu-item routerLink="{{ link.route }}">
-				<mat-icon>{{ link.icon }}</mat-icon>
-				<span>{{ link.name }}</span>
-			</a>
-		</ng-container>
-		<mat-menu></mat-menu>
+<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+	<mat-drawer
+		#drawer
+		[class.medium-size]="deviceSize.isMediumScreen()"
+		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+		autoFocus="false"
+		class="main-drawer">
+		<app-all-apps [vehicleId]="-1" mode="all-vehicles" />
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="main-view">
@@ -62,10 +62,8 @@
 					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
 				</div>
 			</ng-container>
-			<!--<button class="fixed-br" mat-mini-fab routerLink="add">
-				<mat-icon>add</mat-icon>
-			</button>-->
 		</div>
 		<app-footer></app-footer>
+		<app-bottom-all-apps-button [vehicleId]="-1" currentPage="all-vehicles" />
 	</mat-drawer-content>
 </mat-drawer-container>

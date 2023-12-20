@@ -3,7 +3,6 @@ import { DrawerLinks } from '../../helpers/drawer-links';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Vehicle } from '../../entities/vehicle';
-import { DrawerLink } from '../../entities/drawer-link';
 import { View } from '../helpers/view';
 import { filter } from 'rxjs';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -17,6 +16,8 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DeviceSizeService } from '../../services/device-size.service';
+import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 
 @Component({
 	selector: 'app-tyres-main-page',
@@ -38,16 +39,16 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		BottomAllAppsButtonComponent,
+		AllAppsComponent,
 	],
 })
 export class TyresMainPageComponent implements OnInit {
 	@Input({ required: true }) vehicleId!: number;
-	links: DrawerLink[] = [];
 	protected vehicle?: Vehicle;
 	protected active?: View;
 	protected readonly DrawerLinks = DrawerLinks;
 	protected readonly View = View;
-
+	protected deviceSize = inject(DeviceSizeService);
 	private router = inject(Router);
 	private vehicleApi = inject(VehicleRestApiService);
 
@@ -78,7 +79,5 @@ export class TyresMainPageComponent implements OnInit {
 		});
 
 		this.active = this.router.url.includes('changes') ? View.CHANGES : View.TYRES;
-
-		this.links = DrawerLinks.forEverythingTyre(this.vehicleId);
 	}
 }

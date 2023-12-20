@@ -1,42 +1,25 @@
-<app-nav-bar
-	[drawer]="drawer"
-	[hideAuthButtons]="true"
-	[showTripButton]="true"
-	[title]="title"
-	[vehicleId]="vehicleId"></app-nav-bar>
-<mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
-		<ng-container *ngIf="vehicle">
-			<ng-container *ngFor="let link of links">
-				<a mat-menu-item routerLink="{{ link.route }}">
-					<mat-icon>{{ link.icon }}</mat-icon>
-					<span>{{ link.name }}</span>
-				</a>
-			</ng-container>
-			<mat-divider></mat-divider>
-			<a mat-menu-item routerLink="{{ DrawerLinks.getPetrolStationLink().route }}">
-				<mat-icon>{{ DrawerLinks.getPetrolStationLink().icon }}</mat-icon>
-				<span>{{ DrawerLinks.getPetrolStationLink().name }}</span>
-			</a>
-			<mat-divider></mat-divider>
-			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).route }}">
-				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).icon }}</mat-icon>
-				<span>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).name }}</span>
-			</a>
-			<a disabled mat-menu-item>
-				<mat-icon>delete</mat-icon>
-				<span>Izbriši vozilo</span>
-			</a>
-			<mat-divider></mat-divider>
-			<a (click)="openSortBottomSheet()" mat-menu-item>
-				<mat-icon>sort_by_alpha</mat-icon>
-				<span>Spremeni sortiranje</span>
-			</a>
-			<mat-menu></mat-menu>
-		</ng-container>
+<app-nav-bar [drawer]="drawer" [showTripButton]="true" [title]="title" [vehicleId]="vehicleId"></app-nav-bar>
+<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+	<mat-drawer
+		#drawer
+		[class.medium-size]="deviceSize.isMediumScreen()"
+		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+		autoFocus="false"
+		class="main-drawer">
+		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
+			<ng-container *ngIf="loading()">
+				<mtx-loader>
+					<div class="list list__fuel-consumption no-overflow">
+						<ng-container *ngFor="let index of skeletonFuels">
+							<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
+						</ng-container>
+					</div>
+				</mtx-loader>
+			</ng-container>
 			<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
 				<div
 					*ngIf="!loading() && consumptions().length > 0"
@@ -46,7 +29,7 @@
 					<ng-container *ngFor="let fuel of consumptions(); index as index">
 						<app-consumption-card
 							@items
-							[circlePosition]="isSmallScreen() ? undefined : index % 2 === 0 ? 'right' : 'left'"
+							[circlePosition]="deviceSize.isSmallScreen() ? undefined : index % 2 === 0 ? 'right' : 'left'"
 							[consumption]="fuel"
 							[petrolStations]="petrolStations"
 							[prevConsumption]="getConsumptionByIndex(index)"
@@ -55,27 +38,23 @@
 							class="consumption-card">
 						</app-consumption-card>
 					</ng-container>
-					<button
-						(click)="fetchNewPage()"
-						[disabled]="(page + 1) * pageSize > allConsumptionCount()"
-						color="primary"
-						mat-button>
-						<ng-container *ngIf="(page + 1) * pageSize > allConsumptionCount(); else loadNext">
-							Vsi podatki prikazani.
-						</ng-container>
-						<ng-template #loadNext> Naloži naslednjih {{ this.pageSize }} ... </ng-template>
-					</button>
-					<div *ngIf="!isSmallScreen()" class="centre-divider"></div>
-				</div>
-				<ng-container *ngIf="loading()">
-					<mtx-loader>
-						<div class="list list__fuel-consumption no-overflow">
-							<ng-container *ngFor="let index of skeletonFuels">
-								<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
+					<div class="actions">
+						<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
+							<mat-icon>more_vert</mat-icon>
+						</button>
+						<button
+							(click)="fetchNewPage()"
+							[disabled]="(page + 1) * pageSize > allConsumptionCount()"
+							color="primary"
+							mat-button>
+							<ng-container *ngIf="(page + 1) * pageSize > allConsumptionCount(); else loadNext">
+								Vsi podatki prikazani.
 							</ng-container>
-						</div>
-					</mtx-loader>
-				</ng-container>
+							<ng-template #loadNext> Naloži naslednjih {{ this.pageSize }} ...</ng-template>
+						</button>
+					</div>
+					<div *ngIf="!deviceSize.isSmallScreen()" class="centre-divider"></div>
+				</div>
 				<ng-container *ngIf="!loading() && consumptions().length === 0">
 					<div class="image-with-text">
 						<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority width="512" />
@@ -88,5 +67,6 @@
 				</button>
 			</div>
 		</div>
+		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
 	</mat-drawer-content>
 </mat-drawer-container>
