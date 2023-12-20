@@ -83,7 +83,6 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	consumptions: WritableSignal<Consumption[]> = signal([]);
 	allConsumptionCount: WritableSignal<number> = signal(0);
 
-	title = 'Poraba goriva';
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
@@ -104,7 +103,6 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
-		this.title = `${this.vehicle.make} ${this.vehicle.model}`;
 		this.communicator.severities = this.severities;
 
 		this.page = this.scrollPosition.consumptionPagePosition.get(this.vehicleId) ?? 0;

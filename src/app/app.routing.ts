@@ -64,12 +64,12 @@ export const routes: Routes = [
 			{
 				path: 'consumption',
 				component: ConsumptionChartComponent,
-				resolve: { severity: vehicleSeverityResolver, consumption: vehicleConsumptionResolver },
+				resolve: { severities: vehicleSeverityResolver, consumptions: vehicleConsumptionResolver },
 			},
 			{
 				path: 'fuel-price',
 				component: FuelPriceChartComponent,
-				resolve: { stop: vehicleStopResolver },
+				resolve: { stops: vehicleStopResolver },
 			},
 		],
 	},

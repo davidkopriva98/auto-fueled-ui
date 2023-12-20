@@ -1,10 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Location, NgIf } from '@angular/common';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { ConvertTypesService } from '../services/convert-types.service';
-import { UserService } from '../../services/user.service';
+import { NgIf } from '@angular/common';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { GenericEdit } from '../helpers/generic-edit';
 import { DateFnsPipe } from '../../pipes/date-fns.pipe';
 import { MatIconModule } from '@angular/material/icon';
@@ -46,17 +42,6 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	selectedDrivingModes: string[] = [];
 	sliderHasErrors = false;
-
-	constructor(
-		route: ActivatedRoute,
-		location: Location,
-		consumptionApi: ConsumptionRestApiService,
-		snackbar: MatSnackBar,
-		convertTypes: ConvertTypesService,
-		user: UserService
-	) {
-		super(route, location, consumptionApi, snackbar, convertTypes, user);
-	}
 
 	save(): void {
 		if (this.consumptionForm!.valid && !this.sliderHasErrors) {

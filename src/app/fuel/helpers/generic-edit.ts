@@ -1,7 +1,6 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionForm } from '../../entities/consumption-form';
-import { Component, Input, OnInit, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component, inject, Input, OnInit, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -37,15 +36,11 @@ export class GenericEdit implements OnInit {
 		description: new FormControl(null),
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
-
-	constructor(
-		private route: ActivatedRoute,
-		private location: Location,
-		private consumptionApi: ConsumptionRestApiService,
-		protected snackbar: MatSnackBar,
-		protected convertTypes: ConvertTypesService,
-		private user: UserService
-	) {}
+	protected snackbar = inject(MatSnackBar);
+	protected convertTypes = inject(ConvertTypesService);
+	private location = inject(Location);
+	private consumptionApi = inject(ConsumptionRestApiService);
+	private user = inject(UserService);
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;

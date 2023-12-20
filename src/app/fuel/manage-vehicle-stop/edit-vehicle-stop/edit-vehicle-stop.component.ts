@@ -1,10 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { UserService } from '../../../services/user.service';
+import { Component, inject, Input, OnInit } from '@angular/core';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Location, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 import { Country } from '../../../entities/country';
 import * as countries from 'i18n-iso-countries';
@@ -50,19 +47,13 @@ import { CalculateConsumptionService } from '../../../services/calculate-consump
 export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit {
 	@Input({ required: true }) stopId!: number;
 	@Input({ required: true }) consumptionId!: number;
+	protected consumptionApi = inject(ConsumptionRestApiService);
+	protected calculateConsumption = inject(CalculateConsumptionService);
 	private originalStop?: Stop;
 	private originalConsumption?: Consumption;
 
-	constructor(
-		route: ActivatedRoute,
-		snackBar: MatSnackBar,
-		user: UserService,
-		private stopApi: StopRestApiService,
-		private consumptionApi: ConsumptionRestApiService,
-		private location: Location,
-		private calculateConsumption: CalculateConsumptionService
-	) {
-		super(route, snackBar, user);
+	constructor() {
+		super();
 		this.autoGetLocation = false;
 		this.title.set('Uredi obstoječe točenje');
 	}

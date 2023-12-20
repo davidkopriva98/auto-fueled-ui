@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { UserService } from '../../../services/user.service';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Location, NgIf } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -40,14 +37,8 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 	],
 })
 export class AddVehicleStopComponent extends ManageVehicleStopComponent implements OnInit {
-	constructor(
-		route: ActivatedRoute,
-		snackBar: MatSnackBar,
-		user: UserService,
-		private stopApi: StopRestApiService,
-		private location: Location
-	) {
-		super(route, snackBar, user);
+	constructor() {
+		super();
 		this.title.set('Vnesi novo točenje');
 	}
 

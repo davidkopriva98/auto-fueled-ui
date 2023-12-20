@@ -1,6 +1,16 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	ElementRef,
+	inject,
+	Input,
+	NgZone,
+	OnDestroy,
+	OnInit,
+	ViewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { ActiveElement, Chart, ChartEvent } from 'chart.js/auto';
 import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
@@ -19,24 +29,17 @@ import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('consumptionChart') consumptionChart?: ElementRef<HTMLCanvasElement>;
 
-	vehicleConsumptions: ConsumptionBareBone[] = [];
-	protected vehicleSeverities: Severity[] = [];
-	protected vehicleId!: number;
-
+	@Input() consumptions: ConsumptionBareBone[] = [];
+	@Input() severities: Severity[] = [];
+	@Input() vehicleId!: number;
+	protected ngZone = inject(NgZone);
+	protected snackbar = inject(MatSnackBar);
+	protected router = inject(Router);
 	private chart?: Chart<'line', number[], string>;
 
-	constructor(
-		private ngZone: NgZone,
-		private route: ActivatedRoute,
-		private snackbar: MatSnackBar,
-		private router: Router
-	) {}
-
 	ngOnInit(): void {
-		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
-		this.vehicleSeverities = this.route.snapshot.data['severity'];
-		this.vehicleConsumptions = this.route.snapshot.data['consumption'];
-		this.vehicleConsumptions = this.vehicleConsumptions.filter((consumption) => consumption.consumption);
+		this.vehicleId = +this.vehicleId;
+		this.consumptions = this.consumptions.filter((consumption) => consumption.consumption);
 	}
 
 	ngAfterViewInit(): void {
@@ -53,7 +56,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		if (elements.length > 0) {
 			const index = elements[0].index;
 
-			const cons = this.vehicleConsumptions[index];
+			const cons = this.consumptions[index];
 			if (cons) {
 				this.ngZone.run(() => {
 					this.snackbar
@@ -74,14 +77,14 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 	private initChart(): void {
 		// Create the line chart
 
-		const minConsumption: ConsumptionBareBone = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
+		const minConsumption: ConsumptionBareBone = this.consumptions.reduce((previousValue, currentValue) => {
 			return (previousValue.consumption ?? 0) < (currentValue.consumption ?? 0) ? previousValue : currentValue;
 		});
-		const maxConsumption: ConsumptionBareBone = this.vehicleConsumptions.reduce((previousValue, currentValue) => {
+		const maxConsumption: ConsumptionBareBone = this.consumptions.reduce((previousValue, currentValue) => {
 			return (previousValue.consumption ?? 0) > (currentValue.consumption ?? 0) ? previousValue : currentValue;
 		});
 
-		const consumptionValues: number[] = this.vehicleConsumptions.map((consumption) => consumption.consumption!);
+		const consumptionValues: number[] = this.consumptions.map((consumption) => consumption.consumption!);
 		let floatingAverage: number[] = [];
 		consumptionValues.forEach((cons, index) => {
 			if (index === 0) {
@@ -95,7 +98,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		this.chart = new Chart(ctx, {
 			type: 'line',
 			data: {
-				labels: this.vehicleConsumptions.map((consumption) =>
+				labels: this.consumptions.map((consumption) =>
 					format(new Date(consumption.date), 'eee MMM yyyy', { locale: sl })
 				),
 				datasets: [
@@ -179,11 +182,11 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 	}
 
 	private getSeverityToGradient(): Gradient {
-		if (this.vehicleSeverities.length === 0) {
+		if (this.severities.length === 0) {
 			return { 0: 'rgb(87,75,192)' };
 		} else {
 			let gradient: Gradient = {};
-			this.vehicleSeverities.forEach((severity) => {
+			this.severities.forEach((severity) => {
 				// @ts-ignore
 				gradient[severity.min ?? 0] = severity.hex;
 			});
@@ -192,11 +195,11 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 	}
 
 	private getGradient(): string | string[] {
-		if (this.vehicleSeverities.length === 0) {
+		if (this.severities.length === 0) {
 			return 'rgb(87,75,192)';
 		} else {
-			return this.vehicleConsumptions.map((consumption) => {
-				const correctSeverity = this.vehicleSeverities.find((value) => {
+			return this.consumptions.map((consumption) => {
+				const correctSeverity = this.severities.find((value) => {
 					const newMin = value.min ?? Number.MIN_VALUE;
 					const newMax = value.max ?? Number.MAX_VALUE;
 					return consumption!.consumption! >= newMin && consumption!.consumption! < newMax;

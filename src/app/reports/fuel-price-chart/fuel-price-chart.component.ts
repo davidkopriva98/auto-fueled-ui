@@ -1,6 +1,15 @@
-import { AfterViewInit, Component, ElementRef, NgZone, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import {
+	AfterViewInit,
+	Component,
+	ElementRef,
+	inject,
+	Input,
+	NgZone,
+	OnDestroy,
+	OnInit,
+	ViewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
 import { Chart } from 'chart.js/auto';
 import { Stop } from '../../entities/stop';
 import { format } from 'date-fns';
@@ -17,17 +26,14 @@ import { Gradient } from 'chartjs-plugin-gradient/types/options';
 export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('pricePerLitreChart') pricePerLitreChart?: ElementRef<HTMLCanvasElement>;
 
-	vehicleStop: Stop[] = [];
-	protected vehicleId!: number;
-
+	@Input() stops: Stop[] = [];
+	@Input() vehicleId!: number;
+	protected ngZone = inject(NgZone);
 	private chart?: Chart<'line', number[], string>;
 
-	constructor(private ngZone: NgZone, private route: ActivatedRoute) {}
-
 	ngOnInit(): void {
-		this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
-		this.vehicleStop = this.route.snapshot.data['stop'];
-		this.vehicleStop = this.vehicleStop.filter((stop) => stop.pricePerLitre);
+		this.vehicleId = +this.vehicleId;
+		this.stops = this.stops.filter((stop) => stop.pricePerLitre);
 	}
 
 	ngAfterViewInit(): void {
@@ -43,16 +49,16 @@ export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit
 	private initChart(): void {
 		// Create the line chart
 
-		const minPricePerLitre: Stop = this.vehicleStop.reduce((previousValue, currentValue) => {
+		const minPricePerLitre: Stop = this.stops.reduce((previousValue, currentValue) => {
 			return (previousValue.pricePerLitre ?? 0) < (currentValue.pricePerLitre ?? 0) ? previousValue : currentValue;
 		});
-		const maxPricePerLitre: Stop = this.vehicleStop.reduce((previousValue, currentValue) => {
+		const maxPricePerLitre: Stop = this.stops.reduce((previousValue, currentValue) => {
 			return (previousValue.pricePerLitre ?? 0) > (currentValue.pricePerLitre ?? 0) ? previousValue : currentValue;
 		});
 
 		let gradient: Gradient = {};
 
-		const pricePerLitreValues: number[] = this.vehicleStop.map((consumption) => consumption.pricePerLitre!);
+		const pricePerLitreValues: number[] = this.stops.map((consumption) => consumption.pricePerLitre!);
 
 		const sortedPPL: number[] = [...pricePerLitreValues].sort();
 
@@ -66,7 +72,7 @@ export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit
 		this.chart = new Chart(ctx, {
 			type: 'line',
 			data: {
-				labels: this.vehicleStop.map((stop) => format(new Date(stop.date), 'eee MMM yyyy', { locale: sl })),
+				labels: this.stops.map((stop) => format(new Date(stop.date), 'eee MMM yyyy', { locale: sl })),
 				datasets: [
 					{
 						label: 'Cena litra',

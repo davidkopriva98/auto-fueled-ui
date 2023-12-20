@@ -1,15 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationForm } from '../../entities/petrol-station-form';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ImageUploadComponent } from '../../components/image-upload/image-upload.component';
-import { NgIf } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { UserService } from '../../services/user.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
 
 @Component({
 	selector: 'app-manage-petrol-station.ts',
@@ -37,7 +39,10 @@ export class ManagePetrolStationComponent {
 	});
 	newPetrolStation?: PetrolStation;
 
-	constructor(public user: UserService) {}
+	protected snackBar = inject(MatSnackBar);
+	protected petrolStationApi = inject(PetrolStationRestApiService);
+	protected location = inject(Location);
+	protected user = inject(UserService);
 
 	savePetrolStation(): void {}
 

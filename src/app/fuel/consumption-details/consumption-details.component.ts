@@ -71,8 +71,6 @@ export class ConsumptionDetailsComponent implements OnInit {
 	showOptionForMap: WritableSignal<boolean> = signal(false);
 
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
-	protected readonly Math = Math;
-	protected readonly stop = stop;
 	private sumsCalculated: WritableSignal<boolean> = signal(false);
 	private drivingDataDisplayed: WritableSignal<boolean> = signal(false);
 	private unknownRoadCalculated: WritableSignal<boolean> = signal(false);

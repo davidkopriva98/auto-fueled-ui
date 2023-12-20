@@ -1,8 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
-import { Location, NgIf } from '@angular/common';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { NgIf } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,7 +11,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-add-petrol-station',
@@ -33,15 +31,6 @@ import { UserService } from '../../../services/user.service';
 	],
 })
 export class AddPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
-	constructor(
-		private snackBar: MatSnackBar,
-		private petrolStationApi: PetrolStationRestApiService,
-		private location: Location,
-		user: UserService
-	) {
-		super(user);
-	}
-
 	ngOnInit() {
 		this.title = 'Dodaj novo bencinsko črpalko';
 	}
