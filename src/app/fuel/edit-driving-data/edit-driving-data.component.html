@@ -2,7 +2,8 @@
 	[disableSaveButton]="savingInProgress() || loadingData()"
 	[showBack]="true"
 	[showSaveButton]="true"
-	title="Uredi podatke o vožnji in lokaciji"></app-nav-bar>
+	[vehicleId]="vehicleId"
+	subtitle="Uredi podatke o vožnji in lokaciji"></app-nav-bar>
 <ng-container *ngIf="loadingData(); else editDrivingData">
 	<mtx-loader> </mtx-loader>
 </ng-container>

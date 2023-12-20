@@ -1,4 +1,4 @@
-<app-nav-bar [showBack]="true" title="Izberi tankanje"></app-nav-bar>
+<app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Izberi tankanje"></app-nav-bar>
 <ng-container *ngIf="loading; else showStops">
 	<mtx-loader> </mtx-loader>
 </ng-container>

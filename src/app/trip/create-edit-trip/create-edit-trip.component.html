@@ -3,7 +3,8 @@
 	[disableSaveButton]="savingInProgress()"
 	[showBack]="true"
 	[showSaveButton]="true"
-	[title]="title"></app-nav-bar>
+	[subtitle]="title"
+	[vehicleId]="vehicleId"></app-nav-bar>
 <ng-container *ngIf="savingInProgress(); else trip">
 	<mtx-loader> </mtx-loader>
 </ng-container>

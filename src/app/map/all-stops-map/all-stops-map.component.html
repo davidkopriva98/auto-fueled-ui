@@ -1,4 +1,4 @@
-<app-nav-bar [showBack]="true" title="Zemljevid"></app-nav-bar>
+<app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Zemljevid"></app-nav-bar>
 <div class="map-view">
 	<ng-container *ngIf="!loading()">
 		<app-open-layers-map [stops]="stops"></app-open-layers-map>

@@ -2,7 +2,8 @@
 	[disableSaveButton]="savingInProgress() || loadingData()"
 	[showBack]="true"
 	[showSaveButton]="true"
-	title="Uredi kilometre"></app-nav-bar>
+	[vehicleId]="vehicleId"
+	subtitle="Uredi kilometre"></app-nav-bar>
 <ng-container *ngIf="loadingData(); else editDistanceData">
 	<mtx-loader> </mtx-loader>
 </ng-container>
