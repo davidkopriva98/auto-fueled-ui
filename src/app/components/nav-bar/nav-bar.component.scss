@@ -7,9 +7,27 @@
 }
 
 #title {
-	text-overflow: ellipsis;
-	overflow: hidden;
-	margin-left: 0.5rem;
+	position: relative;
+	//margin-left: 0.5rem;
+
+	span#title-text {
+		text-overflow: ellipsis;
+		overflow: hidden;
+
+		&.text-bottom {
+			vertical-align: top;
+			font-size: 16px;
+			line-height: 20px;
+		}
+	}
+	span#subtitle-text {
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		line-height: 17px;
+		font-size: 13px;
+		font-weight: normal;
+	}
 }
 
 h1 {
