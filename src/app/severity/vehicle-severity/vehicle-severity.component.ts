@@ -46,7 +46,7 @@ export class VehicleSeverityComponent implements OnInit {
 	severities: Severity[] = [];
 	skeletonSeverities = new Array(20);
 
-	private vehicleId?: number;
+	protected vehicleId?: number;
 
 	constructor(
 		private route: ActivatedRoute,

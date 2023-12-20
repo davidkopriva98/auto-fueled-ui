@@ -28,8 +28,8 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 export class SelectStopToEditComponent implements OnInit {
 	stops: Stop[] = [];
 	loading = true;
+	protected vehicleId?: number;
 	private consumptionId?: number;
-	private vehicleId?: number;
 
 	constructor(
 		private route: ActivatedRoute,
