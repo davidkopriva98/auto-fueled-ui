@@ -1,11 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { TyreChange } from '../../entities/tyre-change';
-import { UserService } from '../../../services/user.service';
-import { ActivatedRoute } from '@angular/router';
-import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { TyreChangeRestApiService } from '../../services/tyre-change-rest-api.service';
+import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -48,27 +45,16 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 	providers: [TyreLocationFriendlyNamePipe],
 })
 export class EditTyreChangeComponent extends ManageTyreChangeComponent {
-	private tyreChangeId?: number;
+	@Input() tyreChangeId!: number;
 	private originalTyreChange?: TyreChange;
 	private newTyreChange?: TyreChange;
-
-	constructor(
-		user: UserService,
-		route: ActivatedRoute,
-		location: Location,
-		snackbar: MatSnackBar,
-		tyreChangeApi: TyreChangeRestApiService
-	) {
-		super(user, route, location, snackbar, tyreChangeApi);
-	}
 
 	override ngOnInit() {
 		this.title = 'Uredi menjavo pnevmatike';
 		this.loading = true;
 		super.ngOnInit();
-
-		if (this.route.snapshot.paramMap.has('tyreChangeId')) {
-			this.tyreChangeId = +this.route.snapshot.paramMap.get('tyreChangeId')!;
+		this.tyreChangeId = +this.tyreChangeId;
+		if (this.tyreChangeId) {
 			this.getTyreChange();
 		} else {
 			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
@@ -81,7 +67,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 			this.newTyreChange = this.createTyreChangeEntity();
 			this.newTyreChange.id = this.tyreChangeId!;
 			this.tyreChangeApi.updateTyreChange(this.vehicleId!, this.tyreChangeId!, this.newTyreChange).subscribe({
-				next: (response) => {
+				next: () => {
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {

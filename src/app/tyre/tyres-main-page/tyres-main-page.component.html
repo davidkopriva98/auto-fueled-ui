@@ -1,40 +1,27 @@
-<app-nav-bar [drawer]="drawer" title="Pnevmatike"></app-nav-bar>
-<mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
-		<ng-container *ngIf="vehicle">
-			<ng-container *ngFor="let link of links">
-				<a mat-menu-item routerLink="{{ link.route }}">
-					<mat-icon>{{ link.icon }}</mat-icon>
-					<span>{{ link.name }}</span>
-				</a>
-			</ng-container>
-			<mat-divider></mat-divider>
-			<a mat-menu-item routerLink="{{ DrawerLinks.getPetrolStationLink().route }}">
-				<mat-icon>{{ DrawerLinks.getPetrolStationLink().icon }}</mat-icon>
-				<span>{{ DrawerLinks.getPetrolStationLink().name }}</span>
-			</a>
-			<mat-divider></mat-divider>
-			<a mat-menu-item routerLink="{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).route }}">
-				<mat-icon>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).icon }}</mat-icon>
-				<span>{{ DrawerLinks.getEditVehicleLink(vehicle!.id!).name }}</span>
-			</a>
-			<a disabled mat-menu-item>
-				<mat-icon>delete</mat-icon>
-				<span>Izbriši vozilo</span>
-			</a>
-			<mat-menu></mat-menu>
-		</ng-container>
+<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="vehicleId" subtitle="Pnevmatike"></app-nav-bar>
+<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+	<mat-drawer
+		#drawer
+		[class.medium-size]="deviceSize.isMediumScreen()"
+		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+		autoFocus="false"
+		class="main-drawer">
+		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
 			<div class="main-view">
 				<nav [tabPanel]="tabPanel" mat-tab-nav-bar>
-					<a [active]="active === View.CHANGES" mat-tab-link routerLink="changes">Menjava pnevmatik</a>
-					<a [active]="active === View.TYRES" mat-tab-link routerLink="all">Pnevmatike</a>
+					<a [active]="active === View.CHANGES" mat-tab-link replaceUrl="true" routerLink="changes">
+						Menjava pnevmatik
+					</a>
+					<a [active]="active === View.TYRES" mat-tab-link replaceUrl="true" routerLink="all"> Pnevmatike </a>
 				</nav>
 				<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
 				<router-outlet></router-outlet>
 			</div>
 		</div>
+		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
 	</mat-drawer-content>
 </mat-drawer-container>

@@ -1,12 +1,12 @@
-<app-nav-bar [showBack]="true" title="Zemljevid"></app-nav-bar>
+<app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Zemljevid"></app-nav-bar>
 <div class="map-view">
-	<ng-container *ngIf="!loading">
+	<ng-container *ngIf="!loading()">
 		<app-open-layers-map [stops]="stops"></app-open-layers-map>
 	</ng-container>
-	<ng-container *ngIf="loading">
+	<ng-container *ngIf="loading()">
 		<mtx-loader></mtx-loader>
 	</ng-container>
-	<ng-container *ngIf="!loading && displayError">
+	<ng-container *ngIf="!loading() && displayError">
 		<div class="image-with-text">
 			<img alt="Crying robot" height="512" ngSrc="../../../assets/not-found.png" priority width="512" />
 			<h2>Napaka {{ displayError }}.</h2>

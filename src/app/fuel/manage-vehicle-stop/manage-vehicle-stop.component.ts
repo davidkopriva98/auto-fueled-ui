@@ -4,7 +4,6 @@ import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
 import { Country } from '../../entities/country';
 import { Stop } from '../../entities/stop';
-import { ActivatedRoute } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { UserService } from '../../services/user.service';
 import { format, isSameHour } from 'date-fns';
@@ -18,8 +17,9 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NgIf } from '@angular/common';
+import { Location, NgIf } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { StopRestApiService } from '../../services/stop-rest-api.service';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -68,11 +68,14 @@ export class ManageVehicleStopComponent implements OnInit {
 
 	disableOnlinePrice = false;
 	triggerErrors = new EventEmitter<unknown>();
+	protected snackBar = inject(MatSnackBar);
+	protected location = inject(Location);
+	protected stopApi = inject(StopRestApiService);
 	protected stop?: Stop;
-
 	private destroy = inject(DestroyRef);
+	private user = inject(UserService);
 
-	constructor(public route: ActivatedRoute, public snackBar: MatSnackBar, private user: UserService) {}
+	constructor() {}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;

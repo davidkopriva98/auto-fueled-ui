@@ -17,6 +17,13 @@ mat-card-title {
 
 #favourite-button {
 	margin: 0 0 0 auto;
+	position: relative;
+}
+
+#santa-hat {
+	position: absolute;
+	top: 4px;
+	left: 18px;
 }
 
 mat-card {

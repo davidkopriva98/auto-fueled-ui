@@ -1,9 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
-import { Location, NgIf } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { NgIf } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
@@ -13,7 +11,6 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { HttpErrorResponse } from '@angular/common/http';
-import { UserService } from '../../../services/user.service';
 import { PetrolStation } from '../../../entities/petrol-station';
 
 @Component({
@@ -35,23 +32,13 @@ import { PetrolStation } from '../../../entities/petrol-station';
 	],
 })
 export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
-	private petrolStationId?: number;
+	@Input() petrolStationId!: number;
 	private originalPetrolStation?: PetrolStation;
-
-	constructor(
-		private snackBar: MatSnackBar,
-		private petrolStationApi: PetrolStationRestApiService,
-		private location: Location,
-		private route: ActivatedRoute,
-		user: UserService
-	) {
-		super(user);
-	}
 
 	ngOnInit() {
 		this.title = 'Uredi bencinsko črpalko';
 
-		this.petrolStationId = this.route.snapshot.params['petrolStationId'];
+		this.petrolStationId = +this.petrolStationId;
 
 		this.petrolStationApi.getPetrolStation(this.petrolStationId!).subscribe({
 			next: (response) => {

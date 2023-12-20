@@ -1,4 +1,4 @@
-<app-nav-bar [showBack]="true" title="Bencinske postaje"></app-nav-bar>
+<app-nav-bar [allowFairlyLights]="true" [showBack]="true" title="Bencinske postaje"></app-nav-bar>
 <div class="main-view">
 	<div *ngIf="!loading()" @list class="list list__petrol-stations">
 		<ng-container *ngFor="let petrolStation of petrolStations">

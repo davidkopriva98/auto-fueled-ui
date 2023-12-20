@@ -5,15 +5,9 @@ export class DrawerLinks {
 		return {
 			name: 'Vsa vozila',
 			icon: 'home',
-			route: '/',
-		};
-	}
-
-	public static getDifferentOptionsLink(vehicleId: number): DrawerLink {
-		return {
-			name: 'Ostali podatki',
-			icon: 'grid_view',
-			route: `/vehicle/${vehicleId}/options`,
+			imageSrc: 'assets/icons/fleet.png',
+			routerLink: '/',
+			replaceUrl: true,
 		};
 	}
 
@@ -21,7 +15,9 @@ export class DrawerLinks {
 		return {
 			name: 'Poraba',
 			icon: 'local_gas_station',
-			route: `/vehicle/${vehicleId}/fuel`,
+			imageSrc: 'assets/icons/fuel.png',
+			routerLink: `/vehicle/${vehicleId}/fuel`,
+			replaceUrl: true,
 		};
 	}
 
@@ -29,7 +25,30 @@ export class DrawerLinks {
 		return {
 			name: 'Zemljevid',
 			icon: 'map',
-			route: `/vehicle/${vehicleId}/map`,
+			imageSrc: 'assets/map.png',
+			routerLink: `/vehicle/${vehicleId}/map`,
+			replaceUrl: false,
+		};
+	}
+
+	public static getTyreLink(vehicleId: number): DrawerLink {
+		return {
+			name: 'Pnevmatike',
+			icon: 'tire_repair',
+			imageSrc: 'assets/icons/other.png',
+			routerLink: `/vehicle/${vehicleId}/tyre`,
+			replaceUrl: true,
+		};
+	}
+
+	public static getCostLink(vehicleId: number): DrawerLink {
+		return {
+			disabled: true,
+			name: 'Stroški',
+			icon: 'payments',
+			imageSrc: 'assets/money-bag.png',
+			replaceUrl: true,
+			routerLink: `/vehicle/${vehicleId}/cost`,
 		};
 	}
 
@@ -37,15 +56,19 @@ export class DrawerLinks {
 		return {
 			name: 'Bencinske postaje',
 			icon: 'local_gas_station',
-			route: `/petrol-station`,
+			imageSrc: 'assets/gas-station.png',
+			routerLink: `/petrol-station`,
+			replaceUrl: true,
 		};
 	}
 
 	public static getColourSeverityLink(vehicleId: number): DrawerLink {
 		return {
-			name: 'Uredi barvno lestvico',
+			name: 'Barve',
 			icon: 'palette',
-			route: `/vehicle/${vehicleId}/severity`,
+			imageSrc: 'assets/icons/palette.png',
+			routerLink: `/vehicle/${vehicleId}/severity`,
+			replaceUrl: false,
 		};
 	}
 
@@ -53,7 +76,19 @@ export class DrawerLinks {
 		return {
 			name: 'Statistika',
 			icon: 'query_stats',
-			route: `/vehicle/${vehicleId}/analytics`,
+			imageSrc: 'assets/analytics.png',
+			routerLink: `/vehicle/${vehicleId}/analytics`,
+			replaceUrl: true,
+		};
+	}
+
+	public static getChartLink(vehicleId: number): DrawerLink {
+		return {
+			name: 'Grafi',
+			icon: 'charts',
+			imageSrc: 'assets/report.png',
+			routerLink: `/vehicle/${vehicleId}/chart`,
+			replaceUrl: true,
 		};
 	}
 
@@ -61,7 +96,9 @@ export class DrawerLinks {
 		return {
 			name: 'Uredi vozilo',
 			icon: 'edit',
-			route: `/vehicle/${vehicleId}/edit`,
+			imageSrc: 'assets/icons/car.png',
+			routerLink: `/vehicle/${vehicleId}/edit`,
+			replaceUrl: false,
 		};
 	}
 
@@ -69,31 +106,28 @@ export class DrawerLinks {
 		return {
 			name: 'Novo vozilo',
 			icon: 'add',
-			route: `/vehicle/add`,
+			imageSrc: 'assets/icons/new-car.png',
+			routerLink: `/vehicle/add`,
+			replaceUrl: false,
 		};
 	}
 
-	public static forAllConsumption(vehicleId: number): DrawerLink[] {
-		return [
-			this.getHomeLink(),
-			this.getDifferentOptionsLink(vehicleId),
-			this.getMapLink(vehicleId),
-			this.getAnalyticsLink(vehicleId),
-			this.getColourSeverityLink(vehicleId),
-		];
-	}
-
-	public static forCharts(vehicleId: number): DrawerLink[] {
-		return [
-			this.getHomeLink(),
-			this.getDifferentOptionsLink(vehicleId),
-			this.getConsumptionLink(vehicleId),
-			this.getMapLink(vehicleId),
-			this.getAnalyticsLink(vehicleId),
-		];
-	}
-
-	public static forEverythingTyre(vehicleId: number): DrawerLink[] {
-		return [this.getHomeLink(), this.getDifferentOptionsLink(vehicleId), this.getConsumptionLink(vehicleId)];
+	public static getLinks(mode: string, vehicleId: number): DrawerLink[] {
+		if (mode === 'all-vehicles') {
+			return [this.getPetrolStationLink(), this.getCreateVehicleLink()];
+		} else if (mode === 'vehicle-details') {
+			return [
+				this.getConsumptionLink(vehicleId),
+				this.getCostLink(vehicleId),
+				this.getTyreLink(vehicleId),
+				this.getMapLink(vehicleId),
+				this.getAnalyticsLink(vehicleId),
+				this.getChartLink(vehicleId),
+				this.getHomeLink(),
+				this.getColourSeverityLink(vehicleId),
+				this.getEditVehicleLink(vehicleId),
+			];
+		}
+		return [];
 	}
 }

@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreChange } from '../entities/tyre-change';
@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { TyreChangeCardComponent } from '../components/tyre-change-card/tyre-change-card.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
 	selector: 'app-all-changes',
@@ -31,18 +32,17 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 export class AllChangesComponent implements OnInit {
 	tyreChanges: WritableSignal<TyreChange[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
-	private vehicleId?: number;
 
-	constructor(
-		private route: ActivatedRoute,
-		private location: Location,
-		private tyreChangeApi: TyreChangeRestApiService,
-		protected snackbar: MatSnackBar
-	) {}
+	@Input() vehicleId!: number;
+
+	protected snackbar = inject(MatSnackBar);
+	protected tyreChangeApi = inject(TyreChangeRestApiService);
+	protected location = inject(Location);
+	protected dialog = inject(MatDialog);
 
 	ngOnInit(): void {
-		if (this.route.snapshot.paramMap.has('vehicleId')) {
-			this.vehicleId = +this.route.snapshot.paramMap.get('vehicleId')!;
+		this.vehicleId = +this.vehicleId;
+		if (this.vehicleId) {
 			this.getTyreChanges();
 		} else {
 			console.error('Route has no vehicle id.');

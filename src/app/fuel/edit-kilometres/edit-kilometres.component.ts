@@ -1,10 +1,6 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { Location, NgIf } from '@angular/common';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { ConvertTypesService } from '../services/convert-types.service';
-import { UserService } from '../../services/user.service';
+import { Component, inject, OnInit } from '@angular/core';
+import { NgIf } from '@angular/common';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { GenericEdit } from '../helpers/generic-edit';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
@@ -42,17 +38,7 @@ import { MatButtonModule } from '@angular/material/button';
 })
 export class EditKilometresComponent extends GenericEdit implements OnInit {
 	showAdvancedSettings = false;
-	constructor(
-		route: ActivatedRoute,
-		location: Location,
-		consumptionApi: ConsumptionRestApiService,
-		snackbar: MatSnackBar,
-		convertTypes: ConvertTypesService,
-		user: UserService,
-		private calculateConsumption: CalculateConsumptionService
-	) {
-		super(route, location, consumptionApi, snackbar, convertTypes, user);
-	}
+	private calculateConsumption = inject(CalculateConsumptionService);
 
 	save(): void {
 		if (this.consumptionForm!.valid) {

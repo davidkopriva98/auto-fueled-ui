@@ -1,6 +1,5 @@
 import { Component, DestroyRef, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../services/user.service';
-import { ActivatedRoute } from '@angular/router';
 import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -77,16 +76,12 @@ export class ManageTyreChangeComponent implements OnInit {
 
 	tyreChangeDetails: WritableSignal<TyreChangeDetails[]> = signal([]);
 	alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
+	protected snackbar = inject(MatSnackBar);
+	protected tyreChangeApi = inject(TyreChangeRestApiService);
+	protected location = inject(Location);
+	protected user = inject(UserService);
 	private destroy = inject(DestroyRef);
 	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
-
-	constructor(
-		public user: UserService,
-		public route: ActivatedRoute,
-		public location: Location,
-		public snackbar: MatSnackBar,
-		public tyreChangeApi: TyreChangeRestApiService
-	) {}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;

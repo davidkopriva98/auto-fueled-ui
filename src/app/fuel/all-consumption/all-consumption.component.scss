@@ -4,6 +4,7 @@
 
 .main-view {
 	@include list-wrapper();
+	padding-bottom: 2rem;
 }
 
 .list__fuel-consumption {
@@ -67,4 +68,11 @@
 	display: flex;
 	flex-direction: column;
 	flex: 1;
+}
+
+.actions {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
 }

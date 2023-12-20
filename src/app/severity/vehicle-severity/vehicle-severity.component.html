@@ -1,4 +1,4 @@
-<app-nav-bar [showBack]="true" title="Barvna lestvica"></app-nav-bar>
+<app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Barvna lestvica"></app-nav-bar>
 <div [class.no-overflow]="loading()" class="main-view">
 	<div *ngIf="!loading()" @list class="list list__severity">
 		<ng-container *ngFor="let severity of severities">

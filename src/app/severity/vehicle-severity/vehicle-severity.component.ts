@@ -1,6 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
-import { ActivatedRoute, Params } from '@angular/router';
-import { take } from 'rxjs';
+import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { Severity } from '../../entities/severity';
 import { SeverityRestApiService } from '../services/severity-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -46,20 +44,15 @@ export class VehicleSeverityComponent implements OnInit {
 	severities: Severity[] = [];
 	skeletonSeverities = new Array(20);
 
-	private vehicleId?: number;
+	@Input() vehicleId!: number;
 
-	constructor(
-		private route: ActivatedRoute,
-		private severityApi: SeverityRestApiService,
-		private snackbar: MatSnackBar,
-		private dialog: MatDialog
-	) {}
+	protected snackbar = inject(MatSnackBar);
+	protected severityApi = inject(SeverityRestApiService);
+	protected dialog = inject(MatDialog);
 
 	ngOnInit(): void {
-		this.route.params.pipe(take(1)).subscribe((param: Params) => {
-			this.vehicleId = +param['vehicleId'];
-			this.getAllSeverities();
-		});
+		this.vehicleId = +this.vehicleId;
+		this.getAllSeverities();
 	}
 
 	deleteColour(severityId: number): void {

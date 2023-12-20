@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Component, inject, Input, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Location, NgFor, NgIf } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -26,31 +26,26 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 	],
 })
 export class SelectStopToEditComponent implements OnInit {
+	@Input() consumptionId!: number;
+	@Input() vehicleId!: number;
+
 	stops: Stop[] = [];
 	loading = true;
-	private consumptionId?: number;
-	private vehicleId?: number;
-
-	constructor(
-		private route: ActivatedRoute,
-		private location: Location,
-		private consumptionApi: ConsumptionRestApiService,
-		protected snackbar: MatSnackBar
-	) {}
+	protected snackbar = inject(MatSnackBar);
+	private location = inject(Location);
+	private consumptionApi = inject(ConsumptionRestApiService);
 
 	ngOnInit(): void {
-		this.route.paramMap.subscribe((param) => {
-			if (param.has('vehicleId') && param.has('consumptionId')) {
-				this.vehicleId = +param.get('vehicleId')!;
-				this.consumptionId = +param.get('consumptionId')!;
+		if (this.vehicleId && this.consumptionId) {
+			this.vehicleId = +this.vehicleId;
+			this.consumptionId = +this.consumptionId;
 
-				this.getConsumptionStops();
-			} else {
-				console.error('Route has no vehicle or consumption id.');
-				this.snackbar.open('Nekaj je bilo narobe.');
-				this.location.back();
-			}
-		});
+			this.getConsumptionStops();
+		} else {
+			console.error('Route has no vehicle or consumption id.');
+			this.snackbar.open('Nekaj je bilo narobe.');
+			this.location.back();
+		}
 	}
 
 	private getConsumptionStops(): void {

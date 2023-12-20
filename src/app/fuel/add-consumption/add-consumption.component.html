@@ -1,10 +1,10 @@
 <app-nav-bar
 	(onSave)="saveConsumption()"
 	[disableSaveButton]="loading()"
-	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
-	title="Vnesi novo točenje"></app-nav-bar>
+	[vehicleId]="vehicleId"
+	subtitle="Vnesi novo točenje"></app-nav-bar>
 <ng-container *ngIf="loading(); else newConsumption">
 	<mtx-loader> </mtx-loader>
 </ng-container>

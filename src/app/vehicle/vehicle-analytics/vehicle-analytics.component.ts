@@ -2,6 +2,7 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	inject,
 	Input,
 	OnInit,
 	Signal,
@@ -21,6 +22,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
+import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
 	selector: 'app-vehicle-analytics',
@@ -40,6 +45,9 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		DecimalPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		BottomAllAppsButtonComponent,
+		AllAppsComponent,
+		MatSidenavModule,
 	],
 })
 export class VehicleAnalyticsComponent implements OnInit {
@@ -48,13 +56,11 @@ export class VehicleAnalyticsComponent implements OnInit {
 	vehicle: WritableSignal<Vehicle | undefined> = signal(undefined);
 	statistics: WritableSignal<ConsumptionStatistics | undefined> = signal(undefined);
 	loading: Signal<boolean> = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
-
-	constructor(
-		private consumptionApi: ConsumptionRestApiService,
-		private vehicleApi: VehicleRestApiService,
-		private location: Location,
-		private snackbar: MatSnackBar
-	) {}
+	protected deviceSize = inject(DeviceSizeService);
+	private consumptionApi = inject(ConsumptionRestApiService);
+	private vehicleApi = inject(VehicleRestApiService);
+	private location = inject(Location);
+	private snackbar = inject(MatSnackBar);
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;

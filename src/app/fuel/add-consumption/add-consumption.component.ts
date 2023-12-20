@@ -1,8 +1,10 @@
 import {
 	Component,
 	computed,
+	DestroyRef,
 	ElementRef,
 	EventEmitter,
+	inject,
 	Input,
 	OnInit,
 	Signal,
@@ -13,7 +15,6 @@ import {
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ConsumptionAndStopForm } from '../../entities/consumption-and-stop-form';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { ActivatedRoute } from '@angular/router';
 import { Consumption } from '../../entities/consumption';
 import { format, isSameHour } from 'date-fns';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -28,7 +29,6 @@ import { UserService } from '../../services/user.service';
 import { CreateConsumption } from '../../entities/create-consumption';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { fadeSlideInOut, slideVertical } from '../../animations/animations';
-import { Subscription } from 'rxjs';
 import { TripRestApiService } from '../../trip/services/trip-rest-api.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TextFieldModule } from '@angular/cdk/text-field';
@@ -47,6 +47,7 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ConsumptionAndStopEntity } from '../entities/consumption-and-stop-entity';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -90,7 +91,6 @@ export class AddConsumptionComponent implements OnInit {
 	loading: Signal<boolean> = computed(
 		() => this.loadingLatest() || this.loadingDangling() || this.loadingLatest() || this.savingInProgress()
 	);
-
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -114,26 +114,22 @@ export class AddConsumptionComponent implements OnInit {
 		countryCode: new FormControl<Country | null>(null),
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
-
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
-
 	firstFuelling = false;
-
 	previousFuel?: Consumption;
 	triggerErrors = new EventEmitter<unknown>();
 	petrolStationFromPrice = new EventEmitter<string>();
 	disableOnlinePrice = false;
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
+	private destroy = inject(DestroyRef);
 	private consumption?: CreateConsumption;
 	private stop?: Stop;
 	private sumDanglingLitres = 0;
-	private dateChangeSubscription?: Subscription;
 
 	constructor(
 		private consumptionRestApi: ConsumptionRestApiService,
 		private stopRestApi: StopRestApiService,
-		private route: ActivatedRoute,
 		private location: Location,
 		private snackBar: MatSnackBar,
 		private user: UserService,
@@ -148,7 +144,7 @@ export class AddConsumptionComponent implements OnInit {
 			this.getLatestConsumption();
 			this.getTrips();
 
-			this.dateChangeSubscription = this.consumptionStopForm.controls.date.valueChanges.subscribe((value) => {
+			this.consumptionStopForm.controls.date.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
 				this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value!, new Date());
 			});
 		} else {

@@ -1,10 +1,10 @@
 <app-nav-bar
 	(onSave)="saveStop()"
 	[disableSaveButton]="savingInProgress()"
-	[hideAuthButtons]="true"
 	[showBack]="true"
 	[showSaveButton]="true"
-	[title]="title()" />
+	[subtitle]="title()"
+	[vehicleId]="vehicleId" />
 <ng-container *ngIf="loadingData() || savingInProgress(); else newStop">
 	<mtx-loader> </mtx-loader>
 </ng-container>

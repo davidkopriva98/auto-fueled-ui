@@ -1,32 +1,44 @@
-<app-nav-bar [drawer]="drawer" title="Grafi"></app-nav-bar>
-<mat-drawer-container class="apply-margin" hasBackdrop="true">
-	<mat-drawer #drawer autoFocus="false" class="main-drawer" mode="over">
-		<ng-container *ngIf="vehicleId">
-			<ng-container *ngFor="let link of links">
-				<a mat-menu-item routerLink="{{ link.route }}">
-					<mat-icon>{{ link.icon }}</mat-icon>
-					<span>{{ link.name }}</span>
-				</a>
-			</ng-container>
-			<mat-menu></mat-menu>
-		</ng-container>
+<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="vehicleId" subtitle="Grafi"></app-nav-bar>
+<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+	<mat-drawer
+		#drawer
+		[class.medium-size]="deviceSize.isMediumScreen()"
+		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+		autoFocus="false"
+		class="main-drawer">
+		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
 	</mat-drawer>
 	<mat-drawer-content>
 		<div class="content-wrapper">
 			<div class="chart-container">
 				<router-outlet></router-outlet>
 			</div>
-			<nav [tabPanel]="tabPanel" class="inverted-indicator" mat-tab-nav-bar>
+			<nav
+				[class.middle-space]="deviceSize.isSmallScreen()"
+				[tabPanel]="tabPanel"
+				class="inverted-indicator middle-space"
+				mat-tab-nav-bar>
 				<a
-					(click)="activeLink = chart"
-					*ngFor="let chart of charts"
-					[active]="activeLink == chart"
+					(click)="activeLink = 'consumption'"
+					[active]="activeLink == 'consumption'"
 					mat-tab-link
-					routerLink="{{ chart }}">
-					{{ chart | chartType | uppercase }}
+					replaceUrl="true"
+					routerLink="consumption">
+					{{ 'consumption' | chartType | uppercase }}
+				</a>
+				<div *ngIf="deviceSize.isSmallScreen()" id="spacer"></div>
+				<a
+					(click)="activeLink = 'fuel-price'"
+					[active]="activeLink == 'fuel-price'"
+					mat-tab-link
+					replaceUrl="true"
+					routerLink="fuel-price">
+					{{ 'fuel-price' | chartType | uppercase }}
 				</a>
 			</nav>
 			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
 		</div>
+		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
 	</mat-drawer-content>
 </mat-drawer-container>

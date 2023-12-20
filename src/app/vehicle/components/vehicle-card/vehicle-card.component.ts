@@ -8,6 +8,7 @@ import { NgIf } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatRippleModule } from '@angular/material/core';
 import { MatCardModule } from '@angular/material/card';
+import { isChristmasTime } from '../../../helpers/christmas-time';
 
 @Component({
 	selector: 'app-vehicle-card',
@@ -22,6 +23,7 @@ export class VehicleCardComponent implements OnInit {
 	imageUrl?: SafeUrl;
 	isFavourite = false;
 	@Output() changedFavourite = new EventEmitter<Vehicle>();
+	protected readonly isChristmasTime = isChristmasTime;
 
 	constructor(private cookie: CookieManagerService) {}
 

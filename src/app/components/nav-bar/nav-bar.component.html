@@ -1,50 +1,65 @@
 <mat-toolbar class="mat-elevation-z6" color="primary">
-	<ng-container *ngIf="showBack">
-		<button (click)="goBack()" mat-icon-button>
-			<mat-icon>west</mat-icon>
-		</button>
-	</ng-container>
-	<ng-container *ngIf="drawer">
-		<button (click)="drawer.toggle()" mat-icon-button>
-			<mat-icon>menu</mat-icon>
-		</button>
-	</ng-container>
-	<ng-container *ngIf="showApplicationName">
-		<h1 id="colour">auto</h1>
-		<h1>fueled</h1>
-	</ng-container>
-	<span id="title">{{ title }}</span>
-	<div class="spacer"></div>
-	<ng-container *ngIf="consumptionId">
-		<button (click)="openConsumptionEditBottomSheet()" mat-icon-button>
-			<mat-icon>edit</mat-icon>
-		</button>
-	</ng-container>
-	<ng-container *ngIf="showTripButton">
-		<button
-			#popoverTrigger="mtxPopoverTrigger"
-			[mtxPopoverTriggerFor]="popover"
-			color="accent"
-			mat-icon-button
-			mtxPopoverTriggerOn="click">
-			<mat-icon>swap_driving_apps</mat-icon>
-		</button>
-	</ng-container>
-	<mtx-popover
-		#popover="mtxPopover"
-		[closeOnBackdropClick]="true"
-		[closeOnPanelClick]="false"
-		[elevation]="8"
-		[position]="['below', 'before']">
-		<ng-template mtxPopoverContent>
-			<app-trips-popover [vehicleId]="vehicleId!" />
-		</ng-template>
-	</mtx-popover>
-	<ng-container *ngIf="showSaveButton">
-		<button (click)="onSave.emit()" [disabled]="disableSaveButton" color="accent" mat-button>Shrani</button>
-	</ng-container>
-	<ng-container *ngIf="!hideAuthButtons">
+	<mat-toolbar-row>
+		<ng-container *ngIf="showBack">
+			<button (click)="goBack()" mat-icon-button>
+				<mat-icon>west</mat-icon>
+			</button>
+		</ng-container>
+		<ng-container *ngIf="showMenuBurger()">
+			<button (click)="drawer!.toggle()" mat-icon-button>
+				<mat-icon>menu</mat-icon>
+			</button>
+		</ng-container>
+		<ng-container *ngIf="showApplicationName">
+			<h1 id="colour">auto</h1>
+			<h1>fueled</h1>
+		</ng-container>
+		<div id="title">
+			<span
+				*ngIf="title"
+				[class.text-bottom]="deviceSize.isSmallScreen() && subtitle && subtitle.length > 0"
+				id="title-text">
+				{{ title }}
+				<ng-container *ngIf="!deviceSize.isSmallScreen() && subtitle && subtitle.length > 0">
+					- {{ subtitle }}
+				</ng-container>
+			</span>
+			<ng-container *ngIf="deviceSize.isSmallScreen()">
+				<span id="subtitle-text">{{ subtitle }}</span>
+			</ng-container>
+		</div>
+		<div class="spacer"></div>
+		<ng-container *ngIf="consumptionId">
+			<button (click)="openConsumptionEditBottomSheet()" mat-icon-button>
+				<mat-icon>edit</mat-icon>
+			</button>
+		</ng-container>
+		<ng-container *ngIf="showTripButton">
+			<button
+				#popoverTrigger="mtxPopoverTrigger"
+				[mtxPopoverTriggerFor]="popover"
+				color="accent"
+				mat-icon-button
+				mtxPopoverTriggerOn="click">
+				<mat-icon>swap_driving_apps</mat-icon>
+			</button>
+		</ng-container>
+		<mtx-popover
+			#popover="mtxPopover"
+			[closeOnBackdropClick]="true"
+			[closeOnPanelClick]="false"
+			[elevation]="8"
+			[position]="['below', 'before']">
+			<ng-template mtxPopoverContent>
+				<app-trips-popover [vehicleId]="vehicleId!" />
+			</ng-template>
+		</mtx-popover>
+		<ng-container *ngIf="showSaveButton">
+			<button (click)="onSave.emit()" [disabled]="disableSaveButton" color="accent" mat-button>Shrani</button>
+		</ng-container>
+
 		<app-auth-button></app-auth-button>
-	</ng-container>
+	</mat-toolbar-row>
 </mat-toolbar>
 <mat-progress-bar *ngIf="showLoading()" color="accent" mode="indeterminate"></mat-progress-bar>
+<div *ngIf="allowFairlyLights && isChristmasTime()" id="fairly-lights"></div>

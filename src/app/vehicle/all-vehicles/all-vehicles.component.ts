@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -17,9 +17,11 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { DrawerLink } from '../../entities/drawer-link';
-import { DrawerLinks } from '../../helpers/drawer-links';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
+import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
+import { DeviceSizeService } from '../../services/device-size.service';
+import { VehicleIdName } from '../../helpers/vehicle-id-name';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -44,6 +46,8 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 		FooterComponent,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		BottomAllAppsButtonComponent,
+		AllAppsComponent,
 	],
 	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
@@ -52,22 +56,19 @@ export class AllVehiclesComponent implements OnInit {
 	normalVehicles: WritableSignal<Vehicle[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
 	displayError: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
-	drawerLinks: DrawerLink[] = [DrawerLinks.getPetrolStationLink(), DrawerLinks.getCreateVehicleLink()];
 
 	skeletonVehicles = new Array(20);
-
+	protected deviceSize = inject(DeviceSizeService);
+	private vehiclesApi = inject(VehicleRestApiService);
+	private snackbar = inject(MatSnackBar);
+	private cookie = inject(CookieManagerService);
 	private favouriteVehicleIds?: Set<number>;
-
-	constructor(
-		private vehiclesApi: VehicleRestApiService,
-		private snackbar: MatSnackBar,
-		private cookie: CookieManagerService
-	) {}
 
 	ngOnInit(): void {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
+				VehicleIdName.store(response.body ?? []);
 				this.priorityVehicles.set(response.body!.filter((vehicle) => this.favouriteVehicleIds!.has(vehicle.id!)));
 				this.normalVehicles.set(response.body!.filter((vehicle) => !this.favouriteVehicleIds!.has(vehicle.id!)));
 				setTimeout(() => {
