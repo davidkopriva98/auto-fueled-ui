@@ -27,7 +27,7 @@
     "chart.js": "^4.4.1",
     "chartjs-plugin-zoom": "^2.0.1",
     "date-fns": "^2.30.0",
-    "i18n-iso-countries": "^7.5.0",
+    "i18n-iso-countries": "^7.7.0",
     "ngx-cookie-service": "^17.0.1",
     "ol": "^7.2.3-dev.1676908961360",
     "proj4": "^2.8.1",
