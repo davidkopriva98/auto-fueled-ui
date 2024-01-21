@@ -1,5 +1,5 @@
 @use '../../style/manage-form';
-@import 'src/styles/wrappers';
+@import '../../../styles/wrappers';
 
 :host {
 	@include manage-host();
