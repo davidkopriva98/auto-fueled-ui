@@ -119,9 +119,12 @@ export class ManageTyreChangeComponent implements OnInit {
 			fromTyre: from,
 			toTyre: to,
 		};
-		this.tyreChangeDetails.mutate((array) => array.push(tyreSwap));
-		this.alreadyUsedTyres.mutate((array) => array.add(from.id!));
-		this.alreadyUsedTyres.mutate((array) => array.add(to.id!));
+		this.tyreChangeDetails.update((array) => {
+			array.push(tyreSwap);
+			return array;
+		});
+		this.alreadyUsedTyres.update((array) => array.add(from.id!));
+		this.alreadyUsedTyres.update((array) => array.add(to.id!));
 
 		this.tyreChangeForm.controls.fromTo.reset();
 	}
@@ -154,8 +157,14 @@ export class ManageTyreChangeComponent implements OnInit {
 	}
 
 	removeTyreDetail(tyreSwap: TyreChangeDetails): void {
-		this.alreadyUsedTyres.mutate((ids) => ids.delete(tyreSwap.fromTyre.id!));
-		this.alreadyUsedTyres.mutate((ids) => ids.delete(tyreSwap.toTyre.id!));
+		this.alreadyUsedTyres.update((ids) => {
+			ids.delete(tyreSwap.fromTyre.id!);
+			return ids;
+		});
+		this.alreadyUsedTyres.update((ids) => {
+			ids.delete(tyreSwap.toTyre.id!);
+			return ids;
+		});
 		this.tyreChangeDetails.update((data) =>
 			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id))
 		);
