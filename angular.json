@@ -80,10 +80,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "auto-fueled-ui:build:production"
+              "buildTarget": "auto-fueled-ui:build:production"
             },
             "development": {
-              "browserTarget": "auto-fueled-ui:build:development"
+              "buildTarget": "auto-fueled-ui:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -91,7 +91,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "auto-fueled-ui:build"
+            "buildTarget": "auto-fueled-ui:build"
           }
         },
         "test": {
