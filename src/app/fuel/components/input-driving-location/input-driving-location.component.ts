@@ -17,6 +17,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NgIf, NgOptimizedImage } from '@angular/common';
+import { ThemePalette } from '@angular/material/core';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -52,7 +53,7 @@ export class InputDrivingLocationComponent implements OnChanges {
 	enableCity = false;
 	enableRural = false;
 	enableMotorway = false;
-	sliderColour = 'primary';
+	sliderColour: ThemePalette = 'primary';
 
 	private sliderSum = new Map<number, number>();
 

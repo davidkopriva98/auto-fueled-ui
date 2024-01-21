@@ -87,14 +87,20 @@ export class AllVehiclesComponent implements OnInit {
 	moveVehicle(vehicle: Vehicle): void {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		if (this.favouriteVehicleIds.has(vehicle.id!)) {
-			this.priorityVehicles.mutate((old) => old.push(vehicle));
+			this.priorityVehicles.update((old) => {
+				old.push(vehicle);
+				return old;
+			});
 			this.normalVehicles.set(
 				this.normalVehicles()
 					.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id)
 					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`))
 			);
 		} else {
-			this.normalVehicles.mutate((old) => old.push(vehicle));
+			this.normalVehicles.update((old) => {
+				old.push(vehicle);
+				return old;
+			});
 			this.priorityVehicles.set(
 				this.priorityVehicles()
 					.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id)

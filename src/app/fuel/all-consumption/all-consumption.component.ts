@@ -186,7 +186,10 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!, sort, page, pageSize).subscribe({
 			next: (response) => {
 				this.allConsumptionCount.set(response.allCount);
-				this.consumptions.mutate((value) => value.push(...response.consumptionBasicDtos));
+				this.consumptions.update((value) => {
+					value.push(...response.consumptionBasicDtos);
+					return value;
+				});
 
 				setTimeout(() => {
 					this.loadingConsumptions.set(false);

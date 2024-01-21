@@ -15,7 +15,7 @@
 				<div
 					*ngIf="priorityVehicles().length > 0 || normalVehicles().length > 0"
 					@list
-					[class.no-padding-empty-list]="priorityVehicles().length === 0 || normalVehicles().length === 0"
+					[class.no-padding-empty-list]="priorityVehicles().length === 0 && normalVehicles().length === 0"
 					class="list list__vehicle">
 					<ng-container *ngFor="let vehicle of priorityVehicles(); let i = index">
 						<app-vehicle-card

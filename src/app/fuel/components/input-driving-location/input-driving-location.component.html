@@ -7,10 +7,10 @@
 				<div *ngIf="!enableCity" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
 				<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
 				<mat-slider
+					[color]="sliderColour"
 					[disabled]="!enableCity"
 					[displayWith]="formatSliderLabel"
 					[max]="tripDistance"
-					color="{{ sliderColour }}"
 					discrete
 					min="0">
 					<input (valueChange)="cityValueChanged($event)" [(value)]="cityKilometres" matSliderThumb />
@@ -25,10 +25,10 @@
 				<div *ngIf="!enableRural" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
 				<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
 				<mat-slider
+					[color]="sliderColour"
 					[disabled]="!enableRural"
 					[displayWith]="formatSliderLabel"
 					[max]="tripDistance"
-					color="{{ sliderColour }}"
 					discrete
 					min="0">
 					<input (valueChange)="ruralValueChanged($event)" [(value)]="ruralKilometres" matSliderThumb />
@@ -43,10 +43,10 @@
 				<div *ngIf="!enableMotorway" @fadeInOut [class.no-background]="tripDistance == null" class="disabled"></div>
 				<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
 				<mat-slider
+					[color]="sliderColour"
 					[disabled]="!enableMotorway"
 					[displayWith]="formatSliderLabel"
 					[max]="tripDistance"
-					color="{{ sliderColour }}"
 					discrete
 					min="0">
 					<input (valueChange)="motorwayValueChanged($event)" [(value)]="motorwayKilometres" matSliderThumb />
@@ -56,7 +56,7 @@
 				</button>
 			</div>
 			<div @fadeInOut class="row">Avtocestna vožnja: {{ motorwayKilometres }} km.</div>
-			<mat-error *ngIf="sliderColour === 'warn'" @fadeSlideInOut>Vsota je večja kot {{ tripDistance }}km.</mat-error>
+			<mat-error *ngIf="sliderColour == 'warn'" @fadeSlideInOut>Vsota je večja kot {{ tripDistance }}km.</mat-error>
 		</ng-container>
 	</div>
 </ng-container>

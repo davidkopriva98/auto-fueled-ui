@@ -1,9 +1,9 @@
-@import 'styles/scrollbar.override';
-@import 'styles/nav-tabs.override';
-@import 'styles/mat-icon.override';
-@import 'styles/bottom-sheet.override';
+@import 'styles/overrides/scrollbar.override';
+@import 'styles/overrides/nav-tabs.override';
+@import 'styles/overrides/mat-icon.override';
+@import 'styles/overrides/bottom-sheet.override';
 @import 'styles/keyframes';
-@import 'styles/mat-tabs.override';
+@import 'styles/overrides/mat-tabs.override';
 @import 'node_modules/ol/ol.css';
 
 html,

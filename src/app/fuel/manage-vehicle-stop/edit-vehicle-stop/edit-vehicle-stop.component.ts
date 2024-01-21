@@ -136,7 +136,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 				this.originalStop = value;
 				let country: Country | null = null;
 				if (value.countryCode) {
-					const name = countries.getName(value.countryCode, 'sl');
+					const name = countries.getName(value.countryCode, 'sl')!;
 					country = { country_code: value.countryCode, country: name };
 				}
 				this.stopForm.setValue({
