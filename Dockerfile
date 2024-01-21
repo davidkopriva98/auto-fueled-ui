@@ -11,4 +11,4 @@ RUN ng build -c development
 FROM nginx:1.25.3-alpine
 # Copy the rest of the application code
 COPY nginx.conf /etc/nginx/nginx.conf
-COPY --from=build /app/dist/auto-fueled-ui/ /usr/share/nginx/html
+COPY --from=build /app/dist/auto-fueled-ui/browser/ /usr/share/nginx/html
