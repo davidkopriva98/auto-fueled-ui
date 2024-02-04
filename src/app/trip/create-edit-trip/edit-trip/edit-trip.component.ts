@@ -14,6 +14,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { CreateEditTripComponent } from '../create-edit-trip.component';
 import { TripRestApiService } from '../../services/trip-rest-api.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-edit-trip',
@@ -36,6 +37,7 @@ import { TripRestApiService } from '../../services/trip-rest-api.service';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MtxLoaderModule,
+		RouterLink,
 	],
 })
 export class EditTripComponent extends CreateEditTripComponent implements OnInit {

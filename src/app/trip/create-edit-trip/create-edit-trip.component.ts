@@ -27,6 +27,8 @@ import { UserService } from '../../services/user.service';
 import { Trip } from '../../fuel/entities/trip';
 import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
 
 @Component({
 	selector: 'app-create-edit-trip',
@@ -43,6 +45,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		MtxLoaderModule,
 		NavBarComponent,
 		ReactiveFormsModule,
+		RouterLink,
 	],
 	templateUrl: './create-edit-trip.component.html',
 	styleUrls: ['./create-edit-trip.component.scss'],
@@ -57,6 +60,7 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit {
 	tripDistance?: number;
 	savingInProgress = signal<boolean>(false);
 	typing = signal<boolean>(false);
+	disableMap = signal<boolean>(false);
 	tripForm: FormGroup<TripForm> = new FormGroup<TripForm>(
 		{
 			cityDriving: new FormControl(null),
@@ -64,7 +68,7 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit {
 			motorwayDriving: new FormControl(null),
 			description: new FormControl(null, { validators: [Validators.required] }),
 		},
-		{ validators: [atLeastOneValidator] }
+		{ validators: [atLeastOneValidator] },
 	);
 
 	protected snackbar = inject(MatSnackBar);
@@ -72,12 +76,29 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit {
 	protected location = inject(Location);
 	protected entityToSend?: Trip;
 	private destroy = inject(DestroyRef);
+	private routeToDrivingLocations = inject(RouteToDrivingLocationsService);
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
 		if (!this.vehicleId) {
 			this.snackbar.open('Napaka - manjka številka vozila', 'OK');
 			this.location.back();
+		}
+		if (
+			this.routeToDrivingLocations.citySum > 0 ||
+			this.routeToDrivingLocations.motorwaySum > 0 ||
+			this.routeToDrivingLocations.ruralSum > 0
+		) {
+			this.disableMap.set(true);
+			this.tripForm.controls.cityDriving.setValue(Math.round(this.routeToDrivingLocations.citySum / 1000));
+			this.tripForm.controls.ruralDriving.setValue(Math.round(this.routeToDrivingLocations.ruralSum / 1000));
+			this.tripForm.controls.motorwayDriving.setValue(Math.round(this.routeToDrivingLocations.motorwaySum / 1000));
+			this.tripDistance = Math.round(
+				(this.routeToDrivingLocations.citySum +
+					this.routeToDrivingLocations.motorwaySum +
+					this.routeToDrivingLocations.ruralSum) /
+					1000,
+			);
 		}
 	}
 

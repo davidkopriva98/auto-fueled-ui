@@ -14,6 +14,7 @@ import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { CreateEditTripComponent } from '../create-edit-trip.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-create-trip',
@@ -36,6 +37,7 @@ import { CreateEditTripComponent } from '../create-edit-trip.component';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MtxLoaderModule,
+		RouterLink,
 	],
 })
 export class CreateTripComponent extends CreateEditTripComponent {
