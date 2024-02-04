@@ -1,0 +1,22 @@
+<mat-nav-list>
+	<h3>Uporabi kot:</h3>
+	<mat-list-item (click)="selectAsLocation(TapLocation.START)">
+		<span matListItemTitle>
+			<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-green.png" width="64" />
+			Štartna lokacija
+		</span>
+		<!--<span matLine>{{ data.lat }}, {{ data.lon }}</span>-->
+	</mat-list-item>
+	<mat-list-item (click)="selectAsLocation(TapLocation.FINISH)">
+		<span matListItemTitle>
+			<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-red.png" width="64" />
+			Ciljna lokacija
+		</span>
+	</mat-list-item>
+	<mat-list-item (click)="selectAsLocation(TapLocation.WAY_POINT)">
+		<span matListItemTitle>
+			<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-blue.png" width="64" />
+			Vmesna lokacija
+		</span>
+	</mat-list-item>
+</mat-nav-list>
