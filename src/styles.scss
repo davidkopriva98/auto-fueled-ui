@@ -2,8 +2,9 @@
 @import 'styles/overrides/nav-tabs.override';
 @import 'styles/overrides/mat-icon.override';
 @import 'styles/overrides/bottom-sheet.override';
-@import 'styles/keyframes';
+@import 'styles/overrides/mat-form-field.override';
 @import 'styles/overrides/mat-tabs.override';
+@import 'styles/keyframes';
 @import 'node_modules/ol/ol.css';
 
 html,
@@ -199,4 +200,8 @@ a.fixed-br {
 	padding: 0.5rem;
 	max-width: 35px;
 	max-height: 35px;
+}
+
+.pointer {
+	cursor: pointer;
 }
