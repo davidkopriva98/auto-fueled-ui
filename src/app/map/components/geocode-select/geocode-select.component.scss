@@ -1,0 +1,25 @@
+div.card {
+	background-color: white;
+	padding: 1.5rem;
+	border-radius: 16px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	div.buttons {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+	}
+}
+
+div.circle {
+	margin-top: 4px;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border-style: solid;
+	border-width: 1px;
+}
