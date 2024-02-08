@@ -1,10 +1,10 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { GHGeocode } from '../entities/GHGeocode';
 import { environment } from '../../../environments/environment';
 import { Coordinate } from 'ol/coordinate';
 import { GHRoute } from '../entities/GHRoute';
+import { NominatimGeocode } from '../entities/NominatimGeocode';
 
 @Injectable({
 	providedIn: 'root',
@@ -12,13 +12,20 @@ import { GHRoute } from '../entities/GHRoute';
 export class MapRestApiService {
 	private http = inject(HttpClient);
 
-	getGeocode(address: string): Observable<HttpResponse<GHGeocode[]>> {
+	getGeocode(address: string): Observable<HttpResponse<NominatimGeocode[]>> {
 		const params = new HttpParams().set('address', address);
-		return this.http.get<GHGeocode[]>(`${environment.apiUrl}/map/geocoding`, { params: params, observe: 'response' });
+		return this.http.get<NominatimGeocode[]>(`${environment.apiUrl}/map/geocoding`, {
+			params: params,
+			observe: 'response',
+		});
 	}
-	getReverseGeocode(lat: number, lon: number): Observable<HttpResponse<GHGeocode[]>> {
-		const params = new HttpParams().set('lat', lat).set('lon', lon);
-		return this.http.get<GHGeocode[]>(`${environment.apiUrl}/map/geocoding/reverse`, {
+
+	getReverseGeocode(lat: number, lon: number, zoom?: number): Observable<HttpResponse<NominatimGeocode>> {
+		let params = new HttpParams().set('lat', lat).set('lon', lon);
+		if (zoom) {
+			params = params.set('zoom', zoom);
+		}
+		return this.http.get<NominatimGeocode>(`${environment.apiUrl}/map/geocoding/reverse`, {
 			params: params,
 			observe: 'response',
 		});
