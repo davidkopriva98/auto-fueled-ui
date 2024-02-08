@@ -24,7 +24,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Geometry, LineString, Point } from 'ol/geom';
-import { Icon, Style } from 'ol/style';
+import { Fill, Icon, Stroke, Style } from 'ol/style';
+import { NominatimGeocode } from '../../entities/NominatimGeocode';
+import CircleStyle from 'ol/style/Circle';
+import { getCircleColour } from '../../helpers/circle-colour';
 
 @Component({
 	selector: 'app-open-layers-map-route',
@@ -43,7 +46,8 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 	@Input({ required: true }) lastStep!: BehaviorSubject<boolean>;
 	@Input({ required: true }) displayStartMarker!: EventEmitter<Coordinate>;
 	@Input({ required: true }) displayFinishMarker!: EventEmitter<Coordinate>;
-	@Input({ required: true }) displayWaypointMarker!: EventEmitter<Coordinate>;
+	@Input({ required: true }) displayWaypointMarker!: EventEmitter<Coordinate | undefined>;
+	@Input({ required: true }) geoSearchLocations!: BehaviorSubject<NominatimGeocode[]>;
 	@Output() selectedStartLocation = new EventEmitter<Coordinate>();
 	@Output() selectedFinishLocation = new EventEmitter<Coordinate>();
 	@Output() selectedWaypointLocation = new EventEmitter<Coordinate>();
@@ -101,6 +105,7 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 	private finishIconFeature?: Feature<Point>;
 	private waypointIconFeature?: Feature<Point>;
 	private iconVectorSource?: VectorSource<Feature<Geometry>>;
+	private selectLocationVectorSource?: VectorSource<Feature<Geometry>>;
 
 	ngAfterViewInit(): void {
 		setTimeout(() => {
@@ -153,11 +158,35 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 				this.waypointIconFeature = undefined;
 			}
 
-			this.waypointIconFeature = new Feature({
-				geometry: new Point(fromLonLat(coords)),
+			if (coords) {
+				this.waypointIconFeature = new Feature({
+					geometry: new Point(fromLonLat(coords)),
+				});
+				this.waypointIconFeature.setStyle(this.waypointIconStyle);
+				this.iconVectorSource?.addFeature(this.waypointIconFeature);
+			}
+		});
+		this.geoSearchLocations.pipe(takeUntilDestroyed(this.destroy)).subscribe((locations) => {
+			this.selectLocationVectorSource
+				?.getFeatures()
+				.forEach((feature) => this.selectLocationVectorSource?.removeFeature(feature));
+
+			locations.forEach((location, index) => {
+				const feature = new Feature({
+					geometry: new Point(fromLonLat([+location.lon, +location.lat])),
+				});
+				const colours = getCircleColour(index);
+				feature.setStyle(
+					new Style({
+						image: new CircleStyle({
+							radius: 10,
+							fill: new Fill({ color: colours[0] }),
+							stroke: new Stroke({ color: colours[1], width: 1 }),
+						}),
+					}),
+				);
+				this.selectLocationVectorSource?.addFeature(feature);
 			});
-			this.waypointIconFeature.setStyle(this.waypointIconStyle);
-			this.iconVectorSource?.addFeature(this.waypointIconFeature);
 		});
 	}
 
@@ -201,7 +230,9 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 
 	private initMap(): void {
 		this.iconVectorSource = new VectorSource();
+		this.selectLocationVectorSource = new VectorSource();
 		const iconVectorLayer = new VectorLayer({ source: this.iconVectorSource! });
+		const selectLocationVectorLayer = new VectorLayer({ source: this.selectLocationVectorSource! });
 
 		this.map = new Map({
 			target: 'olm',
@@ -210,6 +241,7 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 					source: new OSM(),
 				}),
 				iconVectorLayer,
+				selectLocationVectorLayer,
 			],
 			view: new View({
 				center: fromLonLat(this.centre),
@@ -273,7 +305,6 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 					const longitude = position.coords.longitude;
 					const latitude = position.coords.latitude;
 					this.centre = [longitude, latitude];
-					console.log(this.centre);
 					this.initMap();
 				},
 				(error) => {
