@@ -90,7 +90,7 @@
 				<mat-icon>search</mat-icon>
 			</button>
 		</mat-form-field>
-		<button color="accent" mat-icon-button type="submit">
+		<button [disabled]="form.invalid" color="accent" mat-icon-button type="submit">
 			<mat-icon>assistant_direction</mat-icon>
 		</button>
 	</div>

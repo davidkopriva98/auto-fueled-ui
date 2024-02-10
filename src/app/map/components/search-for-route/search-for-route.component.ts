@@ -91,14 +91,13 @@ export class SearchForRouteComponent implements OnInit {
 	}
 
 	searchRoutes(): void {
-		//todo debug
-		//if (this.form.value.from !== '' && this.form.value.to !== '') {
-		this.mapApi
-			.getDirections(this.fromCoordinates!, this.toCoordinates!, this.waypointCoordinates)
-			.subscribe((response) => {
-				this.routes.emit(response.body ?? []);
-			});
-		//}
+		if (this.form.value.from !== '' && this.form.value.to !== '') {
+			this.mapApi
+				.getDirections(this.fromCoordinates!, this.toCoordinates!, this.waypointCoordinates)
+				.subscribe((response) => {
+					this.routes.emit(response.body ?? []);
+				});
+		}
 	}
 
 	geoSearch(type: TapLocation): void {
