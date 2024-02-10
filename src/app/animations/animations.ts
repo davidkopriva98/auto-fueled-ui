@@ -1,4 +1,14 @@
-import { animate, state, style, transition, trigger } from '@angular/animations';
+import {
+	animate,
+	animation,
+	AnimationTriggerMetadata,
+	AUTO_STYLE,
+	keyframes,
+	state,
+	style,
+	transition,
+	trigger,
+} from '@angular/animations';
 
 export const slideVertical = trigger('slideVertical', [
 	state('*', style({ height: 0, visibility: 'hidden', overflow: 'hidden', padding: 0 })),
@@ -28,3 +38,77 @@ export const rotate = trigger('rotate', [
 	state('false', style({ transform: 'rotate(0deg)' })),
 	transition('* <=> *', animate('150ms')),
 ]);
+
+export function fadeInExpand(animDuration = 400): AnimationTriggerMetadata {
+	return trigger('fadeInExpand', [
+		transition(
+			':enter',
+			animation([
+				style({ visibility: 'hidden' }),
+				animation(
+					animate(
+						'{{duration}}ms {{delay}}ms',
+						keyframes([
+							style({
+								height: '0',
+								opacity: 0,
+								visibility: 'hidden',
+								overflow: 'hidden',
+								easing: 'ease-out',
+								offset: 0,
+							}),
+							style({
+								height: AUTO_STYLE,
+								opacity: AUTO_STYLE,
+								visibility: AUTO_STYLE,
+								overflow: 'hidden',
+								easing: 'ease-out',
+								offset: 1,
+							}),
+						]),
+					),
+				),
+			]),
+			{ params: { duration: animDuration, delay: 0 } },
+		),
+	]);
+}
+
+export function fadeOutCollapse(animDuration = 400): AnimationTriggerMetadata {
+	return trigger('fadeOutCollapse', [
+		transition(
+			':leave',
+			[
+				animation(
+					animate(
+						'{{duration}}ms {{delay}}ms',
+						keyframes([
+							style({
+								height: AUTO_STYLE,
+								opacity: AUTO_STYLE,
+								visibility: AUTO_STYLE,
+								overflow: 'hidden',
+								easing: 'ease-in',
+								offset: 0,
+							}),
+							style({
+								height: '0',
+								opacity: 0,
+								visibility: 'hidden',
+								overflow: 'hidden',
+								easing: 'ease-in',
+								offset: 1,
+							}),
+						]),
+					),
+				),
+			],
+			{
+				params: {
+					delay: 0,
+					duration: animDuration,
+				},
+			},
+		),
+	]);
+}
