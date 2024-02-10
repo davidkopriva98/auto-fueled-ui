@@ -19,17 +19,30 @@ import { MapRestApiService } from '../../services/map-rest-api.service';
 import { GHRoute } from '../../entities/GHRoute';
 import { MatInput } from '@angular/material/input';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { fadeInOut } from '../../../animations/animations';
+import { fadeInExpand, fadeInOut, fadeOutCollapse } from '../../../animations/animations';
 import { NominatimGeocode } from '../../entities/NominatimGeocode';
 import { TapLocation } from '../../enums/tap-location';
+import { NgOptimizedImage } from '@angular/common';
+import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
 	selector: 'app-search-for-route',
 	standalone: true,
-	imports: [FormsModule, MatFabButton, MatFormField, MatIcon, ReactiveFormsModule, MatInput, MatIconButton, MatSuffix],
+	imports: [
+		FormsModule,
+		MatFabButton,
+		MatFormField,
+		MatIcon,
+		ReactiveFormsModule,
+		MatInput,
+		MatIconButton,
+		MatSuffix,
+		NgOptimizedImage,
+		MatMenuModule,
+	],
 	templateUrl: './search-for-route.component.html',
 	styleUrl: './search-for-route.component.scss',
-	animations: [fadeInOut],
+	animations: [fadeInOut, fadeInExpand(), fadeOutCollapse()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchForRouteComponent implements OnInit {

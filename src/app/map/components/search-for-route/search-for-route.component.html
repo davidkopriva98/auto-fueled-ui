@@ -1,5 +1,6 @@
 <form (submit)="searchRoutes()" @fadeInOut [formGroup]="form" class="locations">
 	<div id="from">
+		<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-green.png" width="64" />
 		<mat-form-field class="small-input no-error-no-hint">
 			<input #start formControlName="from" matInput placeholder="Štart" />
 			<button
@@ -11,7 +12,7 @@
 				<mat-icon>search</mat-icon>
 			</button>
 		</mat-form-field>
-		<button
+		<!--<button
 			(click)="getGpsLocation(true, false)"
 			[disabled]="gpsDisabled() || gettingLocation()"
 			mat-icon-button
@@ -23,10 +24,55 @@
 					gps_fixed
 				}
 			</mat-icon>
+		</button>-->
+		<button [matMenuTriggerFor]="moreOptions" mat-icon-button type="button">
+			<mat-icon> more_vert </mat-icon>
 		</button>
+		<mat-menu #moreOptions="matMenu">
+			<button (click)="getGpsLocation(true, false)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
+				<mat-icon>
+					@if (gpsDisabled()) {
+						gps_not_fixed
+					} @else {
+						gps_fixed
+					}
+				</mat-icon>
+				Trenutna lokacija kot štart
+			</button>
+			<button (click)="getGpsLocation(false, true)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
+				<mat-icon>
+					@if (gpsDisabled()) {
+						gps_not_fixed
+					} @else {
+						gps_fixed
+					}
+				</mat-icon>
+				Trenutna lokacija kot cilj
+			</button>
+			@if (enableWaypoint()) {
+				<button (click)="getGpsLocation(false, false)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
+					<mat-icon>
+						@if (gpsDisabled()) {
+							gps_not_fixed
+						} @else {
+							gps_fixed
+						}
+					</mat-icon>
+					Trenutna lokacija kot vmesna točka
+				</button>
+				<button (click)="locationCleared.emit(TapLocation.WAY_POINT)" mat-menu-item>
+					<mat-icon>cancel</mat-icon>Odstrani vmesno točko
+				</button>
+			} @else {
+				<button (click)="enableWaypoint.set(true)" mat-menu-item>
+					<mat-icon>add_circle</mat-icon>Dodaj vmesno točko
+				</button>
+			}
+		</mat-menu>
 	</div>
-	<div id="waypoint">
-		@if (enableWaypoint()) {
+	@if (enableWaypoint()) {
+		<div id="waypoint" @fadeInExpand @fadeOutCollapse>
+			<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-blue.png" width="64" />
 			<mat-form-field class="small-input no-error-no-hint">
 				<input placeholder="Vmesna lokacija" formControlName="waypoint" matInput #waypoint />
 				<button
@@ -38,30 +84,14 @@
 					<mat-icon>search</mat-icon>
 				</button>
 			</mat-form-field>
-			<button
-				(click)="getGpsLocation(false, false)"
-				[disabled]="gpsDisabled() || gettingLocation()"
-				mat-icon-button
-				type="button">
-				<mat-icon>
-					@if (gpsDisabled()) {
-						gps_not_fixed
-					} @else {
-						gps_fixed
-					}
-				</mat-icon>
-			</button>
 			<button (click)="locationCleared.emit(TapLocation.WAY_POINT)" mat-icon-button type="button">
 				<mat-icon>cancel</mat-icon>
 			</button>
-		} @else {
-			<button (click)="enableWaypoint.set(true)" mat-icon-button type="button">
-				<mat-icon>add_circle</mat-icon>
-			</button>
-			<span class="pointer" (click)="enableWaypoint.set(true)">Dodaj vmesno točko</span>
-		}
-	</div>
+			<div class="button-placeholder"></div>
+		</div>
+	}
 	<div id="to">
+		<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-red.png" width="64" />
 		<mat-form-field class="small-input no-error-no-hint">
 			<input #finish formControlName="to" matInput placeholder="Cilj" />
 			<button
@@ -73,19 +103,7 @@
 				<mat-icon>search</mat-icon>
 			</button>
 		</mat-form-field>
-		<button
-			(click)="getGpsLocation(false, true)"
-			[disabled]="gpsDisabled() || gettingLocation()"
-			mat-icon-button
-			type="button">
-			<mat-icon>
-				@if (gpsDisabled()) {
-					gps_not_fixed
-				} @else {
-					gps_fixed
-				}
-			</mat-icon>
-		</button>
+		<div class="button-placeholder"></div>
 	</div>
 	<button id="search" mat-fab type="submit">
 		<mat-icon>search</mat-icon>

@@ -3,22 +3,26 @@
 form.locations {
 	display: flex;
 	flex-direction: column;
-	padding: 0.75rem 0.75rem 0.5rem;
-	position: relative;
 	row-gap: 6px;
 
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 2;
+	background: white;
+	border-radius: 16px;
+
+	padding: 0.75rem;
+	margin: 0.75rem;
+	width: calc(100vw - 3rem);
+
+	@include mat.elevation(4);
+
 	@media screen and (min-width: 960px) {
-		padding: 1.5rem;
-		position: absolute;
-		top: 0;
-		left: 0;
+		padding: 1rem;
 		margin: 2rem;
-		z-index: 2;
-		background: white;
-		border-radius: 16px;
 		width: 30vw;
 		max-width: 30vw;
-		@include mat.elevation(4);
 	}
 
 	div#from,
@@ -27,9 +31,15 @@ form.locations {
 		display: flex;
 		flex-direction: row;
 		column-gap: 0.5rem;
+		align-items: center;
 
 		mat-form-field {
 			flex: 1;
+		}
+
+		img {
+			height: 24px;
+			width: 24px;
 		}
 	}
 	div#waypoint {
@@ -39,8 +49,12 @@ form.locations {
 
 	#search {
 		position: absolute;
-		bottom: -28px;
-		right: 50px;
+		bottom: -6px;
+		right: -6px;
 		z-index: 2;
+	}
+
+	div.button-placeholder {
+		width: 44px;
 	}
 }
