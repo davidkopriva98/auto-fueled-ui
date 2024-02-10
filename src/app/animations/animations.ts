@@ -33,6 +33,13 @@ export const slideInOut = trigger('slideInOut', [
 	transition(':leave', animate('300ms ease-out')),
 ]);
 
+export const slideInOutV2 = trigger('slideInOut', [
+	state('void', style({ height: 0, visibility: 'collapse' })),
+	state('*', style({ height: '*' })),
+	transition(':enter', animate('300ms ease-out')),
+	transition(':leave', animate('300ms ease-out')),
+]);
+
 export const rotate = trigger('rotate', [
 	state('true', style({ transform: 'rotate(180deg)' })),
 	state('false', style({ transform: 'rotate(0deg)' })),
