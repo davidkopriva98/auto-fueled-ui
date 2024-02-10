@@ -3,9 +3,14 @@
 	@if (!loading()) {
 		@if (!lastStep.getValue()) {
 			<app-search-for-route
+				@fadeInOut
 				[selectedFinishLocation]="selectedFinishLocation"
 				[selectedStartLocation]="selectedStartLocation"
 				[selectedWaypointLocation]="selectedWaypointLocation"
+				(startLocations)="chooseFromGeoSearch($event, TapLocation.START)"
+				(finishLocations)="chooseFromGeoSearch($event, TapLocation.FINISH)"
+				(waypointLocations)="chooseFromGeoSearch($event, TapLocation.WAY_POINT)"
+				(locationCleared)="clearLocation($event)"
 				(routes)="receiveRoutes($event)"
 				[gpsDisabled]="gpsDisabled" />
 		}
@@ -19,50 +24,29 @@
 			(selectedFinishLocation)="selectedFinishLocation.emit($event)"
 			(selectedStartLocation)="selectedStartLocation.emit($event)"
 			(selectedWaypointLocation)="selectedWaypointLocation.emit($event)"
+			[geoSearchLocations]="geoSearchLocations"
 			[gpsDisabled]="gpsDisabled"
 			[lastStep]="lastStep"
 			[routesEvents]="routesEvents" />
-		@if (routes().length > 0 && !lastStep.getValue()) {
-			<div class="routes" @fadeInOut>
-				<div id="selector">
-					<span>Izberi pot:</span>
-
-					<mat-button-toggle-group
-						[value]="previewRoute"
-						(valueChange)="previewRoute.next($event)"
-						aria-label="Different routes">
-						@for (route of routes(); track route) {
-							<mat-button-toggle [value]="$index">{{ $index === 0 ? 'Best' : 'Alternativa' }}</mat-button-toggle>
-						}
-					</mat-button-toggle-group>
-				</div>
-
-				<button
-					color="accent"
-					(click)="nextStep()"
-					mat-raised-button
-					[disabled]="previewRoute.getValue() === undefined">
-					UPORABI
-				</button>
-			</div>
-		} @else if (lastStep.getValue()) {
-			<div class="selected-route" @fadeInOut>
-				<div class="header">
-					<h3>Za kateri del ceste gre?</h3>
-					<button (click)="zoomToRoad.emit()" mat-icon-button><mat-icon>zoom_in</mat-icon></button>
-				</div>
-				<div class="buttons">
-					<button class="unset-height" (click)="addToCity()" mat-button>
-						<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
-					</button>
-					<button class="unset-height" mat-button (click)="addToRural()">
-						<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
-					</button>
-					<button class="unset-height" mat-button (click)="addToMotorway()">
-						<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
-					</button>
-				</div>
-			</div>
+		@if (geoSearchMode() != undefined) {
+			<app-geocode-select
+				[geoSearchLocations]="geoSearchLocations"
+				(selectedLocation)="selectedLocationFromGeoSearch($event)" />
+		} @else {
+			@if (routes().length > 0 && !lastStep.getValue()) {
+				<app-route-select
+					@slideInOut
+					[previewRoute]="previewRoute"
+					[routes]="routes.asReadonly()"
+					(routeSelected)="nextStep()" />
+			} @else if (lastStep.getValue()) {
+				<app-part-route-type-select
+					@slideInOut
+					(addToCity)="addToCity()"
+					(addToMotorway)="addToMotorway()"
+					(addToRural)="addToRural()"
+					(zoomToRoad)="zoomToRoad.emit()" />
+			}
 		}
 	} @else {
 		<mtx-loader />

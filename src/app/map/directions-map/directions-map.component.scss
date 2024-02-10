@@ -14,31 +14,23 @@
 	position: relative;
 }
 
-div.routes,
-div.selected-route {
-	position: absolute;
-	bottom: 0;
-	left: 0;
-	margin: 2rem;
-	background-color: white;
-	padding: 1.5rem;
-	border-radius: 16px;
-	width: 30vw;
-	max-width: 30vw;
+app-geocode-select,
+app-part-route-type-select,
+app-route-select {
+	z-index: 2;
 
-	display: flex;
-	flex-direction: column;
-	align-items: flex-end;
-	gap: 6px;
-	@include mat.elevation(4);
+	@media screen and (min-width: 960px) {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		overflow: hidden;
 
-	div#selector {
-		display: flex;
-		align-items: center;
-		flex-wrap: wrap;
-		gap: 6px;
-		justify-content: space-between;
-		width: 100%;
+		@include mat.elevation(4);
+
+		margin: 2rem;
+		width: 30vw;
+		max-width: 30vw;
+		border-radius: 16px;
 	}
 }
 
@@ -50,30 +42,5 @@ div.selected-route {
 	div.pack {
 		display: flex;
 		gap: 6px;
-	}
-}
-
-.selected-route {
-	align-items: unset !important;
-
-	div {
-		flex: 1;
-		display: flex;
-		flex-direction: row;
-	}
-	div.header {
-		justify-content: space-between;
-		align-items: center;
-	}
-	div.buttons {
-		justify-content: space-around;
-	}
-}
-
-button.unset-height {
-	height: unset;
-
-	.button-img {
-		vertical-align: bottom;
 	}
 }
