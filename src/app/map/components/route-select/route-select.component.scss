@@ -1,11 +1,18 @@
 div.card {
 	background-color: white;
-	padding: 1.5rem;
-	border-radius: 16px;
+
+	border-top-left-radius: 16px;
+	border-top-right-radius: 16px;
+	padding: 0.75rem;
 
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
+
+	@media screen and (min-width: 960px) {
+		padding: 1rem;
+		border-radius: 16px;
+	}
 
 	div.buttons {
 		display: flex;

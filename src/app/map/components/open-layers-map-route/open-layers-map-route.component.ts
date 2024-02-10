@@ -344,6 +344,7 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 					data: { lat: formattedCoordinate[1], lon: formattedCoordinate[0] },
 					restoreFocus: false,
 					disableClose: false,
+					panelClass: 'curved-sheet',
 				})
 				.afterDismissed()
 				.pipe(take(1))

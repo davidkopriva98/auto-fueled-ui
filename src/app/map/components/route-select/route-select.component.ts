@@ -3,7 +3,6 @@ import { MatButton } from '@angular/material/button';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { GHRoute } from '../../entities/GHRoute';
 import { BehaviorSubject } from 'rxjs';
-import { fadeInOut } from '../../../animations/animations';
 
 @Component({
 	selector: 'app-route-select',
@@ -12,7 +11,6 @@ import { fadeInOut } from '../../../animations/animations';
 	templateUrl: './route-select.component.html',
 	styleUrl: './route-select.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [fadeInOut],
 })
 export class RouteSelectComponent {
 	@Input({ required: true }) routes!: Signal<GHRoute[]>;
