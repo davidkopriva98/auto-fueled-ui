@@ -1,0 +1,93 @@
+<form (submit)="searchRoutes()" @fadeInOut [formGroup]="form" class="locations">
+	<div id="from">
+		<mat-form-field class="small-input no-error-no-hint">
+			<input #start formControlName="from" matInput placeholder="Štart" />
+			<button
+				(click)="geoSearch(TapLocation.START)"
+				[disabled]="start.value.length <= 0"
+				mat-icon-button
+				matSuffix
+				type="button">
+				<mat-icon>search</mat-icon>
+			</button>
+		</mat-form-field>
+		<button
+			(click)="getGpsLocation(true, false)"
+			[disabled]="gpsDisabled() || gettingLocation()"
+			mat-icon-button
+			type="button">
+			<mat-icon>
+				@if (gpsDisabled()) {
+					gps_not_fixed
+				} @else {
+					gps_fixed
+				}
+			</mat-icon>
+		</button>
+	</div>
+	<div id="waypoint">
+		@if (enableWaypoint()) {
+			<mat-form-field class="small-input no-error-no-hint">
+				<input placeholder="Vmesna lokacija" formControlName="waypoint" matInput #waypoint />
+				<button
+					(click)="geoSearch(TapLocation.WAY_POINT)"
+					[disabled]="waypoint.value.length <= 0"
+					mat-icon-button
+					matSuffix
+					type="button">
+					<mat-icon>search</mat-icon>
+				</button>
+			</mat-form-field>
+			<button
+				(click)="getGpsLocation(false, false)"
+				[disabled]="gpsDisabled() || gettingLocation()"
+				mat-icon-button
+				type="button">
+				<mat-icon>
+					@if (gpsDisabled()) {
+						gps_not_fixed
+					} @else {
+						gps_fixed
+					}
+				</mat-icon>
+			</button>
+			<button (click)="locationCleared.emit(TapLocation.WAY_POINT)" mat-icon-button type="button">
+				<mat-icon>cancel</mat-icon>
+			</button>
+		} @else {
+			<button (click)="enableWaypoint.set(true)" mat-icon-button type="button">
+				<mat-icon>add_circle</mat-icon>
+			</button>
+			<span class="pointer" (click)="enableWaypoint.set(true)">Dodaj vmesno točko</span>
+		}
+	</div>
+	<div id="to">
+		<mat-form-field class="small-input no-error-no-hint">
+			<input #finish formControlName="to" matInput placeholder="Cilj" />
+			<button
+				(click)="geoSearch(TapLocation.FINISH)"
+				[disabled]="finish.value.length <= 0"
+				mat-icon-button
+				matSuffix
+				type="button">
+				<mat-icon>search</mat-icon>
+			</button>
+		</mat-form-field>
+		<button
+			(click)="getGpsLocation(false, true)"
+			[disabled]="gpsDisabled() || gettingLocation()"
+			mat-icon-button
+			type="button">
+			<mat-icon>
+				@if (gpsDisabled()) {
+					gps_not_fixed
+				} @else {
+					gps_fixed
+				}
+			</mat-icon>
+		</button>
+	</div>
+	<button id="search" mat-fab type="submit">
+		<mat-icon>search</mat-icon>
+	</button>
+</form>
