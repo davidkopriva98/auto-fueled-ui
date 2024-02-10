@@ -1,4 +1,4 @@
-<form (submit)="searchRoutes()" @fadeInOut [formGroup]="form" class="locations">
+<form (submit)="searchRoutes()" [formGroup]="form" class="locations">
 	<div id="from">
 		<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-green.png" width="64" />
 		<mat-form-field class="small-input no-error-no-hint">
@@ -12,19 +12,6 @@
 				<mat-icon>search</mat-icon>
 			</button>
 		</mat-form-field>
-		<!--<button
-			(click)="getGpsLocation(true, false)"
-			[disabled]="gpsDisabled() || gettingLocation()"
-			mat-icon-button
-			type="button">
-			<mat-icon>
-				@if (gpsDisabled()) {
-					gps_not_fixed
-				} @else {
-					gps_fixed
-				}
-			</mat-icon>
-		</button>-->
 		<button [matMenuTriggerFor]="moreOptions" mat-icon-button type="button">
 			<mat-icon> more_vert </mat-icon>
 		</button>
@@ -103,9 +90,8 @@
 				<mat-icon>search</mat-icon>
 			</button>
 		</mat-form-field>
-		<div class="button-placeholder"></div>
+		<button color="accent" mat-icon-button type="submit">
+			<mat-icon>assistant_direction</mat-icon>
+		</button>
 	</div>
-	<button id="search" mat-fab type="submit">
-		<mat-icon>search</mat-icon>
-	</button>
 </form>

@@ -19,7 +19,7 @@ import { MapRestApiService } from '../../services/map-rest-api.service';
 import { GHRoute } from '../../entities/GHRoute';
 import { MatInput } from '@angular/material/input';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { fadeInExpand, fadeInOut, fadeOutCollapse } from '../../../animations/animations';
+import { fadeInExpand, fadeOutCollapse } from '../../../animations/animations';
 import { NominatimGeocode } from '../../entities/NominatimGeocode';
 import { TapLocation } from '../../enums/tap-location';
 import { NgOptimizedImage } from '@angular/common';
@@ -42,7 +42,7 @@ import { MatMenuModule } from '@angular/material/menu';
 	],
 	templateUrl: './search-for-route.component.html',
 	styleUrl: './search-for-route.component.scss',
-	animations: [fadeInOut, fadeInExpand(), fadeOutCollapse()],
+	animations: [fadeInExpand(), fadeOutCollapse()],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchForRouteComponent implements OnInit {
@@ -91,13 +91,14 @@ export class SearchForRouteComponent implements OnInit {
 	}
 
 	searchRoutes(): void {
-		if (this.form.value.from !== '' && this.form.value.to !== '') {
-			this.mapApi
-				.getDirections(this.fromCoordinates!, this.toCoordinates!, this.waypointCoordinates)
-				.subscribe((response) => {
-					this.routes.emit(response.body ?? []);
-				});
-		}
+		//todo debug
+		//if (this.form.value.from !== '' && this.form.value.to !== '') {
+		this.mapApi
+			.getDirections(this.fromCoordinates!, this.toCoordinates!, this.waypointCoordinates)
+			.subscribe((response) => {
+				this.routes.emit(response.body ?? []);
+			});
+		//}
 	}
 
 	geoSearch(type: TapLocation): void {
