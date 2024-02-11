@@ -28,6 +28,7 @@ import { Fill, Icon, Stroke, Style } from 'ol/style';
 import { NominatimGeocode } from '../../entities/NominatimGeocode';
 import CircleStyle from 'ol/style/Circle';
 import { getCircleColour } from '../../helpers/circle-colour';
+import { createEmpty, extend } from 'ol/extent';
 
 @Component({
 	selector: 'app-open-layers-map-route',
@@ -187,10 +188,14 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 				);
 				this.selectLocationVectorSource?.addFeature(feature);
 			});
+
+			if (locations.length > 0) {
+				this.map?.getView().fit(this.selectLocationVectorSource!.getExtent()!, { maxZoom: 14 });
+			}
 		});
 	}
 
-	private createRoutePreviewVectors(routes: GHRoute): void {
+	private createRoutePreviewVectors(route: GHRoute): VectorSource<Feature<Geometry>> {
 		const vectorBackgroundSource = new VectorSource();
 		const vectorBackgroundLayer = new VectorLayer({
 			source: vectorBackgroundSource,
@@ -213,7 +218,7 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 		this.routeLineStyles.push(vectorSelectedLayer);
 		this.map!.addLayer(vectorBackgroundLayer);
 		this.map!.addLayer(vectorSelectedLayer);
-		const points = routes.points.map((value) => {
+		const points = route.points.map((value) => {
 			const coord: Coordinate = Array.of(value.lon, value.lat);
 			return fromLonLat(coord);
 		});
@@ -226,6 +231,7 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 
 		this.mapLayers.push(vectorSelectedLayer);
 		this.mapLayers.push(vectorBackgroundLayer);
+		return vectorBackgroundSource;
 	}
 
 	private initMap(): void {
@@ -251,12 +257,20 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 		this.routesEvents.pipe(takeUntilDestroyed(this.destroy)).subscribe((routesDetails) => {
 			this.removeLayers();
 			this.routeLineStyles = [];
+			const sources: VectorSource<Feature<Geometry>>[] = [];
 			routesDetails.forEach((routesDetails) => {
 				if (this.lastStep.getValue()) {
 				} else {
-					this.createRoutePreviewVectors(routesDetails);
+					sources.push(this.createRoutePreviewVectors(routesDetails));
 				}
 			});
+			const newExtent = createEmpty();
+
+			sources.forEach((layer) => {
+				extend(newExtent, layer.getExtent()!);
+			});
+
+			this.map?.getView().fit(newExtent);
 		});
 		this.routePartEvent.pipe(takeUntilDestroyed(this.destroy)).subscribe((part) => {
 			if (part) {
