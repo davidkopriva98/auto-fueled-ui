@@ -79,7 +79,6 @@ export class DirectionsMapComponent implements OnChanges {
 	protected nextStep(): void {
 		this.lastStep.next(true);
 		const route = this.routes().at(this.previewRoute.getValue()!)!;
-		this.routeToDrivingLocations.reset();
 		this.routeToDrivingLocations.motorwaySum += route.motorwayDistance;
 		this.nextRoutePart();
 	}
