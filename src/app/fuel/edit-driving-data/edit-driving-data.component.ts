@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { GenericEdit } from '../helpers/generic-edit';
@@ -15,6 +15,8 @@ import { LabelManageComponent } from '../../components/label-manage/label-manage
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { RouterLink } from '@angular/router';
+import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
 
 @Component({
 	selector: 'app-edit-driving-data',
@@ -37,11 +39,34 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		DateFnsPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		RouterLink,
 	],
 })
 export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	selectedDrivingModes: string[] = [];
 	sliderHasErrors = false;
+
+	protected routeToDrivingLocations = inject(RouteToDrivingLocationsService);
+
+	override ngOnInit() {
+		super.ngOnInit();
+
+		if (
+			this.routeToDrivingLocations.citySum > 0 ||
+			this.routeToDrivingLocations.motorwaySum > 0 ||
+			this.routeToDrivingLocations.ruralSum > 0
+		) {
+			this.consumptionForm.controls.cityDriving.setValue(
+				(this.consumptionForm.value.cityDriving ?? 0) + Math.round(this.routeToDrivingLocations.citySum / 1000),
+			);
+			this.consumptionForm.controls.motorwayDriving.setValue(
+				(this.consumptionForm.value.motorwayDriving ?? 0) + Math.round(this.routeToDrivingLocations.motorwaySum / 1000),
+			);
+			this.consumptionForm.controls.ruralDriving.setValue(
+				(this.consumptionForm.value.ruralDriving ?? 0) + Math.round(this.routeToDrivingLocations.ruralSum / 1000),
+			);
+		}
+	}
 
 	save(): void {
 		if (this.consumptionForm!.valid && !this.sliderHasErrors) {
