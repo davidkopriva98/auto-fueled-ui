@@ -6,6 +6,7 @@ import {
 	ElementRef,
 	inject,
 	Input,
+	OnDestroy,
 	OnInit,
 	signal,
 	ViewChild,
@@ -51,7 +52,7 @@ import { RouteToDrivingLocationsService } from '../../map/services/route-to-driv
 	styleUrls: ['./create-edit-trip.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateEditTripComponent implements OnInit, AfterViewInit {
+export class CreateEditTripComponent implements OnInit, AfterViewInit, OnDestroy {
 	@Input({ required: true }) vehicleId!: number;
 	@ViewChild('tripDistanceElement') tripDistanceInput!: ElementRef;
 
@@ -99,7 +100,12 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit {
 					this.routeToDrivingLocations.ruralSum) /
 					1000,
 			);
+			this.routeToDrivingLocations.reset();
 		}
+	}
+
+	ngOnDestroy(): void {
+		this.routeToDrivingLocations.reset();
 	}
 
 	ngAfterViewInit(): void {
