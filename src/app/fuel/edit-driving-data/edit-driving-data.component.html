@@ -10,9 +10,12 @@
 <ng-template #editDrivingData>
 	<div class="wrapper">
 		<div class="data">
-			Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
+			<div id="header">
+				Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
+				<a mat-icon-button routerLink="map"><mat-icon>map</mat-icon></a>
+			</div>
 			<ul>
-				<li>{{ consumption!.date | dateFns : 'd. MMM, yyyy, HH:mm' }}</li>
+				<li>{{ consumption!.date | dateFns: 'd. MMM, yyyy, HH:mm' }}</li>
 				<li>Prevoženih kilometrov: {{ consumption!.tripKilometres }}km</li>
 				<li>Poraba goriva: {{ consumption!.consumption }}l/100km</li>
 			</ul>

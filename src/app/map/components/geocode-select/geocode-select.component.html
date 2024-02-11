@@ -1,0 +1,24 @@
+<div @fadeInOut class="card">
+	<div class="header">
+		<h3>Izberi lokacijo:</h3>
+	</div>
+	<div class="buttons">
+		<mat-button-toggle-group [(value)]="tempSelectedLocation">
+			@for (geocode of locations(); track $index) {
+				<mat-button-toggle [value]="geocode">
+					<div
+						class="circle"
+						[style.background-color]="getCircleColour($index)[0]"
+						[style.border-color]="getCircleColour($index)[1]"></div>
+				</mat-button-toggle>
+			}
+		</mat-button-toggle-group>
+		<button
+			(click)="selectedLocation.emit(tempSelectedLocation)"
+			[disabled]="!tempSelectedLocation"
+			color="accent"
+			mat-raised-button>
+			IZBERI
+		</button>
+	</div>
+</div>

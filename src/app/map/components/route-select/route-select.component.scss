@@ -1,0 +1,32 @@
+div.card {
+	background-color: white;
+
+	border-top-left-radius: 16px;
+	border-top-right-radius: 16px;
+	padding: 0.75rem;
+
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+
+	@media screen and (min-width: 960px) {
+		padding: 1rem;
+		border-radius: 16px;
+	}
+
+	div.buttons {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	div#selector {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 6px;
+		justify-content: space-between;
+		width: 100%;
+	}
+}

@@ -13,20 +13,23 @@
 		<form (submit)="save()" class="data" id="form">
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
 
-			<mat-form-field>
-				<mat-label>Trip kilometri</mat-label>
-				<input
-					#tripDistanceElement
-					[(ngModel)]="tripDistance"
-					[ngModelOptions]="{ standalone: true }"
-					matInput
-					min="0"
-					required
-					type="number" />
-				<span matSuffix>&nbsp; km&nbsp;</span>
-				<mat-icon matIconPrefix>route</mat-icon>
-				<mat-error>Potrebno je vnesti kilometre</mat-error>
-			</mat-form-field>
+			<div id="km-input">
+				<mat-form-field>
+					<mat-label>Trip kilometri</mat-label>
+					<input
+						#tripDistanceElement
+						[(ngModel)]="tripDistance"
+						[ngModelOptions]="{ standalone: true }"
+						matInput
+						min="0"
+						required
+						type="number" />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+					<mat-icon matIconPrefix>route</mat-icon>
+					<mat-error>Potrebno je vnesti kilometre</mat-error>
+				</mat-form-field>
+				<a [disabled]="disableMap()" mat-icon-button routerLink="map"><mat-icon>map</mat-icon></a>
+			</div>
 
 			<app-input-driving-location
 				(hasErrors)="sliderHasErrors = $event"

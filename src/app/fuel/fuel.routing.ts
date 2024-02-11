@@ -12,6 +12,7 @@ import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stat
 import { severityResolver } from '../severity/resolvers/severity.resolver';
 import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
 import { consumptionResolver } from './resolvers/consumption.resolver';
+import { DirectionsMapComponent } from '../map/directions-map/directions-map.component';
 
 export const fuelRoutes: Routes = [
 	{
@@ -60,6 +61,12 @@ export const fuelRoutes: Routes = [
 		resolve: {
 			consumption: consumptionResolver,
 		},
+	},
+	{
+		path: ':consumptionId/edit/driving/map',
+		component: DirectionsMapComponent,
+		canActivate: [AuthGuard],
+		title: 'Urejanje lokacije vožnje',
 	},
 	{
 		path: ':consumptionId/edit/distance',

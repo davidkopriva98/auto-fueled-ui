@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+
+.small-input {
+	@include mat.private-form-field-density(-3);
+}
+
+.smallest-input {
+	@include mat.private-form-field-density(-5);
+}
+
+.no-error-no-hint {
+	div.mat-mdc-form-field-subscript-wrapper {
+		visibility: collapse;
+		display: none;
+	}
+}
