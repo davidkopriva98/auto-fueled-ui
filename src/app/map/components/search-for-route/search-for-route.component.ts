@@ -52,9 +52,9 @@ export class SearchForRouteComponent implements OnInit {
 	@Input({ required: true }) selectedWaypointLocation!: EventEmitter<Coordinate | undefined>;
 
 	@Output() routes = new EventEmitter<GHRoute[]>();
-	@Output() startLocations = new EventEmitter<NominatimGeocode[]>();
-	@Output() finishLocations = new EventEmitter<NominatimGeocode[]>();
-	@Output() waypointLocations = new EventEmitter<NominatimGeocode[]>();
+	@Output() startGeocodeLocations = new EventEmitter<NominatimGeocode[]>();
+	@Output() finishGeocodeLocations = new EventEmitter<NominatimGeocode[]>();
+	@Output() waypointGeocodeLocations = new EventEmitter<NominatimGeocode[]>();
 	@Output() locationCleared = new EventEmitter<TapLocation>();
 
 	protected gettingLocation = signal(false);
@@ -119,13 +119,13 @@ export class SearchForRouteComponent implements OnInit {
 				if (response.ok && response.status === 200) {
 					switch (type) {
 						case TapLocation.START:
-							this.startLocations.emit(response.body!);
+							this.startGeocodeLocations.emit(response.body!);
 							break;
 						case TapLocation.FINISH:
-							this.finishLocations.emit(response.body!);
+							this.finishGeocodeLocations.emit(response.body!);
 							break;
 						case TapLocation.WAY_POINT:
-							this.waypointLocations.emit(response.body!);
+							this.waypointGeocodeLocations.emit(response.body!);
 							break;
 					}
 				}
@@ -177,11 +177,11 @@ export class SearchForRouteComponent implements OnInit {
 					const coordinate: Coordinate = [longitude, latitude];
 
 					if (start) {
-						this.selectLocationFromMap(coordinate, TapLocation.START);
+						this.selectedStartLocation.emit(coordinate);
 					} else if (finish) {
-						this.selectLocationFromMap(coordinate, TapLocation.FINISH);
+						this.selectedFinishLocation.emit(coordinate);
 					} else {
-						this.selectLocationFromMap(coordinate, TapLocation.WAY_POINT);
+						this.selectedWaypointLocation.emit(coordinate);
 					}
 				},
 				(error) => {
