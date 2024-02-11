@@ -7,9 +7,9 @@
 				[selectedFinishLocation]="selectedFinishLocation"
 				[selectedStartLocation]="selectedStartLocation"
 				[selectedWaypointLocation]="selectedWaypointLocation"
-				(startLocations)="chooseFromGeoSearch($event, TapLocation.START)"
-				(finishLocations)="chooseFromGeoSearch($event, TapLocation.FINISH)"
-				(waypointLocations)="chooseFromGeoSearch($event, TapLocation.WAY_POINT)"
+				(startGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.START)"
+				(finishGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.FINISH)"
+				(waypointGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.WAY_POINT)"
 				(locationCleared)="clearLocation($event)"
 				(routes)="receiveRoutes($event)"
 				[gpsDisabled]="gpsDisabled" />
