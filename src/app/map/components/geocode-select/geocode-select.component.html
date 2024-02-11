@@ -4,7 +4,7 @@
 	</div>
 	<div class="buttons">
 		<mat-button-toggle-group [(value)]="tempSelectedLocation">
-			@for (geocode of geoSearchLocations.getValue(); track $index) {
+			@for (geocode of locations(); track $index) {
 				<mat-button-toggle [value]="geocode">
 					<div
 						class="circle"
