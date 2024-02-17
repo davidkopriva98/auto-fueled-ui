@@ -40,18 +40,27 @@ export const fuelRoutes: Routes = [
 		component: AddConsumptionComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje porabe - Autofueled',
+		data: {
+			cache: true,
+		},
 	},
 	{
 		path: 'add/partial',
 		component: AddVehicleStopComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje tankanja - Autofueled',
+		data: {
+			cache: true,
+		},
 	},
 	{
 		path: ':consumptionId/edit/stop/:stopId',
 		component: EditVehicleStopComponent,
 		canActivate: [AuthGuard],
 		title: 'Uredi tankanje - Autofueled',
+		data: {
+			cache: true,
+		},
 	},
 	{
 		path: ':consumptionId/edit/driving',
