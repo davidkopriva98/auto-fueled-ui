@@ -6,15 +6,11 @@ import {
 	EventEmitter,
 	inject,
 	Input,
-	NgZone,
 	Output,
 	WritableSignal,
 } from '@angular/core';
-import { Feature, Map, MapBrowserEvent, View } from 'ol';
-import TileLayer from 'ol/layer/Tile';
-import { OSM } from 'ol/source';
+import { Feature, MapBrowserEvent } from 'ol';
 import { fromLonLat, toLonLat } from 'ol/proj';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { Coordinate, toStringXY } from 'ol/coordinate';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { RoutingPointBottomSheetComponent } from '../routing-point-bottom-sheet/routing-point-bottom-sheet.component';
@@ -29,6 +25,7 @@ import { NominatimGeocode } from '../../entities/NominatimGeocode';
 import CircleStyle from 'ol/style/Circle';
 import { getCircleColour } from '../../helpers/circle-colour';
 import { createEmpty, extend } from 'ol/extent';
+import { GenericMap } from '../generic-map';
 
 @Component({
 	selector: 'app-open-layers-map-route',
@@ -38,8 +35,8 @@ import { createEmpty, extend } from 'ol/extent';
 	styleUrl: './open-layers-map-route.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class OpenLayersMapRouteComponent implements AfterViewInit {
-	@Input({ required: true }) gpsDisabled!: WritableSignal<boolean>;
+export class OpenLayersMapRouteComponent extends GenericMap implements AfterViewInit {
+	@Input({ required: true }) override gpsDisabled!: WritableSignal<boolean>;
 	@Input({ required: true }) routesEvents!: EventEmitter<GHRoute[]>;
 	@Input({ required: true }) zoomToRoad!: EventEmitter<unknown>;
 	@Input({ required: true }) routePartEvent!: BehaviorSubject<GHRouteBySpeed | undefined>;
@@ -52,26 +49,12 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 	@Output() selectedStartLocation = new EventEmitter<Coordinate>();
 	@Output() selectedFinishLocation = new EventEmitter<Coordinate>();
 	@Output() selectedWaypointLocation = new EventEmitter<Coordinate>();
-	private map?: Map;
-	private centre = [14.5286193, 46.0432608];
+
 	private routeLineStyles: VectorLayer<VectorSource<Feature<Geometry>>>[] = [];
 	private mapLayers: VectorLayer<VectorSource<Feature<Geometry>>>[] = [];
-
-	private zone = inject(NgZone);
-	private snackbar = inject(MatSnackBar);
 	private bottomSheet = inject(MatBottomSheet);
 	private destroy = inject(DestroyRef);
 	private routePartVector?: VectorSource<Feature<Geometry>>;
-
-	private targetIconStyle = new Style({
-		image: new Icon({
-			scale: 0.85,
-			anchor: [0.5, 0.5],
-			anchorXUnits: 'fraction',
-			anchorYUnits: 'fraction',
-			src: '/assets/icons/target.png',
-		}),
-	});
 
 	private startIconStyle = new Style({
 		image: new Icon({
@@ -105,7 +88,6 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 	private startIconFeature?: Feature<Point>;
 	private finishIconFeature?: Feature<Point>;
 	private waypointIconFeature?: Feature<Point>;
-	private iconVectorSource?: VectorSource<Feature<Geometry>>;
 	private selectLocationVectorSource?: VectorSource<Feature<Geometry>>;
 
 	ngAfterViewInit(): void {
@@ -195,65 +177,46 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 		});
 	}
 
-	private createRoutePreviewVectors(route: GHRoute): VectorSource<Feature<Geometry>> {
-		const vectorBackgroundSource = new VectorSource();
-		const vectorBackgroundLayer = new VectorLayer({
-			source: vectorBackgroundSource,
-			style: {
-				'stroke-width': 3,
-				'stroke-color': 'rgba(93,93,93,0.7)',
-			},
-		});
+	protected override clickListener = (event: MapBrowserEvent<any>) => {
+		const clickedCoordinate = toLonLat(event.coordinate);
 
-		const vectorSelectedSource = new VectorSource();
-		const vectorSelectedLayer = new VectorLayer({
-			source: vectorSelectedSource,
-			style: {
-				'stroke-width': 4,
-				'stroke-color': '#5800ff',
-			},
+		const targetIconFeature = new Feature({
+			geometry: new Point(fromLonLat(clickedCoordinate)),
 		});
-		vectorSelectedLayer.setVisible(false);
+		targetIconFeature.setStyle(this.targetIconStyle);
+		this.iconVectorSource?.addFeature(targetIconFeature);
 
-		this.routeLineStyles.push(vectorSelectedLayer);
-		this.map!.addLayer(vectorBackgroundLayer);
-		this.map!.addLayer(vectorSelectedLayer);
-		const points = route.points.map((value) => {
-			const coord: Coordinate = Array.of(value.lon, value.lat);
-			return fromLonLat(coord);
+		const formattedCoordinate = toStringXY(clickedCoordinate, 6).split(',');
+
+		this.zone.run(() => {
+			this.bottomSheet
+				.open(RoutingPointBottomSheetComponent, {
+					data: { lat: formattedCoordinate[1], lon: formattedCoordinate[0] },
+					restoreFocus: false,
+					disableClose: false,
+					panelClass: 'curved-sheet',
+				})
+				.afterDismissed()
+				.pipe(take(1))
+				.subscribe((data: { start: boolean; finish: boolean }) => {
+					this.iconVectorSource?.removeFeature(targetIconFeature);
+					if (data && data.start) {
+						this.selectedStartLocation.emit(clickedCoordinate);
+					} else if (data && data.finish) {
+						this.selectedFinishLocation.emit(clickedCoordinate);
+					} else if (data) {
+						this.selectedWaypointLocation.emit(clickedCoordinate);
+					}
+				});
 		});
-		const lineString = new LineString(points);
-		const lineFeature = new Feature({
-			geometry: lineString,
-		});
-		vectorBackgroundSource.addFeature(lineFeature);
-		vectorSelectedSource.addFeature(lineFeature);
+	};
 
-		this.mapLayers.push(vectorSelectedLayer);
-		this.mapLayers.push(vectorBackgroundLayer);
-		return vectorBackgroundSource;
-	}
-
-	private initMap(): void {
-		this.iconVectorSource = new VectorSource();
+	protected override initMap(): void {
 		this.selectLocationVectorSource = new VectorSource();
-		const iconVectorLayer = new VectorLayer({ source: this.iconVectorSource! });
-		const selectLocationVectorLayer = new VectorLayer({ source: this.selectLocationVectorSource! });
+		this.initLayers.push(new VectorLayer({ source: this.selectLocationVectorSource! }));
 
-		this.map = new Map({
-			target: 'olm',
-			layers: [
-				new TileLayer({
-					source: new OSM(),
-				}),
-				iconVectorLayer,
-				selectLocationVectorLayer,
-			],
-			view: new View({
-				center: fromLonLat(this.centre),
-				zoom: 10,
-			}),
-		});
+		super.initMap();
+
 		this.routesEvents.pipe(takeUntilDestroyed(this.destroy)).subscribe((routesDetails) => {
 			this.removeLayers();
 			this.routeLineStyles = [];
@@ -300,7 +263,45 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 				this.mapLayers.push(vectorLayer);
 			}
 		});
-		this.addOnClickEventListener();
+	}
+
+	private createRoutePreviewVectors(route: GHRoute): VectorSource<Feature<Geometry>> {
+		const vectorBackgroundSource = new VectorSource();
+		const vectorBackgroundLayer = new VectorLayer({
+			source: vectorBackgroundSource,
+			style: {
+				'stroke-width': 3,
+				'stroke-color': 'rgba(93,93,93,0.7)',
+			},
+		});
+
+		const vectorSelectedSource = new VectorSource();
+		const vectorSelectedLayer = new VectorLayer({
+			source: vectorSelectedSource,
+			style: {
+				'stroke-width': 4,
+				'stroke-color': '#5800ff',
+			},
+		});
+		vectorSelectedLayer.setVisible(false);
+
+		this.routeLineStyles.push(vectorSelectedLayer);
+		this.map!.addLayer(vectorBackgroundLayer);
+		this.map!.addLayer(vectorSelectedLayer);
+		const points = route.points.map((value) => {
+			const coord: Coordinate = Array.of(value.lon, value.lat);
+			return fromLonLat(coord);
+		});
+		const lineString = new LineString(points);
+		const lineFeature = new Feature({
+			geometry: lineString,
+		});
+		vectorBackgroundSource.addFeature(lineFeature);
+		vectorSelectedSource.addFeature(lineFeature);
+
+		this.mapLayers.push(vectorSelectedLayer);
+		this.mapLayers.push(vectorBackgroundLayer);
+		return vectorBackgroundSource;
 	}
 
 	private removeLayers(): void {
@@ -310,68 +311,4 @@ export class OpenLayersMapRouteComponent implements AfterViewInit {
 		});
 		this.mapLayers = [];
 	}
-
-	private calculateCentre(): void {
-		if (navigator.geolocation) {
-			this.gpsDisabled.set(false);
-			navigator.geolocation.getCurrentPosition(
-				(position) => {
-					const longitude = position.coords.longitude;
-					const latitude = position.coords.latitude;
-					this.centre = [longitude, latitude];
-					this.initMap();
-				},
-				(error) => {
-					this.gpsDisabled.set(true);
-					console.warn('Error geolocation', error);
-					this.snackbar.open('Pridobivanje GPS lokacije ni uspelo.', 'OK');
-					this.initMap();
-				},
-				{ timeout: 5000 },
-			);
-		} else {
-			this.gpsDisabled.set(true);
-			console.warn('No support for geolocation');
-			this.snackbar.open('Ni podpore za GPS.', 'OK');
-			this.initMap();
-		}
-	}
-
-	private addOnClickEventListener(): void {
-		this.map?.on('singleclick', this.clickListener);
-	}
-
-	private clickListener = (event: MapBrowserEvent<any>) => {
-		const clickedCoordinate = toLonLat(event.coordinate);
-
-		const targetIconFeature = new Feature({
-			geometry: new Point(fromLonLat(clickedCoordinate)),
-		});
-		targetIconFeature.setStyle(this.targetIconStyle);
-		this.iconVectorSource?.addFeature(targetIconFeature);
-
-		const formattedCoordinate = toStringXY(clickedCoordinate, 6).split(',');
-
-		this.zone.run(() => {
-			this.bottomSheet
-				.open(RoutingPointBottomSheetComponent, {
-					data: { lat: formattedCoordinate[1], lon: formattedCoordinate[0] },
-					restoreFocus: false,
-					disableClose: false,
-					panelClass: 'curved-sheet',
-				})
-				.afterDismissed()
-				.pipe(take(1))
-				.subscribe((data: { start: boolean; finish: boolean }) => {
-					this.iconVectorSource?.removeFeature(targetIconFeature);
-					if (data && data.start) {
-						this.selectedStartLocation.emit(clickedCoordinate);
-					} else if (data && data.finish) {
-						this.selectedFinishLocation.emit(clickedCoordinate);
-					} else if (data) {
-						this.selectedWaypointLocation.emit(clickedCoordinate);
-					}
-				});
-		});
-	};
 }
