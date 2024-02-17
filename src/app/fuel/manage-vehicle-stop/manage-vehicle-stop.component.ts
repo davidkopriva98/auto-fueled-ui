@@ -107,7 +107,7 @@ export class ManageVehicleStopComponent implements OnInit {
 			pricePerLitre: this.stopForm.controls.pricePerLitre.value ?? undefined,
 			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
-			countryCode: this.stopForm.controls.countryCode.value?.country_code ?? undefined,
+			countryCode: this.stopForm.controls.countryCode.value?.countryCode ?? undefined,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,
 		};

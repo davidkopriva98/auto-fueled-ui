@@ -89,7 +89,7 @@ export class AddConsumptionComponent implements OnInit {
 	loadingLatest: WritableSignal<boolean> = signal(true);
 	savingInProgress: WritableSignal<boolean> = signal(false);
 	loading: Signal<boolean> = computed(
-		() => this.loadingLatest() || this.loadingDangling() || this.loadingLatest() || this.savingInProgress()
+		() => this.loadingLatest() || this.loadingDangling() || this.loadingLatest() || this.savingInProgress(),
 	);
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
@@ -134,7 +134,7 @@ export class AddConsumptionComponent implements OnInit {
 		private snackBar: MatSnackBar,
 		private user: UserService,
 		private calcConsumptionService: CalculateConsumptionService,
-		private tripRestApi: TripRestApiService
+		private tripRestApi: TripRestApiService,
 	) {}
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
@@ -311,7 +311,7 @@ export class AddConsumptionComponent implements OnInit {
 			pricePerLitre: this.consumptionStopForm.controls.pricePerLitre.value ?? undefined,
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
-			countryCode: this.consumptionStopForm.controls.countryCode.value?.country_code ?? undefined,
+			countryCode: this.consumptionStopForm.controls.countryCode.value?.countryCode ?? undefined,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,
 		};
