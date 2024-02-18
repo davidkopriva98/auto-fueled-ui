@@ -1,12 +1,11 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
+import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { PetrolStation } from '../../../entities/petrol-station';
-import { map, Observable, startWith, Subscription } from 'rxjs';
+import { map, Observable, startWith } from 'rxjs';
 import * as countries from 'i18n-iso-countries';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
-import { NominatimRestApiService } from '../../../services/nominatim-rest-api.service';
 import { Country } from '../../../entities/country';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
@@ -17,6 +16,10 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { RouterLink } from '@angular/router';
+import { SelectPetrolStationLocationService } from '../../../services/select-petrol-station-location.service';
+import { MapRestApiService } from '../../../map/services/map-rest-api.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-input-location',
@@ -35,9 +38,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 		MatOptionModule,
 		MatProgressSpinnerModule,
 		AsyncPipe,
+		RouterLink,
 	],
 })
-export class InputLocationComponent implements OnInit, OnDestroy {
+export class InputLocationComponent implements OnInit {
 	@Input() latitudeFormControl?: FormControl<number | null>;
 	@Input() longitudeFormControl?: FormControl<number | null>;
 	@Input() locationFormControl?: FormControl<string | null>;
@@ -51,33 +55,42 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 	countriesOfficial: Country[] = [];
 	filteredCountriesOfficial?: Observable<Country[]>;
 	loadingCountry = false;
+	@Input({ required: true }) vehicleId!: number;
 	protected isGpsDisabled = false;
 
-	private petrolStationNameSubscription?: Subscription;
+	private petrolStationApi = inject(PetrolStationRestApiService);
+	private snackbar = inject(MatSnackBar);
+	private selectPetrolStationLocation = inject(SelectPetrolStationLocationService);
+	private destroy = inject(DestroyRef);
+	private mapApi = inject(MapRestApiService);
 
-	constructor(
-		private petrolStationApi: PetrolStationRestApiService,
-		private nominatimApi: NominatimRestApiService,
-		private snackbar: MatSnackBar
-	) {
+	constructor() {
 		countries.registerLocale(countryDataSl);
 		countries.registerLocale(countryDataEn);
 		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
-			this.countriesOfficial.push({ country_code: key, country: value });
+			this.countriesOfficial.push({ countryCode: key, country: value });
 		}
 	}
 
 	ngOnInit(): void {
-		this.petrolStationNameSubscription = this.selectedPetrolStation?.subscribe((value) => {
+		this.selectedPetrolStation?.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
 			if (value !== undefined) {
 				const correctStation = this.petrolStations.find((petrolStation) =>
-					value.toUpperCase().includes(petrolStation.brand?.toUpperCase()!)
+					value.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
 				);
 				if (correctStation) {
 					this.petrolStationFormControl?.setValue(correctStation);
 				}
 			}
 		});
+
+		this.selectPetrolStationLocation.petrolStationLocation
+			.pipe(takeUntilDestroyed(this.destroy))
+			.subscribe((latLon) => {
+				this.latitudeFormControl!.setValue(+latLon[1]);
+				this.longitudeFormControl!.setValue(+latLon[0]);
+				this.getCountryFromLocation(+latLon[1], +latLon[0]);
+			});
 
 		this.petrolStationApi.getAllPetrolStations(false).subscribe({
 			next: (response) => {
@@ -88,7 +101,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 					map((value) => {
 						const name = value?.toString();
 						return name ? this.petrolStationAutocompleteFilter(name as string) : this.petrolStations.slice();
-					})
+					}),
 				);
 			},
 		});
@@ -97,7 +110,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 			map((value) => {
 				const name = value?.toString();
 				return name ? this.countryAutocompleteFilter(name as string) : this.countriesOfficial.slice();
-			})
+			}),
 		);
 
 		if (this.autoGetLocation) {
@@ -105,28 +118,24 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	ngOnDestroy(): void {
-		if (this.petrolStationNameSubscription) {
-			this.petrolStationNameSubscription.unsubscribe();
-			this.petrolStationNameSubscription = undefined;
-		}
-	}
-
 	getCountryFromLocation(lat: number, lon: number): void {
 		this.loadingCountry = true;
-		this.nominatimApi.getCountryFromLatLon(lat, lon).subscribe({
+		this.countryCodeFormControl?.setValue(null);
+		this.locationFormControl?.setValue(null);
+
+		this.mapApi.getReverseGeocode(lat, lon, 10).subscribe({
 			next: (response) => {
 				this.countryCodeFormControl?.setValue({
-					country_code: response.address.country_code,
-					country: response.address.country,
+					countryCode: response.body!.address.countryCode,
+					country: response.body!.address.country,
 				});
-				this.locationFormControl?.setValue(response.name);
+				this.locationFormControl?.setValue(response.body!.name);
 				this.loadingCountry = false;
 			},
 			error: (err) => {
-				console.error('Could not get country from GPS.', err);
+				console.error('Could not get country from GPS location.', err);
 				this.loadingCountry = false;
-				this.snackbar.open('Avtomatsko pridobivanje države ni uspelo.', 'OK');
+				this.snackbar.open('Avtomatsko pridobivanje države in mesta ni uspelo.', 'OK');
 			},
 		});
 	}
@@ -148,7 +157,7 @@ export class InputLocationComponent implements OnInit, OnDestroy {
 					this.isGpsDisabled = true;
 					console.warn('Error geolocation', error);
 					this.snackbar.open('Pridobivanje GPS lokacije ni uspelo.', 'OK');
-				}
+				},
 			);
 		} else {
 			this.gpsDisabled.emit(true);
