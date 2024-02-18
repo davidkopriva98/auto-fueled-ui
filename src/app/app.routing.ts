@@ -27,6 +27,11 @@ export const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
+		path: 'vehicle/:vehicleId/map',
+		loadChildren: () => import('./map/map.routing').then((r) => r.mapRoutes),
+		canActivate: [AuthGuard],
+	},
+	{
 		path: 'vehicle/:vehicleId/trip',
 		loadChildren: () => import('./trip/trip.routing').then((r) => r.tripRoutes),
 		canActivate: [AuthGuard],
@@ -46,12 +51,6 @@ export const routes: Routes = [
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.routing').then((r) => r.petrolStationRoutes),
 		canActivate: [AuthGuard],
-	},
-	{
-		path: 'vehicle/:vehicleId/map',
-		loadComponent: () => import('./map/all-stops-map/all-stops-map.component').then((m) => m.AllStopsMapComponent),
-		canActivate: [AuthGuard],
-		title: 'Zemljevid točenj goriva - Autofueled',
 	},
 	{
 		path: 'vehicle/:vehicleId/chart',

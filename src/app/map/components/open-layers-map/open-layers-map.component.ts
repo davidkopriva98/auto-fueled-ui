@@ -1,7 +1,6 @@
-import { Component, Input, NgZone, OnChanges, SimpleChanges } from '@angular/core';
-import { Feature, Map, View } from 'ol';
-import TileLayer from 'ol/layer/Tile';
-import { Cluster, OSM } from 'ol/source';
+import { Component, inject, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Feature, MapBrowserEvent } from 'ol';
+import { Cluster } from 'ol/source';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import { Point } from 'ol/geom';
@@ -11,9 +10,9 @@ import { Fill, Icon, Stroke, Style, Text } from 'ol/style';
 import proj4 from 'proj4';
 import CircleStyle from 'ol/style/Circle';
 import { boundingExtent } from 'ol/extent';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { Router } from '@angular/router';
+import { GenericMap } from '../generic-map';
 
 @Component({
 	selector: 'app-open-layers-map',
@@ -22,23 +21,18 @@ import { Router } from '@angular/router';
 	providers: [DateFnsPipe],
 	standalone: true,
 })
-export class OpenLayersMapComponent implements OnChanges {
+export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 	@Input() stops: Stop[] = [];
 	@Input() disableOpenLink: 'true' | 'false' = 'false';
-
-	private map?: Map;
-	private centre = [0.0, 0.0];
-
-	private clusterLayer?: VectorLayer<Cluster>;
 
 	private readonly fromProjection = 'EPSG:4326';
 	private readonly toProjection = 'EPSG:3857';
 
 	private outerCircleFill = new Fill({
-		color: 'rgba(255, 153, 102, 0.3)',
+		color: 'rgba(103,58,183,0.3)',
 	});
 	private innerCircleFill = new Fill({
-		color: 'rgba(255, 165, 0, 0.7)',
+		color: 'rgb(87,75,192)',
 	});
 	private textFill = new Fill({
 		color: '#fff',
@@ -56,47 +50,32 @@ export class OpenLayersMapComponent implements OnChanges {
 		fill: this.outerCircleFill,
 	});
 
-	constructor(
-		private snackbar: MatSnackBar,
-		private ngZone: NgZone,
-		private date: DateFnsPipe,
-		private router: Router
-	) {}
+	private date = inject(DateFnsPipe);
+	private router = inject(Router);
+
+	constructor() {
+		super();
+		this.initZoom = 6;
+	}
 
 	ngOnChanges(changes: SimpleChanges) {
 		if (changes['stops']) {
 			setTimeout(() => {
-				this.ngZone.runOutsideAngular(() => {
+				this.zone.runOutsideAngular(() => {
 					this.calculateCentre();
 					this.initMap();
 					this.addPoints();
-					this.addOnClickEventListener();
 				});
 			});
 		}
 	}
 
-	private initMap(): void {
-		this.map = new Map({
-			target: 'olm',
-			layers: [
-				new TileLayer({
-					source: new OSM(),
-				}),
-			],
-			view: new View({
-				center: fromLonLat(this.centre),
-				zoom: 6,
-			}),
-		});
-	}
-
-	private calculateCentre(): void {
+	protected override calculateCentre(): void {
 		this.stops = this.stops.filter((stop) => stop.latitude && stop.longitude);
 
 		if (this.stops.length > 1) {
 			const projectedCoordinates = this.stops!.map((stop) =>
-				proj4(this.fromProjection, this.toProjection, [stop.latitude!, stop.longitude!])
+				proj4(this.fromProjection, this.toProjection, [stop.latitude!, stop.longitude!]),
 			);
 
 			const x = projectedCoordinates.map((coord) => coord[0]);
@@ -113,6 +92,59 @@ export class OpenLayersMapComponent implements OnChanges {
 			this.centre = [this.stops[0].longitude!, this.stops[0].latitude!];
 		}
 	}
+
+	protected override clickListener = (event: MapBrowserEvent<any>) => {
+		// get the clicked pixel
+		const pixel = event.pixel;
+
+		//check if a cluster is located at the clicked pixel
+		const ourLayers = this.map!.getAllLayers().filter((layer) => layer.getProperties()['id'] != undefined);
+		let visibleLayer = ourLayers[0];
+		if (ourLayers[1].isVisible()) {
+			visibleLayer = ourLayers[1];
+		}
+
+		visibleLayer.getFeatures(pixel).then((clickedFeatures) => {
+			if (clickedFeatures.length) {
+				// Get clustered Coordinates
+				const features: Feature[] = clickedFeatures[0].get('features');
+				if (features.length > 1) {
+					const extent = boundingExtent(features.map((r) => r.getGeometry()!.getExtent()));
+					this.map!.getView().fit(extent, { duration: 1000, padding: [50, 50, 50, 50] });
+				} else {
+					const feature = features[0];
+					this.zone.run(() => {
+						if (this.disableOpenLink === 'true') {
+							this.snackbar.open(
+								`${feature.get('petrolStationBrand')}, ${this.date.transform(
+									feature.get('date'),
+									'd.M.yy',
+								)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`,
+							);
+						} else {
+							this.snackbar
+								.open(
+									`${feature.get('petrolStationBrand')}, ${this.date.transform(
+										feature.get('date'),
+										'd.M.yy',
+									)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`,
+									'ODPRI',
+								)
+								.onAction()
+								.subscribe(() => {
+									void this.router.navigate([
+										'/vehicle',
+										feature.get('vehicleId'),
+										'fuel',
+										feature.get('consumptionId'),
+									]);
+								});
+						}
+					});
+				}
+			}
+		});
+	};
 
 	private addPoints(): void {
 		const features: Feature[] = [];
@@ -135,17 +167,18 @@ export class OpenLayersMapComponent implements OnChanges {
 			features.push(feature);
 		});
 
-		const markerSource = new VectorSource({
-			features: features,
-		});
+		const markerSource = new VectorSource();
+		markerSource.addFeatures(features);
 
 		const clusterSource = new Cluster({
 			distance: 25,
 			source: markerSource,
 		});
 
-		this.clusterLayer = new VectorLayer({
+		const clusterLayer = new VectorLayer({
 			source: clusterSource,
+			maxZoom: 16,
+			properties: { id: 'clusters' },
 			style: (feature) => {
 				const size = feature.get('features').length;
 				if (size === 1) {
@@ -163,61 +196,23 @@ export class OpenLayersMapComponent implements OnChanges {
 								text: size.toString(),
 								fill: this.textFill,
 								stroke: this.textStroke,
+								scale: 1.15,
 							}),
 						}),
 					];
 				}
 			},
 		});
-		this.map!.addLayer(this.clusterLayer);
-	}
 
-	private addOnClickEventListener(): void {
-		this.map?.on('click', (event) => {
-			// get the clicked pixel
-			const pixel = event.pixel;
-
-			//check if a cluster is located at the clicked pixel
-			this.clusterLayer?.getFeatures(pixel).then((clickedFeatures) => {
-				if (clickedFeatures.length) {
-					// Get clustered Coordinates
-					const features: Feature[] = clickedFeatures[0].get('features');
-					if (features.length > 1) {
-						const extent = boundingExtent(features.map((r) => r.getGeometry()!.getExtent()));
-						this.map!.getView().fit(extent, { duration: 1000, padding: [50, 50, 50, 50] });
-					} else {
-						const feature = features[0];
-						this.ngZone.run(() => {
-							if (this.disableOpenLink === 'true') {
-								this.snackbar.open(
-									`${feature.get('petrolStationBrand')}, ${this.date.transform(
-										feature.get('date'),
-										'd.M.yy'
-									)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`
-								);
-							} else {
-								this.snackbar
-									.open(
-										`${feature.get('petrolStationBrand')}, ${this.date.transform(
-											feature.get('date'),
-											'd.M.yy'
-										)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`,
-										'ODPRI'
-									)
-									.onAction()
-									.subscribe(() => {
-										void this.router.navigate([
-											'/vehicle',
-											feature.get('vehicleId'),
-											'fuel',
-											feature.get('consumptionId'),
-										]);
-									});
-							}
-						});
-					}
-				}
-			});
+		const notClusterLayer = new VectorLayer({
+			source: markerSource,
+			minZoom: 16,
+			style: iconStyle,
+			properties: { id: 'notClusters' },
 		});
+		this.map!.addLayer(clusterLayer);
+		this.map!.addLayer(notClusterLayer);
+
+		this.map!.getView().fit(markerSource.getExtent()!, { maxZoom: 10 });
 	}
 }

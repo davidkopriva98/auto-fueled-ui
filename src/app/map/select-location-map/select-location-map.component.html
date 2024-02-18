@@ -1,0 +1,13 @@
+<app-nav-bar
+	(onSave)="saveLocation()"
+	[disableSaveButton]="saveDisabled()"
+	[showBack]="true"
+	[showSaveButton]="true"
+	[vehicleId]="vehicleId"
+	subtitle="Izbira lokacije"></app-nav-bar>
+<div class="map-view">
+	<app-open-layers-map-select (selectedLatLon)="selectLocation($event)" />
+	<button (click)="saveLocation()" [disabled]="saveDisabled()" class="fixed-br" color="accent" mat-fab>
+		<mat-icon>save</mat-icon>
+	</button>
+</div>

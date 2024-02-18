@@ -1,5 +1,11 @@
 import { ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withHashLocation, withRouterConfig } from '@angular/router';
+import {
+	provideRouter,
+	RouteReuseStrategy,
+	withComponentInputBinding,
+	withHashLocation,
+	withRouterConfig,
+} from '@angular/router';
 import { routes } from './app.routing';
 import { BrowserModule } from '@angular/platform-browser';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -13,6 +19,7 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { sl } from 'date-fns/locale';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -20,7 +27,7 @@ export const appConfig: ApplicationConfig = {
 			routes,
 			withHashLocation(),
 			withRouterConfig({ paramsInheritanceStrategy: 'always' }),
-			withComponentInputBinding()
+			withComponentInputBinding(),
 		),
 		importProvidersFrom(
 			BrowserModule,
@@ -61,7 +68,7 @@ export const appConfig: ApplicationConfig = {
 					],
 				},
 			}),
-			NgOptimizedImage
+			NgOptimizedImage,
 		),
 		{ provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptor, multi: true },
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
@@ -70,6 +77,7 @@ export const appConfig: ApplicationConfig = {
 			useValue: sl,
 		},
 		{ provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 4000 } },
+		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },
 		provideAnimations(),
 		provideHttpClient(withInterceptorsFromDi()),
 	],

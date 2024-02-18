@@ -4,10 +4,13 @@
 		<input (change)="coordinatesChange()" [formControl]="latitudeFormControl!" matInput type="number" />
 		<mat-icon matIconPrefix>share_location</mat-icon>
 	</mat-form-field>
-	<mat-form-field>
-		<mat-label>Širina</mat-label>
-		<input (change)="coordinatesChange()" [formControl]="longitudeFormControl!" matInput type="number" />
-	</mat-form-field>
+	<div id="lon">
+		<mat-form-field>
+			<mat-label>Širina</mat-label>
+			<input (change)="coordinatesChange()" [formControl]="longitudeFormControl!" matInput type="number" />
+		</mat-form-field>
+		<a [routerLink]="['/', 'vehicle', vehicleId, 'map', 'location-select']" mat-icon-button><mat-icon>map</mat-icon></a>
+	</div>
 	<div id="details">
 		<mat-form-field>
 			<mat-label>Lokacija</mat-label>
@@ -27,7 +30,7 @@
 		<mat-label>Bencinska postaja</mat-label>
 		<input [formControl]="petrolStationFormControl!" [matAutocomplete]="auto" matInput type="text" />
 		<img
-			*ngIf="petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value.image"
+			*ngIf="petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value?.image"
 			[src]="petrolStationFormControl!.value!.image"
 			alt="Petrol station logo"
 			id="petrol-station-logo"
