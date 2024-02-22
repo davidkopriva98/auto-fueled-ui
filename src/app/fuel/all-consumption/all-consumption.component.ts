@@ -1,7 +1,9 @@
 import {
 	ChangeDetectionStrategy,
+	ChangeDetectorRef,
 	Component,
 	computed,
+	DestroyRef,
 	ElementRef,
 	inject,
 	Input,
@@ -36,7 +38,7 @@ import { ConsumptionCardComponent } from '../components/consumption-card/consump
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
@@ -44,6 +46,7 @@ import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-b
 import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { isChristmasTime } from '../../helpers/christmas-time';
+import { RouteCacheService } from '../../services/route-cache.service';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -55,8 +58,6 @@ import { isChristmasTime } from '../../helpers/christmas-time';
 	imports: [
 		NavBarComponent,
 		MatSidenavModule,
-		NgIf,
-		NgFor,
 		MatMenuModule,
 		RouterLink,
 		MatIconModule,
@@ -83,15 +84,16 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	loading: Signal<boolean> = computed(() => this.loadingConsumptions() || this.loadingDanglingStops());
 	consumptions: WritableSignal<Consumption[]> = signal([]);
 	allConsumptionCount: WritableSignal<number> = signal(0);
+	resetPage: WritableSignal<boolean> = signal(false);
 
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
 	pageSize = 15;
 	page!: number;
-
 	protected deviceSize = inject(DeviceSizeService);
 	protected readonly DrawerLinks = DrawerLinks;
+	private internalScrollPosition: number = 0;
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private bottomSheet = inject(MatBottomSheet);
@@ -101,6 +103,9 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	private subscription?: Subscription;
 	private previousScrollPosition?: number;
 	private firstLoad = true;
+	private routeCache = inject(RouteCacheService);
+	private cd = inject(ChangeDetectorRef);
+	private destroy = inject(DestroyRef);
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
@@ -110,6 +115,16 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId);
 		this.scrollPosition.consumptionScrollPosition.clear();
 		this.scrollPosition.consumptionPagePosition.clear();
+
+		this.routeCache.attached.subscribe((values) => {
+			if (values === '_AllConsumptionComponent') {
+				this.resetPage.set(true);
+				setTimeout(() => {
+					this.resetPage.set(false);
+					this.scrollTop(this.internalScrollPosition);
+				});
+			}
+		});
 
 		this.stopRestApi.getDanglingStop(this.vehicleId).subscribe({
 			next: (response) => {
@@ -136,10 +151,10 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
-		if (this.consumptions && this.consumptions.length > 0) {
+		if (this.consumptions() && this.consumptions().length > 0) {
 			this.scrollPosition.consumptionScrollPosition.set(
 				this.vehicleId!,
-				(this.scrollList?.nativeElement as HTMLElement).scrollTop
+				(this.scrollList?.nativeElement as HTMLElement).scrollTop,
 			);
 			this.scrollPosition.consumptionPagePosition.set(this.vehicleId!, this.page);
 		}
@@ -175,11 +190,15 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		this.fetchConsumptions(this.sortDescending ? 'DESCENDING' : 'ASCENDING');
 	}
 
+	protected scrollHappened(): void {
+		this.internalScrollPosition = (this.scrollList?.nativeElement as HTMLElement).scrollTop;
+	}
+
 	private fetchConsumptions(
 		sort: string,
 		scrollToElement = false,
 		page: number | undefined = undefined,
-		pageSize: number | undefined = undefined
+		pageSize: number | undefined = undefined,
 	): void {
 		page = page ?? this.page;
 		pageSize = pageSize ?? this.pageSize;
@@ -191,12 +210,13 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 					return value;
 				});
 
+				this.cd.detectChanges();
 				setTimeout(() => {
 					this.loadingConsumptions.set(false);
 					if (sort === 'ASCENDING' && scrollToElement) {
-						this.scrollBottom(scrollToElement);
+						this.scrollBottom(this.previousScrollPosition);
 					} else if (sort === 'DESCENDING' && scrollToElement) {
-						this.scrollTop(scrollToElement);
+						this.scrollTop(this.previousScrollPosition);
 					}
 				}, 250);
 			},
@@ -208,12 +228,12 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private scrollTop(scrollToElement: boolean): void {
+	private scrollTop(scrollTo: number | undefined): void {
 		setTimeout(() => {
 			const wrapper = document.getElementById('scroll-list');
 			if (wrapper != null) {
 				wrapper.scroll({
-					top: scrollToElement ? this.previousScrollPosition : 0,
+					top: scrollTo ?? 0,
 					left: 0,
 					behavior: 'smooth',
 				});
@@ -221,12 +241,12 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	private scrollBottom(scrollToElement: boolean): void {
+	private scrollBottom(scrollTo: number | undefined): void {
 		setTimeout(() => {
 			const wrapper = document.getElementById('scroll-list');
 			if (wrapper != null) {
 				wrapper.scroll({
-					top: scrollToElement ? this.previousScrollPosition : wrapper.scrollHeight,
+					top: scrollTo ?? wrapper.scrollHeight,
 					left: 0,
 					behavior: 'smooth',
 				});
