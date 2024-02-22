@@ -16,7 +16,7 @@ export class DrawerLinks {
 			name: 'Poraba',
 			icon: 'local_gas_station',
 			imageSrc: 'assets/icons/fuel.png',
-			routerLink: `/vehicle/${vehicleId}/fuel`,
+			routerLink: `/vehicle/${vehicleId}/fuel/all`,
 			replaceUrl: true,
 		};
 	}
@@ -57,8 +57,8 @@ export class DrawerLinks {
 			name: 'Bencinske postaje',
 			icon: 'local_gas_station',
 			imageSrc: 'assets/gas-station.png',
-			routerLink: `/petrol-station`,
-			replaceUrl: true,
+			routerLink: `/petrol-station/all`,
+			replaceUrl: false,
 		};
 	}
 
