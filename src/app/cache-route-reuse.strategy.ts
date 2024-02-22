@@ -1,7 +1,10 @@
 import { ActivatedRouteSnapshot, DetachedRouteHandle, RouteReuseStrategy } from '@angular/router';
+import { inject } from '@angular/core';
+import { RouteCacheService } from './services/route-cache.service';
 
 export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 	private routeStore = new Map<string, DetachedRouteHandle>();
+	private routeCache = inject(RouteCacheService);
 
 	/**
 	 * Determines whether the given route should be detached from the Angular Router.
@@ -15,7 +18,7 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 	 * Store current route if shouldDetach returns true
 	 */
 	store(route: ActivatedRouteSnapshot, handle: DetachedRouteHandle): void {
-		this.routeStore.set(route.routeConfig!.path!, handle);
+		this.routeStore.set(this.getKey(route), handle);
 	}
 
 	/**
@@ -23,17 +26,24 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 	 */
 	shouldAttach(route: ActivatedRouteSnapshot): boolean {
 		const path = route.routeConfig?.path;
-		return (
-			path != undefined &&
-			['add/full', 'add/partial', '/edit/stop/'].some((el) => path.includes(el)) &&
-			!!this.routeStore.get(path)
-		);
+		return path != undefined && route.data['cache'] && !!this.routeStore.get(this.getKey(route));
 	}
 	retrieve(route: ActivatedRouteSnapshot): DetachedRouteHandle {
-		const path = route.routeConfig!.path!;
-		return this.routeStore.get(path)!;
+		this.routeCache.attached.emit(route.component?.name);
+		return this.routeStore.get(this.getKey(route))!;
 	}
 	shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
+		if (curr.routeConfig && curr.data['resetCache']) {
+			const restCacheEnd: string = curr.data['resetCache'];
+
+			Array.from(this.routeStore.keys())
+				.filter((key) => key.endsWith(restCacheEnd))
+				.forEach((key) => this.routeStore.delete(key));
+		}
 		return future.routeConfig === curr.routeConfig;
+	}
+
+	private getKey(route: ActivatedRouteSnapshot): string {
+		return `${route.paramMap.get('vehicleId') ?? '-1'}-${route.title}`;
 	}
 }

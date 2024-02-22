@@ -6,7 +6,7 @@
 			</ng-container>
 			<mat-card-title>{{ petrolStation?.brand }}</mat-card-title>
 			<mat-card-subtitle>
-				<a [routerLink]="['edit', petrolStation!.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
+				<a [routerLink]="['..', 'edit', petrolStation!.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
 				<button mat-icon-button><mat-icon>delete</mat-icon></button>
 			</mat-card-subtitle>
 		</mat-card-title-group>

@@ -22,6 +22,7 @@ import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-b
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
+import { RouteCacheService } from '../../services/route-cache.service';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -55,6 +56,7 @@ export class AllVehiclesComponent implements OnInit {
 	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);
 	normalVehicles: WritableSignal<Vehicle[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
+	resetPage: WritableSignal<boolean> = signal(false);
 	displayError: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
 
 	skeletonVehicles = new Array(20);
@@ -62,9 +64,17 @@ export class AllVehiclesComponent implements OnInit {
 	private vehiclesApi = inject(VehicleRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
+	private routeCache = inject(RouteCacheService);
 	private favouriteVehicleIds?: Set<number>;
 
 	ngOnInit(): void {
+		this.routeCache.attached.subscribe((values) => {
+			if (values === '_AllVehiclesComponent') {
+				this.resetPage.set(true);
+				setTimeout(() => this.resetPage.set(false));
+			}
+		});
+
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
@@ -94,7 +104,7 @@ export class AllVehiclesComponent implements OnInit {
 			this.normalVehicles.set(
 				this.normalVehicles()
 					.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id)
-					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`))
+					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`)),
 			);
 		} else {
 			this.normalVehicles.update((old) => {
@@ -104,7 +114,7 @@ export class AllVehiclesComponent implements OnInit {
 			this.priorityVehicles.set(
 				this.priorityVehicles()
 					.filter((arrayVehicle) => arrayVehicle.id !== vehicle.id)
-					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`))
+					.sort((a, b) => `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`)),
 			);
 		}
 	}
