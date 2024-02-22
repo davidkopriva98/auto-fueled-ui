@@ -15,15 +15,18 @@ import { consumptionResolver } from './resolvers/consumption.resolver';
 import { DirectionsMapComponent } from '../map/directions-map/directions-map.component';
 
 export const fuelRoutes: Routes = [
+	{ path: '', pathMatch: 'full', redirectTo: 'all' },
 	{
-		path: '',
-		pathMatch: 'full',
+		path: 'all',
 		component: AllConsumptionComponent,
 		title: 'Poraba goriva - Autofueled',
 		resolve: {
 			petrolStations: petrolStationsResolver,
 			severities: severityResolver,
 			vehicle: vehicleResolver,
+		},
+		data: {
+			cache: true,
 		},
 	},
 	{
@@ -42,6 +45,7 @@ export const fuelRoutes: Routes = [
 		title: 'Dodajanje porabe - Autofueled',
 		data: {
 			cache: true,
+			resetCache: 'Poraba goriva - Autofueled',
 		},
 	},
 	{
@@ -51,6 +55,7 @@ export const fuelRoutes: Routes = [
 		title: 'Dodajanje tankanja - Autofueled',
 		data: {
 			cache: true,
+			resetCache: 'Poraba goriva - Autofueled',
 		},
 	},
 	{
@@ -60,6 +65,7 @@ export const fuelRoutes: Routes = [
 		title: 'Uredi tankanje - Autofueled',
 		data: {
 			cache: true,
+			resetCache: 'Poraba goriva - Autofueled',
 		},
 	},
 	{
@@ -70,12 +76,18 @@ export const fuelRoutes: Routes = [
 		resolve: {
 			consumption: consumptionResolver,
 		},
+		data: {
+			resetCache: 'Poraba goriva - Autofueled',
+		},
 	},
 	{
 		path: ':consumptionId/edit/driving/map',
 		component: DirectionsMapComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje lokacije vožnje',
+		data: {
+			resetCache: 'Poraba goriva - Autofueled',
+		},
 	},
 	{
 		path: ':consumptionId/edit/distance',
@@ -85,11 +97,17 @@ export const fuelRoutes: Routes = [
 		resolve: {
 			consumption: consumptionResolver,
 		},
+		data: {
+			resetCache: 'Poraba goriva - Autofueled',
+		},
 	},
 	{
 		path: ':consumptionId/edit/stop',
 		component: SelectStopToEditComponent,
 		title: 'Izberi tankanje',
 		canActivate: [AuthGuard],
+		data: {
+			resetCache: 'Poraba goriva - Autofueled',
+		},
 	},
 ];
