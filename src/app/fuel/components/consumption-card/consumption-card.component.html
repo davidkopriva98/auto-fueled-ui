@@ -7,7 +7,7 @@
 <mat-card
 	[class.no-circle]="circlePosition === undefined"
 	[queryParams]="{ previousConsumption: prevConsumption }"
-	[routerLink]="[consumption!.id]"
+	[routerLink]="['..', consumption!.id]"
 	class="custom-mat-card">
 	<div *ngIf="consumption?.firstFuel" id="banner">
 		<app-alert text="Prvo polno tankanje goriva!"></app-alert>
@@ -15,8 +15,8 @@
 	<div [class.__first-consumption]="consumption?.firstFuel" class="consumption-data">
 		<div id="datetime">
 			<mat-icon id="icon">today</mat-icon>
-			<div id="date">{{ consumption!.date | dateFns : 'd. MMM, yyyy' }}</div>
-			<div id="time">{{ consumption!.date | dateFns : 'HH:mm' }}</div>
+			<div id="date">{{ consumption!.date | dateFns: 'd. MMM, yyyy' }}</div>
+			<div id="time">{{ consumption!.date | dateFns: 'HH:mm' }}</div>
 		</div>
 		<div id="km">
 			<div id="odo">{{ consumption?.endKilometres }} <span class="unit">km</span></div>
@@ -42,7 +42,7 @@
 				</mat-icon>
 				&nbsp;
 				<div class="key-value">
-					{{ consumption?.consumption | number : '1.2' }}
+					{{ consumption?.consumption | number: '1.2' }}
 					<span class="unit">l/100km</span>
 				</div>
 			</div>
