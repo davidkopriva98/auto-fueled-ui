@@ -1,82 +1,89 @@
-<app-nav-bar
-	[allowFairlyLights]="true"
-	[drawer]="drawer"
-	[showTripButton]="true"
-	[vehicleId]="vehicleId"
-	subtitle="Poraba goriva"></app-nav-bar>
-<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
-	<mat-drawer
-		#drawer
-		[class.medium-size]="deviceSize.isMediumScreen()"
-		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
-		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
-		autoFocus="false"
-		class="main-drawer">
-		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
-	</mat-drawer>
-	<mat-drawer-content>
-		<div class="content-wrapper">
-			<ng-container *ngIf="loading()">
-				<mtx-loader>
-					<div class="list list__fuel-consumption no-overflow">
-						<ng-container *ngFor="let index of skeletonFuels">
-							<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
-						</ng-container>
-					</div>
-				</mtx-loader>
-			</ng-container>
-			<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+@if (!resetPage()) {
+	<app-nav-bar
+		[allowFairlyLights]="true"
+		[drawer]="drawer"
+		[showTripButton]="true"
+		[vehicleId]="vehicleId"
+		subtitle="Poraba goriva"></app-nav-bar>
+	<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+		<mat-drawer
+			#drawer
+			[autoFocus]="false"
+			[class.medium-size]="deviceSize.isMediumScreen()"
+			[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+			[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+			class="main-drawer">
+			<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
+		</mat-drawer>
+		<mat-drawer-content>
+			<div class="content-wrapper">
+				@if (loading()) {
+					<mtx-loader>
+						<div class="list list__fuel-consumption no-overflow">
+							@for (skeleton of skeletonFuels; track $index) {
+								<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
+							}
+						</div>
+					</mtx-loader>
+				}
 				<div
-					*ngIf="!loading() && consumptions().length > 0"
-					@list
-					class="list list__fuel-consumption"
-					id="fuel-consumptions">
-					<ng-container *ngFor="let fuel of consumptions(); index as index">
-						<app-consumption-card
-							@items
-							[circlePosition]="deviceSize.isSmallScreen() ? undefined : index % 2 === 0 ? 'right' : 'left'"
-							[consumption]="fuel"
-							[petrolStations]="petrolStations"
-							[prevConsumption]="getConsumptionByIndex(index)"
-							[severity]="severities"
-							[sortDescending]="sortDescending"
-							class="consumption-card">
-						</app-consumption-card>
-					</ng-container>
-					<div class="actions">
-						<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
-							<mat-icon>more_vert</mat-icon>
-						</button>
-						<button
-							(click)="fetchNewPage()"
-							[disabled]="(page + 1) * pageSize > allConsumptionCount()"
-							color="primary"
-							mat-button>
-							<ng-container *ngIf="(page + 1) * pageSize > allConsumptionCount(); else loadNext">
-								Vsi podatki prikazani.
-							</ng-container>
-							<ng-template #loadNext> Naloži naslednjih {{ this.pageSize }} ...</ng-template>
-						</button>
-					</div>
-					<div *ngIf="!deviceSize.isSmallScreen()" class="centre-divider"></div>
+					(scroll)="scrollHappened()"
+					#scrollList
+					[class.overflow-hidden]="loading()"
+					class="main-view"
+					id="scroll-list">
+					@if (!loading() && consumptions().length > 0) {
+						<div @list class="list list__fuel-consumption" id="fuel-consumptions">
+							@for (fuel of consumptions(); track fuel.id) {
+								<app-consumption-card
+									@items
+									[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
+									[consumption]="fuel"
+									[petrolStations]="petrolStations"
+									[prevConsumption]="getConsumptionByIndex($index)"
+									[severity]="severities"
+									[sortDescending]="sortDescending"
+									class="consumption-card">
+								</app-consumption-card>
+							}
+							<div class="actions">
+								<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
+									<mat-icon>more_vert</mat-icon>
+								</button>
+								<button
+									(click)="fetchNewPage()"
+									[disabled]="(page + 1) * pageSize > allConsumptionCount()"
+									color="primary"
+									mat-button>
+									@if ((page + 1) * pageSize > allConsumptionCount()) {
+										Vsi podatki prikazani.
+									} @else {
+										Naloži naslednjih {{ this.pageSize }} ...
+									}
+								</button>
+							</div>
+							@if (!deviceSize.isSmallScreen()) {
+								<div class="centre-divider"></div>
+							}
+						</div>
+					}
+					@if (!loading() && consumptions().length === 0) {
+						<div class="image-with-text">
+							<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority="" width="512" />
+							<h2>Nobeno tankanje goriva še ni dodano.</h2>
+							<h3>Dodaj novo tankanje.</h3>
+						</div>
+					}
+					<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
+						@if (isChristmasTime()) {
+							<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+						} @else {
+							<mat-icon>add</mat-icon>
+						}
+					</button>
 				</div>
-				<ng-container *ngIf="!loading() && consumptions().length === 0">
-					<div class="image-with-text">
-						<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority width="512" />
-						<h2>Nobeno tankanje goriva še ni dodano.</h2>
-						<h3>Dodaj novo tankanje.</h3>
-					</div>
-				</ng-container>
-				<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
-					<ng-container *ngIf="isChristmasTime(); else normal">
-						<img alt="Add" src="assets/icons/santa-claus-sled.png" />
-					</ng-container>
-					<ng-template #normal>
-						<mat-icon>add</mat-icon>
-					</ng-template>
-				</button>
 			</div>
-		</div>
-		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
-	</mat-drawer-content>
-</mat-drawer-container>
+			<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
+		</mat-drawer-content>
+	</mat-drawer-container>
+}
