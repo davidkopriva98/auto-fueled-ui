@@ -16,11 +16,11 @@
 			<div class="section" id="datetime">
 				<div class="icon-value" id="date">
 					<mat-icon>today</mat-icon>
-					<span>{{ consumptionEntity.date | dateFns : 'd. MMM, yyyy' }}</span>
+					<span>{{ consumptionEntity.date | dateFns: 'd. MMM, yyyy' }}</span>
 				</div>
 				<div class="icon-value" id="time">
 					<mat-icon>schedule</mat-icon>
-					<span>{{ consumptionEntity.date | dateFns : 'HH:mm' }}</span>
+					<span>{{ consumptionEntity.date | dateFns: 'HH:mm' }}</span>
 				</div>
 			</div>
 			<app-label-manage title="Kilometri"></app-label-manage>
@@ -53,7 +53,7 @@
 					<mat-icon>currency_exchange</mat-icon>
 					<div class="key-value">
 						<span class="key">Cena kilometra:</span>
-						<span class="value">{{ priceOfKilometre() | number : '1.1-1' }}</span>
+						<span class="value">{{ priceOfKilometre() | number: '1.1-1' }}</span>
 						<span class="unit">&nbsp; centov</span>
 					</div>
 				</div>
@@ -68,7 +68,7 @@
 						</mat-icon>
 						<div class="key-value">
 							<span class="key">Poraba goriva:</span>
-							<span class="value">{{ consumptionEntity.consumption | number : '1.2' }}</span>
+							<span class="value">{{ consumptionEntity.consumption | number: '1.2' }}</span>
 							<span class="unit">&nbsp;l/100km</span>
 						</div>
 					</div>
@@ -85,7 +85,19 @@
 								[city]="consumptionEntity.cityDriving"
 								[motorway]="consumptionEntity.motorwayDriving"
 								[rural]="consumptionEntity.ruralDriving"
-								[trip]="consumptionEntity.tripKilometres!" />
+								[trip]="consumptionEntity.tripKilometres!"
+								[unknown]="
+									consumptionEntity.tripKilometres! -
+										((consumptionEntity.cityDriving ?? 0) +
+											(consumptionEntity.motorwayDriving ?? 0) +
+											(consumptionEntity.ruralDriving ?? 0)) >
+									consumptionEntity.tripKilometres! * 0.05
+										? consumptionEntity.tripKilometres! -
+											((consumptionEntity.cityDriving ?? 0) +
+												(consumptionEntity.motorwayDriving ?? 0) +
+												(consumptionEntity.ruralDriving ?? 0))
+										: undefined
+								" />
 						</div>
 					</div>
 				</ng-container>
@@ -121,7 +133,7 @@
 						<mat-icon>local_gas_station</mat-icon>
 						<div class="key-value">
 							<span class="key">Skupaj litrov:</span>
-							<span class="value">{{ sumLitres | number : '1.2' }}</span>
+							<span class="value">{{ sumLitres | number: '1.2' }}</span>
 							<span class="unit">&nbsp;l</span>
 						</div>
 					</div>
@@ -129,7 +141,7 @@
 						<mat-icon>euro</mat-icon>
 						<div class="key-value">
 							<span class="key">Skupaj znesek:</span>
-							<span class="value">{{ sumCosts | number : '1.2' }}</span>
+							<span class="value">{{ sumCosts | number: '1.2' }}</span>
 							<span class="unit">&nbsp;€</span>
 						</div>
 					</div>
@@ -150,10 +162,10 @@
 			<div id="footer">
 				<span>
 					Zadnjič spremenil {{ consumptionEntity.modifiedBy }}, dne
-					{{ consumptionEntity.modifiedAt | dateFns : 'd.M.yy HH:mm' }}.
+					{{ consumptionEntity.modifiedAt | dateFns: 'd.M.yy HH:mm' }}.
 				</span>
 				<span>
-					Ustvaril {{ consumptionEntity.createdBy }}, dne {{ consumptionEntity.createdAt | dateFns : 'd.M.yy HH:mm' }}.
+					Ustvaril {{ consumptionEntity.createdBy }}, dne {{ consumptionEntity.createdAt | dateFns: 'd.M.yy HH:mm' }}.
 				</span>
 			</div>
 		</div>
