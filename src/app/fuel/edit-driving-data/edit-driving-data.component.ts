@@ -65,6 +65,7 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 			this.consumptionForm.controls.ruralDriving.setValue(
 				(this.consumptionForm.value.ruralDriving ?? 0) + Math.round(this.routeToDrivingLocations.ruralSum / 1000),
 			);
+			this.routeToDrivingLocations.reset();
 		}
 	}
 
