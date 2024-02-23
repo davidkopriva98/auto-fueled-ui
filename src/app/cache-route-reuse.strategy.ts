@@ -29,15 +29,15 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 		return path != undefined && route.data['cache'] && !!this.routeStore.get(this.getKey(route));
 	}
 	retrieve(route: ActivatedRouteSnapshot): DetachedRouteHandle {
-		this.routeCache.attached.emit(route.component?.name);
+		this.routeCache.attached.emit(route.title);
 		return this.routeStore.get(this.getKey(route))!;
 	}
 	shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
 		if (curr.routeConfig && curr.data['resetCache']) {
-			const restCacheEnd: string = curr.data['resetCache'];
+			const resetCacheEnd: string[] = curr.data['resetCache'];
 
 			Array.from(this.routeStore.keys())
-				.filter((key) => key.endsWith(restCacheEnd))
+				.filter((key) => resetCacheEnd.some((value) => key.endsWith(value)))
 				.forEach((key) => this.routeStore.delete(key));
 		}
 		return future.routeConfig === curr.routeConfig;
