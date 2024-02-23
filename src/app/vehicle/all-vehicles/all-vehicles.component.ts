@@ -69,7 +69,7 @@ export class AllVehiclesComponent implements OnInit {
 
 	ngOnInit(): void {
 		this.routeCache.attached.subscribe((values) => {
-			if (values === '_AllVehiclesComponent') {
+			if (values === 'Vozila - Autofueled') {
 				this.resetPage.set(true);
 				setTimeout(() => this.resetPage.set(false));
 			}

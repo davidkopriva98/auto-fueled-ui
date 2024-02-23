@@ -117,7 +117,7 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		this.scrollPosition.consumptionPagePosition.clear();
 
 		this.routeCache.attached.subscribe((values) => {
-			if (values === '_AllConsumptionComponent') {
+			if (values === 'Poraba goriva - Autofueled') {
 				this.resetPage.set(true);
 				setTimeout(() => {
 					this.resetPage.set(false);

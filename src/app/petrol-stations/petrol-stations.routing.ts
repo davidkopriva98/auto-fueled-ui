@@ -15,12 +15,12 @@ export const petrolStationRoutes: Routes = [
 		path: 'add',
 		component: AddPetrolStationComponent,
 		title: 'Dodajanje bencinske postaje - Autofueled',
-		data: { resetCache: 'Bencinske postaje - Autofueled' },
+		data: { resetCache: ['Bencinske postaje - Autofueled'] },
 	},
 	{
 		path: 'edit/:petrolStationId',
 		component: EditPetrolStationComponent,
 		title: 'Urejanje bencinske postaje - Autofueled',
-		data: { resetCache: 'Bencinske postaje - Autofueled' },
+		data: { resetCache: ['Bencinske postaje - Autofueled'] },
 	},
 ];
