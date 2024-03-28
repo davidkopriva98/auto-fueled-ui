@@ -20,6 +20,7 @@ import { sl } from 'date-fns/locale';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
+import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -77,6 +78,15 @@ export const appConfig: ApplicationConfig = {
 			useValue: sl,
 		},
 		{ provide: MAT_SNACK_BAR_DEFAULT_OPTIONS, useValue: { duration: 4000 } },
+		{
+			provide: MAT_DIALOG_DEFAULT_OPTIONS,
+			useValue: {
+				disableClose: true,
+				restoreFocus: false,
+				autoFocus: 'dialog',
+				closeOnNavigation: true,
+			},
+		},
 		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },
 		provideAnimations(),
 		provideHttpClient(withInterceptorsFromDi()),
