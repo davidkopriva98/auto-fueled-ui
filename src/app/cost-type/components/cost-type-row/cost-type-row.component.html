@@ -1,0 +1,11 @@
+<mat-card>
+	<mat-card-header>
+		<mat-card-title-group>
+			<mat-card-title>{{ costType().name }}</mat-card-title>
+		</mat-card-title-group>
+	</mat-card-header>
+	<mat-card-content>
+		<button (click)="edit.emit()" mat-icon-button><mat-icon>edit</mat-icon></button>
+		<button (click)="delete.emit()" color="warn" mat-icon-button><mat-icon>delete</mat-icon></button>
+	</mat-card-content>
+</mat-card>
