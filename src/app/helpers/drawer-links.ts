@@ -43,7 +43,7 @@ export class DrawerLinks {
 
 	public static getCostLink(vehicleId: number): DrawerLink {
 		return {
-			disabled: true,
+			disabled: false,
 			name: 'Stroški',
 			icon: 'payments',
 			imageSrc: 'assets/money-bag.png',
