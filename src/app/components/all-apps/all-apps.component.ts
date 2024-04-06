@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -26,15 +26,15 @@ import { redirectUrl } from '../../helpers/redirect-url';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AllAppsComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
-	@Input({ required: true }) mode!: string;
-	@Input() drawer = true;
+	vehicleId = input.required<number>();
+	mode = input.required<string>();
+	drawer = input<boolean>(true);
 
 	protected links: DrawerLink[] = [];
 	protected auth = inject(AuthService);
 	protected readonly redirectUrl = redirectUrl;
 
 	ngOnInit(): void {
-		this.links = DrawerLinks.getLinks(this.mode, this.vehicleId);
+		this.links = DrawerLinks.getLinks(this.mode(), this.vehicleId());
 	}
 }
