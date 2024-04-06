@@ -1,0 +1,17 @@
+form {
+	display: flex;
+	flex-direction: column;
+
+	div.half {
+		display: flex;
+		gap: 1rem;
+
+		& > * {
+			flex: 1;
+		}
+	}
+}
+
+.mat-mdc-dialog-actions {
+	justify-content: flex-end;
+}
