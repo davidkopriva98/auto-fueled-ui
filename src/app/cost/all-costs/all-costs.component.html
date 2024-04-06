@@ -1,0 +1,76 @@
+@if (!resetPage()) {
+	<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="+vehicleId()" subtitle="Stroški" />
+	<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+		<mat-drawer
+			#drawer
+			[autoFocus]="false"
+			[class.medium-size]="deviceSize.isMediumScreen()"
+			[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+			[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+			class="main-drawer">
+			<app-all-apps [vehicleId]="+vehicleId()" mode="vehicle-details" />
+		</mat-drawer>
+		<mat-drawer-content>
+			<div class="content-wrapper">
+				@if (loading()) {
+					<mtx-loader>
+						<div class="list list__costs no-overflow">
+							@for (skeleton of skeletonCosts; track $index) {
+								<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
+							}
+						</div>
+					</mtx-loader>
+				} @else {
+					<div (scroll)="scrollHappened()" [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+						<div @list class="list list__costs" id="costs">
+							@for (cost of costs(); track cost.id) {
+								<app-cost-card
+									@items
+									class="cost-card"
+									[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
+									[cost]="cost" />
+							} @empty {
+								<div @items class="image-with-text">
+									<img alt="No cost found" height="512" ngSrc="assets/car-money.png" priority="" width="512" />
+									<h2>Noben strošek še ni bil dodan.</h2>
+									<h3>Dodaj nov strošek.</h3>
+								</div>
+							}
+							<!--<div class="actions">
+									<button
+										(click)="fetchNewPage()"
+										[disabled]="(page + 1) * pageSize > allConsumptionCount()"
+										color="primary"
+										mat-button>
+										@if ((page + 1) * pageSize > allConsumptionCount()) {
+											Vsi podatki prikazani.
+										} @else {
+											Naloži naslednjih {{ this.pageSize }} ...
+										}
+									</button>
+								</div>-->
+							@if (!deviceSize.isSmallScreen() && costs().length > 0) {
+								<div class="centre-divider"></div>
+							}
+						</div>
+						<button (click)="createNewCost()" class="fixed-br" mat-fab>
+							@if (isChristmasTime()) {
+								<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+							} @else {
+								<mat-icon>add</mat-icon>
+							}
+						</button>
+						<!--<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
+							@if (isChristmasTime()) {
+								<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+							} @else {
+								<mat-icon>add</mat-icon>
+							}
+						</button>-->
+					</div>
+				}
+			</div>
+			<app-bottom-all-apps-button [vehicleId]="+vehicleId()" currentPage="vehicle-details" />
+		</mat-drawer-content>
+	</mat-drawer-container>
+}
