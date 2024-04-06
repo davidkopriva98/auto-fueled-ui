@@ -1,0 +1,20 @@
+<mat-card class="custom-mat-card">
+	<div class="cost-item-data">
+		<span>{{ costItem().name }}</span>
+		<span>{{ costItem().price }}€ </span>
+		<span>{{ costItem().quantity }}</span>
+		<span>{{ costItem().sumPrice }}€</span>
+		@if (detailsView()) {
+			<span>{{ costItem().description }}</span>
+		} @else {
+			<div id="actions">
+				<button mat-icon-button (click)="edit.emit()">
+					<mat-icon>edit</mat-icon>
+				</button>
+				<button mat-icon-button (click)="delete.emit()">
+					<mat-icon color="warn">delete</mat-icon>
+				</button>
+			</div>
+		}
+	</div>
+</mat-card>
