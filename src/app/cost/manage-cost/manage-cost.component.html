@@ -1,4 +1,9 @@
-<app-nav-bar (onSave)="saveCost()" [showBack]="true" [showSaveButton]="true" [title]="title"></app-nav-bar>
+<app-nav-bar
+	(onSave)="saveCost()"
+	[showBack]="true"
+	[showSaveButton]="true"
+	[subtitle]="title"
+	[vehicleId]="+vehicleId()"></app-nav-bar>
 <div class="form-wrapper">
 	<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
 		<app-label-manage title="Podatki o strošku"></app-label-manage>
@@ -46,7 +51,7 @@
 						<span matSuffix>km&nbsp;</span>
 					</mat-form-field>
 				</div>
-				<div class="half">
+				<div class="half locations">
 					<mat-form-field>
 						<mat-label>Dolžina</mat-label>
 						<input formControlName="latitude" matInput type="number" />
@@ -87,7 +92,7 @@
 						<span>Cena na kos</span>
 						<span>Količina</span>
 						<span>Skupaj cena</span>
-						<span></span>
+						<span id="last"></span>
 					</div>
 				}
 				@for (cost of costItems(); track cost) {
