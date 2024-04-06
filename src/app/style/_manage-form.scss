@@ -17,5 +17,5 @@ app-image-upload {
 
 form {
 	@include form-grid();
-	@include limit-width(2rem);
+	@include limit-width(0px);
 }
