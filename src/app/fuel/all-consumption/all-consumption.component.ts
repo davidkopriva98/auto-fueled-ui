@@ -1,4 +1,5 @@
 import {
+	AfterViewInit,
 	ChangeDetectionStrategy,
 	ChangeDetectorRef,
 	Component,
@@ -11,7 +12,7 @@ import {
 	OnInit,
 	Signal,
 	signal,
-	ViewChild,
+	viewChild,
 	WritableSignal,
 } from '@angular/core';
 import { Vehicle } from '../../entities/vehicle';
@@ -21,14 +22,13 @@ import { Consumption } from '../../entities/consumption';
 import { Stop } from '../../entities/stop';
 import { Severity } from '../../entities/severity';
 import { PetrolStation } from '../../entities/petrol-station';
-import { Subscription } from 'rxjs';
+import { debounceTime, fromEvent, Subscription } from 'rxjs';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { DefaultSortService } from '../../services/default-sort.service';
 import { ScrollPositionService } from '../../services/scroll-position.service';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
-import { DrawerLinks } from '../../helpers/drawer-links';
 import { CommunicatorService } from '../services/communicator.service';
 import { ManageDefaultSortBottomSheetComponent } from '../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-card/skeleton-vehicle-card.component';
@@ -47,6 +47,7 @@ import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { isChristmasTime } from '../../helpers/christmas-time';
 import { RouteCacheService } from '../../services/route-cache.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -72,27 +73,25 @@ import { RouteCacheService } from '../../services/route-cache.service';
 		AllAppsComponent,
 	],
 })
-export class AllConsumptionComponent implements OnInit, OnDestroy {
-	@ViewChild('scrollList', { static: false }) scrollList?: ElementRef;
+export class AllConsumptionComponent implements OnInit, OnDestroy, AfterViewInit {
 	@Input({ required: true }) vehicleId!: number;
 	@Input() petrolStations: PetrolStation[] = [];
 	@Input() severities: Severity[] = [];
 	@Input() vehicle!: Vehicle;
-
 	loadingConsumptions: WritableSignal<boolean> = signal(true);
 	loadingDanglingStops: WritableSignal<boolean> = signal(true);
 	loading: Signal<boolean> = computed(() => this.loadingConsumptions() || this.loadingDanglingStops());
 	consumptions: WritableSignal<Consumption[]> = signal([]);
 	allConsumptionCount: WritableSignal<number> = signal(0);
 	resetPage: WritableSignal<boolean> = signal(false);
-
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
 	pageSize = 15;
 	page!: number;
 	protected deviceSize = inject(DeviceSizeService);
-	protected readonly DrawerLinks = DrawerLinks;
+	protected readonly isChristmasTime = isChristmasTime;
+	private scrollList = viewChild.required<ElementRef<HTMLElement>>('scrollList');
 	private internalScrollPosition: number = 0;
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
@@ -106,6 +105,22 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	private routeCache = inject(RouteCacheService);
 	private cd = inject(ChangeDetectorRef);
 	private destroy = inject(DestroyRef);
+
+	ngAfterViewInit() {
+		fromEvent(this.scrollList().nativeElement, 'scroll')
+			.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
+			.subscribe(() => {
+				const scrollPosition = this.scrollList().nativeElement.scrollTop;
+				const scrollWindow =
+					this.scrollList().nativeElement.scrollHeight - this.scrollList().nativeElement.offsetHeight;
+				this.internalScrollPosition = this.scrollList().nativeElement.scrollTop;
+
+				//Load new page if possible when 65% is scrolled
+				if (scrollPosition * 1.35 >= scrollWindow && (this.page + 1) * this.pageSize < this.allConsumptionCount()) {
+					this.fetchNewPage();
+				}
+			});
+	}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
@@ -154,7 +169,7 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		if (this.consumptions() && this.consumptions().length > 0) {
 			this.scrollPosition.consumptionScrollPosition.set(
 				this.vehicleId!,
-				(this.scrollList?.nativeElement as HTMLElement).scrollTop,
+				(this.scrollList().nativeElement as HTMLElement).scrollTop,
 			);
 			this.scrollPosition.consumptionPagePosition.set(this.vehicleId!, this.page);
 		}
@@ -185,13 +200,9 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	fetchNewPage(): void {
+	private fetchNewPage(): void {
 		this.page++;
 		this.fetchConsumptions(this.sortDescending ? 'DESCENDING' : 'ASCENDING');
-	}
-
-	protected scrollHappened(): void {
-		this.internalScrollPosition = (this.scrollList?.nativeElement as HTMLElement).scrollTop;
 	}
 
 	private fetchConsumptions(
@@ -253,6 +264,4 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 			}
 		});
 	}
-
-	protected readonly isChristmasTime = isChristmasTime;
 }

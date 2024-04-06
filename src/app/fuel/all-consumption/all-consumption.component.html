@@ -26,12 +26,7 @@
 						</div>
 					</mtx-loader>
 				}
-				<div
-					(scroll)="scrollHappened()"
-					#scrollList
-					[class.overflow-hidden]="loading()"
-					class="main-view"
-					id="scroll-list">
+				<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
 					@if (!loading() && consumptions().length > 0) {
 						<div @list class="list list__fuel-consumption" id="fuel-consumptions">
 							@for (fuel of consumptions(); track fuel.id) {
@@ -50,17 +45,6 @@
 								<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
 									<mat-icon>more_vert</mat-icon>
 								</button>
-								<button
-									(click)="fetchNewPage()"
-									[disabled]="(page + 1) * pageSize > allConsumptionCount()"
-									color="primary"
-									mat-button>
-									@if ((page + 1) * pageSize > allConsumptionCount()) {
-										Vsi podatki prikazani.
-									} @else {
-										Naloži naslednjih {{ this.pageSize }} ...
-									}
-								</button>
 							</div>
 							@if (!deviceSize.isSmallScreen()) {
 								<div class="centre-divider"></div>
@@ -74,6 +58,14 @@
 							<h3>Dodaj novo tankanje.</h3>
 						</div>
 					}
+					<!--<div class="search-sort">
+						<button mat-mini-fab>
+							<mat-icon>search</mat-icon>
+						</button>
+						<button mat-mini-fab>
+							<mat-icon>filter_alt</mat-icon>
+						</button>
+					</div>-->
 					<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
 						@if (isChristmasTime()) {
 							<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
