@@ -1,0 +1,134 @@
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { CostForm } from '../entities/cost-form';
+import { CostType } from '../../cost-type/entities/cost-type';
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
+import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { Location, NgIf, TitleCasePipe } from '@angular/common';
+import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { MatIcon } from '@angular/material/icon';
+import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
+import { CostItem } from '../entities/cost-item';
+import { MatDialog } from '@angular/material/dialog';
+import { AddCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/add-cost-item-dialog/add-cost-item-dialog.component';
+import { CostItemCardComponent } from '../components/cost-item-card/cost-item-card.component';
+import { collapse, expand, fadeInExpand, fadeOutCollapse } from '../../animations/animations';
+import { ITEMS_ANIMATION } from '../../animations/list-items.animation';
+import { costListAnimation } from '../animations/cost-list.animation';
+import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
+import { EditCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/edit-cost-item-dialog/edit-cost-item-dialog.component';
+
+@Component({
+	selector: 'app-manage-cost',
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatInput,
+		MatLabel,
+		NgIf,
+		InputDateComponent,
+		MatIcon,
+		MatIconAnchor,
+		MatPrefix,
+		MatHint,
+		CdkTextareaAutosize,
+		MatSelect,
+		MatOption,
+		LabelManageComponent,
+		MatMiniFabButton,
+		CostItemCardComponent,
+		MatSuffix,
+		MatFabButton,
+		TitleCasePipe,
+	],
+	templateUrl: './manage-cost.component.html',
+	styleUrl: './manage-cost.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	animations: [fadeInExpand(300), fadeOutCollapse(300), ITEMS_ANIMATION, costListAnimation(), expand, collapse],
+})
+export class ManageCostComponent {
+	title!: string;
+	costForm!: FormGroup<CostForm>;
+	showDetailInputs = signal(false);
+	costItems = signal<CostItem[]>([]);
+	protected vehicleId = input.required<string>();
+	protected location = inject(Location);
+	private costTypesResponse = input.required<HttpResponse<CostType[]> | HttpErrorResponse>();
+	costTypes = computed(() => {
+		if (this.costTypesResponse() instanceof HttpResponse) {
+			return (this.costTypesResponse() as HttpResponse<CostType[]>).body ?? [];
+		} else {
+			return [];
+		}
+	});
+	private dialog = inject(MatDialog);
+
+	constructor() {
+		this.costForm = new FormGroup<CostForm>({
+			costType: new FormControl(null, { nonNullable: true, validators: Validators.required }),
+			date: new FormControl(new Date(), { nonNullable: true, validators: [Validators.required] }),
+			description: new FormControl(null, { validators: Validators.maxLength(255) }),
+			odo: new FormControl(null),
+			latitude: new FormControl(null),
+			location: new FormControl(null, { validators: Validators.maxLength(255) }),
+			longitude: new FormControl(null),
+			name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(255)] }),
+			sumPrice: new FormControl({ value: null, disabled: false }),
+		});
+	}
+
+	protected deleteCostItem(index: number): void {
+		this.costItems.update((items) => {
+			items.splice(index, 1);
+			return [...items];
+		});
+		this.calculateSum();
+	}
+
+	protected addCostItem(): void {
+		this.dialog
+			.open(AddCostItemDialogComponent, { width: smallerDialogWidth, minWidth: smallerDialogMinWidth })
+			.afterClosed()
+			.subscribe((value: CostItem | undefined) => {
+				if (value != undefined) {
+					this.costItems.update((items) => [...items, value]);
+					this.calculateSum();
+				}
+			});
+	}
+
+	protected editCostItem(costItem: CostItem, index: number): void {
+		this.dialog
+			.open(EditCostItemDialogComponent, { data: costItem, width: smallerDialogWidth, minWidth: smallerDialogMinWidth })
+			.afterClosed()
+			.subscribe((value: CostItem | undefined) => {
+				if (value != undefined) {
+					this.costItems.update((items) => {
+						const updated = items.slice();
+						updated.splice(index, 1, value);
+						return updated;
+					});
+					this.calculateSum();
+				}
+			});
+	}
+
+	protected saveCost(): void {
+		this.costForm.markAllAsTouched();
+	}
+
+	private calculateSum(): void {
+		const newSum = this.costItems()
+			.map((costItem) => costItem.sumPrice ?? 0)
+			.reduce((previousValue, currentValue) => previousValue + currentValue);
+		this.costForm.controls.sumPrice.setValue(newSum === 0 ? null : newSum);
+	}
+}

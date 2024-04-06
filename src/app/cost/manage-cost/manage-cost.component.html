@@ -1,0 +1,108 @@
+<app-nav-bar (onSave)="saveCost()" [showBack]="true" [showSaveButton]="true" [title]="title"></app-nav-bar>
+<div class="form-wrapper">
+	<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
+		<app-label-manage title="Podatki o strošku"></app-label-manage>
+		<mat-form-field>
+			<mat-label>Ime stroška</mat-label>
+			<input #name formControlName="name" matInput placeholder="Vinjeta" required />
+			<mat-error *ngIf="costForm.controls.name.invalid">Ime je obvezno.</mat-error>
+			<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
+		</mat-form-field>
+		<app-label-manage title="Datum in čas stroška"></app-label-manage>
+		<app-input-date [datetimeFormControl]="costForm.controls.date" />
+		<app-label-manage title="Vrsta in cena"></app-label-manage>
+		<div class="half">
+			<mat-form-field>
+				<mat-label>Tip stroška</mat-label>
+				<mat-select formControlName="costType" required>
+					@for (type of costTypes(); track type.id) {
+						<mat-option [value]="type">{{ type.name | titlecase }}</mat-option>
+					}
+				</mat-select>
+				<mat-error *ngIf="costForm.controls.costType.invalid">Tip je obvezen.</mat-error>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Cena</mat-label>
+				<input formControlName="sumPrice" matInput type="number" />
+				<span matSuffix>€&nbsp;</span>
+				<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
+			</mat-form-field>
+		</div>
+		<app-label-manage
+			(toggled)="showDetailInputs.set($event)"
+			[showToggle]="true"
+			title="Ostale podrobnosti"></app-label-manage>
+		@if (showDetailInputs()) {
+			<div class="details" @expand @collapse>
+				<div class="half">
+					<mat-form-field>
+						<mat-label>Lokacija</mat-label>
+						<input #location formControlName="location" matInput placeholder="Petrol" />
+						<mat-hint [align]="'end'">{{ location.value.length }} / 255</mat-hint>
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Kilometri</mat-label>
+						<input #location formControlName="odo" matInput type="number" />
+						<span matSuffix>km&nbsp;</span>
+					</mat-form-field>
+				</div>
+				<div class="half">
+					<mat-form-field>
+						<mat-label>Dolžina</mat-label>
+						<input formControlName="latitude" matInput type="number" />
+						<mat-icon matIconPrefix>share_location</mat-icon>
+					</mat-form-field>
+					<div id="lon">
+						<mat-form-field>
+							<mat-label>Širina</mat-label>
+							<input formControlName="longitude" matInput type="number" />
+						</mat-form-field>
+						<!--<a [routerLink]="['/', 'vehicle', vehicleId, 'map', 'location-select']" mat-icon-button><mat-icon>map</mat-icon></a>-->
+					</div>
+				</div>
+				<mat-form-field>
+					<mat-label>Opis</mat-label>
+					<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+					<textarea
+						#autosize="cdkTextareaAutosize"
+						#input
+						cdkAutosizeMaxRows="10"
+						cdkAutosizeMinRows="2"
+						cdkTextareaAutosize
+						formControlName="description"
+						matInput
+						maxlength="255"></textarea>
+				</mat-form-field>
+			</div>
+		}
+		<div class="cost-items-wrapper">
+			<div class="header">
+				<app-label-manage title="Postavke"></app-label-manage>
+				<button (click)="addCostItem()" mat-mini-fab type="button"><mat-icon>add</mat-icon></button>
+			</div>
+			<div @costList class="cost-items">
+				@if (costItems().length > 0) {
+					<div class="tbl-header" @fadeOutCollapse @fadeInExpand>
+						<span>Ime</span>
+						<span>Cena na kos</span>
+						<span>Količina</span>
+						<span>Skupaj cena</span>
+						<span></span>
+					</div>
+				}
+				@for (cost of costItems(); track cost) {
+					<app-cost-item-card
+						@items
+						(edit)="editCostItem(cost, $index)"
+						(delete)="deleteCostItem($index)"
+						[costItem]="cost" />
+				} @empty {
+					<span>Nobena postavka ni dodana</span>
+				}
+			</div>
+		</div>
+	</form>
+</div>
+<button class="fixed-br" color="accent" form="costForm" mat-fab type="submit">
+	<mat-icon>save</mat-icon>
+</button>
