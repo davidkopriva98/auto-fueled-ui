@@ -1,34 +1,38 @@
 <mat-card class="custom-mat-card custom-mat-card__no-pointer">
 	<div class="tyre-change">
-		<div [class.has-description]="tyreChange.description" [class.has-location]="tyreChange.location" id="top-part">
+		<div [class.has-description]="tyreChange().description" [class.has-location]="tyreChange().location" id="top-part">
 			<img alt="Tyre change" height="512" id="tyre-change-icon" ngSrc="assets/tyre-change.png" priority width="512" />
 			<p id="date">
 				<mat-icon>today</mat-icon>
-				{{ tyreChange.date | dateFns : 'eeee, d.MM.yyyy' }}
+				{{ tyreChange().date | dateFns: 'eeee, d.MM.yyyy' }}
 			</p>
 			<p id="odo">
 				<mat-icon>sports_score</mat-icon>
-				Zamenjano pri: {{ tyreChange.odo }} kilometrih
+				Zamenjano pri: {{ tyreChange().odo }} kilometrih
 			</p>
-			<p *ngIf="tyreChange.location" id="location">
+			<p id="trip">
+				<mat-icon>roundabout_right</mat-icon>
+				Prevoženih: {{ tyreChange().trip }} km
+			</p>
+			<p *ngIf="tyreChange().location" id="location">
 				<mat-icon>share_location</mat-icon>
-				{{ tyreChange.location }}
+				{{ tyreChange().location }}
 			</p>
 			<div id="actions">
-				<a [disabled]="true" [routerLink]="['edit', tyreChange.id]" mat-icon-button>
+				<a [disabled]="true" [routerLink]="['edit', tyreChange().id]" mat-icon-button>
 					<mat-icon>edit</mat-icon>
 				</a>
 				<button [disabled]="true" color="warn" mat-icon-button>
 					<mat-icon>delete</mat-icon>
 				</button>
 			</div>
-			<ng-container *ngIf="tyreChange.description">
-				<p id="description">{{ tyreChange.description }}</p>
+			<ng-container *ngIf="tyreChange().description">
+				<p id="description">{{ tyreChange().description }}</p>
 			</ng-container>
 		</div>
 		<app-label-manage (toggled)="toggleChangeDetails($event)" [showToggle]="true" title="Zamenjane pnevmatike" />
 		<div *ngIf="showChangeDetails()" @list id="change-details">
-			<ng-container *ngFor="let tyreChange of tyreChange.tyreChangeDetails; let i = index">
+			<ng-container *ngFor="let tyreChange of tyreChange().tyreChangeDetails; let i = index">
 				<mat-card
 					@items
 					class="custom-mat-card custom-mat-card__no-pointer change-detail mat-elevation-z2 custom-mat-card__no-hover">

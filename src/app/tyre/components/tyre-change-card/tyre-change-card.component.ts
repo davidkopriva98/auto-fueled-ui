@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal, WritableSignal } from '@angular/core';
 import { TyreChange } from '../../entities/tyre-change';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { RouterLink } from '@angular/router';
@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
-import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../../animations/list-items.animation';
+import { ITEMS_ANIMATION, LIST_ANIMATION_WITH_LEAVE } from '../../../animations/list-items.animation';
 
 @Component({
 	selector: 'app-tyre-change-card',
@@ -32,11 +32,11 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../../animations/list-items.
 		NgOptimizedImage,
 		LabelManageComponent,
 	],
-	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
+	animations: [LIST_ANIMATION_WITH_LEAVE(), ITEMS_ANIMATION],
 })
 export class TyreChangeCardComponent {
-	@Input({ required: true }) tyreChange!: TyreChange;
 	showChangeDetails: WritableSignal<boolean> = signal(false);
+	tyreChange = input.required<TyreChange>();
 
 	toggleChangeDetails(show: boolean): void {
 		this.showChangeDetails.set(show);
