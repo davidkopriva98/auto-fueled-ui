@@ -144,7 +144,7 @@ export class ManageTyreChangeComponent implements OnInit {
 						this.snackbar.open(
 							'Najdenih več kot 1 pnevmatika s pozicijo ' +
 								this.tyreLocationFriendlyNamePipe.transform(oldTyre.position),
-							'OK'
+							'OK',
 						);
 					}
 				});
@@ -166,7 +166,7 @@ export class ManageTyreChangeComponent implements OnInit {
 			return ids;
 		});
 		this.tyreChangeDetails.update((data) =>
-			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id))
+			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id)),
 		);
 	}
 
@@ -176,6 +176,7 @@ export class ManageTyreChangeComponent implements OnInit {
 			description: this.tyreChangeForm.value.description ?? undefined,
 			location: this.tyreChangeForm.value.location ?? undefined,
 			tyreChangeDetails: this.tyreChangeDetails(),
+			trip: this.tyreChangeForm.value.odo! - (this.previousKilometres() ?? 0),
 			odo: this.tyreChangeForm.value.odo!,
 			createdBy: this.user.email,
 			modifiedBy: this.user.email,
