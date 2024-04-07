@@ -16,6 +16,17 @@ export const slideVertical = trigger('slideVertical', [
 	transition('* => *', [animate('500ms cubic-bezier(0.25, 0.8, 0.25, 1)')]),
 ]);
 
+export const slideInVertical = trigger('slideInVertical', [
+	transition(':enter', [
+		style({ top: '-150px' }),
+		animate('300ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ top: 0 })),
+	]),
+]);
+
+export const slideOutVertical = trigger('slideOutVertical', [
+	transition(':leave', [animate('300ms cubic-bezier(0.25, 0.8, 0.25, 1)', style({ top: '-150px' }))]),
+]);
+
 export const fadeSlideInOut = trigger('fadeSlideInOut', [
 	state('void', style({ opacity: 0, height: 0 })),
 	transition(':enter, :leave', [animate(500)]),
@@ -119,3 +130,14 @@ export function fadeOutCollapse(animDuration = 400): AnimationTriggerMetadata {
 		),
 	]);
 }
+
+export const expand = trigger('expand', [
+	transition(':enter', [
+		style({ height: 0, padding: 0, overflow: 'hidden' }),
+		animate('300ms ease-out', style({ height: '*', padding: 'revert' })),
+	]),
+]);
+
+export const collapse = trigger('collapse', [
+	transition(':leave', [style({ overflow: 'hidden' }), animate('300ms ease-in', style({ height: '0', padding: '0' }))]),
+]);
