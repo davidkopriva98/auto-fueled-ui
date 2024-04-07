@@ -9,9 +9,12 @@
 
 .list__costs {
 	flex: 1;
-	align-content: flex-start;
 	@include limit-width(2rem);
 	position: relative;
+
+	&.has-costs {
+		align-content: flex-start;
+	}
 
 	div.image-with-text {
 		margin: auto 0;
@@ -54,6 +57,7 @@
 	flex: 1;
 	display: flex;
 	flex-direction: column;
+	position: relative;
 }
 
 #vehicle-stats-w-button {
@@ -76,11 +80,17 @@
 	flex: 1;
 }
 
-/*
-.actions {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	gap: 1rem;
+div.filter-card {
+	position: absolute;
+	top: 0;
+	padding: 1rem 1rem calc(1rem - 22px);
+	margin-top: 1rem;
+	z-index: 2;
+	background: white;
+	border-radius: 4px;
+	left: calc(50% - calc(calc(min(80%, 450px) + 2rem) / 2));
+
+	mat-form-field {
+		min-width: min(80vw, 450px);
+	}
 }
-*/
