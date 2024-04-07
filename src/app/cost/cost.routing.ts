@@ -5,9 +5,9 @@ import { AuthGuard } from '@auth0/auth0-angular';
 import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
 
 export const costRoutes: Routes = [
+	{ path: '', pathMatch: 'full', redirectTo: 'all' },
 	{
-		path: '',
-		pathMatch: 'full',
+		path: 'all',
 		canActivate: [AuthGuard],
 		component: AllCostsComponent,
 		title: 'Stroški - Autofueled',
