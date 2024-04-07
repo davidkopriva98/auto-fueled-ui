@@ -1,0 +1,24 @@
+@if (searchOrFilter() === 'filter') {
+	<mat-form-field class="no-error-no-hint">
+		<mat-label>Vrsta stroška</mat-label>
+		<mat-select
+			(selectionChange)="allCostsFilters.filterByType.next($event.value)"
+			[ngModel]="allCostsFilters.filterByType.getValue()">
+			<mat-option [value]="undefined">Vse vrste</mat-option>
+			@for (type of costTypes(); track type.id) {
+				<mat-option [value]="type.id">{{ type.name | titlecase }}</mat-option>
+			}
+		</mat-select>
+	</mat-form-field>
+} @else if (searchOrFilter() === 'search') {
+	<mat-form-field class="no-error-no-hint">
+		<mat-label>Išči po imenu stroška</mat-label>
+		<input #input matInput [ngModel]="allCostsFilters.search.getValue()" />
+		<button
+			mat-icon-button
+			matSuffix
+			(click)="$event.stopImmediatePropagation(); allCostsFilters.search.next(input.value)">
+			<mat-icon>search</mat-icon>
+		</button>
+	</mat-form-field>
+}

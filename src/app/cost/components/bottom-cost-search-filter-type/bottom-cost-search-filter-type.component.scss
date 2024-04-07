@@ -1,0 +1,9 @@
+:host {
+	display: inline-flex;
+	justify-content: center;
+	width: 100%;
+
+	mat-form-field {
+		min-width: min(80vw, 450px);
+	}
+}
