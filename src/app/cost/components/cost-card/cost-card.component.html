@@ -13,6 +13,8 @@
 		<div id="price">
 			@if (cost().sumPrice) {
 				{{ cost().sumPrice }} <span class="unit">€</span>
+			} @else if (cost().sumPrice === 0) {
+				Zastonj
 			} @else {
 				Brez cene
 			}
