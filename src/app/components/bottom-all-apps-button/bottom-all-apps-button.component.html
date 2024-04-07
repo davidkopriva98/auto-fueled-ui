@@ -1,5 +1,7 @@
-<div *ngIf="isSmallScreen() || forceHide()" class="teardrop mat-elevation-z8">
-	<button (click)="openAllApps()" mat-icon-button>
-		<mat-icon>apps</mat-icon>
-	</button>
-</div>
+@if (isSmallScreen() || forceHide()) {
+	<div class="teardrop mat-elevation-z8">
+		<button (click)="openAllApps()" mat-icon-button>
+			<mat-icon>apps</mat-icon>
+		</button>
+	</div>
+}
