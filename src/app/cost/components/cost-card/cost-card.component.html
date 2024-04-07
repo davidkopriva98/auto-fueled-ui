@@ -18,8 +18,40 @@
 			}
 		</div>
 		<div id="type">
-			<img alt="Coins icon" height="512" ngSrc="assets/icons/coins.png" priority="" width="512" />
+			@switch (cost().costType.id) {
+				@case (1) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/car-insurance.png" priority="" width="512" />
+				}
+				@case (2) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/ticket.png" priority="" width="512" />
+				}
+				@case (3) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/toll.png" priority="" width="512" />
+				}
+				@case (4) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/parking.png" priority="" width="512" />
+				}
+				@case (5) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/car-reg.png" priority="" width="512" />
+				}
+				@case (6) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/spare-parts.png" priority="" width="512" />
+				}
+				@case (7) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/car-service.png" priority="" width="512" />
+				}
+				@case (8) {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/accessories.png" priority="" width="512" />
+				}
+				@default {
+					<img alt="Cost type icon" height="512" ngSrc="assets/icons/coins.png" priority="" width="512" />
+				}
+			}
+
 			<span>{{ cost().costType.name | titlecase }}</span>
+		</div>
+		<div>
+			<span>{{ cost().name }}</span>
 		</div>
 		@if (cost().location) {
 			<div>
@@ -31,8 +63,5 @@
 				<span>{{ cost().odo }} km</span>
 			</div>
 		}
-		<div>
-			<span>{{ cost().name }}</span>
-		</div>
 	</div>
 </mat-card>
