@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
@@ -11,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
@@ -42,17 +42,27 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 		TyreLocationFriendlyNamePipe,
 	],
 	providers: [TyreLocationFriendlyNamePipe],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AddTyreChangeComponent extends ManageTyreChangeComponent {
-	override ngOnInit() {
-		this.title = 'Dodaj menjavo pnevmatike';
-		super.ngOnInit();
+export class AddTyreChangeComponent extends ManageTyreChangeComponent implements OnInit {
+	constructor() {
+		super();
+		this.title.set('Dodaj menjavo pnevmatike');
+	}
+
+	ngOnInit() {
+		this.tyreChangeApi.getTyreChanges(this.vehicleId()!).subscribe((response) => {
+			if (response.length > 0) {
+				this.previousKilometres.set(response.at(0)!.odo);
+				this.tyreChangeForm.controls.odo.addValidators(Validators.min(this.previousKilometres()!));
+			}
+		});
 	}
 
 	override saveTyreChange() {
 		if (this.tyreChangeForm.valid) {
 			const entity = this.createTyreChangeEntity();
-			this.tyreChangeApi.createTyreChange(this.vehicleId!, entity).subscribe({
+			this.tyreChangeApi.createTyreChange(this.vehicleId()!, entity).subscribe({
 				next: (response) => {
 					this.location.back();
 				},

@@ -1,6 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, OnInit } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
-import { TyreChange } from '../../entities/tyre-change';
 import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,7 +11,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
@@ -43,31 +42,49 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 		TyreLocationFriendlyNamePipe,
 	],
 	providers: [TyreLocationFriendlyNamePipe],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class EditTyreChangeComponent extends ManageTyreChangeComponent {
-	@Input() tyreChangeId!: number;
-	private originalTyreChange?: TyreChange;
-	private newTyreChange?: TyreChange;
+export class EditTyreChangeComponent extends ManageTyreChangeComponent implements OnInit {
+	tyreChangeId = input.required({
+		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
+	});
 
-	override ngOnInit() {
-		this.title = 'Uredi menjavo pnevmatike';
-		this.loading = true;
-		super.ngOnInit();
-		this.tyreChangeId = +this.tyreChangeId;
-		if (this.tyreChangeId) {
-			this.getTyreChange();
-		} else {
-			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
-			this.location.back();
-		}
+	constructor() {
+		super();
+		this.title.set('Uredi menjavo pnevmatike');
+		this.loading.set(true);
+		this.isEditMode.set(true);
+
+		effect(() => {
+			if (this.tyreChangeId() !== undefined) {
+				this.getTyreChange();
+			} else {
+				this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
+				this.location.back();
+			}
+		});
+	}
+
+	ngOnInit() {
+		this.tyreChangeApi.getTyreChanges(this.vehicleId()!).subscribe((response) => {
+			if (response.length > 0) {
+				const currentIndex = response.findIndex((value) => value.id === this.tyreChangeId());
+
+				if (currentIndex + 1 < response.length) {
+					this.previousKilometres.set(response.at(currentIndex + 1)!.odo);
+					this.tyreChangeForm.controls.odo.addValidators(Validators.min(this.previousKilometres()!));
+				}
+			}
+		});
 	}
 
 	override saveTyreChange() {
 		if (this.tyreChangeForm.valid) {
-			this.newTyreChange = this.createTyreChangeEntity();
-			this.newTyreChange.id = this.tyreChangeId!;
-			this.tyreChangeApi.updateTyreChange(this.vehicleId!, this.tyreChangeId!, this.newTyreChange).subscribe({
+			const updatedTyreChange = this.createTyreChangeEntity();
+
+			this.tyreChangeApi.updateTyreChange(this.vehicleId()!, this.tyreChangeId()!, updatedTyreChange).subscribe({
 				next: () => {
+					this.snackbar.open(`Uspešno posodobljeno!`, 'OK');
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {
@@ -81,9 +98,8 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 	}
 
 	private getTyreChange(): void {
-		this.tyreChangeApi.getTyreChange(this.vehicleId!, this.tyreChangeId!).subscribe({
+		this.tyreChangeApi.getTyreChange(this.vehicleId()!, this.tyreChangeId()!).subscribe({
 			next: (value) => {
-				this.originalTyreChange = value;
 				this.tyreChangeForm.patchValue({
 					date: new Date(value.date),
 					description: value.description ?? null,
@@ -91,7 +107,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent {
 					location: value.location ?? null,
 				});
 				this.tyreChangeDetails.set(value.tyreChangeDetails ?? []);
-				this.loading = false;
+				this.loading.set(false);
 			},
 			error: (err) => {
 				this.location.back();

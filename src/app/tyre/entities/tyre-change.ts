@@ -4,6 +4,7 @@ export interface TyreChange {
 	id?: number;
 	date: string;
 	odo: number;
+	trip: number;
 	vehicleId?: number;
 	description?: string;
 	location?: string;

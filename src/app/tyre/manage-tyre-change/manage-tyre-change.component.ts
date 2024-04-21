@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -51,10 +51,13 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	],
 	providers: [TyreLocationFriendlyNamePipe],
 	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ManageTyreChangeComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
-	@Input() tyres!: TyreResponse;
+export class ManageTyreChangeComponent {
+	vehicleId = input.required({
+		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
+	});
+	tyres = input.required<TyreResponse>();
 	activeTyres: Tyre[] = [];
 	activeTyresOnVehicle: Tyre[] = [];
 	activeTyresNotOnVehicle: Tyre[] = [];
@@ -71,41 +74,38 @@ export class ManageTyreChangeComponent implements OnInit {
 		}),
 	});
 
-	title: string = '';
-	loading = false;
-
-	tyreChangeDetails: WritableSignal<TyreChangeDetails[]> = signal([]);
-	alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
+	protected title = signal('');
+	protected loading = signal(false);
+	protected tyreChangeDetails: WritableSignal<TyreChangeDetails[]> = signal([]);
+	protected alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
+	protected isEditMode = signal(false);
 	protected snackbar = inject(MatSnackBar);
 	protected tyreChangeApi = inject(TyreChangeRestApiService);
 	protected location = inject(Location);
 	protected user = inject(UserService);
-	private destroy = inject(DestroyRef);
 	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-		if (!this.vehicleId) {
-			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
-			this.location.back();
-		}
-
-		this.activeTyres = this.tyres.active;
-		this.activeTyresOnVehicle = this.activeTyres.filter((tyre) => tyre.onVehicle);
-		if (this.activeTyresOnVehicle.length === 0) {
-			this.activeTyresOnVehicle = this.activeTyres;
-		}
-
-		this.activeTyresNotOnVehicle = this.activeTyres.filter((tyre) => !tyre.onVehicle);
-
-		this.tyreChangeApi.getTyreChanges(this.vehicleId).subscribe((response) => {
-			if (response.length > 0) {
-				this.previousKilometres.set(response.at(0)!.odo);
-				this.tyreChangeForm.controls.odo.addValidators(Validators.min(this.previousKilometres()!));
+	constructor() {
+		effect(() => {
+			//console.log(`VehicleId: ${this.vehicleId()}`);
+			if (this.vehicleId() == undefined) {
+				console.warn('No vehicleId set.');
+				this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
+				this.location.back();
 			}
 		});
 
-		this.tyreChangeForm.controls.fromTo.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((newValues) => {
+		effect(() => {
+			this.activeTyres = this.tyres().active;
+			this.activeTyresOnVehicle = this.activeTyres.filter((tyre) => tyre.onVehicle);
+			if (this.activeTyresOnVehicle.length === 0) {
+				this.activeTyresOnVehicle = this.activeTyres;
+			}
+
+			this.activeTyresNotOnVehicle = this.activeTyres.filter((tyre) => !tyre.onVehicle);
+		});
+
+		this.tyreChangeForm.controls.fromTo.valueChanges.pipe(takeUntilDestroyed()).subscribe((newValues) => {
 			if (newValues.fromTyre != undefined && newValues.toTyre != undefined) {
 				this.addTyreChangeDetail(newValues.fromTyre, newValues.toTyre);
 			}
@@ -144,7 +144,7 @@ export class ManageTyreChangeComponent implements OnInit {
 						this.snackbar.open(
 							'Najdenih več kot 1 pnevmatika s pozicijo ' +
 								this.tyreLocationFriendlyNamePipe.transform(oldTyre.position),
-							'OK'
+							'OK',
 						);
 					}
 				});
@@ -166,7 +166,7 @@ export class ManageTyreChangeComponent implements OnInit {
 			return ids;
 		});
 		this.tyreChangeDetails.update((data) =>
-			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id))
+			data.filter((swap) => !(swap.toTyre.id === tyreSwap.toTyre.id && swap.fromTyre.id === tyreSwap.fromTyre.id)),
 		);
 	}
 
@@ -176,6 +176,7 @@ export class ManageTyreChangeComponent implements OnInit {
 			description: this.tyreChangeForm.value.description ?? undefined,
 			location: this.tyreChangeForm.value.location ?? undefined,
 			tyreChangeDetails: this.tyreChangeDetails(),
+			trip: this.tyreChangeForm.value.odo! - (this.previousKilometres() ?? 0),
 			odo: this.tyreChangeForm.value.odo!,
 			createdBy: this.user.email,
 			modifiedBy: this.user.email,

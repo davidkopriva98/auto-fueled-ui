@@ -1,10 +1,12 @@
-<app-nav-bar [showBack]="true" [subtitle]="title"></app-nav-bar>
+<app-nav-bar [showBack]="true" [subtitle]="title()"></app-nav-bar>
 <div class="form-wrapper">
 	<form (submit)="saveTyreChange()" [formGroup]="tyreChangeForm" id="form">
 		<app-label-manage title="Podatki"></app-label-manage>
 
 		<div id="tyre-change-data">
-			<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date"></app-input-date>
+			<app-input-date
+				[datetimeFormControl]="tyreChangeForm.controls.date"
+				[disableDate]="isEditMode()"></app-input-date>
 			<mat-form-field>
 				<mat-label>Kilometri</mat-label>
 				<input formControlName="odo" matInput type="number" />
@@ -20,6 +22,7 @@
 
 		<app-label-manage
 			(magicClicked)="magicChangeTyres()"
+			[disable]="isEditMode()"
 			[showMagicButton]="true"
 			title="Podatki o zamenjanih pnevmatikah" />
 
