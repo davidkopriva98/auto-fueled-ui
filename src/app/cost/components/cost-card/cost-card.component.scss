@@ -34,6 +34,15 @@ div.cost-data {
 
 div#price {
 	font-weight: 500;
+
+	&.refund {
+		text-decoration: line-through;
+	}
+}
+
+span#name {
+	font-weight: bold;
+	font-size: 1.1em;
 }
 
 div#type {
