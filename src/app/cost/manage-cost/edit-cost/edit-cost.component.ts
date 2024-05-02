@@ -12,6 +12,7 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { ManageCostComponent } from '../manage-cost.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-edit-cost',
@@ -38,6 +39,7 @@ import { ManageCostComponent } from '../manage-cost.component';
 		MatSuffix,
 		MatFabButton,
 		TitleCasePipe,
+		RouterLink,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',

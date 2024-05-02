@@ -12,6 +12,7 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
+import { RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-add-cost',
@@ -38,6 +39,7 @@ import { CostItemCardComponent } from '../../components/cost-item-card/cost-item
 		MatSuffix,
 		MatFabButton,
 		TitleCasePipe,
+		RouterLink,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
