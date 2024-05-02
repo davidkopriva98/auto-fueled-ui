@@ -15,6 +15,7 @@ import { CostItemCardComponent } from '../../components/cost-item-card/cost-item
 import { CostRestApiService } from '../../services/cost-rest-api.service';
 import { Cost } from '../../entities/cost';
 import { format } from 'date-fns';
+import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-add-cost',
@@ -48,6 +49,7 @@ import { format } from 'date-fns';
 })
 export class AddCostComponent extends ManageCostComponent {
 	private costApi = inject(CostRestApiService);
+	private user = inject(UserService);
 
 	constructor() {
 		super();
@@ -66,8 +68,11 @@ export class AddCostComponent extends ManageCostComponent {
 				latitude: this.costForm.value.latitude ?? undefined,
 				longitude: this.costForm.value.longitude ?? undefined,
 				name: this.costForm.value.name!,
+				odo: this.costForm.value.odo ?? undefined,
 				location: this.costForm.value.location ?? undefined,
 				sumPrice: this.costForm.value.sumPrice ?? undefined,
+				createdBy: this.user.email!,
+				modifiedBy: this.user.email!,
 			};
 			newCost.costItems = this.costItems();
 			this.costApi.createNewCost(+this.vehicleId(), newCost).subscribe({
