@@ -134,8 +134,14 @@ app-nav-bar + form {
 .icon-key-value {
 	display: flex;
 	align-items: center;
-	mat-icon {
+	mat-icon,
+	img.icon {
 		margin-right: 1rem;
+	}
+
+	img.icon {
+		max-height: 24px;
+		max-width: 24px;
 	}
 }
 

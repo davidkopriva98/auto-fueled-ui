@@ -17,10 +17,23 @@ div.cost-item-data {
 	@media screen and (max-width: 599.98px) {
 		grid-template-columns: 1fr 1fr 1fr;
 
+		#name,
+		#actions,
+		#description {
+			grid-column-start: 1;
+			grid-column-end: 4;
+			justify-self: flex-start;
+		}
+
+		#quantity {
+			grid-column-start: 1;
+			grid-column-end: 3;
+			justify-self: flex-start;
+		}
+
 		#actions {
-			grid-column-start: 3;
-			grid-row-start: 1;
-			grid-row-end: 3;
+			grid-row-start: 2;
+			grid-row-end: 4;
 		}
 	}
 	@media screen and (min-width: 600px) {
