@@ -129,6 +129,8 @@ export class AllCostsComponent {
 
 		this.allCostsFilters.filterByType.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
 			this.clearSearchFilter.set(false);
+			this.loading.set(true);
+			this.costs.set([]);
 			this.fetchCosts();
 		});
 		this.allCostsFilters.search.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
@@ -180,7 +182,7 @@ export class AllCostsComponent {
 						this.costs.set([]);
 					} else {
 						const response: AllCostsResponse = value.body!;
-						this.costs.set(response.costs ?? []);
+						this.costs.set([...this.costs(), ...(response.costs ?? [])]);
 						this.allCostsCount.set(response.allCount);
 						this.currentCostsCount.set(response.currentCount);
 					}
