@@ -33,6 +33,12 @@ export class CostRestApiService {
 		});
 	}
 
+	getCost(vehicleId: number, costId: number): Observable<HttpResponse<Cost>> {
+		return this.http.get<Cost>(`${environment.apiUrl}/vehicle/${vehicleId}/costs/cost/${costId}`, {
+			observe: 'response',
+		});
+	}
+
 	createNewCost(vehicleId: number, cost: Cost): Observable<HttpResponse<object>> {
 		return this.http.post(`${environment.apiUrl}/vehicle/${vehicleId}/costs/cost`, cost, { observe: 'response' });
 	}
