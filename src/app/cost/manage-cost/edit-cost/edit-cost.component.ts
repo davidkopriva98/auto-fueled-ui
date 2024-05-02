@@ -1,0 +1,92 @@
+import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
+import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { NgIf, TitleCasePipe } from '@angular/common';
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { MatIcon } from '@angular/material/icon';
+import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
+import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
+import { ManageCostComponent } from '../manage-cost.component';
+
+@Component({
+	selector: 'app-edit-cost',
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatInput,
+		MatLabel,
+		NgIf,
+		InputDateComponent,
+		MatIcon,
+		MatIconAnchor,
+		MatPrefix,
+		MatHint,
+		CdkTextareaAutosize,
+		MatSelect,
+		MatOption,
+		LabelManageComponent,
+		MatMiniFabButton,
+		CostItemCardComponent,
+		MatSuffix,
+		MatFabButton,
+		TitleCasePipe,
+	],
+	templateUrl: '../manage-cost.component.html',
+	styleUrl: '../manage-cost.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class EditCostComponent extends ManageCostComponent {
+	private costId = input.required({
+		transform: (value: string) => Number.parseInt(value),
+	});
+
+	constructor() {
+		super();
+		this.loading.set(true);
+
+		effect(() => {
+			console.debug(`CostId updated to ${this.costId()}`);
+			this.getCost();
+		});
+
+		this.title = 'Uredi strošek';
+	}
+
+	private getCost(): void {
+		this.costApi.getCost(this.vehicleId(), this.costId()).subscribe({
+			next: (data) => {
+				if (data.status === 204) {
+					this.snackbar.open('Strošek ni najden!', 'OK');
+					this.location.back();
+				} else {
+					const cost = data.body!;
+					this.costForm.setValue({
+						costType: this.costTypes().find((costType) => costType.id === cost.costType.id) ?? null,
+						location: cost.location ?? null,
+						date: new Date(cost.date),
+						description: cost.description ?? null,
+						latitude: cost.latitude ?? null,
+						longitude: cost.longitude ?? null,
+						odo: cost.odo ?? null,
+						name: cost.name ?? null,
+						sumPrice: cost.sumPrice ?? null,
+						refundAmount: cost.refundAmount ?? null,
+						refundDate: cost.refundDate == undefined ? null : new Date(cost.refundDate!),
+					});
+				}
+			},
+			error: (err) => {
+				console.error('Failed to fetch cost', err);
+				this.snackbar.open('Napaka pri pridobivanju stroška!', 'OK');
+			},
+		});
+	}
+}
