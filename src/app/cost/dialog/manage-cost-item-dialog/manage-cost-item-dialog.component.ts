@@ -9,6 +9,7 @@ import { NgIf, UpperCasePipe } from '@angular/common';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatButton } from '@angular/material/button';
 import { CostItem } from '../../entities/cost-item';
+import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-manage-cost-item-dialog',
@@ -47,6 +48,7 @@ export class ManageCostItemDialogComponent {
 		sumPrice: new FormControl(null),
 	});
 	protected matDialog = inject<MatDialogRef<ManageCostItemDialogComponent>>(MatDialogRef);
+	protected user = inject(UserService);
 
 	protected onCancel() {
 		this.matDialog.close(undefined);
@@ -63,6 +65,8 @@ export class ManageCostItemDialogComponent {
 					price: this.costItemForm.value.price!,
 					quantity: this.costItemForm.value.quantity!,
 					sumPrice: this.costItemForm.value.sumPrice!,
+					createdBy: this.user.email!,
+					modifiedBy: this.user.email!,
 				};
 				this.matDialog.close(costItem);
 			}
