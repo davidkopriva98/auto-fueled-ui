@@ -1,0 +1,21 @@
+<app-nav-bar [allowFairlyLights]="true" [showBack]="true" title="Vrste stroškov"></app-nav-bar>
+<div class="main-view">
+	@if (loading()) {
+		<mtx-loader type="spinner" color="accent" />
+	} @else {
+		<div @list class="list list__cost-types">
+			@for (costType of costTypes(); track costType.id) {
+				<app-cost-type-row
+					@items
+					[costType]="costType"
+					(delete)="deleteCostType(costType.id!, $index)"
+					(edit)="editCostType(costType, $index)" />
+			} @empty {
+				<span @items>Nobena vrsta stroška še ni dodana.</span>
+			}
+		</div>
+	}
+	<button (click)="addCostType()" class="fixed-br" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+</div>

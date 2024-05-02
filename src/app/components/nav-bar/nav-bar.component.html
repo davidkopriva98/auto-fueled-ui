@@ -34,6 +34,11 @@
 				<mat-icon>edit</mat-icon>
 			</button>
 		</ng-container>
+		@if (costId()) {
+			<a routerLink="edit" mat-icon-button>
+				<mat-icon>edit</mat-icon>
+			</a>
+		}
 		<ng-container *ngIf="showTripButton">
 			<button
 				#popoverTrigger="mtxPopoverTrigger"

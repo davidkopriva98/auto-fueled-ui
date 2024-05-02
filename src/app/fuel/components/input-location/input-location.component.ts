@@ -17,7 +17,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterLink } from '@angular/router';
-import { SelectPetrolStationLocationService } from '../../../services/select-petrol-station-location.service';
+import { SelectedLocationService } from '../../../services/selected-location.service';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -60,7 +60,7 @@ export class InputLocationComponent implements OnInit {
 
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
-	private selectPetrolStationLocation = inject(SelectPetrolStationLocationService);
+	private selectedLocationService = inject(SelectedLocationService);
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
 
@@ -84,13 +84,11 @@ export class InputLocationComponent implements OnInit {
 			}
 		});
 
-		this.selectPetrolStationLocation.petrolStationLocation
-			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((latLon) => {
-				this.latitudeFormControl!.setValue(+latLon[1]);
-				this.longitudeFormControl!.setValue(+latLon[0]);
-				this.getCountryFromLocation(+latLon[1], +latLon[0]);
-			});
+		this.selectedLocationService.location.pipe(takeUntilDestroyed(this.destroy)).subscribe((latLon) => {
+			this.latitudeFormControl!.setValue(+latLon[1]);
+			this.longitudeFormControl!.setValue(+latLon[0]);
+			this.getCountryFromLocation(+latLon[1], +latLon[0]);
+		});
 
 		this.petrolStationApi.getAllPetrolStations(false).subscribe({
 			next: (response) => {

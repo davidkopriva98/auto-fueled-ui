@@ -1,5 +1,5 @@
 import { ActivatedRouteSnapshot, DetachedRouteHandle, RouteReuseStrategy } from '@angular/router';
-import { inject } from '@angular/core';
+import { ComponentRef, inject } from '@angular/core';
 import { RouteCacheService } from './services/route-cache.service';
 
 export class CacheRouteReuseStrategy implements RouteReuseStrategy {
@@ -38,7 +38,15 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 
 			Array.from(this.routeStore.keys())
 				.filter((key) => resetCacheEnd.some((value) => key.endsWith(value)))
-				.forEach((key) => this.routeStore.delete(key));
+				.forEach((key) => {
+					const detachedRouteHandle = this.routeStore.get(key)!;
+					// @ts-ignore
+					const componentRef: ComponentRef<unknown> = detachedRouteHandle['componentRef'];
+					if (componentRef) {
+						componentRef.destroy();
+					}
+					this.routeStore.delete(key);
+				});
 		}
 		return future.routeConfig === curr.routeConfig;
 	}

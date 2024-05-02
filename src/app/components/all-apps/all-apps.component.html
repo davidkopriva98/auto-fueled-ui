@@ -1,5 +1,5 @@
-<div [class.in-drawer]="drawer">
-	<ng-container *ngFor="let link of links">
+<div [class.in-drawer]="drawer()">
+	@for (link of links; track link) {
 		<a
 			[class.disabled]="link.disabled"
 			[id]="link.icon"
@@ -13,7 +13,7 @@
 				<span>{{ link.name }}</span>
 			</mat-card>
 		</a>
-	</ng-container>
+	}
 </div>
 <button (click)="auth.logout({ logoutParams: { returnTo: redirectUrl } })" id="logout-btn" mat-button>
 	<mat-icon>logout</mat-icon>

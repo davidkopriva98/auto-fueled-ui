@@ -1,0 +1,71 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ManageCostComponent } from '../manage-cost.component';
+import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { NgIf, TitleCasePipe } from '@angular/common';
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { MatIcon } from '@angular/material/icon';
+import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { MatOption, MatSelect } from '@angular/material/select';
+import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
+import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
+import { RouterLink } from '@angular/router';
+
+@Component({
+	selector: 'app-add-cost',
+	standalone: true,
+	imports: [
+		NavBarComponent,
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatInput,
+		MatLabel,
+		NgIf,
+		InputDateComponent,
+		MatIcon,
+		MatIconAnchor,
+		MatPrefix,
+		MatHint,
+		CdkTextareaAutosize,
+		MatSelect,
+		MatOption,
+		LabelManageComponent,
+		MatMiniFabButton,
+		CostItemCardComponent,
+		MatSuffix,
+		MatFabButton,
+		TitleCasePipe,
+		RouterLink,
+	],
+	templateUrl: '../manage-cost.component.html',
+	styleUrl: '../manage-cost.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class AddCostComponent extends ManageCostComponent {
+	constructor() {
+		super();
+
+		this.title = 'Dodaj nov strošek';
+	}
+
+	protected override saveCost() {
+		super.saveCost();
+		if (this.costForm.valid) {
+			this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
+				next: () => {
+					console.debug('Successfully created');
+					this.snackbar.open('Strošek uspešno shranjen', 'OK');
+					this.location.back();
+				},
+				error: (err) => {
+					console.error('Failed to create new cost', err);
+					this.snackbar.open('Napaka pri ustvarjanju novega stroška!', 'OK');
+				},
+			});
+		}
+	}
+}

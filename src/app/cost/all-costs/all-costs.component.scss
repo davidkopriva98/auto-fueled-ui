@@ -1,0 +1,96 @@
+@use '../../style/all-list';
+@import '../../../styles/mixins';
+@import '../../../styles/wrappers';
+
+.main-view {
+	@include list-wrapper();
+	padding-bottom: 2rem;
+}
+
+.list__costs {
+	flex: 1;
+	@include limit-width(2rem);
+	position: relative;
+
+	&.has-costs {
+		align-content: flex-start;
+	}
+
+	div.image-with-text {
+		margin: auto 0;
+	}
+
+	@media screen and (min-width: 960px) {
+		.cost-card:nth-child(odd) {
+			margin-right: calc(50% - 18px);
+		}
+		.cost-card:nth-child(odd):not(:first-child) {
+			margin-top: -45px;
+		}
+		.cost-card:nth-child(even) {
+			margin-left: calc(50% - 12px);
+			margin-top: -45px;
+		}
+	}
+}
+
+.centre-divider {
+	position: absolute;
+	left: calc(50% + 2px);
+	top: 3rem;
+	height: calc(100% - 6rem);
+	width: 2px;
+	background-color: rgba(0, 0, 0, 0.12);
+	z-index: -1;
+}
+
+:host {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	position: relative;
+	overflow: hidden;
+}
+
+.content-wrapper {
+	overflow: hidden;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+}
+
+#vehicle-stats-w-button {
+	position: absolute;
+	z-index: 2;
+	width: 100vw;
+
+	display: flex;
+	flex-direction: column;
+
+	#details-emerge {
+		align-self: center;
+		top: -20px;
+	}
+}
+
+.mat-drawer-content {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+div.filter-card {
+	position: absolute;
+	top: 0;
+	padding: 1rem 1rem calc(1rem - 22px);
+	margin-top: 1rem;
+	z-index: 2;
+	background: white;
+	border-radius: 4px;
+	left: calc(50% - calc(calc(min(80%, 450px) + 2rem) / 2));
+
+	mat-form-field {
+		min-width: min(80vw, 450px);
+	}
+}

@@ -134,8 +134,14 @@ app-nav-bar + form {
 .icon-key-value {
 	display: flex;
 	align-items: center;
-	mat-icon {
+	mat-icon,
+	img.icon {
 		margin-right: 1rem;
+	}
+
+	img.icon {
+		max-height: 24px;
+		max-width: 24px;
 	}
 }
 
@@ -186,6 +192,15 @@ a.fixed-br {
 	right: 1rem;
 }
 
+div.search-sort {
+	position: fixed;
+	bottom: calc(1.5rem + 56px);
+	right: calc(1rem + 8px);
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
 .mat-mdc-slider:not(.mdc-slider--disabled) {
 	mat-slider-visual-thumb {
 		z-index: 5;
@@ -217,4 +232,26 @@ a.fixed-br {
 .ol-attribution {
 	top: 0;
 	bottom: unset !important;
+}
+
+.card-circle {
+	z-index: 1;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background-color: #fff;
+	box-shadow:
+		0 2px 1px -1px #0003,
+		0 1px 1px #00000024,
+		0 1px 3px #0000001f;
+
+	&__left {
+		order: 0;
+		margin-right: 8px;
+	}
+
+	&__right {
+		order: 2;
+		margin-left: 8px;
+	}
 }

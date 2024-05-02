@@ -27,6 +27,11 @@ export const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
+		path: 'vehicle/:vehicleId/cost',
+		loadChildren: () => import('./cost/cost.routing').then((r) => r.costRoutes),
+		canActivate: [AuthGuard],
+	},
+	{
 		path: 'vehicle/:vehicleId/map',
 		loadChildren: () => import('./map/map.routing').then((r) => r.mapRoutes),
 		canActivate: [AuthGuard],
@@ -50,6 +55,11 @@ export const routes: Routes = [
 	{
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.routing').then((r) => r.petrolStationRoutes),
+		canActivate: [AuthGuard],
+	},
+	{
+		path: 'cost/type',
+		loadChildren: () => import('./cost-type/cost-type.routing').then((r) => r.costTypeRoutes),
 		canActivate: [AuthGuard],
 	},
 	{

@@ -1,6 +1,7 @@
 import { Stop } from './stop';
+import { Metadata } from './metadata';
 
-export interface Consumption {
+export interface Consumption extends Metadata {
 	id: number;
 	tripKilometres?: number;
 	startKilometres?: number;
@@ -19,9 +20,4 @@ export interface Consumption {
 	firstFuel: boolean;
 	description?: string;
 	stopDtos: Stop[];
-
-	createdBy: string;
-	modifiedBy: string;
-	readonly createdAt: string;
-	readonly modifiedAt: string;
 }

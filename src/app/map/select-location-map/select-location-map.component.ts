@@ -20,7 +20,7 @@ import { OpenLayersMapSelectComponent } from '../components/open-layers-map-sele
 import { MatFabButton } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { Location } from '@angular/common';
-import { SelectPetrolStationLocationService } from '../../services/select-petrol-station-location.service';
+import { SelectedLocationService } from '../../services/selected-location.service';
 
 @Component({
 	selector: 'app-select-location-map',
@@ -50,7 +50,7 @@ export class SelectLocationMapComponent implements OnInit {
 
 	private cd = inject(ChangeDetectorRef);
 	private location = inject(Location);
-	private selectPetrolStationLocation = inject(SelectPetrolStationLocationService);
+	private selectPetrolStationLocation = inject(SelectedLocationService);
 
 	ngOnInit() {
 		this.vehicleId = +this.vehicleId;
@@ -62,7 +62,7 @@ export class SelectLocationMapComponent implements OnInit {
 	}
 
 	saveLocation(): void {
-		this.selectPetrolStationLocation.petrolStationLocation.emit(this.selectedLocation());
+		this.selectPetrolStationLocation.location.emit(this.selectedLocation());
 		this.location.back();
 	}
 }

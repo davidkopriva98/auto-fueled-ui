@@ -1,0 +1,101 @@
+@if (!resetPage()) {
+	<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="+vehicleId()" subtitle="Stroški" />
+	<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+		<mat-drawer
+			#drawer
+			[autoFocus]="false"
+			[class.medium-size]="deviceSize.isMediumScreen()"
+			[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
+			[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
+			class="main-drawer">
+			<app-all-apps [vehicleId]="+vehicleId()" mode="vehicle-details" />
+		</mat-drawer>
+		<mat-drawer-content>
+			<div class="content-wrapper">
+				@if (loading()) {
+					<mtx-loader>
+						<div class="list list__costs no-overflow has-costs">
+							@for (skeleton of skeletonCosts; track $index) {
+								<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
+							}
+						</div>
+					</mtx-loader>
+				} @else {
+					<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+						<div @list class="list list__costs" id="costs" [class.has-costs]="currentCostsCount() > 0">
+							@for (cost of costs(); track cost.id) {
+								<app-cost-card
+									@items
+									class="cost-card"
+									[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
+									[cost]="cost" />
+							} @empty {
+								@if (allCostsCount() === 0) {
+									<div @items class="image-with-text">
+										<img alt="No cost found" height="512" ngSrc="assets/car-money.png" priority="" width="512" />
+										<h2>Noben strošek še ni bil dodan.</h2>
+										<h3>Dodaj nov strošek.</h3>
+									</div>
+								} @else if (currentCostsCount() === 0) {
+									<div></div>
+									<div @items class="image-with-text">
+										<img alt="No cost found" height="512" ngSrc="assets/no-results.png" priority="" width="512" />
+										<h2>Iskanje po {{ allCostsCount() }} vnosih ni bilo uspešno.</h2>
+										<h3>Odstrani filtre ali poizkusi še enkrat.</h3>
+									</div>
+									<div></div>
+								}
+							}
+							@if (!deviceSize.isSmallScreen() && costs().length > 0) {
+								<div class="centre-divider"></div>
+							}
+						</div>
+						<div class="search-sort">
+							@if (
+								allCostsFilters.search.getValue().length > 0 || allCostsFilters.filterByType.getValue() !== undefined
+							) {
+								<button
+									mat-mini-fab
+									(click)="
+										clearSearchFilter.set(true);
+										allCostsFilters.search.next('');
+										allCostsFilters.filterByType.next(undefined)
+									">
+									<mat-icon>close</mat-icon>
+								</button>
+							}
+							<button
+								matBadge="&#8288;"
+								matBadgeSize="small"
+								matBadgeColor="primary"
+								[matBadgeHidden]="allCostsFilters.search.getValue().length === 0"
+								mat-mini-fab
+								[disabled]="allCostsCount() === 0"
+								(click)="openSearchSheet()">
+								<mat-icon>search</mat-icon>
+							</button>
+							<button
+								mat-mini-fab
+								matBadge="&#8288;"
+								matBadgeSize="small"
+								matBadgeColor="primary"
+								[disabled]="allCostsCount() === 0"
+								[matBadgeHidden]="allCostsFilters.filterByType.getValue() === undefined"
+								(click)="openFilterSheet()">
+								<mat-icon>filter_alt</mat-icon>
+							</button>
+						</div>
+						<button (click)="createNewCost()" class="fixed-br" mat-fab>
+							@if (isChristmasTime()) {
+								<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+							} @else {
+								<mat-icon>add</mat-icon>
+							}
+						</button>
+					</div>
+				}
+			</div>
+			<app-bottom-all-apps-button [vehicleId]="+vehicleId()" currentPage="vehicle-details" />
+		</mat-drawer-content>
+	</mat-drawer-container>
+}

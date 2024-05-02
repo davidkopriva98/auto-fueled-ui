@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, effect, inject, input, signal } from '@angular/core';
 import { Feature, MapBrowserEvent } from 'ol';
 import { Cluster } from 'ol/source';
 import VectorSource from 'ol/source/Vector';
@@ -13,6 +13,7 @@ import { boundingExtent } from 'ol/extent';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { Router } from '@angular/router';
 import { GenericMap } from '../generic-map';
+import { LatLong } from '../../entities/lat-lon';
 
 @Component({
 	selector: 'app-open-layers-map',
@@ -21,9 +22,12 @@ import { GenericMap } from '../generic-map';
 	providers: [DateFnsPipe],
 	standalone: true,
 })
-export class OpenLayersMapComponent extends GenericMap implements OnChanges {
-	@Input() stops: Stop[] = [];
-	@Input() disableOpenLink: 'true' | 'false' = 'false';
+export class OpenLayersMapComponent extends GenericMap {
+	points = input<(LatLong | Stop)[]>([]);
+	disableRedirectClick = input<boolean>(false);
+	disableClick = input<boolean>(false);
+
+	protected mapPoints = signal<(LatLong | Stop)[]>([]);
 
 	private readonly fromProjection = 'EPSG:4326';
 	private readonly toProjection = 'EPSG:3857';
@@ -56,10 +60,9 @@ export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 	constructor() {
 		super();
 		this.initZoom = 6;
-	}
 
-	ngOnChanges(changes: SimpleChanges) {
-		if (changes['stops']) {
+		effect(() => {
+			console.debug('Points have changed', this.points().length);
 			setTimeout(() => {
 				this.zone.runOutsideAngular(() => {
 					this.calculateCentre();
@@ -67,14 +70,14 @@ export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 					this.addPoints();
 				});
 			});
-		}
+		});
 	}
 
 	protected override calculateCentre(): void {
-		this.stops = this.stops.filter((stop) => stop.latitude && stop.longitude);
+		this.mapPoints.set([...this.points().filter((location) => location.latitude && location.longitude)]);
 
-		if (this.stops.length > 1) {
-			const projectedCoordinates = this.stops!.map((stop) =>
+		if (this.points.length > 1) {
+			const projectedCoordinates = this.mapPoints().map((stop) =>
 				proj4(this.fromProjection, this.toProjection, [stop.latitude!, stop.longitude!]),
 			);
 
@@ -82,14 +85,14 @@ export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 			const y = projectedCoordinates.map((coord) => coord[1]);
 			const z = projectedCoordinates.map((coord) => coord[2]);
 			const centroid = [
-				x.reduce((sum, value) => sum + value, 0) / this.stops.length,
-				y.reduce((sum, value) => sum + value, 0) / this.stops.length,
-				z.reduce((sum, value) => sum + value, 0) / this.stops.length,
+				x.reduce((sum, value) => sum + value, 0) / this.points.length,
+				y.reduce((sum, value) => sum + value, 0) / this.points.length,
+				z.reduce((sum, value) => sum + value, 0) / this.points.length,
 			];
 			this.centre = proj4(this.toProjection, this.fromProjection, centroid);
 			this.centre = [this.centre[1], this.centre[0], this.centre[2]];
 		} else {
-			this.centre = [this.stops[0].longitude!, this.stops[0].latitude!];
+			this.centre = [this.mapPoints()[0].longitude!, this.mapPoints()[0].latitude!];
 		}
 	}
 
@@ -105,7 +108,7 @@ export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 		}
 
 		visibleLayer.getFeatures(pixel).then((clickedFeatures) => {
-			if (clickedFeatures.length) {
+			if (clickedFeatures.length && !this.disableClick()) {
 				// Get clustered Coordinates
 				const features: Feature[] = clickedFeatures[0].get('features');
 				if (features.length > 1) {
@@ -114,7 +117,7 @@ export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 				} else {
 					const feature = features[0];
 					this.zone.run(() => {
-						if (this.disableOpenLink === 'true') {
+						if (this.disableRedirectClick()) {
 							this.snackbar.open(
 								`${feature.get('petrolStationBrand')}, ${this.date.transform(
 									feature.get('date'),
@@ -148,24 +151,48 @@ export class OpenLayersMapComponent extends GenericMap implements OnChanges {
 
 	private addPoints(): void {
 		const features: Feature[] = [];
-		const iconStyle = new Style({
-			image: new Icon({
-				src: '/assets/icons/marker.png',
-				scale: 0.5,
-			}),
-		});
-		this.stops.forEach((stop) => {
-			const feature = new Feature({
-				consumptionId: stop.partOfConsumptionId,
-				vehicleId: stop.vehicleId,
-				petrolStationBrand: stop.petrolStationDto?.brand ?? 'Ni podatka',
-				date: stop.date,
-				geometry: new Point(fromLonLat([stop.longitude!, stop.latitude!])),
-			});
+		let iconStyle: Style;
+
+		let pointsAreStops = false;
+		for (const location of this.mapPoints()) {
+			let feature: Feature<Point>;
+			if ((<Stop>location)?.id) {
+				pointsAreStops = true;
+				const stop = <Stop>location;
+				//Is stop
+				feature = new Feature({
+					consumptionId: stop.partOfConsumptionId,
+					vehicleId: stop?.vehicleId,
+					petrolStationBrand: stop.petrolStationDto?.brand ?? 'Ni podatka',
+					date: stop?.date,
+					geometry: new Point(fromLonLat([stop.longitude!, stop.latitude!])),
+				});
+			} else {
+				//is normal point
+				feature = new Feature({
+					geometry: new Point(fromLonLat([location.longitude!, location.latitude!])),
+				});
+			}
 			// Not working because is set in cluster
 			// feature.setStyle(iconStyle);
 			features.push(feature);
-		});
+		}
+
+		if (pointsAreStops) {
+			iconStyle = new Style({
+				image: new Icon({
+					src: '/assets/icons/marker.png',
+					scale: 0.5,
+				}),
+			});
+		} else {
+			iconStyle = new Style({
+				image: new Icon({
+					src: '/assets/icons/target.png',
+					scale: 0.5,
+				}),
+			});
+		}
 
 		const markerSource = new VectorSource();
 		markerSource.addFeatures(features);

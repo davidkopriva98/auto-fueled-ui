@@ -1,7 +1,7 @@
 <app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Zemljevid"></app-nav-bar>
 <div class="map-view">
 	<ng-container *ngIf="!loading()">
-		<app-open-layers-map [stops]="stops"></app-open-layers-map>
+		<app-open-layers-map [points]="stops"></app-open-layers-map>
 	</ng-container>
 	<ng-container *ngIf="loading()">
 		<mtx-loader></mtx-loader>
