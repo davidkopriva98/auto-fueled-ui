@@ -17,9 +17,10 @@ export class InputDateComponent {
 	datetimeFormControl = input.required<FormControl<Date | null>>();
 	disableTime = input<boolean>(false);
 	disableDate = input<boolean>(false);
+	setAsCurrent = input<boolean>(true);
 
-	dateFormControl: FormControl<Date> = new FormControl<Date>(new Date(), { nonNullable: true });
-	timeFormControl: FormControl<Date> = new FormControl<Date>(new Date(), { nonNullable: true });
+	dateFormControl: FormControl<Date | null> = new FormControl<Date>(new Date(), { nonNullable: true });
+	timeFormControl: FormControl<Date | null> = new FormControl<Date>(new Date(), { nonNullable: true });
 	private destroy = inject(DestroyRef);
 
 	constructor() {
@@ -37,14 +38,28 @@ export class InputDateComponent {
 				this.dateFormControl.enable();
 			}
 		});
+		effect(() => {
+			if (this.setAsCurrent()) {
+				this.dateFormControl = new FormControl<Date>(new Date(), { nonNullable: true });
+				this.timeFormControl = new FormControl<Date>(new Date(), { nonNullable: true });
+			} else {
+				this.dateFormControl = new FormControl<Date | null>(null);
+				this.timeFormControl = new FormControl<Date | null>(null);
+			}
+		});
 
 		effect(() => {
 			if (this.datetimeFormControl() != null) {
 				this.datetimeFormControl()
 					.valueChanges.pipe(takeUntilDestroyed(this.destroy))
 					.subscribe(() => {
-						this.dateFormControl.setValue(this.datetimeFormControl().value ?? new Date());
-						this.timeFormControl.setValue(this.datetimeFormControl().value ?? new Date());
+						if (this.setAsCurrent()) {
+							this.dateFormControl.setValue(this.datetimeFormControl().value ?? new Date());
+							this.timeFormControl.setValue(this.datetimeFormControl().value ?? new Date());
+						} else {
+							this.dateFormControl.setValue(this.datetimeFormControl().value);
+							this.timeFormControl.setValue(this.datetimeFormControl().value);
+						}
 					});
 			}
 		});
@@ -53,17 +68,17 @@ export class InputDateComponent {
 	dateChanged() {
 		this.datetimeFormControl().setValue(
 			set(this.datetimeFormControl().value!, {
-				date: getDate(this.dateFormControl.value),
-				month: getMonth(this.dateFormControl.value),
-				year: getYear(this.dateFormControl.value),
+				date: getDate(this.dateFormControl.value!),
+				month: getMonth(this.dateFormControl.value!),
+				year: getYear(this.dateFormControl.value!),
 			}),
 		);
 	}
 	timeChanged() {
 		this.datetimeFormControl().setValue(
 			set(this.datetimeFormControl().value!, {
-				hours: getHours(this.timeFormControl.value),
-				minutes: getMinutes(this.timeFormControl.value),
+				hours: getHours(this.timeFormControl.value!),
+				minutes: getMinutes(this.timeFormControl.value!),
 				seconds: 0,
 				milliseconds: 0,
 			}),
