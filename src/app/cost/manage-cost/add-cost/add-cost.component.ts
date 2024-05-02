@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ManageCostComponent } from '../manage-cost.component';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -12,10 +12,8 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
-import { CostRestApiService } from '../../services/cost-rest-api.service';
 import { Cost } from '../../entities/cost';
 import { format } from 'date-fns';
-import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-add-cost',
@@ -48,9 +46,6 @@ import { UserService } from '../../../services/user.service';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddCostComponent extends ManageCostComponent {
-	private costApi = inject(CostRestApiService);
-	private user = inject(UserService);
-
 	constructor() {
 		super();
 
@@ -73,16 +68,22 @@ export class AddCostComponent extends ManageCostComponent {
 				sumPrice: this.costForm.value.sumPrice ?? undefined,
 				createdBy: this.user.email!,
 				modifiedBy: this.user.email!,
+				refundAmount: this.costForm.value.refundAmount ?? undefined,
+				refundDate:
+					this.costForm.value.refundDate == null
+						? undefined
+						: format(this.costForm.value.refundDate, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			};
 			newCost.costItems = this.costItems();
-			this.costApi.createNewCost(+this.vehicleId(), newCost).subscribe({
+			this.costApi.createNewCost(this.vehicleId(), newCost).subscribe({
 				next: () => {
 					console.debug('Successfully created');
-					//todo add notification
+					this.snackbar.open('Strošek uspešno shranjen', 'OK');
 					this.location.back();
 				},
 				error: (err) => {
-					console.error('Failed to create new cost');
+					console.error('Failed to create new cost', err);
+					this.snackbar.open('Napaka pri ustvarjanju novega stroška!', 'OK');
 				},
 			});
 		}
