@@ -135,6 +135,8 @@ export class AllCostsComponent {
 		});
 		this.allCostsFilters.search.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
 			if (!this.clearSearchFilter()) {
+				this.loading.set(true);
+				this.costs.set([]);
 				this.fetchCosts();
 			}
 		});
