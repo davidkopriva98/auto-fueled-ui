@@ -1,6 +1,7 @@
 import { PetrolStation } from './petrol-station';
+import { LatLong } from '../map/entities/lat-lon';
 
-export interface Stop {
+export interface Stop extends LatLong {
 	id?: number;
 	date: string;
 	vehicleId?: number;
@@ -8,8 +9,6 @@ export interface Stop {
 	pricePerLitre?: number;
 	totalPrice?: number;
 	location?: string;
-	latitude?: number;
-	longitude?: number;
 	partOfConsumptionId?: number;
 	petrolStationDto?: PetrolStation;
 	countryCode?: string;
