@@ -22,6 +22,9 @@ import { ITEMS_ANIMATION } from '../../animations/list-items.animation';
 import { costListAnimation } from '../animations/cost-list.animation';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
 import { EditCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/edit-cost-item-dialog/edit-cost-item-dialog.component';
+import { CostRestApiService } from '../services/cost-rest-api.service';
+import { UserService } from '../../services/user.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -58,11 +61,21 @@ export class ManageCostComponent {
 	title!: string;
 	costForm!: FormGroup<CostForm>;
 	showDetailInputs = signal(false);
+	showRefundInputs = signal(false);
 	costItems = signal<CostItem[]>([]);
-	protected vehicleId = input.required<string>();
+
+	protected vehicleId = input.required({
+		transform: (value: string) => Number.parseInt(value),
+	});
+	protected loading = signal(false);
+
 	protected location = inject(Location);
+	protected costApi = inject(CostRestApiService);
+	protected user = inject(UserService);
+	protected snackbar = inject(MatSnackBar);
+
 	private costTypesResponse = input.required<HttpResponse<CostType[]> | HttpErrorResponse>();
-	costTypes = computed(() => {
+	protected costTypes = computed(() => {
 		if (this.costTypesResponse() instanceof HttpResponse) {
 			return (this.costTypesResponse() as HttpResponse<CostType[]>).body ?? [];
 		} else {
@@ -82,6 +95,8 @@ export class ManageCostComponent {
 			longitude: new FormControl(null),
 			name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(255)] }),
 			sumPrice: new FormControl({ value: null, disabled: false }),
+			refundDate: new FormControl<Date | null>(null),
+			refundAmount: new FormControl<number | null>(null),
 		});
 	}
 

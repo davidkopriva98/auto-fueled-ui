@@ -6,16 +6,16 @@
 	[vehicleId]="+vehicleId()"></app-nav-bar>
 <div class="form-wrapper">
 	<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
-		<app-label-manage title="Podatki o strošku"></app-label-manage>
+		<app-label-manage title="Podatki o strošku" />
 		<mat-form-field>
 			<mat-label>Ime stroška</mat-label>
 			<input #name formControlName="name" matInput placeholder="Vinjeta" required />
 			<mat-error *ngIf="costForm.controls.name.invalid">Ime je obvezno.</mat-error>
 			<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
 		</mat-form-field>
-		<app-label-manage title="Datum in čas stroška"></app-label-manage>
+		<app-label-manage title="Datum in čas stroška" />
 		<app-input-date [datetimeFormControl]="costForm.controls.date" />
-		<app-label-manage title="Vrsta in cena"></app-label-manage>
+		<app-label-manage title="Vrsta in cena" />
 		<div class="half">
 			<mat-form-field>
 				<mat-label>Tip stroška</mat-label>
@@ -33,10 +33,18 @@
 				<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
 			</mat-form-field>
 		</div>
-		<app-label-manage
-			(toggled)="showDetailInputs.set($event)"
-			[showToggle]="true"
-			title="Ostale podrobnosti"></app-label-manage>
+		<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
+		@if (showRefundInputs()) {
+			<div class="details" @expand @collapse>
+				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
+				<mat-form-field>
+					<mat-label>Cena</mat-label>
+					<input formControlName="refundAmount" matInput type="number" />
+					<span matSuffix>€&nbsp;</span>
+				</mat-form-field>
+			</div>
+		}
+		<app-label-manage (toggled)="showDetailInputs.set($event)" [showToggle]="true" title="Ostale podrobnosti" />
 		@if (showDetailInputs()) {
 			<div class="details" @expand @collapse>
 				<div class="half">
