@@ -42,4 +42,10 @@ export class CostRestApiService {
 	createNewCost(vehicleId: number, cost: Cost): Observable<HttpResponse<object>> {
 		return this.http.post(`${environment.apiUrl}/vehicle/${vehicleId}/costs/cost`, cost, { observe: 'response' });
 	}
+
+	updateCost(vehicleId: number, costId: number, cost: Cost): Observable<HttpResponse<object>> {
+		return this.http.put(`${environment.apiUrl}/vehicle/${vehicleId}/costs/cost/${costId}`, cost, {
+			observe: 'response',
+		});
+	}
 }

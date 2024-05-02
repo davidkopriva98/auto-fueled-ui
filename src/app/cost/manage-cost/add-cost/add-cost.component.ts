@@ -12,8 +12,6 @@ import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
-import { Cost } from '../../entities/cost';
-import { format } from 'date-fns';
 
 @Component({
 	selector: 'app-add-cost',
@@ -55,27 +53,7 @@ export class AddCostComponent extends ManageCostComponent {
 	protected override saveCost() {
 		super.saveCost();
 		if (this.costForm.valid) {
-			const newCost: Cost = {
-				costItems: this.costItems(),
-				costType: this.costForm.value.costType!,
-				date: format(this.costForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
-				description: this.costForm.value.description ?? undefined,
-				latitude: this.costForm.value.latitude ?? undefined,
-				longitude: this.costForm.value.longitude ?? undefined,
-				name: this.costForm.value.name!,
-				odo: this.costForm.value.odo ?? undefined,
-				location: this.costForm.value.location ?? undefined,
-				sumPrice: this.costForm.value.sumPrice ?? undefined,
-				createdBy: this.user.email!,
-				modifiedBy: this.user.email!,
-				refundAmount: this.costForm.value.refundAmount ?? undefined,
-				refundDate:
-					this.costForm.value.refundDate == null
-						? undefined
-						: format(this.costForm.value.refundDate, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
-			};
-			newCost.costItems = this.costItems();
-			this.costApi.createNewCost(this.vehicleId(), newCost).subscribe({
+			this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
 				next: () => {
 					console.debug('Successfully created');
 					this.snackbar.open('Strošek uspešno shranjen', 'OK');

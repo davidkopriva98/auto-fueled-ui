@@ -60,6 +60,24 @@ export class EditCostComponent extends ManageCostComponent {
 		this.title = 'Uredi strošek';
 	}
 
+	protected override saveCost() {
+		super.saveCost();
+		if (this.costForm.valid) {
+			this.newCost!.id = this.costId();
+			this.costApi.updateCost(this.vehicleId(), this.costId(), this.newCost!).subscribe({
+				next: () => {
+					console.debug('Successfully updated');
+					this.snackbar.open('Strošek uspešno posodobljen', 'OK');
+					this.location.back();
+				},
+				error: (err) => {
+					console.error(`Failed to update cost ${this.costId()}`, err);
+					this.snackbar.open('Napaka pri posodabljanju stroška!', 'OK');
+				},
+			});
+		}
+	}
+
 	private getCost(): void {
 		this.costApi.getCost(this.vehicleId(), this.costId()).subscribe({
 			next: (data) => {
@@ -81,6 +99,8 @@ export class EditCostComponent extends ManageCostComponent {
 						refundAmount: cost.refundAmount ?? null,
 						refundDate: cost.refundDate == undefined ? null : new Date(cost.refundDate!),
 					});
+
+					this.costItems.set(cost.costItems ?? []);
 				}
 			},
 			error: (err) => {

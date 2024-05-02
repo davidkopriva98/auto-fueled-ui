@@ -25,6 +25,8 @@ import { EditCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/e
 import { CostRestApiService } from '../services/cost-rest-api.service';
 import { UserService } from '../../services/user.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Cost } from '../entities/cost';
+import { format } from 'date-fns';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -73,7 +75,7 @@ export class ManageCostComponent {
 	protected costApi = inject(CostRestApiService);
 	protected user = inject(UserService);
 	protected snackbar = inject(MatSnackBar);
-
+	protected newCost?: Cost;
 	private costTypesResponse = input.required<HttpResponse<CostType[]> | HttpErrorResponse>();
 	protected costTypes = computed(() => {
 		if (this.costTypesResponse() instanceof HttpResponse) {
@@ -138,6 +140,30 @@ export class ManageCostComponent {
 
 	protected saveCost(): void {
 		this.costForm.markAllAsTouched();
+		if (this.costForm.valid) {
+			this.newCost = {
+				costItems: this.costItems(),
+				costType: this.costForm.value.costType!,
+				date: format(this.costForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+				description: this.costForm.value.description ?? undefined,
+				latitude: this.costForm.value.latitude ?? undefined,
+				longitude: this.costForm.value.longitude ?? undefined,
+				name: this.costForm.value.name!,
+				odo: this.costForm.value.odo ?? undefined,
+				location: this.costForm.value.location ?? undefined,
+				sumPrice: this.costForm.value.sumPrice ?? undefined,
+				createdBy: this.user.email!,
+				modifiedBy: this.user.email!,
+				refundAmount: this.costForm.value.refundAmount ?? undefined,
+				refundDate:
+					this.costForm.value.refundDate == null
+						? undefined
+						: format(this.costForm.value.refundDate, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
+			};
+			this.newCost.costItems = this.costItems();
+		} else {
+			this.newCost = undefined;
+		}
 	}
 
 	private calculateSum(): void {
