@@ -27,6 +27,9 @@ import { UserService } from '../../services/user.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Cost } from '../entities/cost';
 import { format } from 'date-fns';
+import { RouterLink } from '@angular/router';
+import { SelectedLocationService } from '../../services/selected-location.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -53,6 +56,7 @@ import { format } from 'date-fns';
 		MatSuffix,
 		MatFabButton,
 		TitleCasePipe,
+		RouterLink,
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
@@ -100,6 +104,13 @@ export class ManageCostComponent {
 			refundDate: new FormControl<Date | null>(null),
 			refundAmount: new FormControl<number | null>(null),
 		});
+
+		inject(SelectedLocationService)
+			.location.pipe(takeUntilDestroyed())
+			.subscribe((latLon) => {
+				this.costForm.controls.latitude.setValue(+latLon[1]);
+				this.costForm.controls.longitude.setValue(+latLon[0]);
+			});
 	}
 
 	protected deleteCostItem(index: number): void {
