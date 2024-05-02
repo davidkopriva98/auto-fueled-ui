@@ -4,6 +4,7 @@ import {
 	computed,
 	EventEmitter,
 	inject,
+	input,
 	Input,
 	OnInit,
 	Output,
@@ -27,6 +28,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
 import { isChristmasTime } from '../../helpers/christmas-time';
+import { RouterLink } from '@angular/router';
 
 @Component({
 	selector: 'app-nav-bar',
@@ -43,6 +45,7 @@ import { isChristmasTime } from '../../helpers/christmas-time';
 		MatProgressBarModule,
 		MtxPopoverModule,
 		TripsPopoverComponent,
+		RouterLink,
 	],
 })
 export class NavBarComponent implements OnInit {
@@ -52,6 +55,7 @@ export class NavBarComponent implements OnInit {
 	@Input() showApplicationName = false;
 	@Input() vehicleId?: number;
 	@Input() consumptionId?: number;
+	costId = input<number | undefined>(undefined);
 	@Input() drawer?: MatDrawer;
 	@Input() showSaveButton = false;
 	@Input() disableSaveButton = false;
