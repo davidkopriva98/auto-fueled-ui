@@ -4,6 +4,7 @@ import { AddCostComponent } from './manage-cost/add-cost/add-cost.component';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
 import { CostDetailsComponent } from './cost-details/cost-details.component';
+import { EditCostComponent } from './manage-cost/edit-cost/edit-cost.component';
 
 export const costRoutes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'all' },
@@ -28,17 +29,12 @@ export const costRoutes: Routes = [
 		canActivate: [AuthGuard],
 		title: 'Podrobnosti stroška - Autofueled',
 	},
-	/*{
-		path: ':vehicleId/edit',
-		component: EditVehicleComponent,
-		canActivate: [AuthGuard],
-		title: 'Urejanje vozila - Autofueled',
-		data: { resetCache: ['Vozila - Autofueled'] },
-	},
 	{
-		path: ':vehicleId/analytics',
-		component: VehicleAnalyticsComponent,
+		path: ':costId/edit',
+		component: EditCostComponent,
 		canActivate: [AuthGuard],
-		title: 'Statistika vozila - Autofueled',
-	},*/
+		title: 'Urejanje stroška - Autofueled',
+		data: { resetCache: ['Stroški - Autofueled'] },
+		resolve: { costTypesResponse: costTypesResolver },
+	},
 ];
