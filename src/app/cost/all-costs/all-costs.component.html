@@ -21,7 +21,12 @@
 						</div>
 					</mtx-loader>
 				} @else {
-					<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+					<div
+						[@preventAnim]="resetPage()"
+						#scrollList
+						[class.overflow-hidden]="loading()"
+						class="main-view"
+						id="scroll-list">
 						<div @list class="list list__costs" id="costs" [class.has-costs]="currentCostsCount() > 0">
 							@for (cost of costs(); track cost.id) {
 								<app-cost-card
