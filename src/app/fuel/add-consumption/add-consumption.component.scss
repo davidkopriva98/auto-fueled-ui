@@ -79,3 +79,10 @@ mat-slide-toggle {
 .fixed-br {
 	z-index: 7;
 }
+
+#driving-location-warn {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: 1rem;
+}
