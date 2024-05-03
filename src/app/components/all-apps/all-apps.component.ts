@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -25,16 +25,25 @@ import { redirectUrl } from '../../helpers/redirect-url';
 	styleUrls: ['./all-apps.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AllAppsComponent implements OnInit {
+export class AllAppsComponent {
 	vehicleId = input.required<number>();
 	mode = input.required<string>();
 	drawer = input<boolean>(true);
 
-	protected links: DrawerLink[] = [];
+	protected links = signal<DrawerLink[]>([]);
+	protected homeLink = signal<DrawerLink | undefined>(undefined);
+	protected editVehicleLink = signal<DrawerLink | undefined>(undefined);
 	protected auth = inject(AuthService);
 	protected readonly redirectUrl = redirectUrl;
 
-	ngOnInit(): void {
-		this.links = DrawerLinks.getLinks(this.mode(), this.vehicleId());
+	constructor() {
+		effect(
+			() => {
+				this.links.set(DrawerLinks.getLinks(this.mode(), this.vehicleId()));
+				this.homeLink.set(DrawerLinks.getAllVehiclesDrawerLink(this.mode()));
+				this.editVehicleLink.set(DrawerLinks.getEditVehicleDrawerLink(this.mode(), this.vehicleId()));
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 }
