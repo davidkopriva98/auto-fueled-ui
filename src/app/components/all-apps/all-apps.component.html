@@ -1,8 +1,11 @@
 <div [class.in-drawer]="drawer()">
-	@for (link of links; track link) {
+	@for (link of links(); track link) {
 		<a
 			[class.disabled]="link.disabled"
 			[id]="link.icon"
+			class="custom-button"
+			[class.custom-button__big]="link.bigButton"
+			[class.custom-button__small]="!link.bigButton"
 			[replaceUrl]="link.replaceUrl"
 			[routerLink]="link.disabled ? undefined : link.routerLink"
 			routerLinkActive="active">
@@ -15,7 +18,38 @@
 		</a>
 	}
 </div>
-<button (click)="auth.logout({ logoutParams: { returnTo: redirectUrl } })" id="logout-btn" mat-button>
-	<mat-icon>logout</mat-icon>
-	Odjava
-</button>
+@if (homeLink()) {
+	<div class="back-button">
+		<a
+			class="custom-button"
+			[class.custom-button__big]="homeLink()!.bigButton"
+			[class.custom-button__small]="!homeLink()!.bigButton"
+			[class.disabled]="homeLink()!.disabled"
+			[id]="homeLink()!.icon"
+			[replaceUrl]="homeLink()!.replaceUrl"
+			[routerLink]="homeLink()!.disabled ? undefined : homeLink()!.routerLink"
+			routerLinkActive="active">
+			<mat-card class="custom-mat-card image-button">
+				<div class="image-wrapper">
+					<img [ngSrc]="homeLink()!.imageSrc" alt="Icon" fill priority="" />
+				</div>
+				<span>{{ homeLink()!.name }}</span>
+			</mat-card>
+		</a>
+	</div>
+}
+<div class="bottom-buttons">
+	@if (editVehicleLink()) {
+		<a
+			[replaceUrl]="editVehicleLink()!.replaceUrl"
+			[routerLink]="editVehicleLink()!.disabled ? undefined : editVehicleLink()!.routerLink"
+			mat-button>
+			<mat-icon>edit</mat-icon>
+			{{ editVehicleLink()!.name }}
+		</a>
+	}
+	<button (click)="auth.logout({ logoutParams: { returnTo: redirectUrl } })" id="logout-btn" mat-button>
+		<mat-icon>logout</mat-icon>
+		Odjava
+	</button>
+</div>

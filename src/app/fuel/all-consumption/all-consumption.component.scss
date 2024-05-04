@@ -12,14 +12,26 @@
 	position: relative;
 
 	@media screen and (min-width: 960px) {
-		.consumption-card:nth-child(odd) {
+		app-consumption-card.consumption-card:nth-child(odd) {
 			margin-right: calc(50% - 18px);
 		}
-		.consumption-card:nth-child(odd):not(:first-child) {
+		app-consumption-card.consumption-card:nth-child(odd):not(:first-child) {
 			margin-top: -80px;
 		}
-		.consumption-card:nth-child(even) {
+		app-consumption-card.consumption-card:nth-child(even) {
 			margin-left: calc(50% - 12px);
+			margin-top: -80px;
+		}
+
+		/* Skeletons */
+		app-skeleton-vehicle-card.consumption-card:nth-child(odd) {
+			margin-right: calc(55% - 18px);
+		}
+		app-skeleton-vehicle-card.consumption-card:nth-child(odd):not(:first-child) {
+			margin-top: -80px;
+		}
+		app-skeleton-vehicle-card.consumption-card:nth-child(even) {
+			margin-left: calc(55% - 12px);
 			margin-top: -80px;
 		}
 	}

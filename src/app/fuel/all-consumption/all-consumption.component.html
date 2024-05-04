@@ -26,7 +26,12 @@
 						</div>
 					</mtx-loader>
 				}
-				<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+				<div
+					#scrollList
+					[class.overflow-hidden]="loading()"
+					class="main-view"
+					id="scroll-list"
+					[@preventAnim]="resetPage()">
 					@if (!loading() && consumptions().length > 0) {
 						<div @list class="list list__fuel-consumption" id="fuel-consumptions">
 							@for (fuel of consumptions(); track fuel.id) {

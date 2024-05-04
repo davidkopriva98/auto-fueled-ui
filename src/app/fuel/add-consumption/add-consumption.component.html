@@ -74,12 +74,10 @@
 				[vehicleId]="vehicleId"></app-input-location>
 
 			<app-label-manage title="Podatki o vožnji"></app-label-manage>
-
-			<app-input-driving-location
-				[cityFormControl]="consumptionStopForm.controls.cityDriving"
-				[motorwayFormControl]="consumptionStopForm.controls.motorwayDriving"
-				[ruralFormControl]="consumptionStopForm.controls.ruralDriving"
-				[tripDistance]="consumptionStopForm.value.trip!"></app-input-driving-location>
+			<div id="driving-location-warn">
+				<mat-icon>info</mat-icon>
+				<span>Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!</span>
+			</div>
 
 			<div id="driving-data">
 				<app-input-driving-mode

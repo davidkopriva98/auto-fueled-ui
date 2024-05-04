@@ -27,7 +27,7 @@ import { isChristmasTime } from '../../helpers/christmas-time';
 import { ConsumptionCardComponent } from '../../fuel/components/consumption-card/consumption-card.component';
 import { MatButton, MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { Router } from '@angular/router';
 import { CostCardComponent } from '../components/cost-card/cost-card.component';
 import { RouteCacheService } from '../../services/route-cache.service';
@@ -76,7 +76,7 @@ import { MatBadge } from '@angular/material/badge';
 		TitleCasePipe,
 		MatBadge,
 	],
-	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical],
+	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
 	templateUrl: './all-costs.component.html',
 	styleUrl: './all-costs.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -100,7 +100,6 @@ export class AllCostsComponent {
 	private bottomSheet = inject(MatBottomSheet);
 	private internalScrollPosition: number = 0;
 	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
-	private listeningForScroll = false;
 	private pageSize = 15;
 	private page = 0;
 
@@ -121,9 +120,8 @@ export class AllCostsComponent {
 		});
 
 		effect(() => {
-			if (this.scrollList() != undefined && !this.listeningForScroll) {
+			if (this.scrollList() != undefined) {
 				this.listenForScroll();
-				this.listeningForScroll = true;
 			}
 		});
 

@@ -23,7 +23,7 @@ export const ITEMS_ANIMATION = trigger('items', [
 				opacity: 0,
 				height: '0px',
 				margin: '0px',
-			})
+			}),
 		),
 	]),
 ]);
@@ -38,3 +38,5 @@ export function LIST_ANIMATION_WITH_LEAVE(delay = 200): AnimationTriggerMetadata
 export function LIST_ANIMATION(delay = 200): AnimationTriggerMetadata {
 	return trigger('list', [transition(':enter', [query('@items', stagger(delay, animateChild()))])]);
 }
+
+export const PREVENT_ANIMATION: AnimationTriggerMetadata = trigger('preventAnim', [transition('* => *', [])]);

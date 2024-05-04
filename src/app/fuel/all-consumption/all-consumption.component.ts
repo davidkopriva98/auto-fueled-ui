@@ -1,10 +1,10 @@
 import {
-	AfterViewInit,
 	ChangeDetectionStrategy,
 	ChangeDetectorRef,
 	Component,
 	computed,
 	DestroyRef,
+	effect,
 	ElementRef,
 	inject,
 	Input,
@@ -41,7 +41,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
-import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
@@ -53,7 +53,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 	selector: 'app-all-consumption',
 	templateUrl: './all-consumption.component.html',
 	styleUrls: ['./all-consumption.component.scss'],
-	animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION],
+	animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION, PREVENT_ANIMATION],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
 	imports: [
@@ -73,7 +73,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		AllAppsComponent,
 	],
 })
-export class AllConsumptionComponent implements OnInit, OnDestroy, AfterViewInit {
+export class AllConsumptionComponent implements OnInit, OnDestroy {
 	@Input({ required: true }) vehicleId!: number;
 	@Input() petrolStations: PetrolStation[] = [];
 	@Input() severities: Severity[] = [];
@@ -91,7 +91,7 @@ export class AllConsumptionComponent implements OnInit, OnDestroy, AfterViewInit
 	page!: number;
 	protected deviceSize = inject(DeviceSizeService);
 	protected readonly isChristmasTime = isChristmasTime;
-	private scrollList = viewChild.required<ElementRef<HTMLElement>>('scrollList');
+	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
 	private internalScrollPosition: number = 0;
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
@@ -106,20 +106,24 @@ export class AllConsumptionComponent implements OnInit, OnDestroy, AfterViewInit
 	private cd = inject(ChangeDetectorRef);
 	private destroy = inject(DestroyRef);
 
-	ngAfterViewInit() {
-		fromEvent(this.scrollList().nativeElement, 'scroll')
-			.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
-			.subscribe(() => {
-				const scrollPosition = this.scrollList().nativeElement.scrollTop;
-				const scrollWindow =
-					this.scrollList().nativeElement.scrollHeight - this.scrollList().nativeElement.offsetHeight;
-				this.internalScrollPosition = this.scrollList().nativeElement.scrollTop;
+	constructor() {
+		effect(() => {
+			if (this.scrollList()) {
+				fromEvent(this.scrollList()!.nativeElement, 'scroll')
+					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
+					.subscribe(() => {
+						const scrollPosition = this.scrollList()!.nativeElement.scrollTop;
+						const scrollWindow =
+							this.scrollList()!.nativeElement.scrollHeight - this.scrollList()!.nativeElement.offsetHeight;
+						this.internalScrollPosition = this.scrollList()!.nativeElement.scrollTop;
 
-				//Load new page if possible when 65% is scrolled
-				if (scrollPosition * 1.35 >= scrollWindow && (this.page + 1) * this.pageSize < this.allConsumptionCount()) {
-					this.fetchNewPage();
-				}
-			});
+						//Load new page if possible when 65% is scrolled
+						if (scrollPosition * 1.35 >= scrollWindow && (this.page + 1) * this.pageSize < this.allConsumptionCount()) {
+							this.fetchNewPage();
+						}
+					});
+			}
+		});
 	}
 
 	ngOnInit(): void {
@@ -169,7 +173,7 @@ export class AllConsumptionComponent implements OnInit, OnDestroy, AfterViewInit
 		if (this.consumptions() && this.consumptions().length > 0) {
 			this.scrollPosition.consumptionScrollPosition.set(
 				this.vehicleId!,
-				(this.scrollList().nativeElement as HTMLElement).scrollTop,
+				(this.scrollList()!.nativeElement as HTMLElement).scrollTop,
 			);
 			this.scrollPosition.consumptionPagePosition.set(this.vehicleId!, this.page);
 		}

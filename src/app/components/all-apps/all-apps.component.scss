@@ -18,26 +18,48 @@ div {
 	}
 }
 
-a {
-	min-height: 105px;
-	min-width: 105px;
+a.custom-button {
+	&__big {
+		min-height: 105px;
+		min-width: 105px;
+
+		.image-wrapper {
+			height: 45px;
+			width: 45px;
+		}
+
+		.image-button {
+			flex-direction: column;
+			padding: 1rem 1rem 0.5rem;
+		}
+
+		span {
+			padding-top: 1rem;
+		}
+	}
+
+	&__small {
+		.image-wrapper {
+			height: 25px;
+			width: 25px;
+		}
+		.image-button {
+			flex-direction: row;
+			padding: 0.5rem;
+			gap: 0.5rem;
+		}
+	}
+
 	color: rgba(0, 0, 0, 0.87) !important;
 	text-decoration: none !important;
 
 	.image-wrapper {
-		height: 45px;
-		width: 45px;
 		overflow: hidden;
 		position: relative;
 	}
 	.image-button {
 		display: flex;
-		flex-direction: column;
-		padding: 1rem 1rem 0.5rem;
 		align-items: center;
-	}
-	span {
-		padding-top: 1rem;
 	}
 
 	&.active:not(#home) mat-card {
@@ -51,7 +73,10 @@ a {
 		cursor: default !important;
 
 		mat-card {
-			box-shadow: 0 1px 1px -1px rgba(0, 0, 0, 0.14), 0 1px 1px 0 rgba(0, 0, 0, 0.07), 0 1px 1px 0 rgba(0, 0, 0, 0.06) !important;
+			box-shadow:
+				0 1px 1px -1px rgba(0, 0, 0, 0.14),
+				0 1px 1px 0 rgba(0, 0, 0, 0.07),
+				0 1px 1px 0 rgba(0, 0, 0, 0.06) !important;
 		}
 
 		img {
@@ -60,6 +85,12 @@ a {
 	}
 }
 
-#logout-btn {
-	margin: 0 auto;
+div.back-button {
+	margin-top: auto;
+}
+
+div.bottom-buttons {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
 }
