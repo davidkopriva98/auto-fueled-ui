@@ -4,6 +4,7 @@ import { Observable } from 'rxjs';
 import { Cost } from '../entities/cost';
 import { environment } from '../../../environments/environment';
 import { AllCostsResponse } from '../entities/all-costs-response';
+import { CostDetailsResponse } from '../entities/cost-details-response';
 
 @Injectable({
 	providedIn: 'root',
@@ -33,8 +34,8 @@ export class CostRestApiService {
 		});
 	}
 
-	getCost(vehicleId: number, costId: number): Observable<HttpResponse<Cost>> {
-		return this.http.get<Cost>(`${environment.apiUrl}/vehicle/${vehicleId}/costs/cost/${costId}`, {
+	getCost(vehicleId: number, costId: number): Observable<HttpResponse<CostDetailsResponse>> {
+		return this.http.get<CostDetailsResponse>(`${environment.apiUrl}/vehicle/${vehicleId}/costs/cost/${costId}`, {
 			observe: 'response',
 		});
 	}

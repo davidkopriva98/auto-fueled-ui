@@ -81,6 +81,14 @@
 					<span>{{ cost()?.description }}</span>
 				}
 			</div>
+			@if (costFiles().length > 0) {
+				<app-label-manage title="Datoteke"></app-label-manage>
+				<div class="files">
+					@for (file of costFiles(); track $index) {
+						<app-file-card [fileName]="file.name" />
+					}
+				</div>
+			}
 			@if ((cost()?.costItems ?? []).length > 0) {
 				<app-label-manage title="Postavke stroška"></app-label-manage>
 				<div class="cost-items">

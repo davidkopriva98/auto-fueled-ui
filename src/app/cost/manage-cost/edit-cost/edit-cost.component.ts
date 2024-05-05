@@ -87,7 +87,7 @@ export class EditCostComponent extends ManageCostComponent {
 					this.snackbar.open('Strošek ni najden!', 'OK');
 					this.location.back();
 				} else {
-					const cost = data.body!;
+					const cost = data.body!.costEntity!;
 					this.costForm.setValue({
 						costType: this.costTypes().find((costType) => costType.id === cost.costType.id) ?? null,
 						location: cost.location ?? null,
