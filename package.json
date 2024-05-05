@@ -1,6 +1,6 @@
 {
   "name": "auto-fueled-ui",
-  "version": "2023.5.1",
+  "version": "2023.5.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",
@@ -22,7 +22,7 @@
     "@angular/platform-browser-dynamic": "^17.3.7",
     "@angular/router": "^17.3.7",
     "@auth0/auth0-angular": "^2.2.0",
-    "@ng-matero/extensions": "^17.1.0",
+    "@ng-matero/extensions": "^17.3.0",
     "@ng-matero/extensions-date-fns-adapter": "^17.1.0",
     "chart.js": "^4.4.1",
     "chartjs-plugin-zoom": "^2.0.1",
