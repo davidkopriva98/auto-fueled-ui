@@ -2,18 +2,17 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
-	EventEmitter,
 	inject,
 	input,
 	Input,
 	OnInit,
-	Output,
+	output,
 	Signal,
 	signal,
 	WritableSignal,
 } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { Location, NgIf } from '@angular/common';
+import { Location } from '@angular/common';
 import { MatDrawer } from '@angular/material/sidenav';
 import { NavigationStatusService } from '../../services/navigation-status.service';
 import { EditPartConsumptionBottomSheetComponent } from '../../fuel/components/edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
@@ -38,7 +37,6 @@ import { RouterLink } from '@angular/router';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatToolbarModule,
-		NgIf,
 		MatButtonModule,
 		MatIconModule,
 		AuthButtonComponent,
@@ -61,7 +59,8 @@ export class NavBarComponent implements OnInit {
 	@Input() disableSaveButton = false;
 	@Input() showTripButton = false;
 	@Input() allowFairlyLights = false;
-	@Output() onSave = new EventEmitter<unknown>();
+	onSave = output();
+	addFile = output();
 
 	showLoading: WritableSignal<boolean> = signal(false);
 	protected deviceSize = inject(DeviceSizeService);

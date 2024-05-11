@@ -80,7 +80,7 @@ export class ManageCostComponent {
 	protected user = inject(UserService);
 	protected snackbar = inject(MatSnackBar);
 	protected newCost?: Cost;
-	private costTypesResponse = input.required<HttpResponse<CostType[]> | HttpErrorResponse>();
+	protected costTypesResponse = input.required<HttpResponse<CostType[]> | HttpErrorResponse>();
 	protected costTypes = computed(() => {
 		if (this.costTypesResponse() instanceof HttpResponse) {
 			return (this.costTypesResponse() as HttpResponse<CostType[]>).body ?? [];

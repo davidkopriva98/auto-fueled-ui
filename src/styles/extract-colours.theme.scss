@@ -12,6 +12,9 @@
 		--primary-colour: #{mat.get-color-from-palette($primary-palette, 500)};
 		--accent-colour: #{mat.get-color-from-palette($accent-palette, 500)};
 		--warn-colour: #{mat.get-color-from-palette($warn-palette, 500)};
+
+		--very-light-primary-colour: #{mat.get-color-from-palette($primary-palette, 100)};
+		--very-light-accent-colour: #{mat.get-color-from-palette($accent-palette, 100)};
 	}
 }
 
