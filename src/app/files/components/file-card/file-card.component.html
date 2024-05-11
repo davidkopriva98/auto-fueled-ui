@@ -1,3 +1,6 @@
-<mat-card class="custom-mat-card">
-	<span>{{ fileName() }}</span>
+<mat-card (click)="download()" class="custom-mat-card">
+	<span>{{ fileName() | fileName }}</span>
+	<button (click)="$event.stopImmediatePropagation(); deleted.emit()" mat-icon-button>
+		<mat-icon>delete</mat-icon>
+	</button>
 </mat-card>
