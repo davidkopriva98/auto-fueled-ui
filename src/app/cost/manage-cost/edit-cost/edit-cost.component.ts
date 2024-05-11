@@ -46,7 +46,7 @@ import { RouterLink } from '@angular/router';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditCostComponent extends ManageCostComponent {
-	private costId = input.required({
+	protected costId = input.required({
 		transform: (value: string) => Number.parseInt(value),
 	});
 
