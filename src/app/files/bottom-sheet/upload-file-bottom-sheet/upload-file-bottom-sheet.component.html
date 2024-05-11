@@ -1,0 +1,22 @@
+<h2>Naloži datoteko</h2>
+<div class="content">
+	<div (fileDropped)="setFile($event)" appDragAndDrop class="drag-and-drop">
+		@if (selectedFile() === undefined) {
+			<button (click)="imageUpload.click()" color="accent" mat-raised-button>Izberite datoteko</button>
+			<span>ali</span>
+			<span>povleci in spusti datoteko tukaj.</span>
+		} @else {
+			<span>{{ selectedFile()!.name }}</span>
+			<button (click)="removeFile()" color="accent" mat-raised-button>Odstrani datoteko</button>
+		}
+		<input #imageUpload (change)="oldSetFile($event)" id="file-upload" type="file" />
+
+		<div class="overlay">
+			<h1 id="drop-msg">Spusti datoteko tukaj</h1>
+		</div>
+	</div>
+</div>
+<div class="actions">
+	<button (click)="bottomSheetRef.dismiss('false')" mat-button>Prekliči</button>
+	<button (click)="uploadFile()" cdkFocusInitial color="accent" mat-raised-button>Naloži</button>
+</div>
