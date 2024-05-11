@@ -1,4 +1,9 @@
-<app-nav-bar [costId]="costId()" [showBack]="true" [vehicleId]="vehicleId()" subtitle="Podrobnosti stroška" />
+<app-nav-bar
+	(addFile)="openAddFile()"
+	[costId]="costId()"
+	[showBack]="true"
+	[vehicleId]="vehicleId()"
+	subtitle="Podrobnosti stroška" />
 @defer (when cost() != undefined) {
 	<div class="cost-detail-wrapper">
 		<div class="cost-detail">
@@ -85,7 +90,7 @@
 				<app-label-manage title="Datoteke"></app-label-manage>
 				<div class="files">
 					@for (file of costFiles(); track $index) {
-						<app-file-card [fileName]="file.name" />
+						<app-file-card (deleted)="confirmDeleteFile(file.name)" [fileName]="file.name" />
 					}
 				</div>
 			}

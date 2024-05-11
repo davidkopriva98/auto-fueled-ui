@@ -107,7 +107,8 @@ div.tbl-header {
 	}
 }
 
-div.cost-items {
+div.cost-items,
+div.files {
 	@media screen and (max-width: 599.98px) {
 		gap: 0.5rem;
 	}

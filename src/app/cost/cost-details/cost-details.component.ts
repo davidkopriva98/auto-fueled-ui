@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, Signal, signal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	DestroyRef,
+	effect,
+	inject,
+	input,
+	Signal,
+	signal,
+} from '@angular/core';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MtxLoader } from '@ng-matero/extensions/loader';
 import { CostRestApiService } from '../services/cost-rest-api.service';
@@ -15,6 +25,14 @@ import { LatLong } from '../../map/entities/lat-lon';
 import { collapse, expand } from '../../animations/animations';
 import { FileName } from '../../files/entities/file-name';
 import { FileCardComponent } from '../../files/components/file-card/file-card.component';
+import { FilesRestApiService } from '../../files/files-rest-api.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { FileNamePipe } from '../../files/pipes/file-name.pipe';
+import { MatDialog } from '@angular/material/dialog';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ConfirmDialogComponent } from '../../dialogs/confirm-dialog/confirm-dialog.component';
+import { UploadFileBottomSheetComponent } from '../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-cost-details',
@@ -36,13 +54,14 @@ import { FileCardComponent } from '../../files/components/file-card/file-card.co
 	styleUrl: './cost-details.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [collapse, expand],
+	providers: [FileNamePipe],
 })
 export class CostDetailsComponent {
 	vehicleId = input.required({
 		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
 	});
 	costId = input.required({
-		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
+		transform: (value: string) => Number.parseInt(value),
 	});
 
 	cost = signal<Cost | undefined>(undefined);
@@ -61,10 +80,60 @@ export class CostDetailsComponent {
 	private location = inject(Location);
 	private deviceSize = inject(DeviceSizeService);
 	protected isSmall = computed(() => this.deviceSize.isSmallScreen());
+	private filesApi = inject(FilesRestApiService);
+	private fileNamePipe = inject(FileNamePipe);
+	private snackbar = inject(MatSnackBar);
+	private dialog = inject(MatDialog);
+	private bottomSheet = inject(MatBottomSheet);
+	private destroy = inject(DestroyRef);
 
 	constructor() {
 		effect(() => {
 			this.getCostItem();
+		});
+	}
+
+	protected openAddFile(): void {
+		const botSheet = this.bottomSheet.open(UploadFileBottomSheetComponent, {
+			panelClass: 'curved-sheet',
+			data: { type: 'cost', id: this.costId() },
+		});
+		botSheet.afterDismissed().subscribe((result) => {
+			if (result === 'true') {
+				this.getCostItem();
+			}
+		});
+	}
+
+	protected confirmDeleteFile(fileName: string): void {
+		const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+			data: {
+				title: 'Izbriši datoteko',
+				description: `Ali res želiš izbrisati datoteko ${this.fileNamePipe.transform(fileName)}?`,
+			},
+			maxWidth: '95vw',
+			disableClose: true,
+		});
+		dialogRef
+			.afterClosed()
+			.pipe(takeUntilDestroyed(this.destroy))
+			.subscribe((result) => {
+				if (result == 'true') {
+					this.deleteFile(fileName);
+				}
+			});
+	}
+
+	private deleteFile(fileName: string): void {
+		this.filesApi.deleteFile(fileName).subscribe({
+			next: (value) => {
+				this.costFiles.update((oldValues) => oldValues.slice().filter((file) => file.name !== fileName));
+				this.snackbar.open(`Datoteka ${this.fileNamePipe.transform(fileName)} izbrisana`, 'OK');
+			},
+			error: (err) => {
+				this.snackbar.open('Napaka pri brisanju', 'OK');
+				console.error(`Error while deleting file ${fileName}`, err);
+			},
 		});
 	}
 
