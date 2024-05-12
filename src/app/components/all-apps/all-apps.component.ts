@@ -8,6 +8,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@auth0/auth0-angular';
 import { redirectUrl } from '../../helpers/redirect-url';
+import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
 	selector: 'app-all-apps',
@@ -33,7 +34,9 @@ export class AllAppsComponent {
 	protected links = signal<DrawerLink[]>([]);
 	protected homeLink = signal<DrawerLink | undefined>(undefined);
 	protected editVehicleLink = signal<DrawerLink | undefined>(undefined);
+
 	protected auth = inject(AuthService);
+	protected deviceSize = inject(DeviceSizeService);
 	protected readonly redirectUrl = redirectUrl;
 
 	constructor() {

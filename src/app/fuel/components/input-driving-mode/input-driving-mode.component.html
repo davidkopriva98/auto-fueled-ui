@@ -4,6 +4,7 @@
 		(change)="drivingModeChanged($event)"
 		[(value)]="selectedDrivingModes"
 		[disabled]="isFirstFuel"
+		hideMultipleSelectionIndicator="true"
 		multiple>
 		<mat-button-toggle aria-label="Eco driving" value="eco">
 			<img alt="Eco image" class="button-img" src="assets/icons/eco.png" />

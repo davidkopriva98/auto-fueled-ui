@@ -105,7 +105,7 @@
 				<ng-container *ngIf="showDrivingStyle()">
 					<div class="section" id="driving-data">
 						<p>Način vožnje</p>
-						<mat-button-toggle-group [(value)]="selectedDrivingModes" multiple>
+						<mat-button-toggle-group [(value)]="selectedDrivingModes" hideMultipleSelectionIndicator="true" multiple>
 							<mat-button-toggle aria-label="Normal driving" value="normal">
 								<img alt="Car speed image" class="button-img" src="assets/icons/slow.png" />
 							</mat-button-toggle>

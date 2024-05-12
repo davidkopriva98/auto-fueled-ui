@@ -4,8 +4,7 @@
 			[class.disabled]="link.disabled"
 			[id]="link.icon"
 			class="custom-button"
-			[class.custom-button__big]="link.bigButton"
-			[class.custom-button__small]="!link.bigButton"
+			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
 			[replaceUrl]="link.replaceUrl"
 			[routerLink]="link.disabled ? undefined : link.routerLink"
 			routerLinkActive="active">
@@ -22,8 +21,7 @@
 	<div class="back-button">
 		<a
 			class="custom-button"
-			[class.custom-button__big]="homeLink()!.bigButton"
-			[class.custom-button__small]="!homeLink()!.bigButton"
+			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
 			[class.disabled]="homeLink()!.disabled"
 			[id]="homeLink()!.icon"
 			[replaceUrl]="homeLink()!.replaceUrl"

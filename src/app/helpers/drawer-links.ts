@@ -8,7 +8,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/icons/fleet.png',
 			routerLink: '/',
 			replaceUrl: true,
-			bigButton: true,
 		};
 	}
 
@@ -19,7 +18,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/icons/fuel.png',
 			routerLink: `/vehicle/${vehicleId}/fuel/all`,
 			replaceUrl: true,
-			bigButton: true,
 		};
 	}
 
@@ -30,7 +28,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/map.png',
 			routerLink: `/vehicle/${vehicleId}/map`,
 			replaceUrl: false,
-			bigButton: false,
 		};
 	}
 
@@ -41,7 +38,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/icons/other.png',
 			routerLink: `/vehicle/${vehicleId}/tyre`,
 			replaceUrl: true,
-			bigButton: true,
 		};
 	}
 
@@ -53,7 +49,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/money-bag.png',
 			replaceUrl: true,
 			routerLink: `/vehicle/${vehicleId}/cost`,
-			bigButton: true,
 		};
 	}
 
@@ -64,7 +59,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/gas-station.png',
 			routerLink: `/petrol-station/all`,
 			replaceUrl: false,
-			bigButton: true,
 		};
 	}
 
@@ -75,7 +69,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/icons/palette.png',
 			routerLink: `/vehicle/${vehicleId}/severity`,
 			replaceUrl: false,
-			bigButton: false,
 		};
 	}
 
@@ -86,7 +79,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/analytics.png',
 			routerLink: `/vehicle/${vehicleId}/analytics`,
 			replaceUrl: true,
-			bigButton: false,
 		};
 	}
 
@@ -97,7 +89,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/report.png',
 			routerLink: `/vehicle/${vehicleId}/chart`,
 			replaceUrl: true,
-			bigButton: false,
 		};
 	}
 
@@ -118,7 +109,6 @@ export class DrawerLinks {
 			imageSrc: 'assets/icons/new-car.png',
 			routerLink: `/vehicle/add`,
 			replaceUrl: false,
-			bigButton: true,
 		};
 	}
 
