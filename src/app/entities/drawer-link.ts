@@ -5,5 +5,4 @@ export interface DrawerLink {
 	name: string;
 	replaceUrl: boolean;
 	disabled?: boolean;
-	bigButton?: boolean;
 }
