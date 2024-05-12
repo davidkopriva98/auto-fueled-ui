@@ -18,9 +18,9 @@
 			@if (title) {
 				<span [class.text-bottom]="deviceSize.isSmallScreen() && subtitle && subtitle.length > 0" id="title-text">
 					{{ title }}
-					<ng-container *ngIf="!deviceSize.isSmallScreen() && subtitle && subtitle.length > 0">
+					@if (!deviceSize.isSmallScreen() && subtitle && subtitle.length > 0) {
 						- {{ subtitle }}
-					</ng-container>
+					}
 				</span>
 			}
 			@if (deviceSize.isSmallScreen()) {
