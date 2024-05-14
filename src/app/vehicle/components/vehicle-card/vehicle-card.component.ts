@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Vehicle } from '../../../entities/vehicle';
 import { SafeUrl } from '@angular/platform-browser';
 import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatRippleModule } from '@angular/material/core';
 import { MatCardModule } from '@angular/material/card';
@@ -16,29 +16,36 @@ import { isChristmasTime } from '../../../helpers/christmas-time';
 	styleUrls: ['./vehicle-card.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	standalone: true,
-	imports: [MatCardModule, MatRippleModule, RouterLink, NgIf, MatButtonModule, MatIconModule],
+	imports: [MatCardModule, MatRippleModule, RouterLink, MatButtonModule, MatIconModule, NgOptimizedImage],
 })
-export class VehicleCardComponent implements OnInit {
-	@Input() vehicle?: Vehicle;
-	imageUrl?: SafeUrl;
-	isFavourite = false;
-	@Output() changedFavourite = new EventEmitter<Vehicle>();
+export class VehicleCardComponent {
+	vehicle = input.required<Vehicle>();
+	imageUrl = computed<SafeUrl | undefined>(() => {
+		if (this.vehicle().image && this.vehicle().image != null) {
+			return this.vehicle().image;
+		}
+		return undefined;
+	});
+	isFavourite = signal(false);
+	changedFavourite = output<Vehicle>();
 	protected readonly isChristmasTime = isChristmasTime;
 
-	constructor(private cookie: CookieManagerService) {}
-
-	ngOnInit(): void {
-		this.imageUrl = this.vehicle?.image!;
-		this.isFavourite = this.cookie.favouriteVehicles.has(this.vehicle!.id!);
+	constructor(private cookie: CookieManagerService) {
+		effect(
+			() => {
+				this.isFavourite.set(this.cookie.favouriteVehicles.has(this.vehicle().id!));
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	toggleFavourite(): void {
-		this.isFavourite = !this.isFavourite;
-		if (this.isFavourite) {
-			this.cookie.addVehicleToFavourite(this.vehicle!.id!);
+		this.isFavourite.set(!this.isFavourite());
+		if (this.isFavourite()) {
+			this.cookie.addVehicleToFavourite(this.vehicle().id!);
 		} else {
-			this.cookie.removeVehicleFromFavourite(this.vehicle!.id!);
+			this.cookie.removeVehicleFromFavourite(this.vehicle().id!);
 		}
-		this.changedFavourite.emit(this.vehicle);
+		this.changedFavourite.emit(this.vehicle());
 	}
 }
