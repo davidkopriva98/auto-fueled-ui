@@ -13,7 +13,7 @@ import { ConsumptionRestApiService } from '../../services/consumption-rest-api.s
 import { Vehicle } from '../../entities/vehicle';
 import { ConsumptionStatistics } from '../../entities/consumption-statistics';
 import { RouterLink } from '@angular/router';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
 import { DecimalPipe, Location, NgIf, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
