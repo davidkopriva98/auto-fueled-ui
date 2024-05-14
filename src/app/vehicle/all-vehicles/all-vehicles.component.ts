@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';

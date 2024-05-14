@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Router } from '@angular/router';
 import { UserService } from '../../../services/user.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,6 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-add-vehicle',
@@ -35,6 +36,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatSlideToggle,
 	],
 })
 export class AddVehicleComponent extends ManageVehicleComponent implements OnInit {
@@ -42,7 +44,7 @@ export class AddVehicleComponent extends ManageVehicleComponent implements OnIni
 		private snackBar: MatSnackBar,
 		private vehicleApi: VehicleRestApiService,
 		private router: Router,
-		user: UserService
+		user: UserService,
 	) {
 		super(user);
 	}

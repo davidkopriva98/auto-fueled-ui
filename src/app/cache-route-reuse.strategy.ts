@@ -33,8 +33,9 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 		return this.routeStore.get(this.getKey(route))!;
 	}
 	shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
-		if (curr.routeConfig && curr.data['resetCache']) {
-			const resetCacheEnd: string[] = curr.data['resetCache'];
+		const currRoute = this.getChild(curr);
+		if (currRoute.routeConfig && currRoute.data['resetCache']) {
+			const resetCacheEnd: string[] = currRoute.data['resetCache'];
 
 			Array.from(this.routeStore.keys())
 				.filter((key) => resetCacheEnd.some((value) => key.endsWith(value)))
@@ -49,6 +50,10 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 				});
 		}
 		return future.routeConfig === curr.routeConfig;
+	}
+
+	private getChild(route: ActivatedRouteSnapshot): ActivatedRouteSnapshot {
+		return route.firstChild ? this.getChild(route.firstChild) : route;
 	}
 
 	private getKey(route: ActivatedRouteSnapshot): string {

@@ -11,6 +11,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-add-petrol-station',
@@ -28,6 +29,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatSlideToggle,
 	],
 })
 export class AddPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {

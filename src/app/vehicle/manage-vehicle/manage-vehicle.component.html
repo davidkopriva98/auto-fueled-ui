@@ -19,7 +19,12 @@
 				</mat-option>
 			</mat-select>
 		</mat-form-field>
-		<app-image-upload [imageFormControl]="vehicleForm.controls.image" [imagePreview]="image"></app-image-upload>
+		@if (edit) {
+			<div>
+				<mat-slide-toggle formControlName="replaceImage">Shrani novo sliko</mat-slide-toggle>
+			</div>
+		}
+		<app-image-upload [imageFormControl]="vehicleForm.controls.newImage" [imagePreview]="image"></app-image-upload>
 		<div class="empty-space"></div>
 		<button (click)="saveVehicle()" class="fixed-br" color="accent" mat-fab>
 			<mat-icon>save</mat-icon>

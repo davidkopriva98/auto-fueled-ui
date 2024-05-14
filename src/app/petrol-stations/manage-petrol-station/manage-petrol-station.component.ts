@@ -12,6 +12,8 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { UserService } from '../../services/user.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-manage-petrol-station.ts',
@@ -27,15 +29,18 @@ import { PetrolStationRestApiService } from '../../services/petrol-station-rest-
 		ImageUploadComponent,
 		MatButtonModule,
 		MatIconModule,
+		MatSlideToggle,
 	],
 })
 export class ManagePetrolStationComponent {
 	title?: string;
-	image: string | ArrayBuffer | null = null;
+	image?: string | ArrayBuffer;
+	edit = false;
 
 	petrolStationForm = new FormGroup<PetrolStationForm>({
 		brand: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-		image: new FormControl(null),
+		newImage: new FormControl(undefined, { nonNullable: true }),
+		replaceImage: new FormControl({ value: false, disabled: true }, { nonNullable: true }),
 	});
 	newPetrolStation?: PetrolStation;
 
@@ -44,11 +49,19 @@ export class ManagePetrolStationComponent {
 	protected location = inject(Location);
 	protected user = inject(UserService);
 
+	constructor() {
+		this.petrolStationForm.controls.newImage.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+			this.petrolStationForm.controls.replaceImage.enable();
+			this.petrolStationForm.controls.replaceImage.setValue(true);
+		});
+	}
+
 	savePetrolStation(): void {}
 
 	protected createPetrolStation(): void {
 		this.newPetrolStation = {
-			image: this.petrolStationForm.controls.image.value,
+			newImage: this.petrolStationForm.controls.newImage.value,
+			replaceImage: this.petrolStationForm.controls.replaceImage.value,
 			brand: this.petrolStationForm.controls.brand.value,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,

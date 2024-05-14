@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, Input, OnInit } from '@angular/core';
 import { DrawerLinks } from '../../helpers/drawer-links';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 import { NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Vehicle } from '../../entities/vehicle';
 import { View } from '../helpers/view';
@@ -56,7 +56,7 @@ export class TyresMainPageComponent implements OnInit {
 		this.router.events
 			.pipe(
 				takeUntilDestroyed(),
-				filter((event) => event instanceof NavigationStart)
+				filter((event) => event instanceof NavigationStart),
 			)
 			.subscribe((event) => {
 				const navigationStarted: NavigationStart = event as NavigationStart;

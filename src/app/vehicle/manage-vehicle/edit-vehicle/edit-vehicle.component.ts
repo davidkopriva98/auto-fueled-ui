@@ -1,7 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Location, NgFor, NgIf } from '@angular/common';
 import { UserService } from '../../../services/user.service';
 import { Vehicle } from '../../../entities/vehicle';
@@ -15,6 +15,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-edit-vehicle',
@@ -35,6 +36,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatSlideToggle,
 	],
 })
 export class EditVehicleComponent extends ManageVehicleComponent implements OnInit {
@@ -45,17 +47,17 @@ export class EditVehicleComponent extends ManageVehicleComponent implements OnIn
 		private snackBar: MatSnackBar,
 		private vehicleApi: VehicleRestApiService,
 		private location: Location,
-		user: UserService
+		user: UserService,
 	) {
 		super(user);
+		this.edit = true;
 	}
 
 	override ngOnInit() {
-		this.vehicleApi.getVehicle(this.vehicleId).subscribe({
+		this.vehicleApi.getVehicle(this.vehicleId, true).subscribe({
 			next: (response) => {
 				this.oldVehicle = response;
 				this.title = `Uredi vozilo ${response.make} ${response.model}`;
-				this.vehicleForm.controls.image.setValue(response.image);
 				this.vehicleForm.controls.make.setValue(response.make);
 				this.vehicleForm.controls.model.setValue(response.model);
 				this.vehicleForm.controls.fuelType.setValue(response.fuelType ?? null);

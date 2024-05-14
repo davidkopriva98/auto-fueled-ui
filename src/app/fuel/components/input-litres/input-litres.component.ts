@@ -20,7 +20,7 @@ import { NearestFuelPricesRestApiService } from '../../../services/nearest-fuel-
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
 import { Vehicle } from '../../../entities/vehicle';
 import { MatButtonModule } from '@angular/material/button';
 import { NgIf } from '@angular/common';
@@ -60,7 +60,7 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 		private bottomSheet: MatBottomSheet,
 		private dialog: MatDialog,
 		public snackBar: MatSnackBar,
-		private vehicleApi: VehicleRestApiService
+		private vehicleApi: VehicleRestApiService,
 	) {}
 
 	ngOnDestroy(): void {

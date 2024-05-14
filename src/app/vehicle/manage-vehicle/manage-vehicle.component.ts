@@ -15,6 +15,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-manage-vehicle',
@@ -35,28 +37,33 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatSlideToggle,
 	],
 })
 export class ManageVehicleComponent implements OnInit {
 	title?: string;
-	image: string | ArrayBuffer | null = null;
-
+	image?: string | ArrayBuffer;
 	readonly fuels: FuelType[] = [
 		{ code: 'petrol', name: 'Bencin' },
 		{ code: 'diesel', name: 'Dizel' },
 		{ code: 'other', name: 'Ostalo' },
 	];
-
 	vehicleForm = new FormGroup<VehicleForm>({
 		make: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
 		model: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-		image: new FormControl(null),
+		newImage: new FormControl(undefined, { nonNullable: true }),
+		replaceImage: new FormControl({ value: false, disabled: true }, { nonNullable: true }),
 		fuelType: new FormControl(null),
 	});
-
 	newVehicle?: Vehicle;
+	protected edit = false;
 
-	constructor(private user: UserService) {}
+	constructor(private user: UserService) {
+		this.vehicleForm.controls.newImage.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+			this.vehicleForm.controls.replaceImage.enable();
+			this.vehicleForm.controls.replaceImage.setValue(true);
+		});
+	}
 
 	ngOnInit(): void {}
 
@@ -64,7 +71,8 @@ export class ManageVehicleComponent implements OnInit {
 
 	protected createVehicleEntity(): void {
 		this.newVehicle = {
-			image: this.vehicleForm.controls.image.value,
+			newImage: this.vehicleForm.controls.newImage.value,
+			replaceImage: this.vehicleForm.controls.replaceImage.value,
 			make: this.vehicleForm.controls.make.value.trim(),
 			model: this.vehicleForm.controls.model.value.trim(),
 			fuelType: this.vehicleForm.controls.fuelType.value ?? undefined,
