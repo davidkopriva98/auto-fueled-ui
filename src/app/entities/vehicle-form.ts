@@ -3,6 +3,7 @@ import { FormControl } from '@angular/forms';
 export interface VehicleForm {
 	make: FormControl<string>;
 	model: FormControl<string>;
-	image: FormControl<string | ArrayBuffer | null>;
+	newImage: FormControl<string | ArrayBuffer | undefined>;
+	replaceImage: FormControl<boolean>;
 	fuelType: FormControl<string | null>;
 }

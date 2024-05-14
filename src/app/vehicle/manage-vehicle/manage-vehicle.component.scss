@@ -6,5 +6,5 @@
 }
 
 form {
-	grid-template-rows: auto auto auto 1fr 1fr;
+	grid-template-rows: repeat(4, auto) 1fr 1fr;
 }

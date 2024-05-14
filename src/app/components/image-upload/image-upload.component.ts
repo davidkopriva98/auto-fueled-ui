@@ -5,19 +5,15 @@ import { NgIf } from '@angular/common';
 import { DragAndDropDirective } from '../../directives/drag-and-drop.directive';
 
 @Component({
-    selector: 'app-image-upload',
-    templateUrl: './image-upload.component.html',
-    styleUrls: ['./image-upload.component.scss'],
-    standalone: true,
-    imports: [
-        DragAndDropDirective,
-        NgIf,
-        MatButtonModule,
-    ],
+	selector: 'app-image-upload',
+	templateUrl: './image-upload.component.html',
+	styleUrls: ['./image-upload.component.scss'],
+	standalone: true,
+	imports: [DragAndDropDirective, NgIf, MatButtonModule],
 })
 export class ImageUploadComponent {
-	@Input() imageFormControl?: FormControl<string | ArrayBuffer | null>;
-	@Input() imagePreview: string | ArrayBuffer | null = null;
+	@Input() imageFormControl?: FormControl<string | ArrayBuffer | undefined>;
+	@Input() imagePreview?: string | ArrayBuffer;
 
 	getImage(event: Event): void {
 		const element = event.currentTarget as HTMLInputElement;
@@ -28,7 +24,7 @@ export class ImageUploadComponent {
 		if (files) {
 			const reader = new FileReader();
 			reader.onload = () => {
-				this.showImage(reader.result);
+				this.showImage(reader.result ?? undefined);
 				this.imageFormControl?.setValue(this.imagePreview);
 			};
 			reader.readAsDataURL(files?.item(0)!);
@@ -36,10 +32,11 @@ export class ImageUploadComponent {
 	}
 
 	removeImage(): void {
-		this.imageFormControl?.setValue(null);
+		this.imageFormControl?.setValue(undefined);
+		this.imagePreview = undefined;
 	}
 
-	private showImage(base64: string | ArrayBuffer | null): void {
+	private showImage(base64?: string | ArrayBuffer): void {
 		this.imagePreview = base64;
 	}
 }
