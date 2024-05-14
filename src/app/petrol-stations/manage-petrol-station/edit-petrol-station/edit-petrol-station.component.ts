@@ -12,6 +12,7 @@ import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PetrolStation } from '../../../entities/petrol-station';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-edit-petrol-station',
@@ -29,11 +30,17 @@ import { PetrolStation } from '../../../entities/petrol-station';
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		MatSlideToggle,
 	],
 })
 export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
 	@Input() petrolStationId!: number;
 	private originalPetrolStation?: PetrolStation;
+
+	constructor() {
+		super();
+		this.edit = true;
+	}
 
 	ngOnInit() {
 		this.title = 'Uredi bencinsko črpalko';
@@ -45,10 +52,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 				this.originalPetrolStation = response;
 				this.title = `Uredi ${response.brand} črpalko`;
 				this.petrolStationForm.controls.brand.setValue(response.brand!);
-				if (response.image) {
-					this.image = response.image;
-					this.petrolStationForm.controls.image.setValue(response.image!);
-				}
+				this.image = response.image;
 			},
 			error: (err: HttpErrorResponse) => {
 				this.snackBar.open(`Napaka (${err.status}) pri pridobivanju postaje.`);
