@@ -13,6 +13,8 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { ManageCostComponent } from '../manage-cost.component';
 import { RouterLink } from '@angular/router';
+import { MatChipListbox, MatChipOption } from '@angular/material/chips';
+import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 
 @Component({
 	selector: 'app-edit-cost',
@@ -40,6 +42,9 @@ import { RouterLink } from '@angular/router';
 		MatFabButton,
 		TitleCasePipe,
 		RouterLink,
+		MatChipListbox,
+		MatChipOption,
+		ManageCostServiceItemCardComponent,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -58,8 +63,6 @@ export class EditCostComponent extends ManageCostComponent {
 			console.debug(`CostId updated to ${this.costId()}`);
 			this.getCost();
 		});
-
-		this.title = 'Uredi strošek';
 	}
 
 	protected override saveCost() {
@@ -103,6 +106,12 @@ export class EditCostComponent extends ManageCostComponent {
 					});
 
 					this.costItems.set(cost.costItems ?? []);
+					this.serviceItems = cost.costServiceItems ?? [];
+					cost.costServiceItems?.forEach((costServiceItem) => {
+						if (this.commonServiceItems.includes(costServiceItem.name)) {
+							this.selectedServiceItemNames.select(costServiceItem.name);
+						}
+					});
 				}
 			},
 			error: (err) => {
