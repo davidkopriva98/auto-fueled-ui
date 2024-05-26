@@ -89,6 +89,8 @@ export class AllCostsComponent {
 	protected resetPage: WritableSignal<boolean> = signal(false);
 	protected clearSearchFilter: WritableSignal<boolean> = signal(false);
 	protected vehicleId = input.required<string>();
+	protected onlyServices = input<boolean>(false);
+	protected pageTitle = input.required<string>({ alias: 'title' });
 	protected skeletonCosts = new Array(20);
 	protected deviceSize = inject(DeviceSizeService);
 	protected readonly isChristmasTime = isChristmasTime;
@@ -110,7 +112,7 @@ export class AllCostsComponent {
 		});
 
 		this.routeCache.attached.subscribe((values) => {
-			if (values === 'Stroški - Autofueled') {
+			if (values === this.pageTitle()) {
 				this.resetPage.set(true);
 				setTimeout(() => {
 					this.resetPage.set(false);
@@ -140,8 +142,8 @@ export class AllCostsComponent {
 		});
 	}
 
-	protected createNewCost(): void {
-		void this.router.navigate(['vehicle', this.vehicleId(), 'cost', 'add']);
+	protected createNew(): void {
+		void this.router.navigate(['vehicle', this.vehicleId(), this.onlyServices() ? 'service' : 'cost', 'add']);
 	}
 
 	protected openFilterSheet(): void {
@@ -168,14 +170,9 @@ export class AllCostsComponent {
 	}
 
 	private fetchCosts(): void {
+		const filterBy = this.onlyServices() ? 7 : this.allCostsFilters.filterByType.getValue();
 		this.costApi
-			.getAllCosts(
-				+this.vehicleId(),
-				this.allCostsFilters.search.getValue(),
-				this.page,
-				this.pageSize,
-				this.allCostsFilters.filterByType.getValue(),
-			)
+			.getAllCosts(+this.vehicleId(), this.allCostsFilters.search.getValue(), this.page, this.pageSize, filterBy)
 			.subscribe({
 				next: (value) => {
 					if (value.status === 204) {

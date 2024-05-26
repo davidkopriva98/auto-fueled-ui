@@ -31,6 +31,7 @@
 							@for (cost of costs(); track cost.id) {
 								<app-cost-card
 									@items
+									[displayAsService]="onlyServices()"
 									class="cost-card"
 									[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
 									[cost]="cost" />
@@ -79,18 +80,20 @@
 								(click)="openSearchSheet()">
 								<mat-icon>search</mat-icon>
 							</button>
-							<button
-								mat-mini-fab
-								matBadge="&#8288;"
-								matBadgeSize="small"
-								matBadgeColor="primary"
-								[disabled]="allCostsCount() === 0"
-								[matBadgeHidden]="allCostsFilters.filterByType.getValue() === undefined"
-								(click)="openFilterSheet()">
-								<mat-icon>filter_alt</mat-icon>
-							</button>
+							@if (!onlyServices()) {
+								<button
+									mat-mini-fab
+									matBadge="&#8288;"
+									matBadgeSize="small"
+									matBadgeColor="primary"
+									[disabled]="allCostsCount() === 0"
+									[matBadgeHidden]="allCostsFilters.filterByType.getValue() === undefined"
+									(click)="openFilterSheet()">
+									<mat-icon>filter_alt</mat-icon>
+								</button>
+							}
 						</div>
-						<button (click)="createNewCost()" class="fixed-br" mat-fab>
+						<button (click)="createNew()" class="fixed-br" mat-fab>
 							@if (isChristmasTime()) {
 								<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
 							} @else {

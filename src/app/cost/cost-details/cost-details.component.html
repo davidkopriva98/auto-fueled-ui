@@ -2,13 +2,13 @@
 	(addFile)="openAddFile()"
 	[costId]="costId()"
 	[showBack]="true"
-	[vehicleId]="vehicleId()"
-	subtitle="Podrobnosti stroška" />
+	[subtitle]="subTitle()"
+	[vehicleId]="vehicleId()" />
 @defer (when cost() != undefined) {
 	<div class="cost-detail-wrapper">
 		<div class="cost-detail">
 			<h2>{{ cost()?.name }}</h2>
-			<app-label-manage title="Datum in čas stroška"></app-label-manage>
+			<app-label-manage [title]="strings().paragraph1"></app-label-manage>
 			<div class="section" id="datetime">
 				<div class="icon-value" id="date">
 					<mat-icon>today</mat-icon>
@@ -19,19 +19,21 @@
 					<span>{{ cost()?.date! | dateFns: 'HH:mm' }}</span>
 				</div>
 			</div>
-			<app-label-manage title="Podrobnosti stroška"></app-label-manage>
+			<app-label-manage [title]="strings().paragraph2"></app-label-manage>
 			<div class="section">
-				<div class="icon-key-value">
-					<img
-						class="icon"
-						alt="Cost type icon"
-						height="512"
-						[ngSrc]="costImage.getCostImage(cost()!.costType)"
-						priority=""
-						width="512" />
-					<span class="key">Vrsta stroška:</span>
-					<span class="value">{{ cost()?.costType?.name | titlecase }}</span>
-				</div>
+				@if (!displayingService()) {
+					<div class="icon-key-value">
+						<img
+							class="icon"
+							alt="Cost type icon"
+							height="512"
+							[ngSrc]="costImage.getCostImage(cost()!.costType)"
+							priority=""
+							width="512" />
+						<span class="key">Vrsta stroška:</span>
+						<span class="value">{{ cost()?.costType?.name | titlecase }}</span>
+					</div>
+				}
 				<div class="icon-key-value">
 					<mat-icon>payments</mat-icon>
 					<span class="key">Skupaj cena:</span>
@@ -94,8 +96,11 @@
 					}
 				</div>
 			}
+			@if ((cost()?.costServiceItems ?? []).length > 0) {
+				<app-label-manage [title]="strings().paragraph3"></app-label-manage>
+			}
 			@if ((cost()?.costItems ?? []).length > 0) {
-				<app-label-manage title="Postavke stroška"></app-label-manage>
+				<app-label-manage [title]="strings().paragraph4"></app-label-manage>
 				<div class="cost-items">
 					<div class="tbl-header">
 						<span>Ime</span>
@@ -111,7 +116,7 @@
 					}
 				</div>
 			}
-			@if (cost()?.latitude && cost()?.longitude) {
+			@defer (when cost()?.latitude && cost()?.longitude) {
 				<app-label-manage (toggled)="showMap.set($event)" [showToggle]="true" title="Zemljevid"></app-label-manage>
 				@if (showMap()) {
 					<div @expand @collapse class="no-overflow" id="map">
