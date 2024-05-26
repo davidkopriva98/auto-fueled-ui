@@ -1,0 +1,34 @@
+mat-card {
+	padding: 1rem;
+
+	form {
+		display: grid;
+		grid-template-columns: 3fr 1fr;
+		grid-auto-rows: auto;
+		align-items: baseline;
+		column-gap: 22px;
+
+		div#type > span {
+			padding-bottom: 22px;
+			font-size: var(--mat-form-field-container-text-size);
+		}
+
+		div {
+			overflow: hidden;
+			display: flex;
+
+			& > mat-form-field,
+			& > span {
+				flex: 1;
+			}
+		}
+
+		div#type,
+		div#description {
+			grid-column: 1/3;
+		}
+
+		@media screen and (min-width: 960px) {
+		}
+	}
+}
