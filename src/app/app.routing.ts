@@ -32,6 +32,11 @@ export const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
+		path: 'vehicle/:vehicleId/service',
+		loadChildren: () => import('./service/service.routing').then((r) => r.serviceRoutes),
+		canActivate: [AuthGuard],
+	},
+	{
 		path: 'vehicle/:vehicleId/map',
 		loadChildren: () => import('./map/map.routing').then((r) => r.mapRoutes),
 		canActivate: [AuthGuard],
