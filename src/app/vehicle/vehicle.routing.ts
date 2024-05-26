@@ -12,7 +12,7 @@ export const vehicleRoutes: Routes = [
 		component: AddVehicleComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje vozila - Autofueled',
-		data: { resetCache: ['Vozila - Autofueled'] },
+		data: { resetCache: ['Vozila - Autofueled'], title: 'Dodajanje vozila - Autofueled' },
 	},
 	{
 		path: ':vehicleId/edit',
@@ -26,5 +26,9 @@ export const vehicleRoutes: Routes = [
 		component: VehicleAnalyticsComponent,
 		canActivate: [AuthGuard],
 		title: 'Statistika vozila - Autofueled',
+		data: {
+			cache: true,
+			title: 'Statistika vozila - Autofueled',
+		},
 	},
 ];

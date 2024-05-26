@@ -17,8 +17,21 @@ export const tyreRoutes: Routes = [
 		title: 'Pnevmatike',
 		children: [
 			{ path: '', pathMatch: 'full', redirectTo: 'changes' },
-			{ path: 'all', canActivate: [AuthGuard], component: AllTyresComponent },
-			{ path: 'changes', canActivate: [AuthGuard], component: AllChangesComponent, pathMatch: 'full' },
+			{
+				path: 'all',
+				title: 'Pnevmatike',
+				canActivate: [AuthGuard],
+				component: AllTyresComponent,
+				data: { title: 'Pnevmatike', cache: false },
+			},
+			{
+				path: 'changes',
+				canActivate: [AuthGuard],
+				component: AllChangesComponent,
+				title: 'Menjava pnevmatik',
+				pathMatch: 'full',
+				data: { title: 'Menjava pnevmatik', cache: false },
+			},
 		],
 	},
 	{
@@ -26,12 +39,18 @@ export const tyreRoutes: Routes = [
 		canActivate: [AuthGuard],
 		component: AddTyreComponent,
 		title: 'Dodaj novo pnevmatiko',
+		data: {
+			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
+		},
 	},
 	{
 		path: 'edit/:tyreId',
 		canActivate: [AuthGuard],
 		component: EditTyreComponent,
 		title: 'Uredi pnevmatiko',
+		data: {
+			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
+		},
 	},
 	{
 		path: 'changes/add',
@@ -41,6 +60,9 @@ export const tyreRoutes: Routes = [
 		resolve: {
 			tyres: tyresResolver,
 		},
+		data: {
+			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
+		},
 	},
 	{
 		path: 'changes/edit/:tyreChangeId',
@@ -49,6 +71,9 @@ export const tyreRoutes: Routes = [
 		title: 'Uredi menjavo pnevmatik',
 		resolve: {
 			tyres: tyresResolver,
+		},
+		data: {
+			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
 		},
 	},
 ];

@@ -40,6 +40,8 @@ export class AllChangesComponent implements OnInit {
 	protected location = inject(Location);
 	protected dialog = inject(MatDialog);
 
+	constructor() {}
+
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;
 		if (this.vehicleId) {

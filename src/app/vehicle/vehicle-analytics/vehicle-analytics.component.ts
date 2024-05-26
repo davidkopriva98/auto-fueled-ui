@@ -2,9 +2,9 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	effect,
 	inject,
-	Input,
-	OnInit,
+	input,
 	Signal,
 	signal,
 	WritableSignal,
@@ -25,7 +25,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { DeviceSizeService } from '../../services/device-size.service';
+import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 
 @Component({
 	selector: 'app-vehicle-analytics',
@@ -50,31 +50,33 @@ import { DeviceSizeService } from '../../services/device-size.service';
 		MatSidenavModule,
 	],
 })
-export class VehicleAnalyticsComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
-
+export class VehicleAnalyticsComponent extends SidenavCachedClass {
 	vehicle: WritableSignal<Vehicle | undefined> = signal(undefined);
 	statistics: WritableSignal<ConsumptionStatistics | undefined> = signal(undefined);
 	loading: Signal<boolean> = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
-	protected deviceSize = inject(DeviceSizeService);
+	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
+	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private vehicleApi = inject(VehicleRestApiService);
 	private location = inject(Location);
 	private snackbar = inject(MatSnackBar);
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-		if (this.vehicleId !== undefined) {
-			this.getVehicle();
-		} else {
-			console.error('Missing vehicleId in URL.');
-			this.snackbar.open('Nepopolni podatki v URL', 'OK');
-			this.location.back();
-		}
+	constructor() {
+		super();
+
+		effect(() => {
+			if (this.vehicleId() !== undefined) {
+				this.getVehicle();
+			} else {
+				console.error('Missing vehicleId in URL.');
+				this.snackbar.open('Nepopolni podatki v URL', 'OK');
+				this.location.back();
+			}
+		});
 	}
 
 	private getVehicle(): void {
-		this.vehicleApi.getVehicle(this.vehicleId!).subscribe({
+		this.vehicleApi.getVehicle(this.vehicleId()).subscribe({
 			next: (value) => {
 				this.vehicle.set(value);
 				this.getConsumptionStatistics();

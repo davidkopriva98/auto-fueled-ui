@@ -1,15 +1,15 @@
 <app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="vehicleId" subtitle="Grafi"></app-nav-bar>
-<mat-drawer-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
-	<mat-drawer
+<mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
+	<mat-sidenav
 		#drawer
+		[autoFocus]="false"
 		[class.medium-size]="deviceSize.isMediumScreen()"
 		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
 		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
-		autoFocus="false"
 		class="main-drawer">
 		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
-	</mat-drawer>
-	<mat-drawer-content>
+	</mat-sidenav>
+	<mat-sidenav-content>
 		<div class="content-wrapper">
 			<div class="chart-container">
 				<router-outlet></router-outlet>
@@ -40,5 +40,5 @@
 			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
 		</div>
 		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
-	</mat-drawer-content>
-</mat-drawer-container>
+	</mat-sidenav-content>
+</mat-sidenav-container>
