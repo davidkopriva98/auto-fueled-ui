@@ -112,6 +112,16 @@ export class DrawerLinks {
 		};
 	}
 
+	public static getServiceLink(vehicleId: number): DrawerLink {
+		return {
+			name: 'Servisi',
+			icon: 'wrench',
+			imageSrc: 'assets/icons/wrench.png',
+			routerLink: `/vehicle/${vehicleId}/service/all`,
+			replaceUrl: true,
+		};
+	}
+
 	public static getAllVehiclesDrawerLink(mode: string): DrawerLink | undefined {
 		if (mode === 'all-vehicles') {
 			return undefined;
@@ -135,13 +145,12 @@ export class DrawerLinks {
 			return [
 				this.getConsumptionLink(vehicleId),
 				this.getCostLink(vehicleId),
+				this.getServiceLink(vehicleId),
 				this.getTyreLink(vehicleId),
 				this.getMapLink(vehicleId),
 				this.getAnalyticsLink(vehicleId),
 				this.getChartLink(vehicleId),
-				//this.getHomeLink(),
 				this.getColourSeverityLink(vehicleId),
-				//this.getEditVehicleLink(vehicleId),
 			];
 		}
 		return [];
