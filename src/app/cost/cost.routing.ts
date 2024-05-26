@@ -31,6 +31,7 @@ export const costRoutes: Routes = [
 		path: ':costId',
 		component: CostDetailsComponent,
 		canActivate: [AuthGuard],
+		data: { subTitle: 'Podrobnosti stroška', displayingService: false },
 		title: 'Podrobnosti stroška - Autofueled',
 	},
 	{
