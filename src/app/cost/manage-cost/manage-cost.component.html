@@ -2,20 +2,41 @@
 	(onSave)="saveCost()"
 	[showBack]="true"
 	[showSaveButton]="true"
-	[subtitle]="title"
+	[subtitle]="subTitle()"
 	[vehicleId]="+vehicleId()"></app-nav-bar>
 <div class="form-wrapper">
 	<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
-		<app-label-manage title="Podatki o strošku" />
+		<app-label-manage [title]="strings().paragraph1" />
 		<mat-form-field>
-			<mat-label>Ime stroška</mat-label>
-			<input #name formControlName="name" matInput placeholder="Vinjeta" required />
+			<mat-label>{{ strings().nameLabel }}</mat-label>
+			<input #name [placeholder]="strings().namePlaceholder" formControlName="name" matInput required />
 			<mat-error *ngIf="costForm.controls.name.invalid">Ime je obvezno.</mat-error>
 			<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
 		</mat-form-field>
-		<app-label-manage title="Datum in čas stroška" />
+		<app-label-manage [title]="strings().paragraph2" />
 		<app-input-date [datetimeFormControl]="costForm.controls.date" />
-		<app-label-manage title="Vrsta in cena" />
+		@if (onlyServices()) {
+			<app-label-manage [title]="strings().paragraph3" />
+			<div class="service-items">
+				<mat-chip-listbox multiple>
+					@for (chip of commonServiceItems; track chip) {
+						<mat-chip-option
+							[selected]="selectedServiceItemNames.isSelected(chip)"
+							(click)="selectedServiceItemNames.toggle(chip)">
+							{{ chip }}
+						</mat-chip-option>
+					}
+					<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo </mat-chip-option>
+				</mat-chip-listbox>
+				@for (item of serviceItems; track item) {
+					<app-manage-cost-service-item-card
+						(updatedCostService)="replaceCostServiceItem(item, $event)"
+						(delete)="deleteCostServiceItem(item)"
+						[type]="item.type" />
+				}
+			</div>
+		}
+		<app-label-manage [title]="strings().paragraph4" />
 		<div class="half">
 			<mat-form-field>
 				<mat-label>Tip stroška</mat-label>
@@ -33,7 +54,9 @@
 				<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
 			</mat-form-field>
 		</div>
-		<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
+		@if (!onlyServices()) {
+			<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
+		}
 		@if (showRefundInputs()) {
 			<div class="details" @expand @collapse>
 				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
