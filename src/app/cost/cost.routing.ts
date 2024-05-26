@@ -13,14 +13,18 @@ export const costRoutes: Routes = [
 		canActivate: [AuthGuard],
 		component: AllCostsComponent,
 		title: 'Stroški - Autofueled',
-		data: { cache: true, resetCache: ['Dodajanje stroška - Autofueled', 'Urejanje stroška - Autofueled'] },
+		data: {
+			title: 'Stroški - Autofueled',
+			cache: true,
+			resetCache: ['Dodajanje stroška - Autofueled', 'Urejanje stroška - Autofueled'],
+		},
 	},
 	{
 		path: 'add',
 		component: AddCostComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje stroška - Autofueled',
-		data: { resetCache: ['Stroški - Autofueled'], cache: true },
+		data: { subTitle: 'Dodaj nov strošek', resetCache: ['Stroški - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 	{
@@ -34,7 +38,7 @@ export const costRoutes: Routes = [
 		component: EditCostComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje stroška - Autofueled',
-		data: { resetCache: ['Stroški - Autofueled'], cache: true },
+		data: { subTitle: 'Uredi strošek', resetCache: ['Stroški - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 ];
