@@ -63,10 +63,31 @@ export class CostDetailsComponent {
 	costId = input.required({
 		transform: (value: string) => Number.parseInt(value),
 	});
+	subTitle = input.required<string>();
+	displayingService = input.required<boolean>();
 
 	cost = signal<Cost | undefined>(undefined);
 	costFiles = signal<FileName[]>([]);
 	loading = signal(true);
+
+	protected strings = computed(() => {
+		if (this.displayingService()) {
+			return {
+				paragraph1: 'Datum in čas servisa',
+				paragraph2: 'Podrobnosti servisa',
+				paragraph3: 'Servisirani deli',
+				paragraph4: 'Postavke računa',
+			};
+		} else {
+			return {
+				paragraph1: 'Datum in čas stroška',
+				paragraph2: 'Podrobnosti stroška',
+				paragraph3: 'Servisirani deli',
+				paragraph4: 'Postavke stroška',
+			};
+		}
+	});
+
 	protected costImage = inject(CostImageService);
 	protected mapPoint: Signal<LatLong | undefined> = computed(() => {
 		if (this.cost() && this.cost()?.latitude && this.cost()?.longitude) {

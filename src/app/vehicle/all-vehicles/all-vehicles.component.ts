@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal, WritableSignal } from '@angular/core';
 import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -10,7 +10,7 @@ import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatDividerModule } from '@angular/material/divider';
 import { VehicleCardComponent } from '../components/vehicle-card/vehicle-card.component';
-import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
@@ -20,9 +20,9 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
-import { RouteCacheService } from '../../services/route-cache.service';
+import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
+import { load } from 'ol/Image';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -36,8 +36,6 @@ import { RouteCacheService } from '../../services/route-cache.service';
 		MatMenuModule,
 		RouterLink,
 		MatIconModule,
-		NgIf,
-		NgFor,
 		VehicleCardComponent,
 		MatDividerModule,
 		MtxLoaderModule,
@@ -52,29 +50,23 @@ import { RouteCacheService } from '../../services/route-cache.service';
 	],
 	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
-export class AllVehiclesComponent implements OnInit {
+export class AllVehiclesComponent extends SidenavCachedClass implements OnInit {
 	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);
 	normalVehicles: WritableSignal<Vehicle[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
-	resetPage: WritableSignal<boolean> = signal(false);
 	displayError: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
-
 	skeletonVehicles = new Array(20);
-	protected deviceSize = inject(DeviceSizeService);
+	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private vehiclesApi = inject(VehicleRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
-	private routeCache = inject(RouteCacheService);
 	private favouriteVehicleIds?: Set<number>;
 
-	ngOnInit(): void {
-		this.routeCache.attached.subscribe((values) => {
-			if (values === 'Vozila - Autofueled') {
-				this.resetPage.set(true);
-				setTimeout(() => this.resetPage.set(false));
-			}
-		});
+	constructor() {
+		super();
+	}
 
+	ngOnInit(): void {
 		this.favouriteVehicleIds = this.cookie.favouriteVehicles;
 		this.vehiclesApi.getAllVehicles().subscribe({
 			next: (response) => {
@@ -118,4 +110,6 @@ export class AllVehiclesComponent implements OnInit {
 			);
 		}
 	}
+
+	protected readonly load = load;
 }

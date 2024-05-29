@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CostForm } from '../entities/cost-form';
@@ -30,6 +30,11 @@ import { format } from 'date-fns';
 import { RouterLink } from '@angular/router';
 import { SelectedLocationService } from '../../services/selected-location.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatChipListbox, MatChipOption } from '@angular/material/chips';
+import { DeviceSizeService } from '../../services/device-size.service';
+import { ManageCostServiceItemCardComponent } from '../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
+import { CostServiceItem } from '../entities/cost-service-item';
+import { SelectionModel } from '@angular/cdk/collections';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -57,6 +62,9 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		MatFabButton,
 		TitleCasePipe,
 		RouterLink,
+		MatChipListbox,
+		MatChipOption,
+		ManageCostServiceItemCardComponent,
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
@@ -64,14 +72,35 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 	animations: [fadeInExpand(300), fadeOutCollapse(300), ITEMS_ANIMATION, costListAnimation(), expand, collapse],
 })
 export class ManageCostComponent {
-	title!: string;
 	costForm!: FormGroup<CostForm>;
 	showDetailInputs = signal(false);
 	showRefundInputs = signal(false);
 	costItems = signal<CostItem[]>([]);
-
 	protected vehicleId = input.required({
 		transform: (value: string) => Number.parseInt(value),
+	});
+	protected subTitle = input.required<string>();
+	protected onlyServices = input<boolean>(false);
+	strings = computed(() => {
+		if (this.onlyServices()) {
+			return {
+				paragraph1: 'Podatki o servisu',
+				nameLabel: 'Ime servisa',
+				namePlaceholder: 'Prvi redni servis',
+				paragraph2: 'Datum in čas servisa',
+				paragraph3: 'Zamenjanje stvari',
+				paragraph4: 'Vrsta in cena',
+			};
+		} else {
+			return {
+				paragraph1: 'Podatki o strošku',
+				nameLabel: 'Ime stroška',
+				namePlaceholder: 'Vinjeta',
+				paragraph2: 'Datum in čas stroška',
+				paragraph3: 'N/A',
+				paragraph4: 'Vrsta in cena',
+			};
+		}
 	});
 	protected loading = signal(false);
 
@@ -88,6 +117,11 @@ export class ManageCostComponent {
 			return [];
 		}
 	});
+	protected deviceSize = inject(DeviceSizeService);
+
+	protected selectedServiceItemNames = new SelectionModel<string>(true);
+	protected serviceItems: CostServiceItem[] = [];
+	protected commonServiceItems = ['Motorno olje', 'Zračni filter', 'Kabinski filter', 'Svečke', 'Zavorna tekočina'];
 	private dialog = inject(MatDialog);
 
 	constructor() {
@@ -105,12 +139,28 @@ export class ManageCostComponent {
 			refundAmount: new FormControl<number | null>(null),
 		});
 
+		effect(() => {
+			if (this.onlyServices()) {
+				this.costForm.controls.costType.setValue(this.costTypes().find((value) => value.id === 7)!);
+				this.costForm.controls.costType.disable();
+			} else {
+				this.costForm.controls.costType.enable();
+			}
+		});
+
 		inject(SelectedLocationService)
 			.location.pipe(takeUntilDestroyed())
 			.subscribe((latLon) => {
 				this.costForm.controls.latitude.setValue(+latLon[1]);
 				this.costForm.controls.longitude.setValue(+latLon[0]);
 			});
+
+		this.selectedServiceItemNames.changed.pipe(takeUntilDestroyed()).subscribe((change) => {
+			change.added.forEach((value) => this.serviceItems.push({ type: value, name: '', quantity: 1 }));
+			change.removed.forEach(
+				(value) => (this.serviceItems = this.serviceItems.filter((value1) => value1.type !== value)),
+			);
+		});
 	}
 
 	protected deleteCostItem(index: number): void {
@@ -119,6 +169,18 @@ export class ManageCostComponent {
 			return [...items];
 		});
 		this.calculateSum();
+	}
+
+	protected deleteCostServiceItem(serviceItem: CostServiceItem): void {
+		if (serviceItem.type !== undefined) {
+			this.selectedServiceItemNames.deselect(serviceItem.type);
+		} else {
+			this.serviceItems = this.serviceItems.filter((item) => item !== serviceItem);
+		}
+	}
+
+	protected addEmptyServiceItem(): void {
+		this.serviceItems.splice(0, 0, { type: undefined, name: '', quantity: 1 });
 	}
 
 	protected addCostItem(): void {
@@ -149,12 +211,16 @@ export class ManageCostComponent {
 			});
 	}
 
+	protected replaceCostServiceItem(oldItem: CostServiceItem, newItem: CostServiceItem): void {
+		this.serviceItems.splice(this.serviceItems.indexOf(oldItem), 1, newItem);
+	}
+
 	protected saveCost(): void {
 		this.costForm.markAllAsTouched();
 		if (this.costForm.valid) {
 			this.newCost = {
 				costItems: this.costItems(),
-				costType: this.costForm.value.costType!,
+				costType: this.costForm.controls.costType.value!,
 				date: format(this.costForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 				description: this.costForm.value.description ?? undefined,
 				latitude: this.costForm.value.latitude ?? undefined,
@@ -172,6 +238,7 @@ export class ManageCostComponent {
 						: format(this.costForm.value.refundDate, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			};
 			this.newCost.costItems = this.costItems();
+			this.newCost.costServiceItems = this.serviceItems;
 		} else {
 			this.newCost = undefined;
 		}

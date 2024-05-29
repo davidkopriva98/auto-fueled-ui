@@ -1,0 +1,40 @@
+<mat-card class="custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
+	<form [formGroup]="formGroup">
+		<div id="type">
+			@if (type() === undefined) {
+				<mat-form-field class="smallest-input">
+					<input formControlName="type" matInput placeholder="Kategorija (oljni filter)" required />
+					@if (formGroup.controls.type.errors) {
+						<mat-error>Polje je obvezno!</mat-error>
+					}
+				</mat-form-field>
+			} @else {
+				<span>{{ type() }}</span>
+			}
+			<button (click)="delete.emit()" mat-icon-button type="button">
+				<mat-icon>delete</mat-icon>
+			</button>
+		</div>
+		<div id="name">
+			<mat-form-field class="smallest-input">
+				<input formControlName="name" matInput placeholder="Ime izdelka (Eni 10W50)" required />
+				@if (formGroup.controls.name.errors) {
+					<mat-error>Polje je obvezno!</mat-error>
+				}
+			</mat-form-field>
+		</div>
+		<div id="quantity">
+			<mat-form-field class="smallest-input">
+				<input formControlName="quantity" matInput placeholder="2" required type="number" />
+				@if (formGroup.controls.quantity.errors) {
+					<mat-error>Polje je obvezno!</mat-error>
+				}
+			</mat-form-field>
+		</div>
+		<div id="description">
+			<mat-form-field class="smallest-input no-error-no-hint">
+				<input formControlName="description" matInput placeholder="Opis" />
+			</mat-form-field>
+		</div>
+	</form>
+</mat-card>

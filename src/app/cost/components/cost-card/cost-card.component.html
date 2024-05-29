@@ -22,15 +22,17 @@
 		<div>
 			<span id="name">{{ cost().name }}</span>
 		</div>
-		<div id="type">
-			<img
-				[ngSrc]="costImage.getCostImage(cost().costType)"
-				alt="Cost type icon"
-				height="512"
-				priority=""
-				width="512" />
-			<span>{{ cost().costType.name | titlecase }}</span>
-		</div>
+		@if (!displayAsService()) {
+			<div id="type">
+				<img
+					[ngSrc]="costImage.getCostImage(cost().costType)"
+					alt="Cost type icon"
+					height="512"
+					priority=""
+					width="512" />
+				<span>{{ cost().costType.name | titlecase }}</span>
+			</div>
+		}
 		@if (cost().location) {
 			<div>
 				<span>{{ cost().location }}</span>

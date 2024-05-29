@@ -18,6 +18,7 @@ import { CostImageService } from '../../services/cost-image.service';
 export class CostCardComponent {
 	cost = input.required<Cost>();
 	circlePosition = input<'left' | 'right' | undefined>(undefined);
+	displayAsService = input<boolean>(false);
 
 	protected costImage = inject(CostImageService);
 }

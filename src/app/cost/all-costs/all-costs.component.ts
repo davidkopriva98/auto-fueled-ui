@@ -10,12 +10,11 @@ import {
 	viewChild,
 	WritableSignal,
 } from '@angular/core';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { FooterComponent } from '../../components/footer/footer.component';
 import { MatDivider } from '@angular/material/divider';
-import { MatDrawer, MatDrawerContainer, MatDrawerContent } from '@angular/material/sidenav';
+import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MtxLoader } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { NgForOf, NgIf, NgOptimizedImage, TitleCasePipe } from '@angular/common';
@@ -30,7 +29,6 @@ import { MatIcon } from '@angular/material/icon';
 import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { Router } from '@angular/router';
 import { CostCardComponent } from '../components/cost-card/cost-card.component';
-import { RouteCacheService } from '../../services/route-cache.service';
 import { debounceTime, fromEvent, skip } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AllCostsResponse } from '../entities/all-costs-response';
@@ -42,6 +40,7 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { BottomCostSearchFilterTypeComponent } from '../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
 import { AllCostsFiltersService } from '../services/all-costs-filters.service';
 import { MatBadge } from '@angular/material/badge';
+import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 
 @Component({
 	selector: 'app-all-costs',
@@ -51,9 +50,6 @@ import { MatBadge } from '@angular/material/badge';
 		BottomAllAppsButtonComponent,
 		FooterComponent,
 		MatDivider,
-		MatDrawer,
-		MatDrawerContainer,
-		MatDrawerContent,
 		MtxLoader,
 		NavBarComponent,
 		NgForOf,
@@ -75,48 +71,43 @@ import { MatBadge } from '@angular/material/badge';
 		MatOption,
 		TitleCasePipe,
 		MatBadge,
+		MatSidenavContainer,
+		MatSidenav,
+		MatSidenavContent,
 	],
 	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
 	templateUrl: './all-costs.component.html',
 	styleUrl: './all-costs.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AllCostsComponent {
+export class AllCostsComponent extends SidenavCachedClass {
 	protected costs: WritableSignal<Cost[]> = signal([]);
 	protected allCostsCount: WritableSignal<number> = signal(0);
 	protected currentCostsCount: WritableSignal<number> = signal(0);
 	protected loading: WritableSignal<boolean> = signal(true);
-	protected resetPage: WritableSignal<boolean> = signal(false);
 	protected clearSearchFilter: WritableSignal<boolean> = signal(false);
 	protected vehicleId = input.required<string>();
+	protected onlyServices = input<boolean>(false);
+
 	protected skeletonCosts = new Array(20);
-	protected deviceSize = inject(DeviceSizeService);
 	protected readonly isChristmasTime = isChristmasTime;
 	protected allCostsFilters = inject(AllCostsFiltersService);
+
+	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private costApi = inject(CostRestApiService);
 	private router = inject(Router);
-	private routeCache = inject(RouteCacheService);
 	private destroy = inject(DestroyRef);
 	private bottomSheet = inject(MatBottomSheet);
-	private internalScrollPosition: number = 0;
 	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
 	private pageSize = 15;
 	private page = 0;
 
 	constructor() {
+		super();
+
 		effect(() => {
 			console.debug('Vehicle id loaded', this.vehicleId());
 			this.fetchCosts();
-		});
-
-		this.routeCache.attached.subscribe((values) => {
-			if (values === 'Stroški - Autofueled') {
-				this.resetPage.set(true);
-				setTimeout(() => {
-					this.resetPage.set(false);
-					this.scrollTop(this.internalScrollPosition);
-				});
-			}
 		});
 
 		effect(() => {
@@ -140,8 +131,8 @@ export class AllCostsComponent {
 		});
 	}
 
-	protected createNewCost(): void {
-		void this.router.navigate(['vehicle', this.vehicleId(), 'cost', 'add']);
+	protected createNew(): void {
+		void this.router.navigate(['vehicle', this.vehicleId(), this.onlyServices() ? 'service' : 'cost', 'add']);
 	}
 
 	protected openFilterSheet(): void {
@@ -162,20 +153,28 @@ export class AllCostsComponent {
 		});
 	}
 
+	protected override scrollTop(scrollTo: number | undefined): void {
+		setTimeout(() => {
+			const wrapper = document.getElementById('scroll-list');
+			if (wrapper != null) {
+				wrapper.scroll({
+					top: scrollTo ?? 0,
+					left: 0,
+					behavior: 'smooth',
+				});
+			}
+		});
+	}
+
 	private fetchNewPage(): void {
 		this.page++;
 		this.fetchCosts();
 	}
 
 	private fetchCosts(): void {
+		const filterBy = this.onlyServices() ? 7 : this.allCostsFilters.filterByType.getValue();
 		this.costApi
-			.getAllCosts(
-				+this.vehicleId(),
-				this.allCostsFilters.search.getValue(),
-				this.page,
-				this.pageSize,
-				this.allCostsFilters.filterByType.getValue(),
-			)
+			.getAllCosts(+this.vehicleId(), this.allCostsFilters.search.getValue(), this.page, this.pageSize, filterBy)
 			.subscribe({
 				next: (value) => {
 					if (value.status === 204) {
@@ -205,18 +204,5 @@ export class AllCostsComponent {
 					this.fetchNewPage();
 				}
 			});
-	}
-
-	private scrollTop(scrollTo: number | undefined): void {
-		setTimeout(() => {
-			const wrapper = document.getElementById('scroll-list');
-			if (wrapper != null) {
-				wrapper.scroll({
-					top: scrollTo ?? 0,
-					left: 0,
-					behavior: 'smooth',
-				});
-			}
-		});
 	}
 }

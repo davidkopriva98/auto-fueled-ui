@@ -72,17 +72,18 @@ div.cost-items-wrapper {
 			justify-self: center;
 		}
 	}
+}
 
-	div.cost-items {
-		@media screen and (max-width: 599.98px) {
-			gap: 0.5rem;
-		}
-		@media screen and (min-width: 600px) {
-			padding: 1rem;
-			gap: 1rem;
-		}
-
-		display: flex;
-		flex-direction: column;
+div.cost-items,
+div.service-items {
+	@media screen and (max-width: 599.98px) {
+		gap: 0.5rem;
 	}
+	@media screen and (min-width: 600px) {
+		padding: 1rem;
+		gap: 1rem;
+	}
+
+	display: flex;
+	flex-direction: column;
 }

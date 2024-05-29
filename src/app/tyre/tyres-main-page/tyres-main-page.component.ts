@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit } from '@angular/core';
-import { DrawerLinks } from '../../helpers/drawer-links';
+import { ChangeDetectionStrategy, Component, effect, inject, input, OnInit } from '@angular/core';
 import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 import { NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Vehicle } from '../../entities/vehicle';
@@ -16,8 +15,8 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
+import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 
 @Component({
 	selector: 'app-tyres-main-page',
@@ -42,17 +41,18 @@ import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 		AllAppsComponent,
 	],
 })
-export class TyresMainPageComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class TyresMainPageComponent extends SidenavCachedClass implements OnInit {
+	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
+
 	protected vehicle?: Vehicle;
 	protected active?: View;
-	protected readonly DrawerLinks = DrawerLinks;
 	protected readonly View = View;
-	protected deviceSize = inject(DeviceSizeService);
 	private router = inject(Router);
 	private vehicleApi = inject(VehicleRestApiService);
 
 	constructor() {
+		super();
+
 		this.router.events
 			.pipe(
 				takeUntilDestroyed(),
@@ -67,17 +67,17 @@ export class TyresMainPageComponent implements OnInit {
 					this.active = View.TYRES;
 				}
 			});
+
+		effect(() => {
+			this.vehicleApi.getVehicle(this.vehicleId()).subscribe({
+				next: (response) => {
+					this.vehicle = response;
+				},
+			});
+		});
 	}
 
 	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-
-		this.vehicleApi.getVehicle(this.vehicleId).subscribe({
-			next: (response) => {
-				this.vehicle = response;
-			},
-		});
-
 		this.active = this.router.url.includes('changes') ? View.CHANGES : View.TYRES;
 	}
 }

@@ -7,6 +7,7 @@ import {
 	effect,
 	ElementRef,
 	inject,
+	input,
 	Input,
 	OnDestroy,
 	OnInit,
@@ -43,11 +44,10 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { isChristmasTime } from '../../helpers/christmas-time';
-import { RouteCacheService } from '../../services/route-cache.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -73,7 +73,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		AllAppsComponent,
 	],
 })
-export class AllConsumptionComponent implements OnInit, OnDestroy {
+export class AllConsumptionComponent extends SidenavCachedClass implements OnInit, OnDestroy {
 	@Input({ required: true }) vehicleId!: number;
 	@Input() petrolStations: PetrolStation[] = [];
 	@Input() severities: Severity[] = [];
@@ -83,16 +83,14 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	loading: Signal<boolean> = computed(() => this.loadingConsumptions() || this.loadingDanglingStops());
 	consumptions: WritableSignal<Consumption[]> = signal([]);
 	allConsumptionCount: WritableSignal<number> = signal(0);
-	resetPage: WritableSignal<boolean> = signal(false);
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
 	pageSize = 15;
 	page!: number;
-	protected deviceSize = inject(DeviceSizeService);
 	protected readonly isChristmasTime = isChristmasTime;
+	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
-	private internalScrollPosition: number = 0;
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private bottomSheet = inject(MatBottomSheet);
@@ -102,11 +100,12 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 	private subscription?: Subscription;
 	private previousScrollPosition?: number;
 	private firstLoad = true;
-	private routeCache = inject(RouteCacheService);
 	private cd = inject(ChangeDetectorRef);
 	private destroy = inject(DestroyRef);
 
 	constructor() {
+		super();
+
 		effect(() => {
 			if (this.scrollList()) {
 				fromEvent(this.scrollList()!.nativeElement, 'scroll')
@@ -134,16 +133,6 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId);
 		this.scrollPosition.consumptionScrollPosition.clear();
 		this.scrollPosition.consumptionPagePosition.clear();
-
-		this.routeCache.attached.subscribe((values) => {
-			if (values === 'Poraba goriva - Autofueled') {
-				this.resetPage.set(true);
-				setTimeout(() => {
-					this.resetPage.set(false);
-					this.scrollTop(this.internalScrollPosition);
-				});
-			}
-		});
 
 		this.stopRestApi.getDanglingStop(this.vehicleId).subscribe({
 			next: (response) => {
@@ -204,6 +193,19 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 		});
 	}
 
+	protected override scrollTop(scrollTo: number | undefined): void {
+		setTimeout(() => {
+			const wrapper = document.getElementById('scroll-list');
+			if (wrapper != null) {
+				wrapper.scroll({
+					top: scrollTo ?? 0,
+					left: 0,
+					behavior: 'smooth',
+				});
+			}
+		});
+	}
+
 	private fetchNewPage(): void {
 		this.page++;
 		this.fetchConsumptions(this.sortDescending ? 'DESCENDING' : 'ASCENDING');
@@ -240,19 +242,6 @@ export class AllConsumptionComponent implements OnInit, OnDestroy {
 				console.warn(err);
 				this.loadingConsumptions.set(false);
 			},
-		});
-	}
-
-	private scrollTop(scrollTo: number | undefined): void {
-		setTimeout(() => {
-			const wrapper = document.getElementById('scroll-list');
-			if (wrapper != null) {
-				wrapper.scroll({
-					top: scrollTo ?? 0,
-					left: 0,
-					behavior: 'smooth',
-				});
-			}
 		});
 	}
 

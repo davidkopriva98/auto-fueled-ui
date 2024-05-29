@@ -13,6 +13,8 @@ import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { RouterLink } from '@angular/router';
+import { MatChipListbox, MatChipOption } from '@angular/material/chips';
+import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 
 @Component({
 	selector: 'app-add-cost',
@@ -40,6 +42,9 @@ import { RouterLink } from '@angular/router';
 		MatFabButton,
 		TitleCasePipe,
 		RouterLink,
+		MatChipListbox,
+		MatChipOption,
+		ManageCostServiceItemCardComponent,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -48,14 +53,13 @@ import { RouterLink } from '@angular/router';
 export class AddCostComponent extends ManageCostComponent {
 	constructor() {
 		super();
-
-		this.title = 'Dodaj nov strošek';
 	}
 
 	protected override saveCost() {
 		super.saveCost();
 		if (this.costForm.valid) {
-			this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
+			console.log(this.newCost);
+			/*this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
 				next: () => {
 					console.debug('Successfully created');
 					this.snackbar.open('Strošek uspešno shranjen', 'OK');
@@ -65,7 +69,7 @@ export class AddCostComponent extends ManageCostComponent {
 					console.error('Failed to create new cost', err);
 					this.snackbar.open('Napaka pri ustvarjanju novega stroška!', 'OK');
 				},
-			});
+			});*/
 		}
 	}
 }
