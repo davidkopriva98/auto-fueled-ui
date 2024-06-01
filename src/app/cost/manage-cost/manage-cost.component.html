@@ -54,19 +54,6 @@
 				<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
 			</mat-form-field>
 		</div>
-		@if (!onlyServices()) {
-			<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
-		}
-		@if (showRefundInputs()) {
-			<div class="details" @expand @collapse>
-				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
-				<mat-form-field>
-					<mat-label>Cena</mat-label>
-					<input formControlName="refundAmount" matInput type="number" />
-					<span matSuffix>€&nbsp;</span>
-				</mat-form-field>
-			</div>
-		}
 		<app-label-manage (toggled)="showDetailInputs.set($event)" [showToggle]="true" title="Ostale podrobnosti" />
 		@if (showDetailInputs()) {
 			<div class="details" @expand @collapse>
@@ -110,6 +97,19 @@
 						formControlName="description"
 						matInput
 						maxlength="255"></textarea>
+				</mat-form-field>
+			</div>
+		}
+		@if (!onlyServices()) {
+			<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
+		}
+		@if (showRefundInputs()) {
+			<div class="details" @expand @collapse>
+				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
+				<mat-form-field>
+					<mat-label>Cena</mat-label>
+					<input formControlName="refundAmount" matInput type="number" />
+					<span matSuffix>€&nbsp;</span>
 				</mat-form-field>
 			</div>
 		}
