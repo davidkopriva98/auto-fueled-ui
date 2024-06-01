@@ -58,8 +58,7 @@ export class AddCostComponent extends ManageCostComponent {
 	protected override saveCost() {
 		super.saveCost();
 		if (this.costForm.valid) {
-			console.log(this.newCost);
-			/*this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
+			this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
 				next: () => {
 					console.debug('Successfully created');
 					this.snackbar.open('Strošek uspešno shranjen', 'OK');
@@ -69,7 +68,7 @@ export class AddCostComponent extends ManageCostComponent {
 					console.error('Failed to create new cost', err);
 					this.snackbar.open('Napaka pri ustvarjanju novega stroška!', 'OK');
 				},
-			});*/
+			});
 		}
 	}
 }
