@@ -53,16 +53,22 @@ export class InputDateComponent {
 				this.datetimeFormControl()
 					.valueChanges.pipe(takeUntilDestroyed(this.destroy))
 					.subscribe(() => {
-						if (this.setAsCurrent()) {
-							this.dateFormControl.setValue(this.datetimeFormControl().value ?? new Date());
-							this.timeFormControl.setValue(this.datetimeFormControl().value ?? new Date());
-						} else {
-							this.dateFormControl.setValue(this.datetimeFormControl().value);
-							this.timeFormControl.setValue(this.datetimeFormControl().value);
-						}
+						this.setDateTime()
 					});
+
+				this.setDateTime()
 			}
 		});
+	}
+
+	private setDateTime(): void {
+		if (this.setAsCurrent()) {
+			this.dateFormControl.setValue(this.datetimeFormControl().value ?? new Date());
+			this.timeFormControl.setValue(this.datetimeFormControl().value ?? new Date());
+		} else {
+			this.dateFormControl.setValue(this.datetimeFormControl().value);
+			this.timeFormControl.setValue(this.datetimeFormControl().value);
+		}
 	}
 
 	dateChanged() {
