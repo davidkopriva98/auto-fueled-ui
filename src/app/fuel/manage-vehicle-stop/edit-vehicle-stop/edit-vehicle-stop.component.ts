@@ -22,6 +22,8 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
 import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
+import countryDataSl from 'i18n-iso-countries/langs/sl.json';
+import countryDataEn from 'i18n-iso-countries/langs/en.json';
 
 @Component({
 	selector: 'app-edit-vehicle-stop',
@@ -54,6 +56,10 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 
 	constructor() {
 		super();
+
+		countries.registerLocale(countryDataSl);
+		countries.registerLocale(countryDataEn);
+
 		this.autoGetLocation = false;
 		this.title.set('Uredi obstoječe točenje');
 	}
