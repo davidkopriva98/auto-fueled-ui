@@ -57,7 +57,7 @@ export const appConfig: ApplicationConfig = {
 							},
 						},
 						{
-							uri: 'https://miki-zajcek-autofueled.duckdns.org/api/*',
+							uri: 'https://autofueled.xyz/api/*',
 							allowAnonymous: false,
 							tokenOptions: {
 								authorizationParams: {
