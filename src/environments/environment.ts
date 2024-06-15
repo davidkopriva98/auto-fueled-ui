@@ -1,5 +1,5 @@
 export const environment = {
 	production: true,
-	apiUrl: 'https://miki-zajcek-autofueled.duckdns.org/api',
+	apiUrl: 'https://autofueled.xyz/api',
 	nominatimUrl: 'https://nominatim.openstreetmap.org',
 };
