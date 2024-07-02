@@ -19,19 +19,21 @@
 			<app-label-manage [title]="strings().paragraph3" />
 			<div class="service-items">
 				<mat-chip-listbox multiple>
-					@for (chip of commonServiceItems; track chip) {
+					@for (commonServiceItem of CommonServiceItemEnum | keyvalue; track commonServiceItem) {
 						<mat-chip-option
-							[selected]="selectedServiceItemNames.isSelected(chip)"
-							(click)="selectedServiceItemNames.toggle(chip)">
-							{{ chip }}
+							[selected]="selectedServiceItemNames.isSelected(commonServiceItem.key)"
+							(click)="selectedServiceItemNames.toggle(commonServiceItem.key)">
+							{{ commonServiceItem.key | translateServiceItemType }}
 						</mat-chip-option>
 					}
 					<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo </mat-chip-option>
 				</mat-chip-listbox>
 				@for (item of serviceItems; track item) {
 					<app-manage-cost-service-item-card
-						(updatedCostService)="replaceCostServiceItem(item, $event)"
-						(delete)="deleteCostServiceItem(item)"
+						[sendCostServiceItem]="getAllServiceItems"
+						(costService)="updateServiceItems($event)"
+						(delete)="deleteCostServiceItem($index)"
+						[existingCostServiceItem]="item.id ? item : undefined"
 						[type]="item.type" />
 				}
 			</div>
@@ -54,19 +56,6 @@
 				<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
 			</mat-form-field>
 		</div>
-		@if (!onlyServices()) {
-			<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
-		}
-		@if (showRefundInputs()) {
-			<div class="details" @expand @collapse>
-				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
-				<mat-form-field>
-					<mat-label>Cena</mat-label>
-					<input formControlName="refundAmount" matInput type="number" />
-					<span matSuffix>€&nbsp;</span>
-				</mat-form-field>
-			</div>
-		}
 		<app-label-manage (toggled)="showDetailInputs.set($event)" [showToggle]="true" title="Ostale podrobnosti" />
 		@if (showDetailInputs()) {
 			<div class="details" @expand @collapse>
@@ -110,6 +99,19 @@
 						formControlName="description"
 						matInput
 						maxlength="255"></textarea>
+				</mat-form-field>
+			</div>
+		}
+		@if (!onlyServices()) {
+			<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
+		}
+		@if (showRefundInputs()) {
+			<div class="details" @expand @collapse>
+				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
+				<mat-form-field>
+					<mat-label>Cena</mat-label>
+					<input formControlName="refundAmount" matInput type="number" />
+					<span matSuffix>€&nbsp;</span>
 				</mat-form-field>
 			</div>
 		}

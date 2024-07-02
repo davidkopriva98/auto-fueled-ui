@@ -33,8 +33,20 @@
 							@if (allCostsCount() === 0) {
 								<div @items class="image-with-text">
 									<img alt="No cost found" height="512" ngSrc="assets/car-money.png" priority="" width="512" />
-									<h2>Noben strošek še ni bil dodan.</h2>
-									<h3>Dodaj nov strošek.</h3>
+									<h2>
+										@if (!onlyServices()) {
+											Noben strošek še ni bil dodan.
+										} @else {
+											Noben servis še ni bil dodan.
+										}
+									</h2>
+									<h3>
+										@if (!onlyServices()) {
+											Dodaj nov strošek.
+										} @else {
+											Dodaj nov servis.
+										}
+									</h3>
 								</div>
 							} @else if (currentCostsCount() === 0) {
 								<div></div>

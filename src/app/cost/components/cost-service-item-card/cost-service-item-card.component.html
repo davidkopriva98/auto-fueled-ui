@@ -1,0 +1,10 @@
+<mat-card class="custom-mat-card">
+	<div class="cost-item-data">
+		<span id="type">{{ costServiceItem().type! | translateServiceItemType }}</span>
+		<span id="name">{{ costServiceItem().name }}</span>
+		<span id="quantity">{{ costServiceItem().quantity }}</span>
+		@if (costServiceItem().description) {
+			<span id="description">{{ costServiceItem().description }}</span>
+		}
+	</div>
+</mat-card>

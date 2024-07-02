@@ -34,12 +34,14 @@
 						<span class="value">{{ cost()?.costType?.name | titlecase }}</span>
 					</div>
 				}
-				<div class="icon-key-value">
-					<mat-icon>payments</mat-icon>
-					<span class="key">Skupaj cena:</span>
-					<span class="value bold">{{ cost()?.sumPrice }}</span>
-					<span class="unit">&nbsp;€</span>
-				</div>
+				@if (cost()?.sumPrice) {
+					<div class="icon-key-value">
+						<mat-icon>payments</mat-icon>
+						<span class="key">Skupaj cena:</span>
+						<span class="value bold">{{ cost()?.sumPrice }}</span>
+						<span class="unit">&nbsp;€</span>
+					</div>
+				}
 				@if (cost()?.odo) {
 					<div class="icon-key-value">
 						<mat-icon>route</mat-icon>
@@ -98,6 +100,11 @@
 			}
 			@if ((cost()?.costServiceItems ?? []).length > 0) {
 				<app-label-manage [title]="strings().paragraph3"></app-label-manage>
+				<div class="cost-service-items">
+					@for (costService of cost()?.costServiceItems; track costService.id) {
+						<app-cost-service-item-card [costServiceItem]="costService" />
+					}
+				</div>
 			}
 			@if ((cost()?.costItems ?? []).length > 0) {
 				<app-label-manage [title]="strings().paragraph4"></app-label-manage>
