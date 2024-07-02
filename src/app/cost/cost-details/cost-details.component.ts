@@ -33,6 +33,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ConfirmDialogComponent } from '../../dialogs/confirm-dialog/confirm-dialog.component';
 import { UploadFileBottomSheetComponent } from '../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { CostServiceItemCardComponent } from '../components/cost-service-item-card/cost-service-item-card.component';
 
 @Component({
 	selector: 'app-cost-details',
@@ -49,6 +50,7 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 		NgIf,
 		OpenLayersMapComponent,
 		FileCardComponent,
+		CostServiceItemCardComponent,
 	],
 	templateUrl: './cost-details.component.html',
 	styleUrl: './cost-details.component.scss',
