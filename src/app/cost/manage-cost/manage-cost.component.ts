@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	effect,
+	EventEmitter,
+	inject,
+	input,
+	signal,
+} from '@angular/core';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CostForm } from '../entities/cost-form';
@@ -6,7 +15,7 @@ import { CostType } from '../../cost-type/entities/cost-type';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { Location, NgIf, TitleCasePipe } from '@angular/common';
+import { KeyValuePipe, Location, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
@@ -35,6 +44,8 @@ import { DeviceSizeService } from '../../services/device-size.service';
 import { ManageCostServiceItemCardComponent } from '../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { CostServiceItem } from '../entities/cost-service-item';
 import { SelectionModel } from '@angular/cdk/collections';
+import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
+import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -65,6 +76,8 @@ import { SelectionModel } from '@angular/cdk/collections';
 		MatChipListbox,
 		MatChipOption,
 		ManageCostServiceItemCardComponent,
+		KeyValuePipe,
+		TranslateServiceItemTypePipe,
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
@@ -118,10 +131,13 @@ export class ManageCostComponent {
 		}
 	});
 	protected deviceSize = inject(DeviceSizeService);
+	protected ignoreSelectionChange = false;
 
 	protected selectedServiceItemNames = new SelectionModel<string>(true);
 	protected serviceItems: CostServiceItem[] = [];
-	protected commonServiceItems = ['Motorno olje', 'Zračni filter', 'Kabinski filter', 'Svečke', 'Zavorna tekočina'];
+	protected updatedServiceItems: CostServiceItem[] = [];
+	protected readonly CommonServiceItemEnum = CommonServiceItemEnum;
+	protected getAllServiceItems = new EventEmitter();
 	private dialog = inject(MatDialog);
 
 	constructor() {
@@ -156,10 +172,12 @@ export class ManageCostComponent {
 			});
 
 		this.selectedServiceItemNames.changed.pipe(takeUntilDestroyed()).subscribe((change) => {
-			change.added.forEach((value) => this.serviceItems.push({ type: value, name: '', quantity: 1 }));
-			change.removed.forEach(
-				(value) => (this.serviceItems = this.serviceItems.filter((value1) => value1.type !== value)),
-			);
+			if (!this.ignoreSelectionChange) {
+				change.added.forEach((value) => this.serviceItems.push({ type: value, name: '', quantity: 1 }));
+				change.removed.forEach(
+					(value) => (this.serviceItems = this.serviceItems.filter((value1) => value1.type !== value)),
+				);
+			}
 		});
 	}
 
@@ -171,11 +189,12 @@ export class ManageCostComponent {
 		this.calculateSum();
 	}
 
-	protected deleteCostServiceItem(serviceItem: CostServiceItem): void {
-		if (serviceItem.type !== undefined) {
-			this.selectedServiceItemNames.deselect(serviceItem.type);
+	protected deleteCostServiceItem(index: number): void {
+		const item = this.serviceItems[index];
+		if (this.selectedServiceItemNames.isSelected(item.type ?? '')) {
+			this.selectedServiceItemNames.deselect(item.type!);
 		} else {
-			this.serviceItems = this.serviceItems.filter((item) => item !== serviceItem);
+			this.serviceItems.splice(index, 1);
 		}
 	}
 
@@ -211,12 +230,14 @@ export class ManageCostComponent {
 			});
 	}
 
-	protected replaceCostServiceItem(oldItem: CostServiceItem, newItem: CostServiceItem): void {
-		this.serviceItems.splice(this.serviceItems.indexOf(oldItem), 1, newItem);
+	protected updateServiceItems(item: CostServiceItem): void {
+		this.updatedServiceItems.push(item);
 	}
 
 	protected saveCost(): void {
 		this.costForm.markAllAsTouched();
+		this.updatedServiceItems = [];
+		this.getAllServiceItems.emit();
 		if (this.costForm.valid) {
 			this.newCost = {
 				costItems: this.costItems(),
@@ -238,7 +259,7 @@ export class ManageCostComponent {
 						: format(this.costForm.value.refundDate, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			};
 			this.newCost.costItems = this.costItems();
-			this.newCost.costServiceItems = this.serviceItems;
+			this.newCost.costServiceItems = this.updatedServiceItems;
 		} else {
 			this.newCost = undefined;
 		}

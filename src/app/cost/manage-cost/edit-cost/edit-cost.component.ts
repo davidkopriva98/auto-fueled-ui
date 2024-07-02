@@ -3,7 +3,7 @@ import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { NgIf, TitleCasePipe } from '@angular/common';
+import { KeyValuePipe, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
@@ -15,6 +15,8 @@ import { ManageCostComponent } from '../manage-cost.component';
 import { RouterLink } from '@angular/router';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
+import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
+import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
 
 @Component({
 	selector: 'app-edit-cost',
@@ -45,6 +47,8 @@ import { ManageCostServiceItemCardComponent } from '../../components/manage-cost
 		MatChipListbox,
 		MatChipOption,
 		ManageCostServiceItemCardComponent,
+		KeyValuePipe,
+		TranslateServiceItemTypePipe,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -105,13 +109,18 @@ export class EditCostComponent extends ManageCostComponent {
 						refundDate: cost.refundDate == undefined ? null : new Date(cost.refundDate!),
 					});
 
+					this.ignoreSelectionChange = true;
 					this.costItems.set(cost.costItems ?? []);
 					this.serviceItems = cost.costServiceItems ?? [];
-					cost.costServiceItems?.forEach((costServiceItem) => {
-						if (this.commonServiceItems.includes(costServiceItem.name)) {
+					this.serviceItems.forEach((costServiceItem) => {
+						if (
+							Object.values(CommonServiceItemEnum).includes(
+								costServiceItem.type!.toUpperCase() as CommonServiceItemEnum,
+							)
+						)
 							this.selectedServiceItemNames.select(costServiceItem.name);
-						}
 					});
+					setTimeout(() => (this.ignoreSelectionChange = false), 1000);
 				}
 			},
 			error: (err) => {

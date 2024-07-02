@@ -1,7 +1,7 @@
 <mat-card class="custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
 	<form [formGroup]="formGroup">
 		<div id="type">
-			@if (type() === undefined) {
+			@if (!predefinedType()) {
 				<mat-form-field class="smallest-input">
 					<input formControlName="type" matInput placeholder="Kategorija (oljni filter)" required />
 					@if (formGroup.controls.type.errors) {
@@ -9,7 +9,7 @@
 					}
 				</mat-form-field>
 			} @else {
-				<span>{{ type() }}</span>
+				<span>{{ type()! | translateServiceItemType }}</span>
 			}
 			<button (click)="delete.emit()" mat-icon-button type="button">
 				<mat-icon>delete</mat-icon>
