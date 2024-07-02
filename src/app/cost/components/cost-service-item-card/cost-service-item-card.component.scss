@@ -1,0 +1,58 @@
+mat-card {
+	padding: 1rem;
+	flex: 1;
+	order: 1;
+	cursor: revert !important;
+
+	&.no-circle {
+		max-width: unset;
+	}
+}
+
+div.cost-item-data {
+	display: grid;
+	gap: 1rem;
+	align-items: center;
+
+	@media screen and (max-width: 599.98px) {
+		grid-template-columns: 1fr 1fr 1fr;
+
+		#name,
+		#actions,
+		#description {
+			grid-column-start: 1;
+			grid-column-end: 4;
+			justify-self: flex-start;
+		}
+
+		#quantity {
+			grid-column-start: 1;
+			grid-column-end: 3;
+			justify-self: flex-start;
+		}
+
+		#actions {
+			grid-row-start: 2;
+			grid-row-end: 4;
+		}
+	}
+	@media screen and (min-width: 600px) {
+		grid-auto-columns: 1fr;
+		grid-auto-flow: column;
+	}
+
+	span,
+	div {
+		justify-self: center;
+	}
+
+	#actions {
+		display: flex;
+		flex-direction: row;
+		gap: 1rem;
+	}
+}
+
+:host {
+	display: flex;
+}
