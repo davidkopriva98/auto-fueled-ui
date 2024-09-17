@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject, Input, signal, WritableSignal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	EventEmitter,
+	inject,
+	input,
+	Input,
+	signal,
+	WritableSignal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -16,6 +25,7 @@ import { AllAppsBottomSheetComponent } from '../all-apps-bottom-sheet/all-apps-b
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BottomAllAppsButtonComponent {
+	openBottomSheet = input<EventEmitter<unknown>>(new EventEmitter<unknown>());
 	@Input({ required: true }) currentPage!: string;
 	@Input({ required: true }) vehicleId!: number;
 	@Input() forceHide = signal(false);
@@ -25,6 +35,14 @@ export class BottomAllAppsButtonComponent {
 	private bottomSheet = inject(MatBottomSheet);
 
 	constructor() {
+		this.openBottomSheet()
+			.pipe(takeUntilDestroyed())
+			.subscribe((_) => {
+				if (this.isSmallScreen()) {
+					this.openAllApps();
+				}
+			});
+
 		this.breakpointObserver
 			.observe('(max-width: 959px)')
 			.pipe(takeUntilDestroyed())

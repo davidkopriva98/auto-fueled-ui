@@ -5,6 +5,11 @@
 				<mat-icon>west</mat-icon>
 			</button>
 		}
+		@if (showDrawerButton() && !showMenuBurger()) {
+			<button (click)="openDrawer.emit()" mat-icon-button>
+				<mat-icon>west</mat-icon>
+			</button>
+		}
 		@if (showMenuBurger()) {
 			<button (click)="drawer!.toggle()" mat-icon-button>
 				<mat-icon>menu</mat-icon>

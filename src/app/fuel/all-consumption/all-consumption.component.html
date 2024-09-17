@@ -1,9 +1,11 @@
 <app-nav-bar
+	(openDrawer)="drawer.toggle()"
 	[allowFairlyLights]="true"
 	[drawer]="drawer"
+	[showDrawerButton]="true"
 	[showTripButton]="true"
 	[vehicleId]="vehicleId"
-	subtitle="Poraba goriva"></app-nav-bar>
+	subtitle="Poraba goriva" />
 <mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
 	<mat-sidenav
 		#drawer
@@ -74,6 +76,6 @@
 				</button>
 			</div>
 		</div>
-		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
+		<app-bottom-all-apps-button [openBottomSheet]="" [vehicleId]="vehicleId" currentPage="vehicle-details" />
 	</mat-sidenav-content>
 </mat-sidenav-container>

@@ -50,6 +50,7 @@ export class NavBarComponent implements OnInit {
 	@Input() subtitle?: string;
 	@Input() title?: string;
 	@Input() showBack = false;
+	showDrawerButton = input(false);
 	@Input() showApplicationName = false;
 	@Input() vehicleId?: number;
 	@Input() consumptionId?: number;
@@ -61,6 +62,7 @@ export class NavBarComponent implements OnInit {
 	@Input() allowFairlyLights = false;
 	onSave = output();
 	addFile = output();
+	openDrawer = output();
 
 	showLoading: WritableSignal<boolean> = signal(false);
 	protected deviceSize = inject(DeviceSizeService);
