@@ -109,6 +109,7 @@ export class AddConsumptionComponent implements OnInit {
 		ecoDriving: new FormControl(false, { nonNullable: true }),
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
 		normalDriving: new FormControl(false, { nonNullable: true }),
+		roofBox: new FormControl(false, { nonNullable: true }),
 		description: new FormControl(null),
 		petrolStation: new FormControl<PetrolStation | null>(null),
 		countryCode: new FormControl<Country | null>(null),

@@ -12,6 +12,7 @@ export interface ConsumptionForm {
 	stuckInQueues: FormControl<boolean>;
 	ecoDriving: FormControl<boolean>;
 	spiritedDriving: FormControl<boolean>;
+	roofBox: FormControl<boolean>;
 	normalDriving: FormControl<boolean>;
 	description: FormControl<string | null>;
 	firstFuel: FormControl<boolean>;
