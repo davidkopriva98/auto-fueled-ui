@@ -26,6 +26,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { LocationsComponent } from '../components/locations/locations.component';
+import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
 
 @Component({
 	selector: 'app-consumption-details',
@@ -50,6 +51,7 @@ import { LocationsComponent } from '../components/locations/locations.component'
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		LocationsComponent,
+		InputDrivingModeComponent,
 	],
 })
 export class ConsumptionDetailsComponent implements OnInit {
@@ -75,10 +77,14 @@ export class ConsumptionDetailsComponent implements OnInit {
 	private drivingDataDisplayed: WritableSignal<boolean> = signal(false);
 	private unknownRoadCalculated: WritableSignal<boolean> = signal(false);
 	loading: Signal<boolean> = computed(
-		() => !this.sumsCalculated() || !this.drivingDataDisplayed() || !this.unknownRoadCalculated()
+		() => !this.sumsCalculated() || !this.drivingDataDisplayed() || !this.unknownRoadCalculated(),
 	);
 
-	constructor(private location: Location, private snackBar: MatSnackBar, private communicator: CommunicatorService) {}
+	constructor(
+		private location: Location,
+		private snackBar: MatSnackBar,
+		private communicator: CommunicatorService,
+	) {}
 
 	ngOnInit(): void {
 		if (this.vehicleId == undefined || this.consumptionId == undefined) {
