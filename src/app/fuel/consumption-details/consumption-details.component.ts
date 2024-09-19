@@ -185,6 +185,9 @@ export class ConsumptionDetailsComponent implements OnInit {
 		if (this.consumptionEntity.spiritedDriving) {
 			this.selectedDrivingModes.push('spirited');
 		}
+		if (this.consumptionEntity.roofBox) {
+			this.selectedDrivingModes.push('roofBox');
+		}
 
 		this.drivingDataDisplayed.set(true);
 	}
