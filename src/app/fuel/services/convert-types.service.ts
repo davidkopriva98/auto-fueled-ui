@@ -63,6 +63,7 @@ export class ConvertTypesService {
 			spiritedDriving: formGroup.value.spiritedDriving,
 			startKilometres: formGroup.controls.start.value ?? undefined,
 			stuckInQueues: formGroup.value.stuckInQueues,
+			roofBox: formGroup.value.roofBox,
 			sumTotalPrice: originalConsumption.sumTotalPrice,
 			tripKilometres: formGroup.controls.trip.value ?? undefined,
 			firstFuel: formGroup.value.firstFuel,
