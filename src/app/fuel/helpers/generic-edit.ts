@@ -33,6 +33,7 @@ export class GenericEdit implements OnInit {
 		ecoDriving: new FormControl(false, { nonNullable: true }),
 		spiritedDriving: new FormControl(false, { nonNullable: true }),
 		normalDriving: new FormControl(false, { nonNullable: true }),
+		roofBox: new FormControl(false, { nonNullable: true }),
 		description: new FormControl(null),
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
@@ -59,7 +60,7 @@ export class GenericEdit implements OnInit {
 		const updatedConsumption = this.convertTypes.convertFormGroupToConsumption(
 			this.consumptionForm!,
 			this.consumption!,
-			this.user.email!
+			this.user.email!,
 		);
 		this.consumptionApi.updateConsumption(this.vehicleId!, updatedConsumption).subscribe({
 			next: () => {

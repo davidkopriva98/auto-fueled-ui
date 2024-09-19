@@ -2,8 +2,8 @@
 	<h4>Način vožnje</h4>
 	<mat-button-toggle-group
 		(change)="drivingModeChanged($event)"
-		[(value)]="selectedDrivingModes"
-		[disabled]="isFirstFuel"
+		[disabled]="isFirstFuel()"
+		[value]="selectedModes()"
 		hideMultipleSelectionIndicator="true"
 		multiple>
 		<mat-button-toggle aria-label="Eco driving" value="eco">
@@ -18,5 +18,11 @@
 		<mat-button-toggle aria-label="Spirited driving" value="spirited">
 			<img alt="Spinning wheel image" class="button-img" src="assets/icons/tyre.png" />
 		</mat-button-toggle>
+		<mat-button-toggle aria-label="Roof box" value="roofBox">
+			<img alt="Roof box image" class="button-img" src="assets/icons/roofbox-2.png" />
+		</mat-button-toggle>
 	</mat-button-toggle-group>
+	@if (disable()) {
+		<div id="overlay"></div>
+	}
 </div>

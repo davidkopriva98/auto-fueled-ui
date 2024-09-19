@@ -22,6 +22,7 @@ export class ConvertTypesService {
 			normalDriving: consumption.normalDriving!,
 			ruralDriving: consumption.ruralDriving ?? null,
 			spiritedDriving: consumption.spiritedDriving!,
+			roofBox: consumption.roofBox!,
 			start: consumption.startKilometres ?? null,
 			stuckInQueues: consumption.stuckInQueues!,
 			firstFuel: consumption.firstFuel,
@@ -46,7 +47,7 @@ export class ConvertTypesService {
 	convertFormGroupToConsumption(
 		formGroup: FormGroup<ConsumptionForm>,
 		originalConsumption: Consumption,
-		username: string
+		username: string,
 	): CreateConsumption {
 		return {
 			cityDriving: formGroup.value.cityDriving ?? undefined,
@@ -62,6 +63,7 @@ export class ConvertTypesService {
 			spiritedDriving: formGroup.value.spiritedDriving,
 			startKilometres: formGroup.controls.start.value ?? undefined,
 			stuckInQueues: formGroup.value.stuckInQueues,
+			roofBox: formGroup.value.roofBox,
 			sumTotalPrice: originalConsumption.sumTotalPrice,
 			tripKilometres: formGroup.controls.trip.value ?? undefined,
 			firstFuel: formGroup.value.firstFuel,

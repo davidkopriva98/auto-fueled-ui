@@ -20,6 +20,7 @@ export interface ConsumptionAndStopForm {
 	ecoDriving: FormControl<boolean>;
 	spiritedDriving: FormControl<boolean>;
 	normalDriving: FormControl<boolean>;
+	roofBox: FormControl<boolean>;
 	description: FormControl<string | null>;
 	petrolStation: FormControl<PetrolStation | null>;
 	countryCode: FormControl<Country | null>;

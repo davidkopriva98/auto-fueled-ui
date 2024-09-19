@@ -107,14 +107,39 @@ mat-divider {
 
 #data {
 	grid-area: data;
-	display: flex;
+	display: grid;
+	grid-template-rows: 32px;
+	grid-auto-columns: 32px;
+	grid-auto-flow: column;
 	overflow-y: hidden;
 	overflow-x: auto;
-	flex-direction: row-reverse;
 	column-gap: 0.5rem;
+	direction: rtl;
 
 	img {
 		max-width: 32px;
 		max-height: 32px;
 	}
+
+	div.driven-percent {
+		position: relative;
+
+		img {
+			filter: opacity(0.5);
+		}
+
+		span {
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			transform: translate(-50%, -100%);
+			font-weight: bold;
+		}
+	}
+}
+
+button#details-popover-button {
+	position: absolute;
+	right: 1rem;
+	bottom: 6px;
 }
