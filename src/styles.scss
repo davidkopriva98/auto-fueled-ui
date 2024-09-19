@@ -47,6 +47,7 @@ mat-button-toggle-group[aria-disabled='true'] {
 .custom-mat-card {
 	user-select: none;
 	cursor: pointer;
+	position: relative;
 	transition: 300ms background-color ease-in-out;
 
 	&:not(&__no-hover) {
