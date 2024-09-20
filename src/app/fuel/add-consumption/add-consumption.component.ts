@@ -345,6 +345,7 @@ export class AddConsumptionComponent implements OnInit {
 			spiritedDriving: this.consumptionStopForm.value.spiritedDriving,
 			startKilometres: this.consumptionStopForm.value.start ?? undefined,
 			stuckInQueues: this.consumptionStopForm.value.stuckInQueues,
+			roofBox: this.consumptionStopForm.value.roofBox,
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.consumptionStopForm.value.trip ?? undefined,
 			firstFuel: this.consumptionStopForm.value.firstFuel,
