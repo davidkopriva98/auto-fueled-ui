@@ -17,6 +17,7 @@ export interface Consumption extends Metadata {
 	ecoDriving: boolean;
 	spiritedDriving: boolean;
 	normalDriving: boolean;
+	roofBox: boolean;
 	firstFuel: boolean;
 	description?: string;
 	stopDtos: Stop[];

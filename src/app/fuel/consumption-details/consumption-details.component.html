@@ -104,22 +104,10 @@
 
 				<ng-container *ngIf="showDrivingStyle()">
 					<div class="section" id="driving-data">
-						<p>Način vožnje</p>
-						<mat-button-toggle-group [(value)]="selectedDrivingModes" hideMultipleSelectionIndicator="true" multiple>
-							<mat-button-toggle aria-label="Normal driving" value="normal">
-								<img alt="Car speed image" class="button-img" src="assets/icons/slow.png" />
-							</mat-button-toggle>
-							<mat-button-toggle aria-label="Eco driving" value="eco">
-								<img alt="Eco image" class="button-img" src="assets/icons/eco.png" />
-							</mat-button-toggle>
-							<mat-button-toggle aria-label="Stuck in queues" value="queue">
-								<img alt="Traffic jam image" class="button-img" src="assets/icons/fleet.png" />
-							</mat-button-toggle>
-							<mat-button-toggle aria-label="Spirited driving" value="spirited">
-								<img alt="Spinning wheel image" class="button-img" src="assets/icons/tyre.png" />
-							</mat-button-toggle>
-						</mat-button-toggle-group>
-						<div id="overlay"></div>
+						<app-input-driving-mode
+							[disable]="true"
+							[isFirstFuel]="false"
+							[selectedDrivingModes]="selectedDrivingModes" />
 					</div>
 				</ng-container>
 			</ng-container>

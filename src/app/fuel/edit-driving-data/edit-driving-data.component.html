@@ -3,7 +3,7 @@
 	[showBack]="true"
 	[showSaveButton]="true"
 	[vehicleId]="vehicleId"
-	subtitle="Uredi podatke o vožnji in lokaciji"></app-nav-bar>
+	subtitle="Uredi podatke o vožnji in lokaciji" />
 <ng-container *ngIf="loadingData(); else editDrivingData">
 	<mtx-loader> </mtx-loader>
 </ng-container>
@@ -19,24 +19,25 @@
 				<li>Prevoženih kilometrov: {{ consumption!.tripKilometres }}km</li>
 				<li>Poraba goriva: {{ consumption!.consumption }}l/100km</li>
 			</ul>
-			<app-label-manage title="Podatki o vožnji"></app-label-manage>
+			<app-label-manage title="Podatki o vožnji" />
 
 			<app-input-driving-location
 				(hasErrors)="sliderHasErrors = $event"
 				[cityFormControl]="consumptionForm!.controls.cityDriving"
 				[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
 				[ruralFormControl]="consumptionForm!.controls.ruralDriving"
-				[tripDistance]="consumptionForm!.controls.trip.value!"></app-input-driving-location>
+				[tripDistance]="consumptionForm!.controls.trip.value!" />
 
 			<app-input-driving-mode
 				[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"
 				[isFirstFuel]="consumption!.firstFuel"
 				[normalDrivingControl]="consumptionForm!.controls.normalDriving"
+				[roofBoxControl]="consumptionForm!.controls.roofBox"
 				[selectedDrivingModes]="selectedDrivingModes"
 				[spiritedDrivingControl]="consumptionForm!.controls.spiritedDriving"
-				[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues"></app-input-driving-mode>
+				[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues" />
 
-			<app-label-manage title="Ostali podatki"></app-label-manage>
+			<app-label-manage title="Ostali podatki" />
 			<mat-form-field>
 				<mat-label>Opis</mat-label>
 				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>

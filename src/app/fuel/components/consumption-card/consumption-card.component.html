@@ -1,60 +1,91 @@
-<ng-container *ngIf="circlePosition !== undefined">
+@if (circlePosition() !== undefined) {
 	<div
-		[class.card-circle__left]="circlePosition === 'left'"
-		[class.card-circle__right]="circlePosition === 'right'"
+		[class.card-circle__left]="circlePosition() === 'left'"
+		[class.card-circle__right]="circlePosition() === 'right'"
 		class="card-circle"></div>
-</ng-container>
+}
 <mat-card
-	[class.no-circle]="circlePosition === undefined"
-	[queryParams]="{ previousConsumption: prevConsumption }"
-	[routerLink]="['..', consumption!.id]"
+	[class.no-circle]="circlePosition() === undefined"
+	[queryParams]="{ previousConsumption: prevConsumption() }"
+	[routerLink]="['..', consumption().id]"
 	class="custom-mat-card">
-	<div *ngIf="consumption?.firstFuel" id="banner">
-		<app-alert text="Prvo polno tankanje goriva!"></app-alert>
-	</div>
-	<div [class.__first-consumption]="consumption?.firstFuel" class="consumption-data">
+	@if (consumption().firstFuel) {
+		<div id="banner">
+			<app-alert text="Prvo polno tankanje goriva!" />
+		</div>
+	}
+	<div [class.__first-consumption]="consumption().firstFuel" class="consumption-data">
 		<div id="datetime">
 			<mat-icon id="icon">today</mat-icon>
-			<div id="date">{{ consumption!.date | dateFns: 'd. MMM, yyyy' }}</div>
-			<div id="time">{{ consumption!.date | dateFns: 'HH:mm' }}</div>
+			<div id="date">{{ consumption().date | dateFns: 'd. MMM, yyyy' }}</div>
+			<div id="time">{{ consumption().date | dateFns: 'HH:mm' }}</div>
 		</div>
 		<div id="km">
-			<div id="odo">{{ consumption?.endKilometres }} <span class="unit">km</span></div>
+			<div id="odo">{{ consumption().endKilometres }} <span class="unit">km</span></div>
 			<div id="trip">
-				<ng-container *ngIf="!consumption?.firstFuel">
+				@if (!consumption().firstFuel) {
 					<span class="unit">+</span>
-					{{ consumption?.tripKilometres }}
+					{{ consumption().tripKilometres }}
 					<span class="unit">km</span>
-				</ng-container>
+				}
 			</div>
 		</div>
-		<mat-divider id="divider1"></mat-divider>
+		<mat-divider id="divider1" />
 		<div id="stops">
-			<ng-container *ngFor="let stop of consumption!.stopDtos!">
-				<app-stop-inset [stop]="stop"></app-stop-inset>
-			</ng-container>
+			@for (stop of consumption().stopDtos; track stop.id) {
+				<app-stop-inset [stop]="stop" />
+			}
 		</div>
-		<ng-container *ngIf="!consumption?.firstFuel">
-			<mat-divider id="divider2"></mat-divider>
-			<div *ngIf="!consumption?.firstFuel" id="consumption">
-				<mat-icon [style.color]="ConsumptionIconColour.getColour(severity, consumption, prevConsumption)" class="fill">
-					water_drop
-				</mat-icon>
+		@if (!consumption().firstFuel) {
+			<mat-divider id="divider2" />
+			<div id="consumption">
+				<mat-icon [style.color]="consumptionColour()" class="fill"> water_drop </mat-icon>
 				&nbsp;
 				<div class="key-value">
-					{{ consumption?.consumption | number: '1.2' }}
+					{{ consumption().consumption | number: '1.2' }}
 					<span class="unit">l/100km</span>
 				</div>
 			</div>
 			<div id="data">
-				<img *ngIf="consumption?.ecoDriving" alt="Eco image" src="assets/icons/eco.png" />
-				<img *ngIf="consumption?.normalDriving" alt="Normal image" src="assets/icons/slow.png" />
-				<img *ngIf="consumption?.stuckInQueues" alt="Traffic jam image" src="assets/icons/fleet.png" />
-				<img *ngIf="consumption?.spiritedDriving" alt="Racing image" src="assets/icons/tyre.png" />
-				<img *ngIf="consumption?.cityDriving" alt="City image" src="assets/icons/city.png" />
-				<img *ngIf="consumption?.ruralDriving" alt="Rural image" src="assets/icons/hills.png" />
-				<img *ngIf="consumption?.motorwayDriving" alt="Motorway image" src="assets/icons/motorway.png" />
+				<img *ngIf="consumption().roofBox" alt="Roof box" ngSrc="assets/icons/roofbox-2.png" height="512" width="512" />
+				<img *ngIf="consumption().ecoDriving" alt="Eco image" ngSrc="assets/icons/eco.png" height="256" width="256" />
+				<img
+					*ngIf="consumption().normalDriving"
+					alt="Normal image"
+					ngSrc="assets/icons/slow.png"
+					height="512"
+					width="512" />
+				<img
+					*ngIf="consumption().stuckInQueues"
+					alt="Traffic jam image"
+					ngSrc="assets/icons/fleet.png"
+					height="256"
+					width="256" />
+				<img
+					*ngIf="consumption().spiritedDriving"
+					alt="Racing image"
+					ngSrc="assets/icons/tyre.png"
+					height="256"
+					width="256" />
+				@if (cityPercent()) {
+					<div class="driven-percent">
+						<img alt="City image" ngSrc="assets/icons/city.png" height="256" width="256" />
+						<span>{{ cityPercent() }}%</span>
+					</div>
+				}
+				@if (ruralPercent()) {
+					<div class="driven-percent">
+						<img alt="Rural image" ngSrc="assets/icons/hills.png" height="256" width="256" />
+						<span>{{ ruralPercent() }}%</span>
+					</div>
+				}
+				@if (motorwayPercent()) {
+					<div class="driven-percent">
+						<img alt="Motorway image" ngSrc="assets/icons/motorway.png" height="256" width="256" />
+						<span>{{ motorwayPercent() }}%</span>
+					</div>
+				}
 			</div>
-		</ng-container>
+		}
 	</div>
 </mat-card>

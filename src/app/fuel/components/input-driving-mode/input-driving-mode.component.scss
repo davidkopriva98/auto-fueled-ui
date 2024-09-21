@@ -6,7 +6,17 @@
 	flex-direction: column;
 	display: flex;
 
+	position: relative;
+
 	mat-button-toggle {
 		flex: 1;
+	}
+
+	div#overlay {
+		position: absolute;
+		top: 0;
+		right: 0;
+		left: 0;
+		bottom: 0;
 	}
 }

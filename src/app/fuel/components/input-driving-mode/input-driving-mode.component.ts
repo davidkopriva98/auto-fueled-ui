@@ -1,28 +1,47 @@
-import { Component, Input } from '@angular/core';
+import { Component, effect, input, signal } from '@angular/core';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { FormControl } from '@angular/forms';
 
 @Component({
-    selector: 'app-input-driving-mode',
-    templateUrl: './input-driving-mode.component.html',
-    styleUrls: ['./input-driving-mode.component.scss'],
-    standalone: true,
-    imports: [MatButtonToggleModule],
+	selector: 'app-input-driving-mode',
+	templateUrl: './input-driving-mode.component.html',
+	styleUrls: ['./input-driving-mode.component.scss'],
+	standalone: true,
+	imports: [MatButtonToggleModule],
 })
 export class InputDrivingModeComponent {
-	@Input() isFirstFuel = true;
-	@Input() selectedDrivingModes: string[] = [];
-	@Input() normalDrivingControl?: FormControl;
-	@Input() ecoDrivingControl?: FormControl;
-	@Input() stuckInQueuesControl?: FormControl;
-	@Input() spiritedDrivingControl?: FormControl;
+	disable = input(false);
+	isFirstFuel = input(true);
+	selectedDrivingModes = input<string[]>([]);
+	normalDrivingControl = input<FormControl>();
+	ecoDrivingControl = input<FormControl>();
+	stuckInQueuesControl = input<FormControl>();
+	spiritedDrivingControl = input<FormControl>();
+	roofBoxControl = input<FormControl>();
+
+	protected selectedModes = signal<string[]>([]);
+
+	private firstLoad = false;
+
+	constructor() {
+		effect(
+			() => {
+				if (!this.firstLoad) {
+					this.selectedModes.set(this.selectedDrivingModes().slice());
+					this.firstLoad = true;
+				}
+			},
+			{ allowSignalWrites: true },
+		);
+	}
 
 	drivingModeChanged(event: MatButtonToggleChange): void {
-		this.selectedDrivingModes = event.value;
+		this.selectedModes.set(event.value);
 
-		this.normalDrivingControl!.setValue(this.selectedDrivingModes?.includes('normal'));
-		this.ecoDrivingControl!.setValue(this.selectedDrivingModes?.includes('eco'));
-		this.stuckInQueuesControl!.setValue(this.selectedDrivingModes?.includes('queue'));
-		this.spiritedDrivingControl!.setValue(this.selectedDrivingModes?.includes('spirited'));
+		this.normalDrivingControl()?.setValue(this.selectedModes().includes('normal'));
+		this.ecoDrivingControl()?.setValue(this.selectedModes().includes('eco'));
+		this.stuckInQueuesControl()?.setValue(this.selectedModes().includes('queue'));
+		this.spiritedDrivingControl()?.setValue(this.selectedModes().includes('spirited'));
+		this.roofBoxControl()?.setValue(this.selectedModes().includes('roofBox'));
 	}
 }
