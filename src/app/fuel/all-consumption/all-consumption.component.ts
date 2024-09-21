@@ -88,6 +88,7 @@ export class AllConsumptionComponent extends SidenavCachedClass implements OnIni
 	sortDescending = true;
 	pageSize = 15;
 	page!: number;
+
 	protected readonly isChristmasTime = isChristmasTime;
 	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');

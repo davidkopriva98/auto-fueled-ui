@@ -1,8 +1,8 @@
 <app-nav-bar
-	(openDrawer)="drawer.toggle()"
+	(openBottomNavigation)="openBottomNavigation.emit()"
 	[allowFairlyLights]="true"
 	[drawer]="drawer"
-	[showDrawerButton]="true"
+	[showDrawerButton]="deviceSize.isSmallScreen()"
 	[showTripButton]="true"
 	[vehicleId]="vehicleId"
 	subtitle="Poraba goriva" />
@@ -76,6 +76,9 @@
 				</button>
 			</div>
 		</div>
-		<app-bottom-all-apps-button [openBottomSheet]="" [vehicleId]="vehicleId" currentPage="vehicle-details" />
+		<app-bottom-all-apps-button
+			[openBottomSheet]="openBottomNavigation"
+			[vehicleId]="vehicleId"
+			currentPage="vehicle-details" />
 	</mat-sidenav-content>
 </mat-sidenav-container>
