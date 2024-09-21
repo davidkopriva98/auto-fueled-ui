@@ -62,7 +62,7 @@ export class NavBarComponent implements OnInit {
 	@Input() allowFairlyLights = false;
 	onSave = output();
 	addFile = output();
-	openDrawer = output();
+	openBottomNavigation = output();
 
 	showLoading: WritableSignal<boolean> = signal(false);
 	protected deviceSize = inject(DeviceSizeService);
