@@ -1,13 +1,14 @@
-import { effect, inject, input, signal } from '@angular/core';
+import { effect, EventEmitter, inject, input, signal } from '@angular/core';
 import { RouteCacheService } from '../services/route-cache.service';
 import { DeviceSizeService } from '../services/device-size.service';
 
 export class SidenavCachedClass {
+	openBottomNavigation = new EventEmitter<unknown>();
 	protected pageTitle = input<string>('unknown');
 	protected openedSidenav = signal(false);
 	protected deviceSize = inject(DeviceSizeService);
-
 	protected internalScrollPosition: number = 0;
+
 	private lockLoadFromCache = false;
 	private routeCache = inject(RouteCacheService);
 
