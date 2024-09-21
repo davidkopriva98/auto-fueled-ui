@@ -1,20 +1,11 @@
-import {
-	ChangeDetectionStrategy,
-	Component,
-	EventEmitter,
-	inject,
-	input,
-	Input,
-	signal,
-	WritableSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, effect, EventEmitter, inject, input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BreakpointObserver } from '@angular/cdk/layout';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AllAppsBottomSheetComponent } from '../all-apps-bottom-sheet/all-apps-bottom-sheet.component';
+import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
 	selector: 'app-bottom-all-apps-button',
@@ -25,28 +16,25 @@ import { AllAppsBottomSheetComponent } from '../all-apps-bottom-sheet/all-apps-b
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BottomAllAppsButtonComponent {
-	openBottomSheet = input<EventEmitter<unknown>>(new EventEmitter<unknown>());
-	@Input({ required: true }) currentPage!: string;
-	@Input({ required: true }) vehicleId!: number;
-	@Input() forceHide = signal(false);
-	protected isSmallScreen: WritableSignal<boolean> = signal(true);
+	openBottomSheet = input(new EventEmitter<unknown>());
+	currentPage = input.required<string>();
+	vehicleId = input.required<number>();
+	forceHide = input(false);
 
-	private breakpointObserver = inject(BreakpointObserver);
+	protected deviceSize = inject(DeviceSizeService);
 	private bottomSheet = inject(MatBottomSheet);
+	private destroy = inject(DestroyRef);
 
 	constructor() {
-		this.openBottomSheet()
-			.pipe(takeUntilDestroyed())
-			.subscribe((_) => {
-				if (this.isSmallScreen()) {
-					this.openAllApps();
-				}
-			});
-
-		this.breakpointObserver
-			.observe('(max-width: 959px)')
-			.pipe(takeUntilDestroyed())
-			.subscribe((result) => this.isSmallScreen.set(result.matches));
+		effect(() => {
+			this.openBottomSheet()
+				.pipe(takeUntilDestroyed(this.destroy))
+				.subscribe(() => {
+					if (this.deviceSize.isSmallScreen()) {
+						this.openAllApps();
+					}
+				});
+		});
 	}
 
 	openAllApps(): void {
@@ -54,7 +42,7 @@ export class BottomAllAppsButtonComponent {
 			restoreFocus: false,
 			disableClose: false,
 			panelClass: 'curved-sheet',
-			data: { mode: this.currentPage, vehicleId: this.vehicleId },
+			data: { mode: this.currentPage(), vehicleId: this.vehicleId() },
 		});
 	}
 }
