@@ -3,7 +3,6 @@ import {
 	ChangeDetectorRef,
 	Component,
 	computed,
-	DestroyRef,
 	effect,
 	ElementRef,
 	inject,
@@ -102,7 +101,6 @@ export class AllConsumptionComponent extends SidenavCachedClass implements OnIni
 	private previousScrollPosition?: number;
 	private firstLoad = true;
 	private cd = inject(ChangeDetectorRef);
-	private destroy = inject(DestroyRef);
 
 	constructor() {
 		super();

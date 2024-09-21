@@ -1,7 +1,6 @@
 import {
 	ChangeDetectionStrategy,
 	Component,
-	DestroyRef,
 	effect,
 	ElementRef,
 	inject,
@@ -96,7 +95,6 @@ export class AllCostsComponent extends SidenavCachedClass {
 	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private costApi = inject(CostRestApiService);
 	private router = inject(Router);
-	private destroy = inject(DestroyRef);
 	private bottomSheet = inject(MatBottomSheet);
 	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
 	private pageSize = 15;

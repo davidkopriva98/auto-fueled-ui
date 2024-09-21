@@ -22,7 +22,6 @@ import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-b
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
 import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
-import { load } from 'ol/Image';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -110,6 +109,4 @@ export class AllVehiclesComponent extends SidenavCachedClass implements OnInit {
 			);
 		}
 	}
-
-	protected readonly load = load;
 }
