@@ -1,13 +1,15 @@
 <mat-card class="severity">
-	<div [style.background-color]="severity?.hex" class="severity-colour"></div>
+	<div [style.background-color]="severity().hex" class="severity-colour"></div>
 	<mat-card-content class="severity-content">
-		<p *ngIf="severity?.max && severity?.min">
-			Vrednost porabe med vključno {{ severity?.min | number : '1.1' }} in {{ severity?.max | number : '1.1' }}.
-		</p>
-		<p *ngIf="severity?.max && !severity?.min">Vrednost porabe do {{ severity?.max | number : '1.1' }}.</p>
-		<p *ngIf="!severity?.max && severity?.min">
-			Vrednost porabe večja od vključno {{ severity?.min | number : '1.1' }}.
-		</p>
+		@if (severity().max && severity().min) {
+			<p>Vrednost porabe med vključno {{ severity().min | number: '1.1' }} in {{ severity().max | number: '1.1' }}.</p>
+		}
+		@if (severity().max && !severity().min) {
+			<p>Vrednost porabe do {{ severity().max | number: '1.1' }}.</p>
+		}
+		@if (!severity().max && severity().min) {
+			<p>Vrednost porabe večja od vključno {{ severity().min | number: '1.1' }}.</p>
+		}
 		<div>
 			<button (click)="onEdit.emit()" mat-icon-button>
 				<mat-icon>edit</mat-icon>

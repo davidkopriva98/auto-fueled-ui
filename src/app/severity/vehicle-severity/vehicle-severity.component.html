@@ -1,33 +1,34 @@
-<app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Barvna lestvica"></app-nav-bar>
 <div [class.no-overflow]="loading()" class="main-view">
-	<div *ngIf="!loading()" @list class="list list__severity">
-		<ng-container *ngFor="let severity of severities">
-			<app-colour-card
-				(onDelete)="deleteColour(severity.id!)"
-				(onEdit)="editColour(severity)"
-				@items
-				[severity]="severity"></app-colour-card>
-		</ng-container>
-		<ng-container *ngIf="severities.length === 0">
-			<div class="image-with-text">
-				<img alt="No colour severity" height="450" ngSrc="assets/bojan.png" priority width="450" />
-				<h2>Barvna lestvica je prazna.</h2>
-			</div>
-		</ng-container>
-	</div>
-	<ng-container *ngIf="loading()">
+	@if (!loading()) {
+		<div @list class="list list__severity">
+			@for (severity of severities; track severity.id) {
+				<app-colour-card
+					(onDelete)="deleteColour(severity.id!)"
+					(onEdit)="editColour(severity)"
+					@items
+					[severity]="severity" />
+			} @empty {
+				<div class="image-with-text">
+					<img alt="No colour severity" height="450" ngSrc="assets/bojan.png" priority width="450" />
+					<h2>Barvna lestvica je prazna.</h2>
+				</div>
+			}
+		</div>
+	} @else {
 		<mtx-loader>
 			<div class="list list__severity no-overflow">
-				<ng-container *ngFor="let index of skeletonSeverities">
-					<app-skeleton-colour-card></app-skeleton-colour-card>
-				</ng-container>
+				@for (index of skeletonSeverities; track $index) {
+					<app-skeleton-colour-card />
+				}
 			</div>
 		</mtx-loader>
-	</ng-container>
+	}
 	<button (click)="addNewColour()" class="fixed-br" mat-fab>
 		<mat-icon>add</mat-icon>
 	</button>
-	<button (click)="magicSeverity()" *ngIf="severities.length === 0" id="autoSeverity" mat-mini-fab>
-		<mat-icon>auto_fix_normal</mat-icon>
-	</button>
+	@if (severities.length === 0) {
+		<button (click)="magicSeverity()" id="autoSeverity" mat-mini-fab>
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
+	}
 </div>

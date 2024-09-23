@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
 import { Severity } from '../../entities/severity';
 import { SeverityRestApiService } from '../services/severity-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -6,7 +6,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ColourSeverityDialogComponent } from '../components/colour-severity-dialog/colour-severity-dialog.component';
 
-import { NgForOf, NgIf, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ColourCardComponent } from '../components/colour-card/colour-card.component';
 import { SkeletonColourCardComponent } from '../components/skeleton-colour-card/skeleton-colour-card.component';
@@ -16,6 +16,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
+import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
 
 @Component({
 	selector: 'app-vehicle-severity',
@@ -24,8 +27,6 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
-		NgIf,
-		NgForOf,
 		MtxLoaderModule,
 		ColourCardComponent,
 		SkeletonColourCardComponent,
@@ -39,24 +40,37 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	],
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
-export class VehicleSeverityComponent implements OnInit {
+export class VehicleSeverityComponent extends BaseComponent {
 	loading: WritableSignal<boolean> = signal(true);
 	severities: Severity[] = [];
 	skeletonSeverities = new Array(20);
 
-	@Input() vehicleId!: number;
+	vehicleId = input.required<number>();
 
 	protected snackbar = inject(MatSnackBar);
 	protected severityApi = inject(SeverityRestApiService);
 	protected dialog = inject(MatDialog);
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-		this.getAllSeverities();
+	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.getAllSeverities();
+				this.pagePropertiesOutput.emit({
+					title: 'Barvna lestvica',
+					forceHide: false,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.SEVERITY,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	deleteColour(severityId: number): void {
-		this.severityApi.deleteSeverity(this.vehicleId!, severityId).subscribe({
+		this.severityApi.deleteSeverity(this.vehicleId(), severityId).subscribe({
 			next: () => {
 				this.snackbar.open('Barva izbrisana', 'OK');
 				this.getAllSeverities();
@@ -100,6 +114,8 @@ export class VehicleSeverityComponent implements OnInit {
 		this.dialog
 			.open(QuickCreateSeverityDialogComponent, {
 				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId! },
+				width: smallerDialogWidth,
+				minWidth: smallerDialogMinWidth,
 			})
 			.afterClosed()
 			.subscribe((value) => {
@@ -111,7 +127,7 @@ export class VehicleSeverityComponent implements OnInit {
 	}
 
 	private getAllSeverities(): void {
-		this.severityApi.getSeverities(this.vehicleId!).subscribe({
+		this.severityApi.getSeverities(this.vehicleId()).subscribe({
 			next: (value) => {
 				this.severities = value;
 				setTimeout(() => {
