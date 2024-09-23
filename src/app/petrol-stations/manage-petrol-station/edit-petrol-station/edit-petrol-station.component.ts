@@ -13,6 +13,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-petrol-station',
@@ -43,7 +44,13 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent {
 
 		effect(
 			() => {
-				this.navBarProperties.allPetrolStations('Uredi bencinsko črpalko');
+				this.pagePropertiesOutput.emit({
+					title: 'Uredi bencinsko črpalko',
+					forceHide: true,
+					mode: 'all-vehicles',
+					vehicleId: -1,
+					pageMode: PageMode.CREATE_EDIT_PETROL_STATION,
+				});
 			},
 			{ allowSignalWrites: true },
 		);
@@ -57,7 +64,6 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent {
 		this.petrolStationApi.getPetrolStation(id).subscribe({
 			next: (response) => {
 				this.originalPetrolStation = response;
-				this.navBarProperties.allPetrolStations(`Uredi ${response.brand} črpalko`);
 				this.petrolStationForm.controls.brand.setValue(response.brand!);
 				this.image = response.image;
 			},

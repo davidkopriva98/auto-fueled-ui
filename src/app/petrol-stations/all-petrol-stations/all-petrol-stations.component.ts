@@ -14,6 +14,7 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-petrol-stations',
@@ -46,11 +47,16 @@ export class AllPetrolStationsComponent extends BaseComponent {
 
 	constructor() {
 		super();
-		this.setNavigationButtons('all-vehicles', -1);
 
 		effect(
 			() => {
-				this.navBarProperties.allPetrolStations(this.title()!);
+				this.pagePropertiesOutput.emit({
+					title: this.title(),
+					forceHide: false,
+					mode: 'all-vehicles',
+					vehicleId: -1,
+					pageMode: PageMode.ALL_PETROL_STATIONS,
+				});
 			},
 			{ allowSignalWrites: true },
 		);

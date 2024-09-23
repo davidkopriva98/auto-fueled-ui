@@ -55,8 +55,6 @@ export class ManagePetrolStationComponent extends BaseComponent {
 			this.petrolStationForm.controls.replaceImage.enable();
 			this.petrolStationForm.controls.replaceImage.setValue(true);
 		});
-
-		this.setNavigationButtons('all-vehicles', -1, true);
 	}
 
 	savePetrolStation(): void {}

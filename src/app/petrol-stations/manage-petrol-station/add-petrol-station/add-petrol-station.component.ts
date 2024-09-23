@@ -12,6 +12,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-add-petrol-station',
@@ -37,7 +38,13 @@ export class AddPetrolStationComponent extends ManagePetrolStationComponent {
 		super();
 		effect(
 			() => {
-				this.navBarProperties.allPetrolStations('Dodaj novo bencinsko črpalko');
+				this.pagePropertiesOutput.emit({
+					title: 'Dodaj novo bencinsko črpalko',
+					forceHide: true,
+					mode: 'all-vehicles',
+					vehicleId: -1,
+					pageMode: PageMode.CREATE_EDIT_PETROL_STATION,
+				});
 			},
 			{ allowSignalWrites: true },
 		);
