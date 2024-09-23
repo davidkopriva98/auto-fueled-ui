@@ -1,14 +1,16 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { Stop } from '../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { NgIf, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { OpenLayersMapComponent } from '../components/open-layers-map/open-layers-map.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-stops-map',
@@ -17,7 +19,6 @@ import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-b
 	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
-		NgIf,
 		MtxLoaderModule,
 		NavBarComponent,
 		OpenLayersMapComponent,
@@ -27,8 +28,8 @@ import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-b
 		BottomAllAppsButtonComponent,
 	],
 })
-export class AllStopsMapComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class AllStopsMapComponent extends BaseComponent {
+	vehicleId = input.required<number>();
 
 	stops: Stop[] = [];
 	loading = signal(true);
@@ -37,10 +38,25 @@ export class AllStopsMapComponent implements OnInit {
 	private stopApi = inject(StopRestApiService);
 	private snackbar = inject(MatSnackBar);
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
+	constructor() {
+		super();
+		effect(
+			() => {
+				this.getAllStops(this.vehicleId());
+				this.pageProperties.set({
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.MAP_OF_STOPS,
+					mode: 'vehicle-details',
+					forceHide: false,
+					title: this.title(),
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+	}
 
-		this.stopApi.getAllStops(this.vehicleId).subscribe({
+	private getAllStops(id: number): void {
+		this.stopApi.getAllStops(id).subscribe({
 			next: (stops) => {
 				this.stops = stops;
 				setTimeout(() => this.loading.set(false), 500);

@@ -15,5 +15,8 @@ export const mapRoutes: Routes = [
 		component: AllStopsMapComponent,
 		canActivate: [AuthGuard],
 		title: 'Zemljevid točenj goriva - Autofueled',
+		data: {
+			title: 'Zemljevid točenj goriva',
+		},
 	},
 ];
