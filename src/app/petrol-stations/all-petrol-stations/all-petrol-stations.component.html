@@ -1,21 +1,20 @@
-<app-nav-bar [allowFairlyLights]="true" [showBack]="true" title="Bencinske postaje"></app-nav-bar>
-<div class="main-view">
-	<div *ngIf="!loading()" @list class="list list__petrol-stations">
-		<ng-container *ngFor="let petrolStation of petrolStations">
-			<app-petrol-station-card @items [petrolStation]="petrolStation"></app-petrol-station-card>
-		</ng-container>
-		<ng-container *ngIf="petrolStations.length === 0"> Nobena bencinska postaja ne obstaja. </ng-container>
+@if (!loading()) {
+	<div @list class="list list__petrol-stations">
+		@for (petrolStation of petrolStations; track petrolStation.id) {
+			<app-petrol-station-card @items [petrolStation]="petrolStation" />
+		} @empty {
+			Nobena bencinska postaja ne obstaja.
+		}
 	</div>
-	<ng-container *ngIf="loading()">
-		<mtx-loader>
-			<div class="list list__petrol-stations no-overflow">
-				<ng-container *ngFor="let index of skeletonPetrolStation">
-					<app-skeleton-petrol-station-card></app-skeleton-petrol-station-card>
-				</ng-container>
-			</div>
-		</mtx-loader>
-	</ng-container>
-	<button [routerLink]="['..', 'add']" class="fixed-br" mat-fab>
-		<mat-icon>add</mat-icon>
-	</button>
-</div>
+} @else {
+	<mtx-loader>
+		<div class="list list__petrol-stations no-overflow">
+			@for (skeleton of skeletonPetrolStation; track $index) {
+				<app-skeleton-petrol-station-card />
+			}
+		</div>
+	</mtx-loader>
+}
+<button [routerLink]="['..', 'add']" class="fixed-br" mat-fab>
+	<mat-icon>add</mat-icon>
+</button>

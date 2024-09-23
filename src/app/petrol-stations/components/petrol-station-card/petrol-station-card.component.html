@@ -1,12 +1,12 @@
 <mat-card>
 	<mat-card-header>
 		<mat-card-title-group>
-			<ng-container *ngIf="petrolStation?.image">
-				<img [src]="petrolStation?.image" alt="Brand picture." mat-card-sm-image />
-			</ng-container>
-			<mat-card-title>{{ petrolStation?.brand }}</mat-card-title>
+			@if (petrolStation().image) {
+				<img [src]="petrolStation().image" alt="Brand picture." mat-card-sm-image />
+			}
+			<mat-card-title>{{ petrolStation().brand }}</mat-card-title>
 			<mat-card-subtitle>
-				<a [routerLink]="['..', 'edit', petrolStation!.id]" mat-icon-button><mat-icon>edit</mat-icon></a>
+				<a [routerLink]="['..', 'edit', petrolStation().id]" mat-icon-button><mat-icon>edit</mat-icon></a>
 				<button disabled="" mat-icon-button><mat-icon>delete</mat-icon></button>
 			</mat-card-subtitle>
 		</mat-card-title-group>

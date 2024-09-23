@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, effect, input } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NgIf } from '@angular/common';
@@ -33,24 +33,31 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		MatSlideToggle,
 	],
 })
-export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
-	@Input() petrolStationId!: number;
+export class EditPetrolStationComponent extends ManagePetrolStationComponent {
+	petrolStationId = input.required<number>();
 	private originalPetrolStation?: PetrolStation;
 
 	constructor() {
 		super();
 		this.edit = true;
+
+		effect(
+			() => {
+				this.navBarProperties.allPetrolStations('Uredi bencinsko črpalko');
+			},
+			{ allowSignalWrites: true },
+		);
+
+		effect(() => {
+			this.getPetrolStation(this.petrolStationId());
+		});
 	}
 
-	ngOnInit() {
-		this.title = 'Uredi bencinsko črpalko';
-
-		this.petrolStationId = +this.petrolStationId;
-
-		this.petrolStationApi.getPetrolStation(this.petrolStationId!).subscribe({
+	getPetrolStation(id: number): void {
+		this.petrolStationApi.getPetrolStation(id).subscribe({
 			next: (response) => {
 				this.originalPetrolStation = response;
-				this.title = `Uredi ${response.brand} črpalko`;
+				this.navBarProperties.allPetrolStations(`Uredi ${response.brand} črpalko`);
 				this.petrolStationForm.controls.brand.setValue(response.brand!);
 				this.image = response.image;
 			},
@@ -65,7 +72,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 		if (this.petrolStationForm.valid) {
 			super.createPetrolStation();
 			this.newPetrolStation!.createdBy = this.originalPetrolStation?.createdBy ?? this.user.email;
-			this.petrolStationApi.updatePetrolStation(this.petrolStationId!, this.newPetrolStation!).subscribe({
+			this.petrolStationApi.updatePetrolStation(this.petrolStationId(), this.newPetrolStation!).subscribe({
 				next: () => {
 					this.location.back();
 				},

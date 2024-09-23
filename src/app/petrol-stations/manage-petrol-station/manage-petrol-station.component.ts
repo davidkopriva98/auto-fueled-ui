@@ -14,6 +14,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { BaseComponent } from '../../helpers/base-component';
 
 @Component({
 	selector: 'app-manage-petrol-station.ts',
@@ -32,8 +33,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		MatSlideToggle,
 	],
 })
-export class ManagePetrolStationComponent {
-	title?: string;
+export class ManagePetrolStationComponent extends BaseComponent {
 	image?: string | ArrayBuffer;
 	edit = false;
 
@@ -50,10 +50,13 @@ export class ManagePetrolStationComponent {
 	protected user = inject(UserService);
 
 	constructor() {
+		super();
 		this.petrolStationForm.controls.newImage.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.petrolStationForm.controls.replaceImage.enable();
 			this.petrolStationForm.controls.replaceImage.setValue(true);
 		});
+
+		this.setNavigationButtons('all-vehicles', -1, true);
 	}
 
 	savePetrolStation(): void {}

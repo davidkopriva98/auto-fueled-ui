@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NgIf } from '@angular/common';
@@ -32,9 +32,15 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		MatSlideToggle,
 	],
 })
-export class AddPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
-	ngOnInit() {
-		this.title = 'Dodaj novo bencinsko črpalko';
+export class AddPetrolStationComponent extends ManagePetrolStationComponent {
+	constructor() {
+		super();
+		effect(
+			() => {
+				this.navBarProperties.allPetrolStations('Dodaj novo bencinsko črpalko');
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	override savePetrolStation() {
