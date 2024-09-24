@@ -130,6 +130,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 			spiritedDriving: this.originalConsumption!.spiritedDriving,
 			startKilometres: this.originalConsumption!.startKilometres,
 			stuckInQueues: this.originalConsumption!.stuckInQueues,
+			roofBox: this.originalConsumption!.roofBox,
 			sumLitres: sumLitres,
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.originalConsumption!.tripKilometres,
