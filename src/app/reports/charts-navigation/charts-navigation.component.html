@@ -1,44 +1,31 @@
-<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="vehicleId" subtitle="Grafi"></app-nav-bar>
-<mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
-	<mat-sidenav
-		#drawer
-		[autoFocus]="false"
-		[class.medium-size]="deviceSize.isMediumScreen()"
-		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
-		[opened]="!deviceSize.isMediumScreen() && !deviceSize.isSmallScreen()"
-		class="main-drawer">
-		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
-	</mat-sidenav>
-	<mat-sidenav-content>
-		<div class="content-wrapper">
-			<div class="chart-container">
-				<router-outlet></router-outlet>
-			</div>
-			<nav
-				[class.middle-space]="deviceSize.isSmallScreen()"
-				[tabPanel]="tabPanel"
-				class="inverted-indicator middle-space"
-				mat-tab-nav-bar>
-				<a
-					(click)="activeLink = 'consumption'"
-					[active]="activeLink == 'consumption'"
-					mat-tab-link
-					replaceUrl="true"
-					routerLink="consumption">
-					{{ 'consumption' | chartType | uppercase }}
-				</a>
-				<div *ngIf="deviceSize.isSmallScreen()" id="spacer"></div>
-				<a
-					(click)="activeLink = 'fuel-price'"
-					[active]="activeLink == 'fuel-price'"
-					mat-tab-link
-					replaceUrl="true"
-					routerLink="fuel-price">
-					{{ 'fuel-price' | chartType | uppercase }}
-				</a>
-			</nav>
-			<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
-		</div>
-		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
-	</mat-sidenav-content>
-</mat-sidenav-container>
+<div class="content-wrapper">
+	<div class="chart-container">
+		<router-outlet />
+	</div>
+	<nav
+		[class.middle-space]="deviceSize.isSmallScreen()"
+		[tabPanel]="tabPanel"
+		class="inverted-indicator middle-space"
+		mat-tab-nav-bar>
+		<a
+			(click)="activeLink = 'consumption'"
+			[active]="activeLink == 'consumption'"
+			mat-tab-link
+			replaceUrl="true"
+			routerLink="consumption">
+			{{ 'consumption' | chartType | uppercase }}
+		</a>
+		@if (deviceSize.isSmallScreen()) {
+			<div id="spacer"></div>
+		}
+		<a
+			(click)="activeLink = 'fuel-price'"
+			[active]="activeLink == 'fuel-price'"
+			mat-tab-link
+			replaceUrl="true"
+			routerLink="fuel-price">
+			{{ 'fuel-price' | chartType | uppercase }}
+		</a>
+	</nav>
+	<mat-tab-nav-panel #tabPanel />
+</div>
