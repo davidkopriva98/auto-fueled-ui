@@ -44,7 +44,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent {
 
 		effect(
 			() => {
-				this.pagePropertiesOutput.emit({
+				this.pageProperties.set({
 					title: 'Uredi bencinsko črpalko',
 					forceHide: true,
 					mode: 'all-vehicles',

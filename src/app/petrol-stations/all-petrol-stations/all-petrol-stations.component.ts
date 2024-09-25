@@ -50,7 +50,7 @@ export class AllPetrolStationsComponent extends BaseComponent {
 
 		effect(
 			() => {
-				this.pagePropertiesOutput.emit({
+				this.pageProperties.set({
 					title: this.title(),
 					forceHide: false,
 					mode: 'all-vehicles',

@@ -38,7 +38,7 @@ export class AddPetrolStationComponent extends ManagePetrolStationComponent {
 		super();
 		effect(
 			() => {
-				this.pagePropertiesOutput.emit({
+				this.pageProperties.set({
 					title: 'Dodaj novo bencinsko črpalko',
 					forceHide: true,
 					mode: 'all-vehicles',
