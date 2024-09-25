@@ -7,9 +7,8 @@ import {
 	ElementRef,
 	inject,
 	input,
-	Input,
+	numberAttribute,
 	OnDestroy,
-	OnInit,
 	Signal,
 	signal,
 	viewChild,
@@ -22,7 +21,7 @@ import { Consumption } from '../../entities/consumption';
 import { Stop } from '../../entities/stop';
 import { Severity } from '../../entities/severity';
 import { PetrolStation } from '../../entities/petrol-station';
-import { debounceTime, fromEvent, Subscription } from 'rxjs';
+import { debounceTime, fromEvent } from 'rxjs';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
@@ -46,7 +45,8 @@ import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-b
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { isChristmasTime } from '../../helpers/christmas-time';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-consumption',
@@ -72,38 +72,66 @@ import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 		AllAppsComponent,
 	],
 })
-export class AllConsumptionComponent extends SidenavCachedClass implements OnInit, OnDestroy {
-	@Input({ required: true }) vehicleId!: number;
-	@Input() petrolStations: PetrolStation[] = [];
-	@Input() severities: Severity[] = [];
-	@Input() vehicle!: Vehicle;
+export class AllConsumptionComponent extends BaseComponent implements OnDestroy {
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+
+	petrolStations = input<PetrolStation[]>([]);
+	severities = input<Severity[]>([]);
+	vehicle = input.required<Vehicle>();
+
 	loadingConsumptions: WritableSignal<boolean> = signal(true);
 	loadingDanglingStops: WritableSignal<boolean> = signal(true);
 	loading: Signal<boolean> = computed(() => this.loadingConsumptions() || this.loadingDanglingStops());
 	consumptions: WritableSignal<Consumption[]> = signal([]);
 	allConsumptionCount: WritableSignal<number> = signal(0);
+
 	danglingStops: Stop[] = [];
 	skeletonFuels = new Array(20);
 	sortDescending = true;
 	pageSize = 15;
 	page!: number;
 
+	protected internalScrollPosition: number = 0;
 	protected readonly isChristmasTime = isChristmasTime;
-	protected override pageTitle = input.required<string>({ alias: 'title' });
-	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
+
+	protected scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private bottomSheet = inject(MatBottomSheet);
 	private defaultSort = inject(DefaultSortService);
 	private scrollPosition = inject(ScrollPositionService);
 	private communicator = inject(CommunicatorService);
-	private subscription?: Subscription;
 	private previousScrollPosition?: number;
 	private firstLoad = true;
 	private cd = inject(ChangeDetectorRef);
 
 	constructor() {
 		super();
+
+		effect(() => {
+			this.communicator.severities = this.severities();
+		});
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: false,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.ALL_CONSUMPTIONS,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
+		effect(() => {
+			this.page = this.scrollPosition.consumptionPagePosition.get(this.vehicleId()) ?? 0;
+			this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId());
+			this.scrollPosition.consumptionScrollPosition.clear();
+			this.scrollPosition.consumptionPagePosition.clear();
+			this.getDanglingStops(this.vehicleId());
+		});
 
 		effect(() => {
 			if (this.scrollList()) {
@@ -122,18 +150,25 @@ export class AllConsumptionComponent extends SidenavCachedClass implements OnIni
 					});
 			}
 		});
+
+		effect(
+			() => {
+				this.loadingConsumptions.set(true);
+				this.consumptions.set([]);
+				this.sortDescending = this.defaultSort.defaultSortV2() === 'DESCENDING';
+
+				if (this.firstLoad) {
+					this.fetchConsumptions(this.defaultSort.defaultSortV2(), true, 0, (this.page + 1) * this.pageSize);
+				} else {
+					this.fetchConsumptions(this.defaultSort.defaultSortV2());
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-		this.communicator.severities = this.severities;
-
-		this.page = this.scrollPosition.consumptionPagePosition.get(this.vehicleId) ?? 0;
-		this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId);
-		this.scrollPosition.consumptionScrollPosition.clear();
-		this.scrollPosition.consumptionPagePosition.clear();
-
-		this.stopRestApi.getDanglingStop(this.vehicleId).subscribe({
+	getDanglingStops(vehicleId: number): void {
+		this.stopRestApi.getDanglingStop(vehicleId).subscribe({
 			next: (response) => {
 				this.danglingStops = response;
 				this.loadingDanglingStops.set(false);
@@ -143,31 +178,15 @@ export class AllConsumptionComponent extends SidenavCachedClass implements OnIni
 				console.warn(err);
 			},
 		});
-
-		this.subscription = this.defaultSort.defaultSort.subscribe((sort) => {
-			this.loadingConsumptions.set(true);
-			this.consumptions.set([]);
-			this.sortDescending = sort === 'DESCENDING';
-
-			if (this.firstLoad) {
-				this.fetchConsumptions(sort, true, 0, (this.page + 1) * this.pageSize);
-			} else {
-				this.fetchConsumptions(sort);
-			}
-		});
 	}
 
 	ngOnDestroy(): void {
 		if (this.consumptions() && this.consumptions().length > 0) {
 			this.scrollPosition.consumptionScrollPosition.set(
-				this.vehicleId!,
+				this.vehicleId()!,
 				(this.scrollList()!.nativeElement as HTMLElement).scrollTop,
 			);
-			this.scrollPosition.consumptionPagePosition.set(this.vehicleId!, this.page);
-		}
-		if (this.subscription) {
-			this.subscription.unsubscribe();
-			this.subscription = undefined;
+			this.scrollPosition.consumptionPagePosition.set(this.vehicleId()!, this.page);
 		}
 	}
 
@@ -187,12 +206,12 @@ export class AllConsumptionComponent extends SidenavCachedClass implements OnIni
 		}
 
 		this.bottomSheet.open(AddStopConsumptionBottomSheetComponent, {
-			data: { id: this.vehicleId, danglingStopsLitres: sumLitres },
+			data: { id: this.vehicleId(), danglingStopsLitres: sumLitres },
 			restoreFocus: false,
 		});
 	}
 
-	protected override scrollTop(scrollTo: number | undefined): void {
+	protected scrollTop(scrollTo: number | undefined): void {
 		setTimeout(() => {
 			const wrapper = document.getElementById('scroll-list');
 			if (wrapper != null) {
@@ -218,7 +237,7 @@ export class AllConsumptionComponent extends SidenavCachedClass implements OnIni
 	): void {
 		page = page ?? this.page;
 		pageSize = pageSize ?? this.pageSize;
-		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId!, sort, page, pageSize).subscribe({
+		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId()!, sort, page, pageSize).subscribe({
 			next: (response) => {
 				this.allConsumptionCount.set(response.allCount);
 				this.consumptions.update((value) => {

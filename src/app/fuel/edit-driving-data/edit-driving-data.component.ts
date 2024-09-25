@@ -17,6 +17,7 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { RouterLink } from '@angular/router';
 import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-driving-data',
@@ -48,9 +49,14 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 
 	protected routeToDrivingLocations = inject(RouteToDrivingLocationsService);
 
-	override ngOnInit() {
-		super.ngOnInit();
+	constructor() {
+		super();
 
+		this.subtitle.set('Uredi podatke o vožnji in lokaciji');
+		this.pageMode.set(PageMode.EDIT_DRIVING_DATA);
+	}
+
+	ngOnInit() {
 		if (
 			this.routeToDrivingLocations.citySum > 0 ||
 			this.routeToDrivingLocations.motorwaySum > 0 ||
@@ -69,7 +75,7 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 		}
 	}
 
-	save(): void {
+	override save(): void {
 		if (this.consumptionForm!.valid && !this.sliderHasErrors) {
 			this.savingInProgress.set(true);
 			this.updateConsumption();
@@ -80,9 +86,9 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	}
 
 	protected override convertConsumptionToData(): void {
-		this.convertTypes.convertConsumptionToFormGroup(this.consumption!, this.consumptionForm!);
-		this.convertTypes.convertConsumptionToDrivingModes(this.consumption!, this.selectedDrivingModes);
-		this.consumptionForm.controls.description.setValue(this.consumption!.description ?? null);
+		this.convertTypes.convertConsumptionToFormGroup(this.consumption()!, this.consumptionForm!);
+		this.convertTypes.convertConsumptionToDrivingModes(this.consumption()!, this.selectedDrivingModes);
+		this.consumptionForm.controls.description.setValue(this.consumption()!.description ?? null);
 		setTimeout(() => this.loadingData.set(false), 300);
 	}
 }

@@ -1,25 +1,25 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionForm } from '../../entities/consumption-form';
-import { Component, inject, Input, OnInit, signal } from '@angular/core';
+import { Directive, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ConvertTypesService } from '../services/convert-types.service';
 import { UserService } from '../../services/user.service';
 import { Consumption } from '../../entities/consumption';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
-@Component({
-	template: ``,
-	standalone: true,
-})
-export class GenericEdit implements OnInit {
-	@Input({ required: true }) consumptionId!: number;
-	@Input({ required: true }) vehicleId!: number;
-	@Input({ required: true }) consumption!: Consumption;
+@Directive()
+export class GenericEdit extends BaseComponent {
+	consumptionId = input.required<number>();
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	consumption = input.required<Consumption>();
 
 	loadingData = signal(true);
 	savingInProgress = signal(false);
-
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -37,32 +37,55 @@ export class GenericEdit implements OnInit {
 		description: new FormControl(null),
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
+	protected subtitle = signal<string | undefined>(undefined);
+	protected pageMode = signal<PageMode | undefined>(undefined);
 	protected snackbar = inject(MatSnackBar);
 	protected convertTypes = inject(ConvertTypesService);
 	private location = inject(Location);
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private user = inject(UserService);
+	private navBarProperties = inject(NavBarPropertiesService);
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-		this.consumptionId = +this.consumptionId;
+	constructor() {
+		super();
 
-		if (!this.vehicleId || !this.consumptionId) {
-			console.error('Route has no vehicle or consumption id.');
-			this.snackbar.open('Nekaj je bilo narobe.');
-			this.location.back();
-		}
+		effect(
+			() => {
+				if (this.vehicleId() && this.subtitle() && this.pageMode()) {
+					this.pageProperties.set({
+						title: this.subtitle()!,
+						forceHide: true,
+						mode: 'vehicle-details',
+						vehicleId: this.vehicleId(),
+						pageMode: this.pageMode()!,
+						consumptionId: this.consumptionId(),
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 
-		this.convertConsumptionToData();
+		effect(() => {
+			this.convertConsumptionToData();
+		});
+
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.save());
+
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loadingData() || this.savingInProgress());
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	protected updateConsumption(): void {
 		const updatedConsumption = this.convertTypes.convertFormGroupToConsumption(
 			this.consumptionForm!,
-			this.consumption!,
+			this.consumption()!,
 			this.user.email!,
 		);
-		this.consumptionApi.updateConsumption(this.vehicleId!, updatedConsumption).subscribe({
+		this.consumptionApi.updateConsumption(this.vehicleId(), updatedConsumption).subscribe({
 			next: () => {
 				this.snackbar.open('Uspešno posodobljeno!', 'OK');
 				this.location.back();
@@ -76,4 +99,5 @@ export class GenericEdit implements OnInit {
 	}
 
 	protected convertConsumptionToData(): void {}
+	protected save(): void {}
 }

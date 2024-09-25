@@ -1,13 +1,4 @@
-import {
-	ChangeDetectionStrategy,
-	Component,
-	Input,
-	OnChanges,
-	Output,
-	signal,
-	Signal,
-	SimpleChanges,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { fadeInOut, fadeSlideInOut } from '../../../animations/animations';
 import { BehaviorSubject } from 'rxjs';
@@ -43,7 +34,8 @@ export class InputDrivingLocationComponent implements OnChanges {
 	@Input() cityFormControl?: FormControl<number | null>;
 	@Input() ruralFormControl?: FormControl<number | null>;
 	@Input() motorwayFormControl?: FormControl<number | null>;
-	@Input() typingTrip: Signal<boolean> = signal(false);
+	//@Input() typingTrip: Signal<boolean> = signal(false);
+	typingTrip = input(false);
 	@Output() hasErrors = new BehaviorSubject(false);
 
 	cityKilometres = 0;
