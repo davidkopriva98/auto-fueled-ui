@@ -51,7 +51,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent implement
 
 	constructor() {
 		super();
-		this.title.set('Uredi menjavo pnevmatike');
+		this.subtitle.set('Uredi menjavo pnevmatike');
 		this.loading.set(true);
 		this.isEditMode.set(true);
 

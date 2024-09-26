@@ -47,7 +47,7 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 export class AddTyreChangeComponent extends ManageTyreChangeComponent implements OnInit {
 	constructor() {
 		super();
-		this.title.set('Dodaj menjavo pnevmatike');
+		this.subtitle.set('Dodaj menjavo pnevmatike');
 	}
 
 	ngOnInit() {

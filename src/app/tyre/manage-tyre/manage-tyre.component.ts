@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreForm } from '../entities/tyre-form';
 import { TyreType } from '../helpers/tyre-type';
@@ -20,6 +20,10 @@ import { MatChipsModule } from '@angular/material/chips';
 import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { BaseComponent } from '../../helpers/base-component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { PageMode } from '../../helpers/page-mode.enum';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-manage-tyre',
@@ -47,8 +51,8 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 		MatSlideToggleModule,
 	],
 })
-export class ManageTyreComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class ManageTyreComponent extends BaseComponent {
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	tyreForm = new FormGroup<TyreForm>({
 		make: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
@@ -61,21 +65,42 @@ export class ManageTyreComponent implements OnInit {
 		distanceDriven: new FormControl(0, { nonNullable: true, validators: [Validators.required] }),
 		description: new FormControl(null),
 	});
-	loading = false;
+	loading = signal(false);
 	allowMultipleLocations = false;
-
+	subtitle = signal<undefined | string>(undefined);
+	public location = inject(Location);
+	public snackbar = inject(MatSnackBar);
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
+	private user = inject(UserService);
+	private navBarProperties = inject(NavBarPropertiesService);
 
-	constructor(private user: UserService, public location: Location, public snackbar: MatSnackBar) {}
+	constructor() {
+		super();
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId!;
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyre());
 
-		if (this.vehicleId === undefined) {
-			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
-			this.location.back();
-		}
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loading());
+			},
+			{ allowSignalWrites: true },
+		);
+
+		effect(
+			() => {
+				if (this.subtitle() && this.vehicleId()) {
+					this.pageProperties.set({
+						title: this.subtitle()!,
+						forceHide: true,
+						mode: 'vehicle-details',
+						vehicleId: this.vehicleId()!,
+						pageMode: PageMode.CREATE_EDIT_TYRE,
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	saveTyre(): void {}
