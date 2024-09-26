@@ -151,9 +151,12 @@ export class AddConsumptionComponent extends BaseComponent {
 
 		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveConsumption());
 
-		effect(() => {
-			this.navBarProperties.disableSaveButton.set(this.loading());
-		});
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loading());
+			},
+			{ allowSignalWrites: true },
+		);
 
 		effect(
 			() => {
