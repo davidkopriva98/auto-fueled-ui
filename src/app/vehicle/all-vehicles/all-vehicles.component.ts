@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, OnInit, signal, WritableSignal } from '@angular/core';
 import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
 import { Vehicle } from '../../entities/vehicle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -21,7 +21,8 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
-import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-vehicles',
@@ -49,13 +50,12 @@ import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 	],
 	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
-export class AllVehiclesComponent extends SidenavCachedClass implements OnInit {
+export class AllVehiclesComponent extends BaseComponent implements OnInit {
 	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);
 	normalVehicles: WritableSignal<Vehicle[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
 	displayError: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
 	skeletonVehicles = new Array(20);
-	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private vehiclesApi = inject(VehicleRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
@@ -63,6 +63,21 @@ export class AllVehiclesComponent extends SidenavCachedClass implements OnInit {
 
 	constructor() {
 		super();
+
+		effect(
+			() => {
+				if (this.title()) {
+					this.pageProperties.set({
+						title: this.title(),
+						forceHide: false,
+						mode: 'all-vehicles',
+						vehicleId: -1,
+						pageMode: PageMode.ALL_VEHICLES,
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	ngOnInit(): void {

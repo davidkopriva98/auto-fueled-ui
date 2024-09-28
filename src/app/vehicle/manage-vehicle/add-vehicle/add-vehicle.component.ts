@@ -1,21 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { Router } from '@angular/router';
-import { UserService } from '../../../services/user.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
 import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
-import { NgFor, NgIf } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-add-vehicle',
@@ -27,9 +26,7 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		ReactiveFormsModule,
 		MatFormFieldModule,
 		MatInputModule,
-		NgIf,
 		MatSelectModule,
-		NgFor,
 		MatOptionModule,
 		ImageUploadComponent,
 		MatButtonModule,
@@ -39,19 +36,26 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		MatSlideToggle,
 	],
 })
-export class AddVehicleComponent extends ManageVehicleComponent implements OnInit {
-	constructor(
-		private snackBar: MatSnackBar,
-		private vehicleApi: VehicleRestApiService,
-		private router: Router,
-		user: UserService,
-	) {
-		super(user);
-	}
+export class AddVehicleComponent extends ManageVehicleComponent {
+	private snackBar = inject(MatSnackBar);
+	private vehicleApi = inject(VehicleRestApiService);
+	private router = inject(Router);
 
-	override ngOnInit() {
-		this.title = 'Dodaj novo vozilo';
-		super.ngOnInit();
+	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: 'Dodaj novo vozilo',
+					forceHide: true,
+					mode: 'all-vehicles',
+					vehicleId: -1,
+					pageMode: PageMode.CREATE_EDIT_VEHICLE,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	override saveVehicle() {

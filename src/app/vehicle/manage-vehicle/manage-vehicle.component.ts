@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { VehicleForm } from '../../entities/vehicle-form';
 import { Vehicle } from '../../entities/vehicle';
@@ -9,7 +9,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { ImageUploadComponent } from '../../components/image-upload/image-upload.component';
 import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
-import { NgFor, NgIf } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
@@ -17,6 +16,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { BaseComponent } from '../../helpers/base-component';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-manage-vehicle',
@@ -28,9 +29,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		ReactiveFormsModule,
 		MatFormFieldModule,
 		MatInputModule,
-		NgIf,
 		MatSelectModule,
-		NgFor,
 		MatOptionModule,
 		ImageUploadComponent,
 		MatButtonModule,
@@ -40,8 +39,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 		MatSlideToggle,
 	],
 })
-export class ManageVehicleComponent implements OnInit {
-	title?: string;
+export class ManageVehicleComponent extends BaseComponent {
 	image?: string | ArrayBuffer;
 	readonly fuels: FuelType[] = [
 		{ code: 'petrol', name: 'Bencin' },
@@ -57,15 +55,19 @@ export class ManageVehicleComponent implements OnInit {
 	});
 	newVehicle?: Vehicle;
 	protected edit = false;
+	private user = inject(UserService);
+	private navBarProperties = inject(NavBarPropertiesService);
 
-	constructor(private user: UserService) {
+	constructor() {
+		super();
+
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveVehicle());
+
 		this.vehicleForm.controls.newImage.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.vehicleForm.controls.replaceImage.enable();
 			this.vehicleForm.controls.replaceImage.setValue(true);
 		});
 	}
-
-	ngOnInit(): void {}
 
 	saveVehicle(): void {}
 

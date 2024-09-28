@@ -1,22 +1,27 @@
-<app-nav-bar [showBack]="true" [title]="title"></app-nav-bar>
 <div class="form-wrapper">
 	<form [formGroup]="vehicleForm">
 		<mat-form-field>
 			<mat-label>Znamka</mat-label>
 			<input formControlName="make" matInput placeholder="Maserati" />
-			<mat-error *ngIf="vehicleForm.controls.make.invalid">Znamka je obvezna.</mat-error>
+			@if (vehicleForm.controls.make.invalid) {
+				<mat-error>Znamka je obvezna.</mat-error>
+			}
 		</mat-form-field>
 		<mat-form-field>
 			<mat-label>Model</mat-label>
 			<input formControlName="model" matInput placeholder="3200GT" />
-			<mat-error *ngIf="vehicleForm.controls.model.invalid">Model je obvezen.</mat-error>
+			@if (vehicleForm.controls.model.invalid) {
+				<mat-error>Model je obvezen.</mat-error>
+			}
 		</mat-form-field>
 		<mat-form-field>
 			<mat-label>Vrsta goriva</mat-label>
 			<mat-select formControlName="fuelType">
-				<mat-option *ngFor="let fuel of fuels" [value]="fuel.code">
-					{{ fuel.name }}
-				</mat-option>
+				@for (fuel of fuels; track $index) {
+					<mat-option [value]="fuel.code">
+						{{ fuel.name }}
+					</mat-option>
+				}
 			</mat-select>
 		</mat-form-field>
 		@if (edit) {
@@ -24,7 +29,7 @@
 				<mat-slide-toggle formControlName="replaceImage">Shrani novo sliko</mat-slide-toggle>
 			</div>
 		}
-		<app-image-upload [imageFormControl]="vehicleForm.controls.newImage" [imagePreview]="image"></app-image-upload>
+		<app-image-upload [imageFormControl]="vehicleForm.controls.newImage" [imagePreview]="image" />
 		<div class="empty-space"></div>
 		<button (click)="saveVehicle()" class="fixed-br" color="accent" mat-fab>
 			<mat-icon>save</mat-icon>
