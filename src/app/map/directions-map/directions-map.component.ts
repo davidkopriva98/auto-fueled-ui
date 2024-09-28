@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, OnChanges, signal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	effect,
+	EventEmitter,
+	inject,
+	input,
+	numberAttribute,
+	signal,
+} from '@angular/core';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { DecimalPipe, KeyValuePipe, Location, NgIf, NgOptimizedImage } from '@angular/common';
@@ -21,6 +30,8 @@ import { GeocodeSelectComponent } from '../components/geocode-select/geocode-sel
 import { NominatimGeocode } from '../entities/NominatimGeocode';
 import { RouteSelectComponent } from '../components/route-select/route-select.component';
 import { PartRouteTypeSelectComponent } from '../components/part-route-type-select/part-route-type-select.component';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-directions-map',
@@ -52,8 +63,9 @@ import { PartRouteTypeSelectComponent } from '../components/part-route-type-sele
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [slideInOutV2, fadeInOut],
 })
-export class DirectionsMapComponent implements OnChanges {
-	@Input() vehicleId!: number;
+export class DirectionsMapComponent extends BaseComponent {
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+
 	gpsDisabled = signal(false);
 	selectedStartLocation = new EventEmitter<Coordinate>();
 	selectedFinishLocation = new EventEmitter<Coordinate>();
@@ -72,8 +84,21 @@ export class DirectionsMapComponent implements OnChanges {
 	private routeToDrivingLocations = inject(RouteToDrivingLocationsService);
 	private location = inject(Location);
 
-	ngOnChanges(): void {
-		this.vehicleId = +this.vehicleId;
+	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: true,
+					mode: 'all-vehicles',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.DIRECTION_MAP,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	protected nextStep(): void {

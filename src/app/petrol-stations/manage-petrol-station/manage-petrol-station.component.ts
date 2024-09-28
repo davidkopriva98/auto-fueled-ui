@@ -15,6 +15,7 @@ import { PetrolStationRestApiService } from '../../services/petrol-station-rest-
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../helpers/base-component';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-manage-petrol-station.ts',
@@ -48,6 +49,7 @@ export class ManagePetrolStationComponent extends BaseComponent {
 	protected petrolStationApi = inject(PetrolStationRestApiService);
 	protected location = inject(Location);
 	protected user = inject(UserService);
+	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
 		super();
@@ -55,6 +57,7 @@ export class ManagePetrolStationComponent extends BaseComponent {
 			this.petrolStationForm.controls.replaceImage.enable();
 			this.petrolStationForm.controls.replaceImage.setValue(true);
 		});
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.savePetrolStation());
 	}
 
 	savePetrolStation(): void {}

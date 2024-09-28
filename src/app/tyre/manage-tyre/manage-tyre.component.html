@@ -1,27 +1,32 @@
-<app-nav-bar [showBack]="true" subtitle="Nova pnevmatika"></app-nav-bar>
 <div class="form-wrapper">
 	<form (submit)="saveTyre()" [formGroup]="tyreForm" autocomplete="off" id="form">
-		<app-label-manage title="Podatki o pnevmatiki"></app-label-manage>
+		<app-label-manage title="Podatki o pnevmatiki" />
 
 		<div id="tyre-info">
 			<mat-form-field>
 				<mat-label>Znamka</mat-label>
 				<input formControlName="make" matInput placeholder="Pirelli" type="text" />
-				<mat-error *ngIf="tyreForm.controls.make?.invalid"> Znamka je obvezna.</mat-error>
+				@if (tyreForm.controls.make.invalid) {
+					<mat-error> Znamka je obvezna.</mat-error>
+				}
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Model</mat-label>
 				<input formControlName="model" matInput placeholder="Angel Scooter Max" type="text" />
-				<mat-error *ngIf="tyreForm.controls.model?.invalid"> Model je obvezen. </mat-error>
+				@if (tyreForm.controls.model.invalid) {
+					<mat-error> Model je obvezen. </mat-error>
+				}
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Velikost</mat-label>
 				<input formControlName="size" matInput placeholder="110/70R18" type="text" />
-				<mat-error *ngIf="tyreForm.controls.size?.invalid"> Velikost je obvezna. </mat-error>
+				@if (tyreForm.controls.size.invalid) {
+					<mat-error> Velikost je obvezna. </mat-error>
+				}
 			</mat-form-field>
 		</div>
 
-		<app-label-manage title="Ostali podatki"></app-label-manage>
+		<app-label-manage title="Ostali podatki" />
 
 		<div id="other-tyre-info">
 			<mat-form-field appearance="fill">
@@ -31,15 +36,17 @@
 						{{ type.value | tyreTypeFriendlyName }}
 					</mat-option>
 				</mat-select>
-				<mat-error *ngIf="tyreForm.controls.type?.invalid"> Vrsta je obvezna. </mat-error>
+				@if (tyreForm.controls.type.invalid) {
+					<mat-error> Vrsta je obvezna. </mat-error>
+				}
 			</mat-form-field>
 			<p>Pozicija pnevmatike</p>
 			<mat-chip-listbox [multiple]="allowMultipleLocations" class="tyre-location" formControlName="position">
-				<ng-container *ngFor="let location of TyreLocation | keyvalue">
+				@for (location of TyreLocation | keyvalue; track $index) {
 					<mat-chip-option [value]="location.value.valueOf()">
 						{{ location.value.valueOf() | tyreLocationFriendlyName }}
 					</mat-chip-option>
-				</ng-container>
+				}
 			</mat-chip-listbox>
 			<mat-form-field>
 				<mat-label>Podrobnosti</mat-label>

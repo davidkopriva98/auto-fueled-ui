@@ -19,7 +19,7 @@ import { MatInput } from '@angular/material/input';
 import { KeyValuePipe, Location, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
-import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
+import { MatFabButton, MatIconAnchor, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
@@ -38,7 +38,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Cost } from '../entities/cost';
 import { format } from 'date-fns';
 import { RouterLink } from '@angular/router';
-import { SelectedLocationService } from '../../services/selected-location.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
@@ -48,6 +47,7 @@ import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
 import { BaseComponent } from '../../helpers/base-component';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { SelectLocationFromMapComponent } from '../../map/dialogs/select-location-from-map/select-location-from-map.component';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -80,6 +80,7 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 		ManageCostServiceItemCardComponent,
 		KeyValuePipe,
 		TranslateServiceItemTypePipe,
+		MatIconButton,
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
@@ -166,13 +167,6 @@ export class ManageCostComponent extends BaseComponent {
 			}
 		});
 
-		inject(SelectedLocationService)
-			.location.pipe(takeUntilDestroyed())
-			.subscribe((latLon) => {
-				this.costForm.controls.latitude.setValue(+latLon[1]);
-				this.costForm.controls.longitude.setValue(+latLon[0]);
-			});
-
 		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveCost());
 
 		effect(
@@ -190,6 +184,19 @@ export class ManageCostComponent extends BaseComponent {
 				);
 			}
 		});
+	}
+
+	openMapDialog(): void {
+		this.dialog
+			.open(SelectLocationFromMapComponent, { width: 'var(--map-dialog-width)', height: 'var(--map-dialog-height)' })
+			.afterClosed()
+			.pipe(takeUntilDestroyed(this.destroy))
+			.subscribe((result) => {
+				if (result !== undefined) {
+					this.costForm.controls.latitude.setValue(+result[1]);
+					this.costForm.controls.longitude.setValue(+result[0]);
+				}
+			});
 	}
 
 	protected deleteCostItem(index: number): void {

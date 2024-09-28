@@ -1,19 +1,17 @@
-<ng-container *ngIf="loading(); else showTyreChanges">
-	<mtx-loader> </mtx-loader>
-</ng-container>
-<ng-template #showTyreChanges>
+@if (loading()) {
+	<mtx-loader />
+} @else {
 	<div class="list-wrapper">
 		<div @list class="list__tyre-changes">
-			<ng-container *ngIf="tyreChanges().length === 0">
+			@for (tyreChange of tyreChanges(); track tyreChange.id) {
+				<app-tyre-change-card @items [tyreChange]="tyreChange" />
+			} @empty {
 				<div class="image-with-text" id="no-tyre-changes">
 					<img alt="No colour severity" height="512" ngSrc="assets/tyre-change.png" priority width="512" />
 					<h2>Nobena zamenjava pnevmatik še ni bila vnešena!</h2>
 				</div>
-			</ng-container>
-			<ng-container *ngFor="let tyreChange of tyreChanges()">
-				<app-tyre-change-card @items [tyreChange]="tyreChange"></app-tyre-change-card>
-			</ng-container>
+			}
 		</div>
 	</div>
-</ng-template>
-<a class="fixed-br" mat-fab routerLink="add" type="button"><mat-icon>add</mat-icon></a>
+	<a class="fixed-br" mat-fab routerLink="add" type="button"><mat-icon>add</mat-icon></a>
+}

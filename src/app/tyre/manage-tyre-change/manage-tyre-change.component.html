@@ -1,22 +1,21 @@
-<app-nav-bar [showBack]="true" [subtitle]="title()"></app-nav-bar>
 <div class="form-wrapper">
 	<form (submit)="saveTyreChange()" [formGroup]="tyreChangeForm" id="form">
-		<app-label-manage title="Podatki"></app-label-manage>
+		<app-label-manage title="Podatki" />
 
 		<div id="tyre-change-data">
-			<app-input-date
-				[datetimeFormControl]="tyreChangeForm.controls.date"
-				[disableDate]="isEditMode()"></app-input-date>
+			<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date" [disableDate]="isEditMode()" />
 			<mat-form-field>
 				<mat-label>Kilometri</mat-label>
 				<input formControlName="odo" matInput type="number" />
-				<mat-error *ngIf="tyreChangeForm.controls.odo.hasError('required')">
-					Vnos kilometrov ob menjavi je obvezen.
-				</mat-error>
-				<mat-error *ngIf="tyreChangeForm.controls.odo.hasError('min')">
-					Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)
-				</mat-error>
-				<mat-hint *ngIf="previousKilometres()">Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
+				@if (tyreChangeForm.controls.odo.hasError('required')) {
+					<mat-error> Vnos kilometrov ob menjavi je obvezen.</mat-error>
+				}
+				@if (tyreChangeForm.controls.odo.hasError('min')) {
+					<mat-error> Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)</mat-error>
+				}
+				@if (previousKilometres()) {
+					<mat-hint> Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
+				}
 			</mat-form-field>
 		</div>
 
@@ -30,49 +29,52 @@
 			<mat-form-field>
 				<mat-label>Stara pnevmatika</mat-label>
 				<mat-select formControlName="fromTyre">
-					<mat-option
-						*ngFor="let tyre of activeTyresOnVehicle"
-						[disabled]="alreadyUsedTyres().has(tyre.id!)"
-						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
-					</mat-option>
+					@for (tyre of activeTyresOnVehicle; track tyre.id) {
+						<mat-option [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
+							{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
+						</mat-option>
+					}
 				</mat-select>
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Nova pnevmatika</mat-label>
 				<mat-select formControlName="toTyre">
-					<mat-option
-						*ngFor="let tyre of activeTyresNotOnVehicle"
-						[disabled]="alreadyUsedTyres().has(tyre.id!) || tyreChangeForm.value.fromTo?.fromTyre?.id === tyre.id"
-						[value]="tyre">
-						{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
-					</mat-option>
+					@for (tyre of activeTyresNotOnVehicle; track tyre.id) {
+						<mat-option
+							[disabled]="alreadyUsedTyres().has(tyre.id!) || tyreChangeForm.value.fromTo?.fromTyre?.id === tyre.id"
+							[value]="tyre">
+							{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
+						</mat-option>
+					}
 				</mat-select>
 			</mat-form-field>
 		</div>
 
-		<div *ngIf="tyreChangeDetails().length > 0" @list class="tyre-change-details">
-			<ng-container *ngFor="let tyreChangeDetail of tyreChangeDetails()">
-				<mat-card @items class="tyre-change-detail">
-					<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
-					<div>
-						<p>
-							Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
-							{{ tyreChangeDetail.fromTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.fromTyre.size }}
-						</p>
-						<p>
-							Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
-							{{ tyreChangeDetail.toTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.toTyre.size }}
-						</p>
-					</div>
-					<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
-						<mat-icon>close</mat-icon>
-					</button>
-				</mat-card>
-			</ng-container>
-		</div>
+		@if (tyreChangeDetails().length > 0) {
+			<div @list class="tyre-change-details">
+				@for (tyreChangeDetail of tyreChangeDetails(); track $index) {
+					<mat-card @items class="tyre-change-detail">
+						<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
+						<div>
+							<p>
+								Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
+								{{ tyreChangeDetail.fromTyre.position | tyreLocationFriendlyName }} -
+								{{ tyreChangeDetail.fromTyre.size }}
+							</p>
+							<p>
+								Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
+								{{ tyreChangeDetail.toTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.toTyre.size }}
+							</p>
+						</div>
+						<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
+							<mat-icon>close</mat-icon>
+						</button>
+					</mat-card>
+				}
+			</div>
+		}
 
-		<app-label-manage title="Ostali podatki"></app-label-manage>
+		<app-label-manage title="Ostali podatki" />
 
 		<div id="other-tyre-info">
 			<mat-form-field>
@@ -98,9 +100,9 @@
 					matInput
 					maxlength="255"></textarea>
 				<mat-hint align="end">{{ locationInput.value.length }}/255</mat-hint>
-				<mat-error *ngIf="tyreChangeForm.controls.location.hasError('maxLength')">
-					Največja dovoljena dolžina je 255 znakov.
-				</mat-error>
+				@if (tyreChangeForm.controls.location.hasError('maxLength')) {
+					<mat-error> Največja dovoljena dolžina je 255 znakov. </mat-error>
+				}
 			</mat-form-field>
 		</div>
 	</form>

@@ -155,12 +155,12 @@ export class AllConsumptionComponent extends BaseComponent implements OnDestroy 
 			() => {
 				this.loadingConsumptions.set(true);
 				this.consumptions.set([]);
-				this.sortDescending = this.defaultSort.defaultSortV2() === 'DESCENDING';
+				this.sortDescending = this.defaultSort.defaultSort() === 'DESCENDING';
 
 				if (this.firstLoad) {
-					this.fetchConsumptions(this.defaultSort.defaultSortV2(), true, 0, (this.page + 1) * this.pageSize);
+					this.fetchConsumptions(this.defaultSort.defaultSort(), true, 0, (this.page + 1) * this.pageSize);
 				} else {
-					this.fetchConsumptions(this.defaultSort.defaultSortV2());
+					this.fetchConsumptions(this.defaultSort.defaultSort());
 				}
 			},
 			{ allowSignalWrites: true },
