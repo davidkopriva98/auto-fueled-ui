@@ -2,18 +2,14 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	effect,
 	inject,
-	input,
-	Input,
-	OnInit,
-	output,
 	Signal,
 	signal,
 	WritableSignal,
 } from '@angular/core';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { Location } from '@angular/common';
-import { MatDrawer } from '@angular/material/sidenav';
 import { NavigationStatusService } from '../../services/navigation-status.service';
 import { EditPartConsumptionBottomSheetComponent } from '../../fuel/components/edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -28,6 +24,7 @@ import { DeviceSizeService } from '../../services/device-size.service';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
 import { isChristmasTime } from '../../helpers/christmas-time';
 import { RouterLink } from '@angular/router';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-nav-bar',
@@ -46,27 +43,11 @@ import { RouterLink } from '@angular/router';
 		RouterLink,
 	],
 })
-export class NavBarComponent implements OnInit {
-	@Input() subtitle?: string;
-	@Input() title?: string;
-	@Input() showBack = false;
-	showDrawerButton = input(false);
-	@Input() showApplicationName = false;
-	@Input() vehicleId?: number;
-	@Input() consumptionId?: number;
-	costId = input<number | undefined>(undefined);
-	@Input() drawer?: MatDrawer;
-	@Input() showSaveButton = false;
-	@Input() disableSaveButton = false;
-	@Input() showTripButton = false;
-	@Input() allowFairlyLights = false;
-	onSave = output();
-	addFile = output();
-	openBottomNavigation = output();
-
+export class NavBarComponent {
 	showLoading: WritableSignal<boolean> = signal(false);
+	protected navBar = inject(NavBarPropertiesService);
 	protected deviceSize = inject(DeviceSizeService);
-	protected showMenuBurger: Signal<boolean>;
+	protected showMenuButton: Signal<boolean>;
 	protected readonly isChristmasTime = isChristmasTime;
 	private bottomSheet = inject(MatBottomSheet);
 	private location = inject(Location);
@@ -77,15 +58,22 @@ export class NavBarComponent implements OnInit {
 			this.showLoading.set(value);
 		});
 
-		this.showMenuBurger = computed(() => {
-			return this.drawer != undefined && this.deviceSize.isMediumScreen();
+		this.showMenuButton = computed(() => {
+			return this.navBar.drawer() !== undefined && this.deviceSize.isMediumScreen();
 		});
-	}
 
-	ngOnInit(): void {
-		if (this.vehicleId != undefined && this.title == undefined && VehicleIdName.get(this.vehicleId) != undefined) {
-			this.title = VehicleIdName.get(this.vehicleId);
-		}
+		effect(
+			() => {
+				if (
+					this.navBar.vehicleId() !== undefined &&
+					this.navBar.title() === undefined &&
+					VehicleIdName.get(this.navBar.vehicleId()!) !== undefined
+				) {
+					this.navBar.title.set(VehicleIdName.get(this.navBar.vehicleId()!));
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	goBack(): void {
@@ -94,7 +82,7 @@ export class NavBarComponent implements OnInit {
 
 	openConsumptionEditBottomSheet(): void {
 		this.bottomSheet.open(EditPartConsumptionBottomSheetComponent, {
-			data: { consumptionId: this.consumptionId, vehicleId: this.vehicleId },
+			data: { consumptionId: this.navBar.consumptionId(), vehicleId: this.navBar.vehicleId() },
 		});
 	}
 }

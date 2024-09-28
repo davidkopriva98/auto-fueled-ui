@@ -1,52 +1,54 @@
 <mat-toolbar class="mat-elevation-z6" color="primary">
 	<mat-toolbar-row>
-		@if (showBack) {
+		@if (navBar.showBackButton()) {
 			<button (click)="goBack()" mat-icon-button>
 				<mat-icon>west</mat-icon>
 			</button>
 		}
-		@if (showDrawerButton() && !showMenuBurger()) {
-			<button (click)="openBottomNavigation.emit()" mat-icon-button>
+		@if (navBar.showDrawerButton() && !showMenuButton()) {
+			<button (click)="navBar.openBottomNavigation.emit()" mat-icon-button>
 				<mat-icon>west</mat-icon>
 			</button>
 		}
-		@if (showMenuBurger()) {
-			<button (click)="drawer!.toggle()" mat-icon-button>
+		@if (showMenuButton()) {
+			<button (click)="navBar.drawer()!.toggle()" mat-icon-button>
 				<mat-icon>menu</mat-icon>
 			</button>
 		}
-		@if (showApplicationName) {
+		@if (navBar.showApplicationName()) {
 			<h1 id="colour">auto</h1>
 			<h1>fueled</h1>
 		}
 		<div id="title">
-			@if (title) {
-				<span [class.text-bottom]="deviceSize.isSmallScreen() && subtitle && subtitle.length > 0" id="title-text">
-					{{ title }}
-					@if (!deviceSize.isSmallScreen() && subtitle && subtitle.length > 0) {
-						- {{ subtitle }}
+			@if (navBar.title()) {
+				<span
+					[class.text-bottom]="deviceSize.isSmallScreen() && navBar.subtitle() && navBar.subtitle()!.length > 0"
+					id="title-text">
+					{{ navBar.title() }}
+					@if (!deviceSize.isSmallScreen() && navBar.subtitle() && navBar.subtitle()!.length > 0) {
+						- {{ navBar.subtitle() }}
 					}
 				</span>
 			}
 			@if (deviceSize.isSmallScreen()) {
-				<span id="subtitle-text">{{ subtitle }}</span>
+				<span id="subtitle-text">{{ navBar.subtitle() }}</span>
 			}
 		</div>
 		<div class="spacer"></div>
-		@if (consumptionId) {
+		@if (navBar.consumptionId()) {
 			<button (click)="openConsumptionEditBottomSheet()" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</button>
 		}
-		@if (costId()) {
+		@if (navBar.costId()) {
 			<a routerLink="edit" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</a>
-			<button mat-icon-button (click)="addFile.emit()">
+			<button mat-icon-button (click)="navBar.chooseFile.emit()">
 				<mat-icon>attach_file_add</mat-icon>
 			</button>
 		}
-		@if (showTripButton) {
+		@if (navBar.showTripsButton()) {
 			<button
 				#popoverTrigger="mtxPopoverTrigger"
 				[mtxPopoverTriggerFor]="popover"
@@ -63,19 +65,24 @@
 			[elevation]="8"
 			[position]="['below', 'before']">
 			<ng-template mtxPopoverContent>
-				<app-trips-popover [vehicleId]="vehicleId!" />
+				<app-trips-popover [vehicleId]="navBar.vehicleId()!" />
 			</ng-template>
 		</mtx-popover>
-		@if (showSaveButton) {
-			<button (click)="onSave.emit()" [disabled]="disableSaveButton" color="accent" mat-button>Shrani</button>
+		@if (navBar.showSaveButton()) {
+			<button
+				(click)="navBar.onSaveButtonClick.emit()"
+				[disabled]="navBar.disableSaveButton()"
+				color="accent"
+				mat-button>
+				Shrani
+			</button>
 		}
-
 		<app-auth-button />
 	</mat-toolbar-row>
 </mat-toolbar>
 @if (showLoading()) {
 	<mat-progress-bar color="accent" mode="indeterminate" />
 }
-@if (allowFairlyLights && isChristmasTime()) {
+@if (navBar.allowFairlyLights() && isChristmasTime()) {
 	<div id="fairly-lights"></div>
 }
