@@ -6,6 +6,7 @@ import {
 	EventEmitter,
 	inject,
 	input,
+	numberAttribute,
 	signal,
 } from '@angular/core';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
@@ -40,12 +41,13 @@ import { RouterLink } from '@angular/router';
 import { SelectedLocationService } from '../../services/selected-location.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { ManageCostServiceItemCardComponent } from '../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { CostServiceItem } from '../entities/cost-service-item';
 import { SelectionModel } from '@angular/cdk/collections';
 import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
+import { BaseComponent } from '../../helpers/base-component';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -84,15 +86,14 @@ import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-ty
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [fadeInExpand(300), fadeOutCollapse(300), ITEMS_ANIMATION, costListAnimation(), expand, collapse],
 })
-export class ManageCostComponent {
+export class ManageCostComponent extends BaseComponent {
 	costForm!: FormGroup<CostForm>;
 	showDetailInputs = signal(false);
 	showRefundInputs = signal(false);
 	costItems = signal<CostItem[]>([]);
 	protected vehicleId = input.required({
-		transform: (value: string) => Number.parseInt(value),
+		transform: (v) => numberAttribute(v, -1),
 	});
-	protected subTitle = input.required<string>();
 	protected onlyServices = input<boolean>(false);
 	strings = computed(() => {
 		if (this.onlyServices()) {
@@ -130,7 +131,6 @@ export class ManageCostComponent {
 			return [];
 		}
 	});
-	protected deviceSize = inject(DeviceSizeService);
 	protected ignoreSelectionChange = false;
 
 	protected selectedServiceItemNames = new SelectionModel<string>(true);
@@ -139,8 +139,10 @@ export class ManageCostComponent {
 	protected readonly CommonServiceItemEnum = CommonServiceItemEnum;
 	protected getAllServiceItems = new EventEmitter();
 	private dialog = inject(MatDialog);
+	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
+		super();
 		this.costForm = new FormGroup<CostForm>({
 			costType: new FormControl(null, { nonNullable: true, validators: Validators.required }),
 			date: new FormControl(new Date(), { nonNullable: true, validators: [Validators.required] }),
@@ -170,6 +172,15 @@ export class ManageCostComponent {
 				this.costForm.controls.latitude.setValue(+latLon[1]);
 				this.costForm.controls.longitude.setValue(+latLon[0]);
 			});
+
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveCost());
+
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loading());
+			},
+			{ allowSignalWrites: true },
+		);
 
 		this.selectedServiceItemNames.changed.pipe(takeUntilDestroyed()).subscribe((change) => {
 			if (!this.ignoreSelectionChange) {

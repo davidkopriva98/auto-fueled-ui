@@ -1,9 +1,3 @@
-<app-nav-bar
-	(onSave)="saveCost()"
-	[showBack]="true"
-	[showSaveButton]="true"
-	[subtitle]="subTitle()"
-	[vehicleId]="+vehicleId()"></app-nav-bar>
 <div class="form-wrapper">
 	<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
 		<app-label-manage [title]="strings().paragraph1" />

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect } from '@angular/core';
 import { ManageCostComponent } from '../manage-cost.component';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -16,6 +16,7 @@ import { RouterLink } from '@angular/router';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-add-cost',
@@ -56,6 +57,19 @@ import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item
 export class AddCostComponent extends ManageCostComponent {
 	constructor() {
 		super();
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: true,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.CREATE_EDIT_COST,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	protected override saveCost() {

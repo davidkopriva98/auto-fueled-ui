@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
@@ -17,6 +17,7 @@ import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-cost',
@@ -56,12 +57,25 @@ import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
 })
 export class EditCostComponent extends ManageCostComponent {
 	protected costId = input.required({
-		transform: (value: string) => Number.parseInt(value),
+		transform: (v) => numberAttribute(v, -1),
 	});
 
 	constructor() {
 		super();
 		this.loading.set(true);
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: true,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.CREATE_EDIT_COST,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 
 		effect(() => {
 			console.debug(`CostId updated to ${this.costId()}`);
