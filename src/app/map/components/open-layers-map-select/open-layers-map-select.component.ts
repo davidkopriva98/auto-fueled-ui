@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, EventEmitter, Output } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { Feature, MapBrowserEvent } from 'ol';
 import { fromLonLat, toLonLat } from 'ol/proj';
 import { Point } from 'ol/geom';
@@ -15,7 +15,7 @@ import { NgOptimizedImage } from '@angular/common';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OpenLayersMapSelectComponent extends GenericMap implements AfterViewInit {
-	@Output() selectedLatLon = new EventEmitter<string[]>();
+	selectedLatLon = output<string[]>();
 
 	private targetIconFeature?: Feature<Point>;
 

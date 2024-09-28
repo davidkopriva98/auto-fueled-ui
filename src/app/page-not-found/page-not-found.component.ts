@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { NgOptimizedImage } from '@angular/common';
@@ -18,12 +18,17 @@ export class PageNotFoundComponent extends BaseComponent {
 	constructor() {
 		super();
 
-		this.pageProperties.set({
-			title: this.title(),
-			pageMode: PageMode.NOT_FOUND,
-			mode: 'all-vehicles',
-			forceHide: false,
-			vehicleId: -1,
-		});
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: 'Napaka',
+					pageMode: PageMode.NOT_FOUND,
+					mode: 'all-vehicles',
+					forceHide: false,
+					vehicleId: -1,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 }
