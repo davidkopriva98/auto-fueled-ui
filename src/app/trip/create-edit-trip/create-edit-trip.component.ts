@@ -5,6 +5,7 @@ import {
 	ElementRef,
 	inject,
 	input,
+	numberAttribute,
 	OnDestroy,
 	OnInit,
 	signal,
@@ -55,7 +56,7 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateEditTripComponent extends BaseComponent implements OnInit, OnDestroy {
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	tripDistanceInput = viewChild.required<ElementRef<HTMLInputElement>>('tripDistanceElement');
 
 	sliderHasErrors = false;

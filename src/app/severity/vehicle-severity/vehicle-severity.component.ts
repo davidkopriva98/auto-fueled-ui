@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	effect,
+	inject,
+	input,
+	numberAttribute,
+	signal,
+	WritableSignal,
+} from '@angular/core';
 import { Severity } from '../../entities/severity';
 import { SeverityRestApiService } from '../services/severity-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -45,7 +54,7 @@ export class VehicleSeverityComponent extends BaseComponent {
 	severities: Severity[] = [];
 	skeletonSeverities = new Array(20);
 
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	protected snackbar = inject(MatSnackBar);
 	protected severityApi = inject(SeverityRestApiService);
@@ -57,7 +66,7 @@ export class VehicleSeverityComponent extends BaseComponent {
 		effect(
 			() => {
 				this.getAllSeverities();
-				this.pagePropertiesOutput.emit({
+				this.pageProperties.set({
 					title: 'Barvna lestvica',
 					forceHide: false,
 					mode: 'vehicle-details',

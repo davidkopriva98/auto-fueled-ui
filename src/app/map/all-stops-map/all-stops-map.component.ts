@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { Stop } from '../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -29,7 +29,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	],
 })
 export class AllStopsMapComponent extends BaseComponent {
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	stops: Stop[] = [];
 	loading = signal(true);

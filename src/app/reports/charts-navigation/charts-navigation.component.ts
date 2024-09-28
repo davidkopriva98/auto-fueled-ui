@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -45,7 +45,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	styleUrls: ['./charts-navigation.component.scss'],
 })
 export class ChartsNavigationComponent extends BaseComponent {
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	activeLink = 'consumption';
 
 	constructor() {
