@@ -1,0 +1,15 @@
+<mat-dialog-content>
+	<div class="map-view">
+		@defer (on immediate) {
+			<app-open-layers-map-select (selectedLatLon)="selectedLocation.set($event)" />
+		} @loading {
+			<mtx-loader />
+		}
+	</div>
+</mat-dialog-content>
+<mat-dialog-actions>
+	<button [mat-dialog-close]="undefined" mat-button>Prekliči</button>
+	<button [disabled]="saveDisabled()" [mat-dialog-close]="selectedLocation()" color="accent" mat-raised-button>
+		Izberi
+	</button>
+</mat-dialog-actions>
