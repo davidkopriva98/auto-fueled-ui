@@ -43,7 +43,7 @@ export class AllAppsComponent {
 		effect(
 			() => {
 				this.links.set(DrawerLinks.getLinks(this.mode(), this.vehicleId()));
-				this.homeLink.set(DrawerLinks.getAllVehiclesDrawerLink(this.mode()));
+				this.homeLink.set(DrawerLinks.getHomeLink());
 				this.editVehicleLink.set(DrawerLinks.getEditVehicleDrawerLink(this.mode(), this.vehicleId()));
 			},
 			{ allowSignalWrites: true },
