@@ -11,5 +11,8 @@ export const costTypeRoutes: Routes = [
 		resolve: {
 			costTypesResponse: costTypesResolver,
 		},
+		data: {
+			title: 'Vrste stroškov',
+		},
 	},
 ];

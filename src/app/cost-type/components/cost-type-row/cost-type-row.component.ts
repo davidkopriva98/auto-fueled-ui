@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CostType } from '../../entities/cost-type';
 import { MatCardModule } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
@@ -15,6 +15,6 @@ import { TitleCasePipe } from '@angular/common';
 })
 export class CostTypeRowComponent {
 	costType = input.required<CostType>();
-	@Output() edit = new EventEmitter<unknown>();
-	@Output() delete = new EventEmitter<unknown>();
+	edit = output();
+	delete = output();
 }
