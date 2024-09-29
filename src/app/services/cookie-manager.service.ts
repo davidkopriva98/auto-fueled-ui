@@ -6,7 +6,10 @@ import { DefaultSortService } from './default-sort.service';
 	providedIn: 'root',
 })
 export class CookieManagerService {
-	constructor(private cookie: CookieService, private defaultSort: DefaultSortService) {}
+	constructor(
+		private cookie: CookieService,
+		private defaultSort: DefaultSortService,
+	) {}
 
 	private _favouriteVehicles: Set<number> = new Set<number>();
 
@@ -23,10 +26,10 @@ export class CookieManagerService {
 	set sortConsumptionAscending(value: boolean) {
 		this._sortConsumptionAscending = value;
 		if (value) {
-			this.defaultSort.defaultSort.next('ASCENDING');
+			this.defaultSort.defaultSort.set('ASCENDING');
 			this.cookie.set('sortConsumptionAscending', 'true', 90);
 		} else {
-			this.defaultSort.defaultSort.next('DESCENDING');
+			this.defaultSort.defaultSort.set('DESCENDING');
 			this.cookie.delete('sortConsumptionAscending');
 		}
 	}
@@ -47,7 +50,7 @@ export class CookieManagerService {
 				this.cookie
 					.get('favouriteVehicles')
 					.split(';')
-					.map((value) => Number.parseInt(value))
+					.map((value) => Number.parseInt(value)),
 			);
 		}
 		this.sortConsumptionAscending = this.cookie.check('sortConsumptionAscending');
