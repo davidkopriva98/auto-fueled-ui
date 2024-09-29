@@ -83,9 +83,12 @@ export class ManageVehicleStopComponent extends BaseComponent {
 		super();
 		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveStop());
 
-		effect(() => {
-			this.navBarProperties.disableSaveButton.set(this.loadingData());
-		});
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loadingData());
+			},
+			{ allowSignalWrites: true },
+		);
 
 		effect(
 			() => {

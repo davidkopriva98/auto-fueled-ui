@@ -45,14 +45,13 @@ import { PageMode } from '../../helpers/page-mode.enum';
 })
 export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	selectedDrivingModes: string[] = [];
-	sliderHasErrors = false;
 
 	protected routeToDrivingLocations = inject(RouteToDrivingLocationsService);
 
 	constructor() {
 		super();
 
-		this.subtitle.set('Uredi podatke o vožnji in lokaciji');
+		this.subtitle.set('Uredi podatke');
 		this.pageMode.set(PageMode.EDIT_DRIVING_DATA);
 	}
 
@@ -76,7 +75,7 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	}
 
 	override save(): void {
-		if (this.consumptionForm!.valid && !this.sliderHasErrors) {
+		if (this.consumptionForm!.valid && !this.hasErrors()) {
 			this.savingInProgress.set(true);
 			this.updateConsumption();
 		} else {

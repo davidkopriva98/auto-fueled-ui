@@ -41,19 +41,22 @@ export class SelectStopToEditComponent extends BaseComponent {
 	constructor() {
 		super();
 
-		effect(() => {
-			if (this.vehicleId() && this.consumptionId()) {
-				this.getConsumptionStops();
-				this.pageProperties.set({
-					title: this.title(),
-					pageMode: PageMode.SELECT_CONSUMPTION_STOP,
-					mode: 'vehicle-details',
-					forceHide: false,
-					vehicleId: this.vehicleId(),
-					consumptionId: this.consumptionId(),
-				});
-			}
-		});
+		effect(
+			() => {
+				if (this.vehicleId() && this.consumptionId()) {
+					this.getConsumptionStops();
+					this.pageProperties.set({
+						title: this.title(),
+						pageMode: PageMode.SELECT_CONSUMPTION_STOP,
+						mode: 'vehicle-details',
+						forceHide: false,
+						vehicleId: this.vehicleId(),
+						consumptionId: this.consumptionId(),
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	private getConsumptionStops(): void {
