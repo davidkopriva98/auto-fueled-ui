@@ -27,7 +27,7 @@ export class DrawerLinks {
 			icon: 'map',
 			imageSrc: 'assets/map.png',
 			routerLink: `/vehicle/${vehicleId}/map`,
-			replaceUrl: false,
+			replaceUrl: true,
 		};
 	}
 
@@ -78,7 +78,7 @@ export class DrawerLinks {
 			icon: 'palette',
 			imageSrc: 'assets/icons/palette.png',
 			routerLink: `/vehicle/${vehicleId}/severity`,
-			replaceUrl: false,
+			replaceUrl: true,
 		};
 	}
 
