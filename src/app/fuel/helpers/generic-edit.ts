@@ -20,6 +20,7 @@ export class GenericEdit extends BaseComponent {
 
 	loadingData = signal(true);
 	savingInProgress = signal(false);
+	hasErrors = signal(false);
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -73,7 +74,7 @@ export class GenericEdit extends BaseComponent {
 
 		effect(
 			() => {
-				this.navBarProperties.disableSaveButton.set(this.loadingData() || this.savingInProgress());
+				this.navBarProperties.disableSaveButton.set(this.loadingData() || this.savingInProgress() || this.hasErrors());
 			},
 			{ allowSignalWrites: true },
 		);
