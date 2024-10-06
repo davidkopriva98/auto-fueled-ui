@@ -1,17 +1,9 @@
-<app-nav-bar
-	(onSave)="save()"
-	[disableSaveButton]="savingInProgress()"
-	[showBack]="true"
-	[showSaveButton]="true"
-	[subtitle]="title"
-	[vehicleId]="vehicleId"></app-nav-bar>
-<ng-container *ngIf="savingInProgress(); else trip">
-	<mtx-loader> </mtx-loader>
-</ng-container>
-<ng-template #trip>
+@if (savingInProgress()) {
+	<mtx-loader />
+} @else {
 	<div class="wrapper">
 		<form (submit)="save()" class="data" id="form">
-			<app-label-manage title="Podatki o vožnji"></app-label-manage>
+			<app-label-manage title="Podatki o vožnji" />
 
 			<div id="km-input">
 				<mat-form-field>
@@ -37,13 +29,13 @@
 				[motorwayFormControl]="tripForm.controls.motorwayDriving"
 				[ruralFormControl]="tripForm.controls.ruralDriving"
 				[tripDistance]="tripDistance"
-				[typingTrip]="typing"></app-input-driving-location>
+				[typingTrip]="typing()" />
 
-			<mat-error *ngIf="tripForm.hasError('distanceRequired') && tripForm.touched">
-				Potrebno je nastaviti lokacijo poti.
-			</mat-error>
+			@if (tripForm.hasError('distanceRequired') && tripForm.touched) {
+				<mat-error> Potrebno je nastaviti lokacijo poti. </mat-error>
+			}
 
-			<app-label-manage title="Ostali podatki"></app-label-manage>
+			<app-label-manage title="Ostali podatki" />
 			<mat-form-field>
 				<mat-label>Opis</mat-label>
 				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
@@ -62,4 +54,4 @@
 	<button [disabled]="savingInProgress()" class="fixed-br" form="form" mat-fab type="submit">
 		<mat-icon>save</mat-icon>
 	</button>
-</ng-template>
+}

@@ -2,15 +2,15 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
-	Input,
-	OnInit,
-	Signal,
+	effect,
+	inject,
+	input,
+	numberAttribute,
 	signal,
-	WritableSignal,
 } from '@angular/core';
 import { Consumption } from '../../entities/consumption';
-import { DecimalPipe, Location, NgFor, NgIf } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { DecimalPipe } from '@angular/common';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { fadeSlideInOut } from '../../animations/animations';
 import { Severity } from '../../entities/severity';
 import { CommunicatorService } from '../services/communicator.service';
@@ -27,6 +27,9 @@ import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { LocationsComponent } from '../components/locations/locations.component';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-consumption-details',
@@ -37,13 +40,11 @@ import { InputDrivingModeComponent } from '../components/input-driving-mode/inpu
 	standalone: true,
 	imports: [
 		NavBarComponent,
-		NgIf,
 		MtxLoaderModule,
 		AlertComponent,
 		LabelManageComponent,
 		MatIconModule,
 		MatButtonToggleModule,
-		NgFor,
 		StopInsetComponent,
 		OpenLayersMapComponent,
 		DecimalPipe,
@@ -54,141 +55,121 @@ import { InputDrivingModeComponent } from '../components/input-driving-mode/inpu
 		InputDrivingModeComponent,
 	],
 })
-export class ConsumptionDetailsComponent implements OnInit {
-	@Input({ alias: 'consumption', required: true }) consumptionEntity!: Consumption;
-	@Input() previousConsumption?: number;
-	@Input({ required: true }) vehicleId!: number;
-	@Input({ required: true }) consumptionId!: number;
+export class ConsumptionDetailsComponent extends BaseComponent {
+	consumptionEntity = input.required<Consumption>({ alias: 'consumption' });
+	previousConsumption = input<number | undefined>(undefined);
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	consumptionId = input.required<number>();
 
 	selectedDrivingModes: string[] = [];
 	selectedDrivingLocations: string[] = [];
-	sumLitres?: number;
-	sumCosts?: number;
-	lostDrivingLocation?: number;
+	sumLitres = computed(() =>
+		this.consumptionEntity()
+			.stopDtos?.map((stop) => stop.litres)
+			.reduce((previousValue, currentValue) => previousValue + currentValue),
+	);
+	sumCosts = computed(() =>
+		this.consumptionEntity()
+			.stopDtos?.map((stop) => stop.totalPrice ?? 0)
+			.reduce((previousValue, currentValue) => previousValue + currentValue),
+	);
+	/*lostDrivingLocation = computed(() => {
+		const drivingLocationsSum =
+			(this.consumptionEntity().cityDriving ?? 0) +
+			(this.consumptionEntity().ruralDriving ?? 0) +
+			(this.consumptionEntity().motorwayDriving ?? 0);
+		if (drivingLocationsSum > 0 && drivingLocationsSum < this.consumptionEntity().tripKilometres! * 0.95) {
+			return this.consumptionEntity().tripKilometres! - drivingLocationsSum;
+		}
+		return undefined;
+	});*/
+	unknownDistanceType = computed(() =>
+		this.consumptionEntity().tripKilometres! -
+			((this.consumptionEntity().cityDriving ?? 0) +
+				(this.consumptionEntity().motorwayDriving ?? 0) +
+				(this.consumptionEntity().ruralDriving ?? 0)) >
+		this.consumptionEntity().tripKilometres! * 0.05
+			? this.consumptionEntity().tripKilometres! -
+				((this.consumptionEntity().cityDriving ?? 0) +
+					(this.consumptionEntity().motorwayDriving ?? 0) +
+					(this.consumptionEntity().ruralDriving ?? 0))
+			: undefined,
+	);
 	severities: Severity[] = [];
 
-	showMap: WritableSignal<boolean> = signal(false);
-	showLocation: WritableSignal<boolean> = signal(false);
-	showDrivingStyle: WritableSignal<boolean> = signal(false);
-	showOptionForMap: WritableSignal<boolean> = signal(false);
-
-	protected readonly ConsumptionIconColour = ConsumptionIconColour;
-	private sumsCalculated: WritableSignal<boolean> = signal(false);
-	private drivingDataDisplayed: WritableSignal<boolean> = signal(false);
-	private unknownRoadCalculated: WritableSignal<boolean> = signal(false);
-	loading: Signal<boolean> = computed(
-		() => !this.sumsCalculated() || !this.drivingDataDisplayed() || !this.unknownRoadCalculated(),
+	showMap = signal(false);
+	hasFuelCost = computed(() => this.consumptionEntity().stopDtos.every((value) => value.pricePerLitre));
+	showLocation = computed(
+		() =>
+			(this.consumptionEntity().cityDriving !== 0 && this.consumptionEntity().cityDriving != null) ||
+			(this.consumptionEntity().ruralDriving !== 0 && this.consumptionEntity().ruralDriving != null) ||
+			(this.consumptionEntity().motorwayDriving !== 0 && this.consumptionEntity().motorwayDriving != null),
 	);
+	showDrivingStyle = computed(
+		() =>
+			this.consumptionEntity().normalDriving ||
+			this.consumptionEntity().ecoDriving ||
+			this.consumptionEntity().stuckInQueues ||
+			this.consumptionEntity().spiritedDriving ||
+			this.consumptionEntity().roofBox,
+	);
+	showOptionForMap = computed(() => this.consumptionEntity().stopDtos.some((stop) => stop.latitude && stop.longitude));
+	priceOfKilometre = computed(
+		() =>
+			(this.consumptionEntity()
+				.stopDtos.map((value) => value.pricePerLitre!)
+				.reduce((previousValue, currentValue) => previousValue + currentValue) /
+				this.consumptionEntity().stopDtos.length) *
+			this.consumptionEntity().consumption!,
+	);
+	protected readonly ConsumptionIconColour = ConsumptionIconColour;
+	private communicator = inject(CommunicatorService);
+	private navBar = inject(NavBarPropertiesService);
 
-	constructor(
-		private location: Location,
-		private snackBar: MatSnackBar,
-		private communicator: CommunicatorService,
-	) {}
+	constructor() {
+		super();
 
-	ngOnInit(): void {
-		if (this.vehicleId == undefined || this.consumptionId == undefined) {
-			this.snackBar.open(`Napaka pri nalaganju podatkov. Nepopolni podatki v URL naslovu.`, 'OK');
-			this.location.back();
-		}
-
-		this.vehicleId = +this.vehicleId;
-		this.consumptionId = +this.consumptionId;
-		this.previousConsumption = this.previousConsumption ? +this.previousConsumption : undefined;
 		this.severities = this.communicator.severities;
 
-		this.showLocation.set(this.enableShowLocation());
-		this.showDrivingStyle.set(this.enableShowDrivingStyle());
-		this.showOptionForMap.set(this.hasGps());
-
-		this.calculateSums();
-		this.showDrivingData();
-		this.checkForUnknownRoad();
-	}
-
-	hasFuelCost(): boolean {
-		return this.consumptionEntity.stopDtos.every((value) => value.pricePerLitre);
-	}
-
-	priceOfKilometre(): number {
-		return (
-			(this.consumptionEntity.stopDtos
-				.map((value) => value.pricePerLitre!)
-				.reduce((previousValue, currentValue) => previousValue + currentValue) /
-				this.consumptionEntity.stopDtos.length) *
-			this.consumptionEntity.consumption!
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: true,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					consumptionId: this.consumptionId(),
+					pageMode: PageMode.CONSUMPTION_DETAILS,
+				});
+			},
+			{ allowSignalWrites: true },
 		);
-	}
 
-	private enableShowLocation(): boolean {
-		return (
-			(this.consumptionEntity.cityDriving !== 0 && this.consumptionEntity.cityDriving != null) ||
-			(this.consumptionEntity.ruralDriving !== 0 && this.consumptionEntity.ruralDriving != null) ||
-			(this.consumptionEntity.motorwayDriving !== 0 && this.consumptionEntity.motorwayDriving != null)
-		);
-	}
-
-	private enableShowDrivingStyle(): boolean {
-		return (
-			this.consumptionEntity.normalDriving ||
-			this.consumptionEntity.ecoDriving ||
-			this.consumptionEntity.stuckInQueues ||
-			this.consumptionEntity.spiritedDriving
-		);
-	}
-
-	private hasGps(): boolean {
-		return this.consumptionEntity.stopDtos.some((stop) => stop.latitude && stop.longitude);
-	}
-
-	private checkForUnknownRoad(): void {
-		const drivingLocationsSum =
-			(this.consumptionEntity.cityDriving ?? 0) +
-			(this.consumptionEntity.ruralDriving ?? 0) +
-			(this.consumptionEntity.motorwayDriving ?? 0);
-		if (drivingLocationsSum > 0 && drivingLocationsSum < this.consumptionEntity.tripKilometres! * 0.95) {
-			this.lostDrivingLocation = this.consumptionEntity.tripKilometres! - drivingLocationsSum;
-		}
-		this.unknownRoadCalculated.set(true);
-	}
-
-	private calculateSums(): void {
-		this.sumLitres = this.consumptionEntity.stopDtos
-			?.map((stop) => stop.litres)
-			.reduce((previousValue, currentValue) => previousValue + currentValue);
-		this.sumCosts = this.consumptionEntity.stopDtos
-			?.map((stop) => stop.totalPrice ?? 0)
-			.reduce((previousValue, currentValue) => previousValue + currentValue);
-
-		this.sumsCalculated.set(true);
-	}
-
-	private showDrivingData(): void {
-		if (this.consumptionEntity.motorwayDriving) {
-			this.selectedDrivingLocations.push('motorway');
-		}
-		if (this.consumptionEntity.cityDriving) {
-			this.selectedDrivingLocations.push('city');
-		}
-		if (this.consumptionEntity.ruralDriving) {
-			this.selectedDrivingLocations.push('rural');
-		}
-		if (this.consumptionEntity.normalDriving) {
-			this.selectedDrivingModes.push('normal');
-		}
-		if (this.consumptionEntity.ecoDriving) {
-			this.selectedDrivingModes.push('eco');
-		}
-		if (this.consumptionEntity.stuckInQueues) {
-			this.selectedDrivingModes.push('queue');
-		}
-		if (this.consumptionEntity.spiritedDriving) {
-			this.selectedDrivingModes.push('spirited');
-		}
-		if (this.consumptionEntity.roofBox) {
-			this.selectedDrivingModes.push('roofBox');
-		}
-
-		this.drivingDataDisplayed.set(true);
+		effect(() => {
+			if (this.consumptionEntity().motorwayDriving) {
+				this.selectedDrivingLocations.push('motorway');
+			}
+			if (this.consumptionEntity().cityDriving) {
+				this.selectedDrivingLocations.push('city');
+			}
+			if (this.consumptionEntity().ruralDriving) {
+				this.selectedDrivingLocations.push('rural');
+			}
+			if (this.consumptionEntity().normalDriving) {
+				this.selectedDrivingModes.push('normal');
+			}
+			if (this.consumptionEntity().ecoDriving) {
+				this.selectedDrivingModes.push('eco');
+			}
+			if (this.consumptionEntity().stuckInQueues) {
+				this.selectedDrivingModes.push('queue');
+			}
+			if (this.consumptionEntity().spiritedDriving) {
+				this.selectedDrivingModes.push('spirited');
+			}
+			if (this.consumptionEntity().roofBox) {
+				this.selectedDrivingModes.push('roofBox');
+			}
+		});
 	}
 }

@@ -2,10 +2,10 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
-	DestroyRef,
 	effect,
 	inject,
 	input,
+	numberAttribute,
 	Signal,
 	signal,
 } from '@angular/core';
@@ -19,7 +19,6 @@ import { LabelManageComponent } from '../../components/label-manage/label-manage
 import { MatIcon } from '@angular/material/icon';
 import { CostImageService } from '../services/cost-image.service';
 import { CostItemCardComponent } from '../components/cost-item-card/cost-item-card.component';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { OpenLayersMapComponent } from '../../map/components/open-layers-map/open-layers-map.component';
 import { LatLong } from '../../map/entities/lat-lon';
 import { collapse, expand } from '../../animations/animations';
@@ -34,6 +33,9 @@ import { ConfirmDialogComponent } from '../../dialogs/confirm-dialog/confirm-dia
 import { UploadFileBottomSheetComponent } from '../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { CostServiceItemCardComponent } from '../components/cost-service-item-card/cost-service-item-card.component';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-cost-details',
@@ -58,13 +60,9 @@ import { CostServiceItemCardComponent } from '../components/cost-service-item-ca
 	animations: [collapse, expand],
 	providers: [FileNamePipe],
 })
-export class CostDetailsComponent {
-	vehicleId = input.required({
-		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
-	});
-	costId = input.required({
-		transform: (value: string) => Number.parseInt(value),
-	});
+export class CostDetailsComponent extends BaseComponent {
+	vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });
+	costId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	subTitle = input.required<string>();
 	displayingService = input.required<boolean>();
 
@@ -99,18 +97,35 @@ export class CostDetailsComponent {
 		}
 	});
 	protected showMap = signal(false);
+	protected isSmall = computed(() => this.deviceSize.isSmallScreen());
 	private costApi = inject(CostRestApiService);
 	private location = inject(Location);
-	private deviceSize = inject(DeviceSizeService);
-	protected isSmall = computed(() => this.deviceSize.isSmallScreen());
 	private filesApi = inject(FilesRestApiService);
 	private fileNamePipe = inject(FileNamePipe);
 	private snackbar = inject(MatSnackBar);
 	private dialog = inject(MatDialog);
 	private bottomSheet = inject(MatBottomSheet);
-	private destroy = inject(DestroyRef);
+	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: true,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					costId: this.costId(),
+					pageMode: PageMode.COST_DETAILS,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
+		this.navBarProperties.chooseFile.pipe(takeUntilDestroyed()).subscribe(() => this.openAddFile());
+
 		effect(() => {
 			this.getCostItem();
 		});

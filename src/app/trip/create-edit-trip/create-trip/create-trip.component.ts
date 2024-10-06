@@ -43,10 +43,15 @@ import { RouterLink } from '@angular/router';
 export class CreateTripComponent extends CreateEditTripComponent {
 	private tripApi = inject(TripRestApiService);
 
+	constructor() {
+		super();
+		this.subtitle.set('Ustvari vožnjo');
+	}
+
 	override save(): void {
 		super.save();
 		if (this.entityToSend != undefined) {
-			this.tripApi.createNewTrip(this.vehicleId!, this.entityToSend).subscribe({
+			this.tripApi.createNewTrip(this.vehicleId(), this.entityToSend).subscribe({
 				next: () => {
 					this.location.back();
 				},

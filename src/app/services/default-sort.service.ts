@@ -1,9 +1,8 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class DefaultSortService {
-	defaultSort = new BehaviorSubject('DESCENDING');
+	defaultSort = signal('DESCENDING');
 }

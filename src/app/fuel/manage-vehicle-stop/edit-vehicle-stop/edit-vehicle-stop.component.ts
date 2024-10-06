@@ -1,4 +1,4 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, input } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgIf } from '@angular/common';
@@ -46,9 +46,9 @@ import countryDataEn from 'i18n-iso-countries/langs/en.json';
 		NgIf,
 	],
 })
-export class EditVehicleStopComponent extends ManageVehicleStopComponent implements OnInit {
-	@Input({ required: true }) stopId!: number;
-	@Input({ required: true }) consumptionId!: number;
+export class EditVehicleStopComponent extends ManageVehicleStopComponent {
+	stopId = input.required<number>();
+	consumptionId = input.required<number>();
 	protected consumptionApi = inject(ConsumptionRestApiService);
 	protected calculateConsumption = inject(CalculateConsumptionService);
 	private originalStop?: Stop;
@@ -56,20 +56,17 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 
 	constructor() {
 		super();
+		this.loadingData.set(true);
 
 		countries.registerLocale(countryDataSl);
 		countries.registerLocale(countryDataEn);
 
 		this.autoGetLocation = false;
-		this.title.set('Uredi obstoječe točenje');
-	}
+		this.subtitle.set('Uredi obstoječe točenje');
 
-	override ngOnInit() {
-		this.loadingData.set(true);
-		super.ngOnInit();
-		this.consumptionId = +this.consumptionId;
-		this.stopId = +this.stopId;
-		this.getStopAndConsumption();
+		effect(() => {
+			this.getStopAndConsumption();
+		});
 	}
 
 	override saveStop(): void {
@@ -78,23 +75,25 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 			const consumption: CreateConsumption = this.updateConsumptionEntity();
 			if (this.stop) {
 				this.savingInProgress.set(true);
-				this.stop.id = this.stopId!;
+				this.stop.id = this.stopId();
 				this.stop.createdBy = this.originalStop!.createdBy;
 				this.stop.partOfConsumptionId = this.originalStop!.partOfConsumptionId;
 				const updateEntity: ConsumptionAndStopEntity = {
 					stopDto: this.stop!,
 					consumptionDto: consumption,
 				};
-				this.stopApi.updateStopAndConsumption(this.vehicleId, this.stopId, this.consumptionId, updateEntity).subscribe({
-					next: (response) => {
-						this.location.back();
-					},
-					error: (err: HttpErrorResponse) => {
-						this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
-						console.warn(err);
-						this.savingInProgress.set(false);
-					},
-				});
+				this.stopApi
+					.updateStopAndConsumption(this.vehicleId(), this.stopId(), this.consumptionId(), updateEntity)
+					.subscribe({
+						next: (response) => {
+							this.location.back();
+						},
+						error: (err: HttpErrorResponse) => {
+							this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
+							console.warn(err);
+							this.savingInProgress.set(false);
+						},
+					});
 			}
 		} else {
 			this.triggerErrors.emit();
@@ -106,7 +105,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 		let sumLitres = this.stop!.litres;
 		let sumTotalPrice = this.stop!.totalPrice ?? 0;
 
-		this.originalConsumption!.stopDtos.filter((stop) => stop.id !== this.stopId).forEach((stop) => {
+		this.originalConsumption!.stopDtos.filter((stop) => stop.id !== this.stopId()).forEach((stop) => {
 			sumLitres += stop.litres;
 			sumTotalPrice += stop.totalPrice ?? 0;
 		});
@@ -138,7 +137,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 	}
 
 	private getStopAndConsumption(): void {
-		this.stopApi.getStop(this.vehicleId!, this.stopId!).subscribe({
+		this.stopApi.getStop(this.vehicleId(), this.stopId()).subscribe({
 			next: (value) => {
 				this.originalStop = value;
 				let country: Country | null = null;
@@ -168,7 +167,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent impleme
 				console.error('Error while loading stop', err);
 			},
 		});
-		this.consumptionApi.getConsumptionById(this.vehicleId!, this.consumptionId!).subscribe({
+		this.consumptionApi.getConsumptionById(this.vehicleId(), this.consumptionId()).subscribe({
 			next: (value) => {
 				this.originalConsumption = value;
 			},

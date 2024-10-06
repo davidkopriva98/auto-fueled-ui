@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal, WritableSignal } from '@angular/core';
 import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { Location, NgFor, NgIf } from '@angular/common';
+import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -13,6 +13,8 @@ import { PetrolStationCardComponent } from '../components/petrol-station-card/pe
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-petrol-stations',
@@ -22,8 +24,6 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	standalone: true,
 	imports: [
 		NavBarComponent,
-		NgIf,
-		NgFor,
 		PetrolStationCardComponent,
 		MtxLoaderModule,
 		SkeletonPetrolStationCardComponent,
@@ -35,19 +35,36 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	],
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION(50)],
 })
-export class AllPetrolStationsComponent implements OnInit {
+export class AllPetrolStationsComponent extends BaseComponent {
 	petrolStations: PetrolStation[] = [];
 	loading: WritableSignal<boolean> = signal(true);
 
 	skeletonPetrolStation = new Array(80);
 
-	constructor(
-		private petrolStationApi: PetrolStationRestApiService,
-		private snackbar: MatSnackBar,
-		private location: Location
-	) {}
+	private petrolStationApi = inject(PetrolStationRestApiService);
+	private snackbar = inject(MatSnackBar);
+	private location = inject(Location);
 
-	ngOnInit(): void {
+	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: false,
+					mode: 'all-vehicles',
+					vehicleId: -1,
+					pageMode: PageMode.ALL_PETROL_STATIONS,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
+		this.getPetrolStations();
+	}
+
+	private getPetrolStations(): void {
 		this.petrolStationApi.getAllPetrolStations().subscribe({
 			next: (response) => {
 				this.petrolStations = response;

@@ -1,9 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, effect, inject, input, numberAttribute } from '@angular/core';
 import { ManageVehicleComponent } from '../manage-vehicle.component';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
-import { Location, NgFor, NgIf } from '@angular/common';
-import { UserService } from '../../../services/user.service';
+import { Location } from '@angular/common';
 import { Vehicle } from '../../../entities/vehicle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,6 +15,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-vehicle',
@@ -27,9 +27,7 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		ReactiveFormsModule,
 		MatFormFieldModule,
 		MatInputModule,
-		NgIf,
 		MatSelectModule,
-		NgFor,
 		MatOptionModule,
 		ImageUploadComponent,
 		MatButtonModule,
@@ -39,38 +37,49 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		MatSlideToggle,
 	],
 })
-export class EditVehicleComponent extends ManageVehicleComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class EditVehicleComponent extends ManageVehicleComponent {
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	oldVehicle?: Vehicle;
 
-	constructor(
-		private snackBar: MatSnackBar,
-		private vehicleApi: VehicleRestApiService,
-		private location: Location,
-		user: UserService,
-	) {
-		super(user);
+	private snackBar = inject(MatSnackBar);
+	private vehicleApi = inject(VehicleRestApiService);
+	private location = inject(Location);
+
+	constructor() {
+		super();
 		this.edit = true;
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: 'Uredi vozilo',
+					forceHide: true,
+					mode: 'all-vehicles',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.CREATE_EDIT_VEHICLE,
+				});
+				this.getVehicle(this.vehicleId());
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
-	override ngOnInit() {
-		this.vehicleApi.getVehicle(this.vehicleId, true).subscribe({
+	getVehicle(id: number): void {
+		this.vehicleApi.getVehicle(id, true).subscribe({
 			next: (response) => {
 				this.oldVehicle = response;
-				this.title = `Uredi vozilo ${response.make} ${response.model}`;
+
 				this.vehicleForm.controls.make.setValue(response.make);
 				this.vehicleForm.controls.model.setValue(response.model);
 				this.vehicleForm.controls.fuelType.setValue(response.fuelType ?? null);
 				this.image = response.image;
 			},
 		});
-		super.ngOnInit();
 	}
 
 	override saveVehicle() {
 		if (this.vehicleForm.valid) {
 			super.createVehicleEntity();
-			this.newVehicle!.id = this.vehicleId;
+			this.newVehicle!.id = this.vehicleId();
 			this.newVehicle!.createdBy = this.oldVehicle!.createdBy;
 			this.vehicleApi.updateVehicle(this.newVehicle!).subscribe({
 				next: () => {

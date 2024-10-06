@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
 import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 import { NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Vehicle } from '../../entities/vehicle';
@@ -16,7 +16,8 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
-import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-tyres-main-page',
@@ -41,7 +42,7 @@ import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 		AllAppsComponent,
 	],
 })
-export class TyresMainPageComponent extends SidenavCachedClass implements OnInit {
+export class TyresMainPageComponent extends BaseComponent {
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
 
 	protected vehicle?: Vehicle;
@@ -68,16 +69,31 @@ export class TyresMainPageComponent extends SidenavCachedClass implements OnInit
 				}
 			});
 
-		effect(() => {
-			this.vehicleApi.getVehicle(this.vehicleId()).subscribe({
-				next: (response) => {
-					this.vehicle = response;
-				},
-			});
-		});
+		effect(
+			() => {
+				this.getVehicle();
+				this.pageProperties.set({
+					title: 'Pnevmatike',
+					forceHide: false,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.TYRE_MAIN_PAGE,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
+		this.active = this.router.url.includes('changes') ? View.CHANGES : View.TYRES;
 	}
 
-	ngOnInit(): void {
-		this.active = this.router.url.includes('changes') ? View.CHANGES : View.TYRES;
+	private getVehicle(): void {
+		this.vehicleApi.getVehicle(this.vehicleId()).subscribe({
+			next: (response) => {
+				this.vehicle = response;
+			},
+			error: (error) => {
+				console.error(error);
+			},
+		});
 	}
 }

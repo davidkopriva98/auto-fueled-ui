@@ -1,63 +1,45 @@
-<app-nav-bar
-	[allowFairlyLights]="true"
-	[drawer]="drawer"
-	[showTripButton]="true"
-	[vehicleId]="vehicleId"
-	subtitle="Poraba goriva"></app-nav-bar>
-<mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
-	<mat-sidenav
-		#drawer
-		[autoFocus]="false"
-		[class.medium-size]="deviceSize.isMediumScreen()"
-		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
-		[opened]="openedSidenav()"
-		class="main-drawer">
-		<app-all-apps [vehicleId]="vehicleId" mode="vehicle-details" />
-	</mat-sidenav>
-	<mat-sidenav-content>
-		<div class="content-wrapper">
-			@if (loading()) {
-				<mtx-loader>
-					<div class="list list__fuel-consumption no-overflow">
-						@for (skeleton of skeletonFuels; track $index) {
-							<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
-						}
-					</div>
-				</mtx-loader>
+@if (loading()) {
+	<mtx-loader>
+		<div class="list list__fuel-consumption no-overflow">
+			@for (skeleton of skeletonFuels; track $index) {
+				<app-skeleton-vehicle-card class="consumption-card"></app-skeleton-vehicle-card>
 			}
-			<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
-				@if (!loading() && consumptions().length > 0) {
-					<div @list class="list list__fuel-consumption" id="fuel-consumptions">
-						@for (fuel of consumptions(); track fuel.id) {
-							<app-consumption-card
-								@items
-								[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
-								[consumption]="fuel"
-								[petrolStations]="petrolStations"
-								[prevConsumption]="getConsumptionByIndex($index)"
-								[severity]="severities"
-								[sortDescending]="sortDescending"
-								class="consumption-card">
-							</app-consumption-card>
-						}
-						<div class="actions">
-							<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
-								<mat-icon>more_vert</mat-icon>
-							</button>
-						</div>
-						@if (!deviceSize.isSmallScreen()) {
-							<div class="centre-divider"></div>
-						}
-					</div>
-				}
-				@if (!loading() && consumptions().length === 0) {
-					<div class="image-with-text">
-						<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority="" width="512" />
-						<h2>Nobeno tankanje goriva še ni dodano.</h2>
-						<h3>Dodaj novo tankanje.</h3>
-					</div>
-				}
-				<!--<div class="search-sort">
+		</div>
+	</mtx-loader>
+}
+<div #scrollList [class.overflow-hidden]="loading()" class="main-view" id="scroll-list">
+	@if (!loading() && consumptions().length > 0) {
+		<div @list class="list list__fuel-consumption" id="fuel-consumptions">
+			@for (fuel of consumptions(); track fuel.id) {
+				<app-consumption-card
+					@items
+					[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
+					[consumption]="fuel"
+					[petrolStations]="petrolStations()"
+					[prevConsumption]="getConsumptionByIndex($index)"
+					[severity]="severities()"
+					[sortDescending]="sortDescending"
+					class="consumption-card">
+				</app-consumption-card>
+			}
+			<div class="actions">
+				<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
+					<mat-icon>more_vert</mat-icon>
+				</button>
+			</div>
+			@if (!deviceSize.isSmallScreen()) {
+				<div class="centre-divider"></div>
+			}
+		</div>
+	}
+	@if (!loading() && consumptions().length === 0) {
+		<div class="image-with-text">
+			<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority="" width="512" />
+			<h2>Nobeno tankanje goriva še ni dodano.</h2>
+			<h3>Dodaj novo tankanje.</h3>
+		</div>
+	}
+	<!--<div class="search-sort">
 						<button mat-mini-fab>
 							<mat-icon>search</mat-icon>
 						</button>
@@ -65,15 +47,11 @@
 							<mat-icon>filter_alt</mat-icon>
 						</button>
 					</div>-->
-				<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
-					@if (isChristmasTime()) {
-						<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
-					} @else {
-						<mat-icon>add</mat-icon>
-					}
-				</button>
-			</div>
-		</div>
-		<app-bottom-all-apps-button [vehicleId]="vehicleId" currentPage="vehicle-details" />
-	</mat-sidenav-content>
-</mat-sidenav-container>
+	<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
+		@if (isChristmasTime()) {
+			<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+		} @else {
+			<mat-icon>add</mat-icon>
+		}
+	</button>
+</div>

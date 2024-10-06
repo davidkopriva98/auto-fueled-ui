@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -15,8 +15,9 @@ import { ChartTypePipe } from '../pipes/chart-type.pipe';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { DeviceSizeService } from '../../services/device-size.service';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-charts-navigation',
@@ -43,15 +44,25 @@ import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 	templateUrl: './charts-navigation.component.html',
 	styleUrls: ['./charts-navigation.component.scss'],
 })
-export class ChartsNavigationComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class ChartsNavigationComponent extends BaseComponent {
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	activeLink = 'consumption';
 
-	protected deviceSize = inject(DeviceSizeService);
-
-	ngOnInit(): void {
+	constructor() {
+		super();
 		Chart.register([zoomPlugin, gradient]);
 
-		this.vehicleId = +this.vehicleId;
+		effect(
+			() => {
+				this.pageProperties.set({
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.CHARTS,
+					mode: 'vehicle-details',
+					forceHide: false,
+					title: this.title(),
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 }

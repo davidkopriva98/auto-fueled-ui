@@ -24,6 +24,9 @@ import { TyreResponse } from '../entities/tyre-response';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { BaseComponent } from '../../helpers/base-component';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -53,7 +56,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ManageTyreChangeComponent {
+export class ManageTyreChangeComponent extends BaseComponent {
 	vehicleId = input.required({
 		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
 	});
@@ -74,7 +77,7 @@ export class ManageTyreChangeComponent {
 		}),
 	});
 
-	protected title = signal('');
+	protected subtitle = signal<string | undefined>(undefined);
 	protected loading = signal(false);
 	protected tyreChangeDetails: WritableSignal<TyreChangeDetails[]> = signal([]);
 	protected alreadyUsedTyres: WritableSignal<Set<number>> = signal(new Set<number>());
@@ -84,10 +87,36 @@ export class ManageTyreChangeComponent {
 	protected location = inject(Location);
 	protected user = inject(UserService);
 	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
+	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loading());
+			},
+			{ allowSignalWrites: true },
+		);
+
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyreChange());
+
+		effect(
+			() => {
+				if (this.subtitle() && this.vehicleId()) {
+					this.pageProperties.set({
+						title: this.subtitle()!,
+						forceHide: true,
+						mode: 'vehicle-details',
+						vehicleId: this.vehicleId()!,
+						pageMode: PageMode.CREATE_EDIT_TYRE_CHANGE,
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
+
 		effect(() => {
-			//console.log(`VehicleId: ${this.vehicleId()}`);
 			if (this.vehicleId() == undefined) {
 				console.warn('No vehicleId set.');
 				this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');

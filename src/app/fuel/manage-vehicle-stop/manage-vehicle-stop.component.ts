@@ -1,4 +1,4 @@
-import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { Component, effect, EventEmitter, inject, input, numberAttribute, signal, WritableSignal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
@@ -20,6 +20,9 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { Location, NgIf } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -43,12 +46,13 @@ import { StopRestApiService } from '../../services/stop-rest-api.service';
 	],
 	providers: [],
 })
-export class ManageVehicleStopComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class ManageVehicleStopComponent extends BaseComponent {
+	//vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	loadingData = signal(false);
 	savingInProgress = signal(false);
-	title: WritableSignal<string> = signal('Vnesi podatke o točenju');
+	subtitle: WritableSignal<string | undefined> = signal(undefined);
 
 	autoGetLocation = true;
 
@@ -72,13 +76,34 @@ export class ManageVehicleStopComponent implements OnInit {
 	protected location = inject(Location);
 	protected stopApi = inject(StopRestApiService);
 	protected stop?: Stop;
-	private destroy = inject(DestroyRef);
 	private user = inject(UserService);
+	private navBarProperties = inject(NavBarPropertiesService);
 
-	constructor() {}
+	constructor() {
+		super();
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveStop());
 
-	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
+		effect(
+			() => {
+				this.navBarProperties.disableSaveButton.set(this.loadingData());
+			},
+			{ allowSignalWrites: true },
+		);
+
+		effect(
+			() => {
+				if (this.subtitle() && this.vehicleId()) {
+					this.pageProperties.set({
+						title: this.subtitle()!,
+						forceHide: true,
+						mode: 'all-vehicles',
+						vehicleId: this.vehicleId(),
+						pageMode: PageMode.CREATE_EDIT_VEHICLE_STOP,
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 
 		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
 			this.checkIfOnlinePriceAllowed();

@@ -6,20 +6,26 @@ import { EditVehicleComponent } from './manage-vehicle/edit-vehicle/edit-vehicle
 import { VehicleAnalyticsComponent } from './vehicle-analytics/vehicle-analytics.component';
 
 export const vehicleRoutes: Routes = [
-	{ path: '', pathMatch: 'full', component: AllVehiclesComponent, title: 'Vozila - Autofueled', data: { cache: true } },
+	{
+		path: '',
+		pathMatch: 'full',
+		component: AllVehiclesComponent,
+		title: 'Vozila - Autofueled',
+		data: { cache: true, title: 'Vozila' },
+	},
 	{
 		path: 'add',
 		component: AddVehicleComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje vozila - Autofueled',
-		data: { resetCache: ['Vozila - Autofueled'], title: 'Dodajanje vozila - Autofueled' },
+		data: { resetCache: ['Vozila - Autofueled'], title: 'Dodajanje vozila' },
 	},
 	{
 		path: ':vehicleId/edit',
 		component: EditVehicleComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje vozila - Autofueled',
-		data: { resetCache: ['Vozila - Autofueled'] },
+		data: { resetCache: ['Vozila - Autofueled'], title: 'Urejanje vozila' },
 	},
 	{
 		path: ':vehicleId/analytics',
@@ -28,7 +34,7 @@ export const vehicleRoutes: Routes = [
 		title: 'Statistika vozila - Autofueled',
 		data: {
 			cache: true,
-			title: 'Statistika vozila - Autofueled',
+			title: 'Statistika vozila',
 		},
 	},
 ];

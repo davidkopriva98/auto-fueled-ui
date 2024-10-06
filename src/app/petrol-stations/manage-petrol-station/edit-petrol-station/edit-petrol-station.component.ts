@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, effect, input } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { NgIf } from '@angular/common';
@@ -13,6 +13,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-petrol-station',
@@ -33,24 +34,36 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 		MatSlideToggle,
 	],
 })
-export class EditPetrolStationComponent extends ManagePetrolStationComponent implements OnInit {
-	@Input() petrolStationId!: number;
+export class EditPetrolStationComponent extends ManagePetrolStationComponent {
+	petrolStationId = input.required<number>();
 	private originalPetrolStation?: PetrolStation;
 
 	constructor() {
 		super();
 		this.edit = true;
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: 'Uredi bencinsko črpalko',
+					forceHide: true,
+					mode: 'all-vehicles',
+					vehicleId: -1,
+					pageMode: PageMode.CREATE_EDIT_PETROL_STATION,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
+		effect(() => {
+			this.getPetrolStation(this.petrolStationId());
+		});
 	}
 
-	ngOnInit() {
-		this.title = 'Uredi bencinsko črpalko';
-
-		this.petrolStationId = +this.petrolStationId;
-
-		this.petrolStationApi.getPetrolStation(this.petrolStationId!).subscribe({
+	getPetrolStation(id: number): void {
+		this.petrolStationApi.getPetrolStation(id).subscribe({
 			next: (response) => {
 				this.originalPetrolStation = response;
-				this.title = `Uredi ${response.brand} črpalko`;
 				this.petrolStationForm.controls.brand.setValue(response.brand!);
 				this.image = response.image;
 			},
@@ -65,7 +78,7 @@ export class EditPetrolStationComponent extends ManagePetrolStationComponent imp
 		if (this.petrolStationForm.valid) {
 			super.createPetrolStation();
 			this.newPetrolStation!.createdBy = this.originalPetrolStation?.createdBy ?? this.user.email;
-			this.petrolStationApi.updatePetrolStation(this.petrolStationId!, this.newPetrolStation!).subscribe({
+			this.petrolStationApi.updatePetrolStation(this.petrolStationId(), this.newPetrolStation!).subscribe({
 				next: () => {
 					this.location.back();
 				},

@@ -15,7 +15,7 @@ export const serviceRoutes: Routes = [
 		title: 'Servisi - Autofueled',
 		data: {
 			onlyServices: true,
-			title: 'Servisi - Autofueled',
+			title: 'Servisi',
 			cache: true,
 			resetCache: ['Dodajanje servisa - Autofueled', 'Urejanje servisa - Autofueled'],
 		},
@@ -25,14 +25,14 @@ export const serviceRoutes: Routes = [
 		component: AddCostComponent,
 		canActivate: [AuthGuard],
 		title: 'Dodajanje servisa - Autofueled',
-		data: { subTitle: 'Dodaj nov servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
+		data: { title: 'Dodaj nov servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 	{
 		path: ':costId',
 		component: CostDetailsComponent,
 		canActivate: [AuthGuard],
-		data: { subTitle: 'Podrobnosti servisa', displayingService: true },
+		data: { title: 'Podrobnosti servisa', displayingService: true },
 		title: 'Podrobnosti servisa - Autofueled',
 	},
 	{
@@ -40,7 +40,7 @@ export const serviceRoutes: Routes = [
 		component: EditCostComponent,
 		canActivate: [AuthGuard],
 		title: 'Urejanje servisa - Autofueled',
-		data: { subTitle: 'Uredi servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
+		data: { title: 'Uredi servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 ];

@@ -26,7 +26,7 @@ export const fuelRoutes: Routes = [
 			vehicle: vehicleResolver,
 		},
 		data: {
-			title: 'Poraba goriva - Autofueled',
+			title: 'Poraba goriva',
 			cache: true,
 		},
 	},
@@ -47,6 +47,7 @@ export const fuelRoutes: Routes = [
 				'Urejanje lokacije vožnje',
 				'Urejanje kilometrov',
 			],
+			title: 'Podrobnosti porabe',
 		},
 	},
 	{
@@ -55,8 +56,9 @@ export const fuelRoutes: Routes = [
 		canActivate: [AuthGuard],
 		title: 'Dodajanje porabe - Autofueled',
 		data: {
-			cache: true,
+			cache: false,
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Dodajanje porabe',
 		},
 	},
 	{
@@ -65,8 +67,9 @@ export const fuelRoutes: Routes = [
 		canActivate: [AuthGuard],
 		title: 'Dodajanje tankanja - Autofueled',
 		data: {
-			cache: true,
+			cache: false,
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Dodajanje tankanja',
 		},
 	},
 	{
@@ -77,6 +80,7 @@ export const fuelRoutes: Routes = [
 		data: {
 			cache: true,
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Uredi tankanje',
 		},
 	},
 	{
@@ -89,6 +93,7 @@ export const fuelRoutes: Routes = [
 		},
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Urejanje lokacije in načina vožnje',
 		},
 	},
 	{
@@ -98,6 +103,7 @@ export const fuelRoutes: Routes = [
 		title: 'Urejanje lokacije vožnje',
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Urejanje lokacije vožnje',
 		},
 	},
 	{
@@ -110,6 +116,7 @@ export const fuelRoutes: Routes = [
 		},
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Urejanje kilometrov',
 		},
 	},
 	{
@@ -119,6 +126,7 @@ export const fuelRoutes: Routes = [
 		canActivate: [AuthGuard],
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			title: 'Izberi tankanje',
 		},
 	},
 ];

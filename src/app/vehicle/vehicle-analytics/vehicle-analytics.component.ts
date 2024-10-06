@@ -14,7 +14,7 @@ import { Vehicle } from '../../entities/vehicle';
 import { ConsumptionStatistics } from '../../entities/consumption-statistics';
 import { RouterLink } from '@angular/router';
 import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
-import { DecimalPipe, Location, NgIf, NgOptimizedImage } from '@angular/common';
+import { DecimalPipe, Location, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -25,7 +25,9 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
+import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
 	selector: 'app-vehicle-analytics',
@@ -35,7 +37,6 @@ import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 	standalone: true,
 	imports: [
 		NavBarComponent,
-		NgIf,
 		MtxLoaderModule,
 		MatIconModule,
 		MatDividerModule,
@@ -50,12 +51,17 @@ import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 		MatSidenavModule,
 	],
 })
-export class VehicleAnalyticsComponent extends SidenavCachedClass {
+export class VehicleAnalyticsComponent extends BaseComponent {
 	vehicle: WritableSignal<Vehicle | undefined> = signal(undefined);
 	statistics: WritableSignal<ConsumptionStatistics | undefined> = signal(undefined);
 	loading: Signal<boolean> = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
+	imageUrl = computed<SafeUrl | undefined>(() => {
+		if (this.vehicle() && this.vehicle()!.image && this.vehicle()!.image != null) {
+			return this.vehicle()!.image;
+		}
+		return undefined;
+	});
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
-	protected override pageTitle = input.required<string>({ alias: 'title' });
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private vehicleApi = inject(VehicleRestApiService);
 	private location = inject(Location);
@@ -64,19 +70,25 @@ export class VehicleAnalyticsComponent extends SidenavCachedClass {
 	constructor() {
 		super();
 
-		effect(() => {
-			if (this.vehicleId() !== undefined) {
-				this.getVehicle();
-			} else {
-				console.error('Missing vehicleId in URL.');
-				this.snackbar.open('Nepopolni podatki v URL', 'OK');
-				this.location.back();
-			}
-		});
+		effect(
+			() => {
+				if (this.vehicleId() !== undefined) {
+					this.getVehicle();
+					this.pageProperties.set({
+						vehicleId: this.vehicleId(),
+						pageMode: PageMode.VEHICLE_DETAILS,
+						mode: 'vehicle-details',
+						forceHide: false,
+						title: this.title(),
+					});
+				}
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 
 	private getVehicle(): void {
-		this.vehicleApi.getVehicle(this.vehicleId()).subscribe({
+		this.vehicleApi.getVehicle(this.vehicleId(), true).subscribe({
 			next: (value) => {
 				this.vehicle.set(value);
 				this.getConsumptionStatistics();

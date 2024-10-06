@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { Trip } from '../../../fuel/entities/trip';
 import { TripRestApiService } from '../../services/trip-rest-api.service';
@@ -25,25 +25,28 @@ import { RouterLink } from '@angular/router';
 	styleUrls: ['./trips-popover.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TripsPopoverComponent implements OnInit {
-	@Input({ required: true }) vehicleId!: number;
+export class TripsPopoverComponent {
+	vehicleId = input.required<number>();
 
 	trips: WritableSignal<Trip[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
 
 	private tripApi = inject(TripRestApiService);
 
-	ngOnInit(): void {
-		this.trips.set([]);
-		this.tripApi.getAllVehicleTrips(this.vehicleId).subscribe({
-			next: (trips) => {
-				this.trips.set(trips);
-				this.loading.set(false);
-			},
-			error: (err: HttpErrorResponse) => {
-				console.error('Error while fetching all vehicle trips.');
-				this.trips.set([]);
-			},
+	constructor() {
+		effect(() => {
+			if (this.vehicleId()) {
+				this.tripApi.getAllVehicleTrips(this.vehicleId()).subscribe({
+					next: (trips) => {
+						this.trips.set(trips);
+						this.loading.set(false);
+					},
+					error: (err: HttpErrorResponse) => {
+						console.error('Error while fetching all vehicle trips.');
+						this.trips.set([]);
+					},
+				});
+			}
 		});
 	}
 }

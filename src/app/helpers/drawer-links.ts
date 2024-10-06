@@ -6,7 +6,7 @@ export class DrawerLinks {
 			name: 'Vsa vozila',
 			icon: 'home',
 			imageSrc: 'assets/icons/fleet.png',
-			routerLink: '/',
+			routerLink: '/vehicle',
 			replaceUrl: true,
 		};
 	}
@@ -27,7 +27,7 @@ export class DrawerLinks {
 			icon: 'map',
 			imageSrc: 'assets/map.png',
 			routerLink: `/vehicle/${vehicleId}/map`,
-			replaceUrl: false,
+			replaceUrl: true,
 		};
 	}
 
@@ -62,13 +62,23 @@ export class DrawerLinks {
 		};
 	}
 
+	public static getCostTypesLink(): DrawerLink {
+		return {
+			name: 'Kategorije stroškov',
+			icon: 'category',
+			imageSrc: 'assets/icons/categories.png',
+			routerLink: `/cost/type/all`,
+			replaceUrl: false,
+		};
+	}
+
 	public static getColourSeverityLink(vehicleId: number): DrawerLink {
 		return {
 			name: 'Barve',
 			icon: 'palette',
 			imageSrc: 'assets/icons/palette.png',
 			routerLink: `/vehicle/${vehicleId}/severity`,
-			replaceUrl: false,
+			replaceUrl: true,
 		};
 	}
 
@@ -122,14 +132,6 @@ export class DrawerLinks {
 		};
 	}
 
-	public static getAllVehiclesDrawerLink(mode: string): DrawerLink | undefined {
-		if (mode === 'all-vehicles') {
-			return undefined;
-		} else {
-			return this.getHomeLink();
-		}
-	}
-
 	public static getEditVehicleDrawerLink(mode: string, vehicleId: number): DrawerLink | undefined {
 		if (mode === 'all-vehicles') {
 			return undefined;
@@ -140,7 +142,7 @@ export class DrawerLinks {
 
 	public static getLinks(mode: string, vehicleId: number): DrawerLink[] {
 		if (mode === 'all-vehicles') {
-			return [this.getPetrolStationLink(), this.getCreateVehicleLink()];
+			return [this.getCreateVehicleLink(), this.getPetrolStationLink(), this.getCostTypesLink()];
 		} else if (mode === 'vehicle-details') {
 			return [
 				this.getConsumptionLink(vehicleId),

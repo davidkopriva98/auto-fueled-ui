@@ -13,6 +13,8 @@ import { CostTypeRestApiService } from '../services/cost-type-rest-api.service';
 import { MtxLoader } from '@ng-matero/extensions/loader';
 import { EditCostTypeDialogComponent } from '../dialogs/manage-cost-type-dialog/edit-cost-type-dialog/edit-cost-type-dialog.component';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-cost-types',
@@ -23,7 +25,7 @@ import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION(150)],
 })
-export class AllCostTypesComponent {
+export class AllCostTypesComponent extends BaseComponent {
 	costTypesResponse = input.required<HttpResponse<CostType[]>>();
 	costTypes = signal<CostType[]>([]);
 	loading = signal<boolean>(true);
@@ -32,10 +34,25 @@ export class AllCostTypesComponent {
 	private costTypeApi = inject(CostTypeRestApiService);
 
 	constructor() {
+		super();
+
 		effect(
 			() => {
 				this.costTypes.set(this.costTypesResponse().body ?? []);
 				setTimeout(() => this.loading.set(false), 300);
+			},
+			{ allowSignalWrites: true },
+		);
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: false,
+					vehicleId: -1,
+					mode: 'all-vehicles',
+					pageMode: PageMode.ALL_COST_TYPES,
+				});
 			},
 			{ allowSignalWrites: true },
 		);

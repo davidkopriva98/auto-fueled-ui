@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Input, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -40,26 +40,26 @@ import { RouterLink } from '@angular/router';
 		RouterLink,
 	],
 })
-export class EditTripComponent extends CreateEditTripComponent implements OnInit {
-	@Input({ required: true }) tripId!: number;
+export class EditTripComponent extends CreateEditTripComponent {
+	tripId = input.required<number>();
 
 	private tripApi = inject(TripRestApiService);
 
-	override ngOnInit() {
-		super.ngOnInit();
-		this.title = 'Uredi vožnjo';
-		this.tripId = +this.tripId;
-		if (!this.tripId) {
-			this.snackbar.open('Napaka - manjkajoči podatki v URL.', 'OK');
-			this.location.back();
-		}
-		this.getTrip();
+	constructor() {
+		super();
+		this.subtitle.set('Uredi vožnjo');
+
+		effect(() => {
+			if (this.vehicleId() && this.tripId()) {
+				this.getTrip();
+			}
+		});
 	}
 
 	override save(): void {
 		super.save();
 		if (this.entityToSend != null) {
-			this.tripApi.editTrip(this.vehicleId!, this.tripId, this.entityToSend).subscribe({
+			this.tripApi.editTrip(this.vehicleId(), this.tripId(), this.entityToSend).subscribe({
 				next: () => {
 					this.location.back();
 				},
@@ -73,7 +73,7 @@ export class EditTripComponent extends CreateEditTripComponent implements OnInit
 	}
 
 	private getTrip(): void {
-		this.tripApi.getTrip(this.vehicleId, this.tripId).subscribe({
+		this.tripApi.getTrip(this.vehicleId(), this.tripId()).subscribe({
 			next: (value) => {
 				this.tripDistance = value.motorwayDriving + value.cityDriving + value.ruralDriving;
 				this.tripForm.setValue({

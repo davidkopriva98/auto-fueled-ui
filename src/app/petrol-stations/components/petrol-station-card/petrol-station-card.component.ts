@@ -1,9 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import {NgIf, NgOptimizedImage} from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
@@ -11,8 +11,9 @@ import { MatCardModule } from '@angular/material/card';
 	templateUrl: './petrol-station-card.component.html',
 	styleUrls: ['./petrol-station-card.component.scss'],
 	standalone: true,
-	imports: [MatCardModule, NgIf, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [MatCardModule, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
 })
 export class PetrolStationCardComponent {
-	@Input() petrolStation?: PetrolStation;
+	petrolStation = input.required<PetrolStation>();
 }

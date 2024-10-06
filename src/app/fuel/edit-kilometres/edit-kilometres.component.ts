@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { NgIf } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
@@ -14,6 +14,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-kilometres',
@@ -36,11 +37,18 @@ import { MatButtonModule } from '@angular/material/button';
 		MatButtonModule,
 	],
 })
-export class EditKilometresComponent extends GenericEdit implements OnInit {
-	showAdvancedSettings = false;
+export class EditKilometresComponent extends GenericEdit {
+	showAdvancedSettings = signal(false);
 	private calculateConsumption = inject(CalculateConsumptionService);
 
-	save(): void {
+	constructor() {
+		super();
+
+		this.subtitle.set('Uredi kilometre');
+		this.pageMode.set(PageMode.EDIT_KM);
+	}
+
+	override save(): void {
 		if (this.consumptionForm!.valid) {
 			this.savingInProgress.set(true);
 			this.updateConsumption();
@@ -51,26 +59,26 @@ export class EditKilometresComponent extends GenericEdit implements OnInit {
 	}
 
 	calculateKilometres(whichChanged: 'start' | 'end' | 'trip'): void {
-		if (!this.consumption!.firstFuel) {
+		if (!this.consumption()!.firstFuel) {
 			switch (whichChanged) {
 				case 'start':
 					this.consumptionForm!.controls.trip.setValue(
-						this.consumptionForm!.value.end! - this.consumptionForm!.value.start!
+						this.consumptionForm!.value.end! - this.consumptionForm!.value.start!,
 					);
 					break;
 				case 'end':
 					this.consumptionForm!.controls.trip.setValue(
-						this.consumptionForm!.value.end! - this.consumptionForm!.value.start!
+						this.consumptionForm!.value.end! - this.consumptionForm!.value.start!,
 					);
 					break;
 				case 'trip':
 					this.consumptionForm!.controls.end.setValue(
-						this.consumptionForm!.value.start! + this.consumptionForm!.value.trip!
+						this.consumptionForm!.value.start! + this.consumptionForm!.value.trip!,
 					);
 					break;
 			}
 			this.consumptionForm!.controls.consumption.setValue(
-				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres)
+				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption()!.sumLitres),
 			);
 		}
 	}
@@ -83,14 +91,14 @@ export class EditKilometresComponent extends GenericEdit implements OnInit {
 			this.consumptionForm.controls.consumption.setValue(null);
 		} else {
 			this.consumptionForm!.controls.consumption.setValue(
-				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption!.sumLitres)
+				this.calculateConsumption.calculate(this.consumptionForm!.value.trip!, this.consumption()!.sumLitres),
 			);
 			this.consumptionForm.controls.start.addValidators(Validators.required);
 		}
 	}
 
 	protected override convertConsumptionToData(): void {
-		this.convertTypes.convertConsumptionToFormGroup(this.consumption!, this.consumptionForm!);
+		this.convertTypes.convertConsumptionToFormGroup(this.consumption()!, this.consumptionForm!);
 		setTimeout(() => this.loadingData.set(false), 300);
 	}
 }

@@ -1,22 +1,3 @@
-<div [class.in-drawer]="drawer()">
-	@for (link of links(); track link) {
-		<a
-			[class.disabled]="link.disabled"
-			[id]="link.icon"
-			class="custom-button"
-			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
-			[replaceUrl]="link.replaceUrl"
-			[routerLink]="link.disabled ? undefined : link.routerLink"
-			routerLinkActive="active">
-			<mat-card class="custom-mat-card image-button">
-				<div class="image-wrapper">
-					<img [ngSrc]="link.imageSrc" alt="Icon" fill priority="" />
-				</div>
-				<span>{{ link.name }}</span>
-			</mat-card>
-		</a>
-	}
-</div>
 @if (homeLink()) {
 	<div class="back-button">
 		<a
@@ -36,6 +17,44 @@
 		</a>
 	</div>
 }
+<div [class.in-drawer]="drawer()">
+	@for (link of links(); track link) {
+		<a
+			[class.disabled]="link.disabled"
+			[id]="link.icon"
+			class="custom-button"
+			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
+			[replaceUrl]="link.replaceUrl"
+			[routerLink]="link.disabled ? undefined : link.routerLink"
+			routerLinkActive="active">
+			<mat-card class="custom-mat-card image-button">
+				<div class="image-wrapper">
+					<img [ngSrc]="link.imageSrc" alt="Icon" fill priority="" />
+				</div>
+				<span>{{ link.name }}</span>
+			</mat-card>
+		</a>
+	}
+</div>
+<!--@if (homeLink()) {
+	<div class="back-button">
+		<a
+			class="custom-button"
+			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
+			[class.disabled]="homeLink()!.disabled"
+			[id]="homeLink()!.icon"
+			[replaceUrl]="homeLink()!.replaceUrl"
+			[routerLink]="homeLink()!.disabled ? undefined : homeLink()!.routerLink"
+			routerLinkActive="active">
+			<mat-card class="custom-mat-card image-button">
+				<div class="image-wrapper">
+					<img [ngSrc]="homeLink()!.imageSrc" alt="Icon" fill priority="" />
+				</div>
+				<span>{{ homeLink()!.name }}</span>
+			</mat-card>
+		</a>
+	</div>
+}-->
 <div class="bottom-buttons">
 	@if (editVehicleLink()) {
 		<a

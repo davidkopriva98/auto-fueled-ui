@@ -1,13 +1,11 @@
-<app-nav-bar [showBack]="true" [vehicleId]="vehicleId" subtitle="Izberi tankanje"></app-nav-bar>
-<ng-container *ngIf="loading; else showStops">
-	<mtx-loader> </mtx-loader>
-</ng-container>
-<ng-template #showStops>
+@if (loading()) {
+	<mtx-loader />
+} @else {
 	<div class="wrapper">
 		<div class="data">
-			<ng-container *ngFor="let stop of stops">
-				<app-stop-inset [detailView]="true" [routerLink]="[stop.id]" [stop]="stop" class="pointer"></app-stop-inset>
-			</ng-container>
+			@for (stop of stops; track stop.id) {
+				<app-stop-inset [detailView]="true" [routerLink]="[stop.id]" [stop]="stop" class="pointer" />
+			}
 		</div>
 	</div>
-</ng-template>
+}

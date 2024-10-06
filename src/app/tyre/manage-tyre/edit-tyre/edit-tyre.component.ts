@@ -1,9 +1,8 @@
-import { Component, Input } from '@angular/core';
+import { Component, effect, inject, input, numberAttribute } from '@angular/core';
 import { ManageTyreComponent } from '../manage-tyre.component';
-import { UserService } from '../../../services/user.service';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
-import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { KeyValuePipe, NgFor, NgIf } from '@angular/common';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { Tyre } from '../../entities/tyre';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
@@ -48,23 +47,19 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 	],
 })
 export class EditTyreComponent extends ManageTyreComponent {
-	@Input({ required: true }) tyreId!: number;
+	tyreId = input.required({ transform: (v) => numberAttribute(v, -1) });
+
 	private originalTyre?: Tyre;
+	private tyreApi = inject(TyreRestApiService);
 
-	constructor(user: UserService, private tyreApi: TyreRestApiService, location: Location, snackbar: MatSnackBar) {
-		super(user, location, snackbar);
-	}
+	constructor() {
+		super();
+		this.subtitle.set('Uredi pnevmatiko');
+		this.loading.set(true);
 
-	override ngOnInit() {
-		this.loading = true;
-		super.ngOnInit();
-
-		this.tyreId = +this.tyreId;
-		if (this.tyreId === undefined) {
-			this.snackbar.open('Napaka med pridobivanjem podatkov.', 'OK');
-			this.location.back();
-		}
-		this.getTyre();
+		effect(() => {
+			this.getTyre();
+		});
 	}
 
 	override saveTyre() {
@@ -72,7 +67,7 @@ export class EditTyreComponent extends ManageTyreComponent {
 			const entity = this.createTyreEntity();
 			entity.id = this.originalTyre!.id;
 			entity.createdBy = this.originalTyre!.createdBy;
-			this.tyreApi.updateTyre(this.vehicleId!, this.tyreId!, entity).subscribe({
+			this.tyreApi.updateTyre(this.vehicleId(), this.tyreId(), entity).subscribe({
 				next: (response) => {
 					this.location.back();
 				},
@@ -87,7 +82,7 @@ export class EditTyreComponent extends ManageTyreComponent {
 	}
 
 	private getTyre(): void {
-		this.tyreApi.getTyre(this.vehicleId!, this.tyreId!).subscribe({
+		this.tyreApi.getTyre(this.vehicleId(), this.tyreId()).subscribe({
 			next: (value) => {
 				this.originalTyre = value;
 				this.tyreForm.setValue({
@@ -101,7 +96,7 @@ export class EditTyreComponent extends ManageTyreComponent {
 					position: [value.position],
 					onVehicle: value.onVehicle ?? false,
 				});
-				this.loading = false;
+				this.loading.set(false);
 			},
 			error: (err) => {
 				this.location.back();

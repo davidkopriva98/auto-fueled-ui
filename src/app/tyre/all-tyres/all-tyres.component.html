@@ -1,30 +1,26 @@
-<ng-container *ngIf="loading(); else showTyres">
-	<mtx-loader> </mtx-loader>
-</ng-container>
-<ng-template #showTyres>
+@if (loading()) {
+	<mtx-loader />
+} @else {
 	<div class="list-wrapper">
 		<div @list class="list__tyre">
-			<ng-container *ngIf="activeTyres().length === 0">
+			@if (activeTyres().length > 0) {
+				<h2>Pnevmatike v uporabi:</h2>
+			}
+			@for (tyre of activeTyres(); track tyre.id) {
+				<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre" />
+			} @empty {
 				<div class="image-with-text" id="no-tyres">
 					<img alt="No colour severity" height="512" ngSrc="assets/wheel.png" priority width="512" />
 					<h2>Nobena pnevmatika še ni bila dodana!</h2>
 				</div>
-			</ng-container>
-
-			<ng-container *ngIf="activeTyres().length > 0">
-				<h2>Pnevmatike v uporabi:</h2>
-				<ng-container *ngFor="let tyre of activeTyres()">
-					<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre"></app-tyre-card>
-				</ng-container>
-			</ng-container>
-
-			<ng-container *ngIf="retiredTyres().length !== 0">
-				<h2 @items>Stare pnevmatike:</h2>
-				<ng-container *ngFor="let tyre of retiredTyres()">
-					<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre"></app-tyre-card>
-				</ng-container>
-			</ng-container>
+			}
+			@if (retiredTyres().length > 0) {
+				<h2>Stare pnevmatike:</h2>
+				@for (tyre of retiredTyres(); track tyre.id) {
+					<app-tyre-card (fetchData)="reloadTyres($event)" @items [tyre]="tyre" />
+				}
+			}
 		</div>
 	</div>
-</ng-template>
-<a class="fixed-br" mat-fab routerLink="../add" type="button"><mat-icon>add</mat-icon></a>
+	<a class="fixed-br" mat-fab routerLink="../add" type="button"><mat-icon>add</mat-icon></a>
+}

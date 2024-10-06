@@ -1,11 +1,11 @@
 import {
 	ChangeDetectionStrategy,
 	Component,
-	DestroyRef,
 	effect,
 	ElementRef,
 	inject,
 	input,
+	numberAttribute,
 	signal,
 	viewChild,
 	WritableSignal,
@@ -40,7 +40,8 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { BottomCostSearchFilterTypeComponent } from '../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
 import { AllCostsFiltersService } from '../services/all-costs-filters.service';
 import { MatBadge } from '@angular/material/badge';
-import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-costs',
@@ -80,23 +81,21 @@ import { SidenavCachedClass } from '../../helpers/sidenav-cached.class';
 	styleUrl: './all-costs.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AllCostsComponent extends SidenavCachedClass {
+export class AllCostsComponent extends BaseComponent {
 	protected costs: WritableSignal<Cost[]> = signal([]);
 	protected allCostsCount: WritableSignal<number> = signal(0);
 	protected currentCostsCount: WritableSignal<number> = signal(0);
 	protected loading: WritableSignal<boolean> = signal(true);
 	protected clearSearchFilter: WritableSignal<boolean> = signal(false);
-	protected vehicleId = input.required<string>();
+	protected vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	protected onlyServices = input<boolean>(false);
 
 	protected skeletonCosts = new Array(20);
 	protected readonly isChristmasTime = isChristmasTime;
 	protected allCostsFilters = inject(AllCostsFiltersService);
-
-	protected override pageTitle = input.required<string>({ alias: 'title' });
+	protected internalScrollPosition: number = 0;
 	private costApi = inject(CostRestApiService);
 	private router = inject(Router);
-	private destroy = inject(DestroyRef);
 	private bottomSheet = inject(MatBottomSheet);
 	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
 	private pageSize = 15;
@@ -110,6 +109,19 @@ export class AllCostsComponent extends SidenavCachedClass {
 			this.fetchCosts();
 		});
 
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: this.title(),
+					forceHide: false,
+					mode: 'vehicle-details',
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.ALL_COST,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
 		effect(() => {
 			if (this.scrollList() != undefined) {
 				this.listenForScroll();
@@ -119,16 +131,25 @@ export class AllCostsComponent extends SidenavCachedClass {
 		this.allCostsFilters.filterByType.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
 			this.clearSearchFilter.set(false);
 			this.loading.set(true);
+			this.page = 0;
 			this.costs.set([]);
 			this.fetchCosts();
 		});
 		this.allCostsFilters.search.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
 			if (!this.clearSearchFilter()) {
 				this.loading.set(true);
+				this.page = 0;
 				this.costs.set([]);
 				this.fetchCosts();
 			}
 		});
+	}
+
+	clearFilters() {
+		this.page = 0;
+		this.clearSearchFilter.set(true);
+		this.allCostsFilters.search.next('');
+		this.allCostsFilters.filterByType.next(undefined);
 	}
 
 	protected createNew(): void {
@@ -153,7 +174,7 @@ export class AllCostsComponent extends SidenavCachedClass {
 		});
 	}
 
-	protected override scrollTop(scrollTo: number | undefined): void {
+	protected scrollTop(scrollTo: number | undefined): void {
 		setTimeout(() => {
 			const wrapper = document.getElementById('scroll-list');
 			if (wrapper != null) {

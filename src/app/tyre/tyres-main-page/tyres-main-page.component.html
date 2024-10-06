@@ -1,27 +1,11 @@
-<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [vehicleId]="vehicleId()" subtitle="Pnevmatike"></app-nav-bar>
-<mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
-	<mat-sidenav
-		#drawer
-		[autoFocus]="false"
-		[class.medium-size]="deviceSize.isMediumScreen()"
-		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
-		[opened]="openedSidenav()"
-		class="main-drawer">
-		<app-all-apps [vehicleId]="vehicleId()" mode="vehicle-details" />
-	</mat-sidenav>
-	<mat-sidenav-content>
-		<div class="content-wrapper">
-			<div class="main-view">
-				<nav [tabPanel]="tabPanel" mat-tab-nav-bar>
-					<a [active]="active === View.CHANGES" mat-tab-link replaceUrl="true" routerLink="changes">
-						Menjava pnevmatik
-					</a>
-					<a [active]="active === View.TYRES" mat-tab-link replaceUrl="true" routerLink="all"> Pnevmatike </a>
-				</nav>
-				<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
-				<router-outlet></router-outlet>
-			</div>
-		</div>
-		<app-bottom-all-apps-button [vehicleId]="vehicleId()" currentPage="vehicle-details" />
-	</mat-sidenav-content>
-</mat-sidenav-container>
+<div class="content-wrapper">
+	<div class="main-view">
+		<nav [tabPanel]="tabPanel" mat-tab-nav-bar>
+			<a [active]="active === View.CHANGES" mat-tab-link replaceUrl="true" routerLink="changes"> Menjava pnevmatik </a>
+			<a [active]="active === View.TYRES" mat-tab-link replaceUrl="true" routerLink="all"> Pnevmatike </a>
+		</nav>
+		<mat-tab-nav-panel #tabPanel />
+		<router-outlet />
+	</div>
+</div>
+<app-bottom-all-apps-button [vehicleId]="vehicleId()" currentPage="vehicle-details" />

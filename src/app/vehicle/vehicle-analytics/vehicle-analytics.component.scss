@@ -10,11 +10,12 @@
 
 .main-view {
 	display: grid;
-	@include limit-width(2rem);
+	@include limit-width(0rem);
 
 	@media screen and (min-width: 960px) {
 		grid-template: 'img data';
 		column-gap: 1rem;
+		@include limit-width(2rem);
 	}
 
 	grid-template: 'img' 'data';

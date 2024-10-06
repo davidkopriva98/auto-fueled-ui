@@ -1,9 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { Location, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { NavBarComponent } from '../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { BaseComponent } from '../helpers/base-component';
+import { PageMode } from '../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-page-not-found',
@@ -12,10 +14,21 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 	standalone: true,
 	imports: [NavBarComponent, NgOptimizedImage, MatButtonModule, RouterLink, MatBottomSheetModule],
 })
-export class PageNotFoundComponent {
-	location = inject(Location);
+export class PageNotFoundComponent extends BaseComponent {
+	constructor() {
+		super();
 
-	navigateBack(): void {
-		this.location.back();
+		effect(
+			() => {
+				this.pageProperties.set({
+					title: 'Napaka',
+					pageMode: PageMode.NOT_FOUND,
+					mode: 'all-vehicles',
+					forceHide: false,
+					vehicleId: -1,
+				});
+			},
+			{ allowSignalWrites: true },
+		);
 	}
 }

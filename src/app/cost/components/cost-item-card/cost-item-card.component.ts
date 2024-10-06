@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CostItem } from '../../entities/cost-item';
 import { MatCard } from '@angular/material/card';
 import { MatIconButton } from '@angular/material/button';
@@ -15,6 +15,6 @@ import { MatIcon } from '@angular/material/icon';
 export class CostItemCardComponent {
 	costItem = input.required<CostItem>();
 	detailsView = input(false);
-	@Output() edit = new EventEmitter<unknown>();
-	@Output() delete = new EventEmitter<unknown>();
+	edit = output();
+	delete = output();
 }

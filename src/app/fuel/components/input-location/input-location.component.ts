@@ -17,9 +17,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { RouterLink } from '@angular/router';
-import { SelectedLocationService } from '../../../services/selected-location.service';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatDialog } from '@angular/material/dialog';
+import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
 
 @Component({
 	selector: 'app-input-location',
@@ -60,9 +61,9 @@ export class InputLocationComponent implements OnInit {
 
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
-	private selectedLocationService = inject(SelectedLocationService);
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
+	private dialog = inject(MatDialog);
 
 	constructor() {
 		countries.registerLocale(countryDataSl);
@@ -70,6 +71,20 @@ export class InputLocationComponent implements OnInit {
 		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
 			this.countriesOfficial.push({ countryCode: key, country: value });
 		}
+	}
+
+	openMapDialog(): void {
+		this.dialog
+			.open(SelectLocationFromMapComponent, { width: 'var(--map-dialog-width)', height: 'var(--map-dialog-height)' })
+			.afterClosed()
+			.pipe(takeUntilDestroyed(this.destroy))
+			.subscribe((result) => {
+				if (result !== undefined) {
+					this.latitudeFormControl!.setValue(+result[1]);
+					this.longitudeFormControl!.setValue(+result[0]);
+					this.getCountryFromLocation(+result[1], +result[0]);
+				}
+			});
 	}
 
 	ngOnInit(): void {
@@ -82,12 +97,6 @@ export class InputLocationComponent implements OnInit {
 					this.petrolStationFormControl?.setValue(correctStation);
 				}
 			}
-		});
-
-		this.selectedLocationService.location.pipe(takeUntilDestroyed(this.destroy)).subscribe((latLon) => {
-			this.latitudeFormControl!.setValue(+latLon[1]);
-			this.longitudeFormControl!.setValue(+latLon[0]);
-			this.getCountryFromLocation(+latLon[1], +latLon[0]);
 		});
 
 		this.petrolStationApi.getAllPetrolStations(false).subscribe({

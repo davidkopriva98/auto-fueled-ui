@@ -1,15 +1,15 @@
 import {
-	AfterViewInit,
 	ChangeDetectionStrategy,
 	Component,
-	DestroyRef,
+	effect,
 	ElementRef,
 	inject,
-	Input,
+	input,
+	numberAttribute,
 	OnDestroy,
 	OnInit,
 	signal,
-	ViewChild,
+	viewChild,
 } from '@angular/core';
 import { CommonModule, Location } from '@angular/common';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -30,6 +30,9 @@ import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
+import { BaseComponent } from '../../helpers/base-component';
+import { PageMode } from '../../helpers/page-mode.enum';
+import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-create-edit-trip',
@@ -52,12 +55,12 @@ import { RouteToDrivingLocationsService } from '../../map/services/route-to-driv
 	styleUrls: ['./create-edit-trip.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CreateEditTripComponent implements OnInit, AfterViewInit, OnDestroy {
-	@Input({ required: true }) vehicleId!: number;
-	@ViewChild('tripDistanceElement') tripDistanceInput!: ElementRef;
+export class CreateEditTripComponent extends BaseComponent implements OnInit, OnDestroy {
+	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	tripDistanceInput = viewChild.required<ElementRef<HTMLInputElement>>('tripDistanceElement');
 
 	sliderHasErrors = false;
-	title = 'Ustvari vožnjo';
+	subtitle = signal<string | undefined>(undefined);
 	tripDistance?: number;
 	savingInProgress = signal<boolean>(false);
 	typing = signal<boolean>(false);
@@ -76,15 +79,44 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit, OnDestroy
 	protected user = inject(UserService);
 	protected location = inject(Location);
 	protected entityToSend?: Trip;
-	private destroy = inject(DestroyRef);
 	private routeToDrivingLocations = inject(RouteToDrivingLocationsService);
+	private navBarProperties = inject(NavBarPropertiesService);
+
+	constructor() {
+		super();
+
+		effect(
+			() => {
+				this.pageProperties.set({
+					vehicleId: this.vehicleId(),
+					pageMode: PageMode.CREATE_EDIT_TRIP,
+					mode: 'vehicle-details',
+					forceHide: true,
+					title: this.title(),
+				});
+			},
+			{ allowSignalWrites: true },
+		);
+
+		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.save());
+
+		effect(() => {
+			this.navBarProperties.disableSaveButton.set(this.savingInProgress());
+		});
+
+		effect(() => {
+			fromEvent(this.tripDistanceInput().nativeElement, 'input')
+				.pipe(takeUntilDestroyed(this.destroy))
+				.subscribe(() => {
+					this.typing.set(true);
+					setTimeout(() => {
+						this.typing.set(false);
+					}, 750);
+				});
+		});
+	}
 
 	ngOnInit(): void {
-		this.vehicleId = +this.vehicleId;
-		if (!this.vehicleId) {
-			this.snackbar.open('Napaka - manjka številka vozila', 'OK');
-			this.location.back();
-		}
 		if (
 			this.routeToDrivingLocations.citySum > 0 ||
 			this.routeToDrivingLocations.motorwaySum > 0 ||
@@ -108,17 +140,6 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit, OnDestroy
 		this.routeToDrivingLocations.reset();
 	}
 
-	ngAfterViewInit(): void {
-		fromEvent(this.tripDistanceInput.nativeElement as Element, 'input')
-			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe(() => {
-				this.typing.set(true);
-				setTimeout(() => {
-					this.typing.set(false);
-				}, 750);
-			});
-	}
-
 	save(): void {
 		if (this.tripForm.invalid) {
 			this.tripForm.markAllAsTouched();
@@ -137,7 +158,7 @@ export class CreateEditTripComponent implements OnInit, AfterViewInit, OnDestroy
 			description: this.tripForm.value.description!,
 			createdBy: this.user.email!,
 			modifiedBy: this.user.email!,
-			vehicleId: this.vehicleId!,
+			vehicleId: this.vehicleId(),
 		};
 	}
 }

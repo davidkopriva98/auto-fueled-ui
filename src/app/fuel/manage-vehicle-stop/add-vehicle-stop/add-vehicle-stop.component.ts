@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NgIf } from '@angular/common';
@@ -36,10 +36,10 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 		NgIf,
 	],
 })
-export class AddVehicleStopComponent extends ManageVehicleStopComponent implements OnInit {
+export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 	constructor() {
 		super();
-		this.title.set('Vnesi novo točenje');
+		this.subtitle.set('Vnesi novo točenje');
 	}
 
 	override saveStop(): void {
@@ -47,7 +47,7 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent implemen
 			this.prepareStopEntity();
 			if (this.stop) {
 				this.savingInProgress.set(true);
-				this.stopApi.saveStop(this.vehicleId!, this.stop!).subscribe({
+				this.stopApi.saveStop(this.vehicleId(), this.stop!).subscribe({
 					next: (response) => {
 						this.location.back();
 					},

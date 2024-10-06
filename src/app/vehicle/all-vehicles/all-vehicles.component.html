@@ -1,68 +1,53 @@
-<app-nav-bar [allowFairlyLights]="true" [drawer]="drawer" [showApplicationName]="true" />
-<mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" class="apply-margin">
-	<mat-sidenav
-		#drawer
-		[autoFocus]="false"
-		[class.medium-size]="deviceSize.isMediumScreen()"
-		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
-		[opened]="openedSidenav()"
-		class="main-drawer">
-		<app-all-apps [vehicleId]="-1" mode="all-vehicles" />
-	</mat-sidenav>
-	<mat-sidenav-content>
-		<div class="main-view">
-			@if (loading()) {
-				<mtx-loader class="lists-wrapper">
-					<div class="list list__vehicle no-overflow">
-						@for (skeleton of skeletonVehicles; track $index) {
-							<app-skeleton-vehicle-card class="vehicle-card" />
-						}
-					</div>
-				</mtx-loader>
-			} @else {
-				<div class="lists-wrapper">
-					@defer (when priorityVehicles().length > 0 || normalVehicles().length > 0) {
-						<div
-							@list
-							[class.no-padding-empty-list]="priorityVehicles().length === 0 && normalVehicles().length === 0"
-							class="list list__vehicle">
-							@for (vehicle of priorityVehicles(); track vehicle.id) {
-								<app-vehicle-card
-									(changedFavourite)="moveVehicle($event)"
-									@items
-									[vehicle]="vehicle"
-									class="vehicle-card" />
-							}
-							@if (normalVehicles().length > 0 && priorityVehicles().length > 0) {
-								<mat-divider @items id="divider" />
-							}
-							@for (vehicle of normalVehicles(); track vehicle.id) {
-								<app-vehicle-card
-									(changedFavourite)="moveVehicle($event)"
-									@items
-									[vehicle]="vehicle"
-									class="vehicle-card" />
-							}
-						</div>
+<div class="main-view">
+	@if (loading()) {
+		<mtx-loader class="lists-wrapper">
+			<div class="list list__vehicle no-overflow">
+				@for (skeleton of skeletonVehicles; track $index) {
+					<app-skeleton-vehicle-card class="vehicle-card" />
+				}
+			</div>
+		</mtx-loader>
+	} @else {
+		<div class="lists-wrapper">
+			@defer (when priorityVehicles().length > 0 || normalVehicles().length > 0) {
+				<div
+					@list
+					[class.no-padding-empty-list]="priorityVehicles().length === 0 && normalVehicles().length === 0"
+					class="list list__vehicle">
+					@for (vehicle of priorityVehicles(); track vehicle.id) {
+						<app-vehicle-card
+							(changedFavourite)="moveVehicle($event)"
+							@items
+							[vehicle]="vehicle"
+							class="vehicle-card" />
+					}
+					@if (normalVehicles().length > 0 && priorityVehicles().length > 0) {
+						<mat-divider @items id="divider" />
+					}
+					@for (vehicle of normalVehicles(); track vehicle.id) {
+						<app-vehicle-card
+							(changedFavourite)="moveVehicle($event)"
+							@items
+							[vehicle]="vehicle"
+							class="vehicle-card" />
 					}
 				</div>
 			}
-			@if (priorityVehicles().length === 0 && normalVehicles().length === 0 && !loading() && !displayError()) {
-				<div class="image-with-text">
-					<img alt="No vehicle found" height="512" ngSrc="../../../assets/car.png" priority width="512" />
-					<h2>Nobeno vozilo še ni dodano.</h2>
-					<h3>Dodaj novo vozilo.</h3>
-				</div>
-			}
-			@if (!loading() && displayError()) {
-				<div class="image-with-text">
-					<img alt="Crying robot" height="512" ngSrc="../../../assets/not-found.png" priority width="512" />
-					<h2>Napaka {{ displayError() }}.</h2>
-					<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
-				</div>
-			}
 		</div>
-		<app-footer></app-footer>
-		<app-bottom-all-apps-button [vehicleId]="-1" currentPage="all-vehicles" />
-	</mat-sidenav-content>
-</mat-sidenav-container>
+	}
+	@if (priorityVehicles().length === 0 && normalVehicles().length === 0 && !loading() && !displayError()) {
+		<div class="image-with-text">
+			<img alt="No vehicle found" height="512" ngSrc="../../../assets/car.png" priority width="512" />
+			<h2>Nobeno vozilo še ni dodano.</h2>
+			<h3>Dodaj novo vozilo.</h3>
+		</div>
+	}
+	@if (!loading() && displayError()) {
+		<div class="image-with-text">
+			<img alt="Crying robot" height="512" ngSrc="../../../assets/not-found.png" priority width="512" />
+			<h2>Napaka {{ displayError() }}.</h2>
+			<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
+		</div>
+	}
+</div>
+<app-footer></app-footer>

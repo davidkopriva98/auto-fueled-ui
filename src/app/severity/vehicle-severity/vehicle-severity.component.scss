@@ -27,3 +27,7 @@
 	bottom: calc(1rem + 8px);
 	right: calc(1.5rem + 56px);
 }
+
+.image-with-text {
+	grid-column: 1/3;
+}

@@ -1,8 +1,10 @@
 <mat-nav-list>
-	<mat-list-item *ngIf="data.danglingStopsLitres > 0" disabled>
-		<span matListItemTitle>Prisotna so nepolna tankanja!</span>
-		<span matLine>Prištelo se bo {{ data.danglingStopsLitres | number : '1.2' }} litrov.</span>
-	</mat-list-item>
+	@if (data.danglingStopsLitres > 0) {
+		<mat-list-item disabled>
+			<span matListItemTitle>Prisotna so nepolna tankanja!</span>
+			<span matLine>Prištelo se bo {{ data.danglingStopsLitres | number: '1.2' }} litrov.</span>
+		</mat-list-item>
+	}
 	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'full']" mat-list-item>
 		<span matListItemTitle>Tankano polno</span>
 		<span matLine>Rezervoar je poln.</span>
