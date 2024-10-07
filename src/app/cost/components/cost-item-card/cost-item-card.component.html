@@ -7,10 +7,10 @@
 			<span id="description">{{ costItem().description }}</span>
 		} @else {
 			<div id="actions">
-				<button mat-icon-button (click)="edit.emit()">
+				<button mat-icon-button type="button" (click)="edit.emit()">
 					<mat-icon>edit</mat-icon>
 				</button>
-				<button mat-icon-button (click)="delete.emit()">
+				<button mat-icon-button type="button" (click)="delete.emit()">
 					<mat-icon color="warn">delete</mat-icon>
 				</button>
 			</div>
