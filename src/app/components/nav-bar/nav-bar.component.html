@@ -41,7 +41,7 @@
 			</button>
 		}
 		@if (navBar.costId()) {
-			<a routerLink="edit" mat-icon-button>
+			<a [routerLink]="['vehicle', navBar.vehicleId(), 'cost', navBar.costId(), 'edit']" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</a>
 			<button mat-icon-button (click)="navBar.chooseFile.emit()">
