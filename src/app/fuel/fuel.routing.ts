@@ -79,7 +79,7 @@ export const fuelRoutes: Routes = [
 		title: 'Uredi tankanje - Autofueled',
 		data: {
 			cache: true,
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
 			title: 'Uredi tankanje',
 		},
 	},
@@ -92,7 +92,7 @@ export const fuelRoutes: Routes = [
 			consumption: consumptionResolver,
 		},
 		data: {
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
 			title: 'Urejanje lokacije in načina vožnje',
 		},
 	},
@@ -115,7 +115,7 @@ export const fuelRoutes: Routes = [
 			consumption: consumptionResolver,
 		},
 		data: {
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
 			title: 'Urejanje kilometrov',
 		},
 	},
@@ -125,7 +125,7 @@ export const fuelRoutes: Routes = [
 		title: 'Izberi tankanje',
 		canActivate: [AuthGuard],
 		data: {
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
+			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
 			title: 'Izberi tankanje',
 		},
 	},
