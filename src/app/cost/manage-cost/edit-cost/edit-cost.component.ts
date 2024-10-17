@@ -6,7 +6,7 @@ import { MatInput } from '@angular/material/input';
 import { KeyValuePipe, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
-import { MatFabButton, MatIconAnchor, MatMiniFabButton } from '@angular/material/button';
+import { MatFabButton, MatIconAnchor, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
@@ -50,6 +50,7 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		ManageCostServiceItemCardComponent,
 		KeyValuePipe,
 		TranslateServiceItemTypePipe,
+		MatIconButton,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
