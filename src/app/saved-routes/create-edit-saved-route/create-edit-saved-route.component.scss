@@ -1,0 +1,11 @@
+@use '../../style/manage-form';
+@import '../../../styles/wrappers';
+
+:host {
+	@include manage-host();
+}
+
+form {
+	grid-template-rows: repeat(2, auto) 1fr auto;
+	gap: 0.5rem;
+}
