@@ -13,6 +13,10 @@ div {
 	gap: 0.75rem;
 	justify-content: space-around;
 
+	&.back-button {
+		padding-top: 0.75rem;
+	}
+
 	&.in-drawer {
 		padding: 1rem;
 	}
@@ -62,7 +66,7 @@ a.custom-button {
 		align-items: center;
 	}
 
-	&.active:not(#home) mat-card {
+	&.active mat-card {
 		box-shadow: 0 0 10px 5px var(--accent-colour);
 	}
 
