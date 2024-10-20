@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, model, signal } from '@angular/core';
 import { BaseComponent } from '../../helpers/base-component';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SavedRouteForm } from '../entities/saved-route-form';
@@ -13,6 +13,7 @@ import { InputDrivingLocationComponent } from '../../fuel/components/input-drivi
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { SavedRoutesApiService } from '../services/saved-routes-api.service';
 import { Location } from '@angular/common';
+import { MtxLoader } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-create-edit-saved-route',
@@ -29,6 +30,7 @@ import { Location } from '@angular/common';
 		MatSuffix,
 		MatLabel,
 		MatError,
+		MtxLoader,
 	],
 	templateUrl: './create-edit-saved-route.component.html',
 	styleUrl: './create-edit-saved-route.component.scss',
@@ -45,6 +47,7 @@ export class CreateEditSavedRouteComponent extends BaseComponent {
 			validators: [Validators.required, Validators.maxLength(255)],
 		}),
 	});
+	loading = signal(false);
 	protected newSavedRoute?: SavedRoute;
 	protected location = inject(Location);
 	protected savedRouteApi = inject(SavedRoutesApiService);

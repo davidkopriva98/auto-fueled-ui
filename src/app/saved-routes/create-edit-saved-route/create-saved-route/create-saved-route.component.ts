@@ -7,6 +7,7 @@ import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { InputDrivingLocationComponent } from '../../../fuel/components/input-driving-location/input-driving-location.component';
 import { PageMode } from '../../../helpers/page-mode.enum';
+import { MtxLoader } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-create-saved-route',
@@ -23,6 +24,7 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		MatSuffix,
 		MatLabel,
 		MatError,
+		MtxLoader,
 	],
 	templateUrl: '../create-edit-saved-route.component.html',
 	styleUrl: '../create-edit-saved-route.component.scss',

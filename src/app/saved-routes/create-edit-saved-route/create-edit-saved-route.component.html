@@ -1,31 +1,42 @@
 <div class="form-wrapper">
-	<form [formGroup]="savedRouteForm">
-		<mat-form-field>
-			<mat-label>Ime poti</mat-label>
-			<input #nameInput formControlName="name" matInput placeholder="Ljubljana -> Rakitna" required />
-			<mat-hint [align]="'end'">{{ nameInput.value.length }}/ 255</mat-hint>
-			@if (savedRouteForm.controls.name.invalid) {
-				<mat-error>Ime je obvezno.</mat-error>
-			}
-		</mat-form-field>
-		<mat-form-field>
-			<mat-label>Dolžina poti</mat-label>
-			<input
-				[(ngModel)]="tripDistance"
-				[ngModelOptions]="{ standalone: true }"
-				matInput
-				required
-				style="text-align: end" />
-			<span matTextSuffix>km</span>
-		</mat-form-field>
-		<app-input-driving-location
-			[cityFormControl]="savedRouteForm.controls.cityDriving"
-			[motorwayFormControl]="savedRouteForm.controls.motorwayDriving"
-			[ruralFormControl]="savedRouteForm.controls.ruralDriving"
-			[tripDistance]="tripDistance()" />
-		<div class="empty-space"></div>
-		<button (click)="saveRoute()" class="fixed-br" color="accent" mat-fab>
-			<mat-icon>save</mat-icon>
-		</button>
-	</form>
+	@if (loading()) {
+		<mtx-loader />
+	} @else {
+		<form [formGroup]="savedRouteForm">
+			<mat-form-field>
+				<mat-label>Ime poti</mat-label>
+				<input
+					#nameInput
+					autocomplete="off"
+					formControlName="name"
+					matInput
+					placeholder="Ljubljana -> Rakitna"
+					required />
+				<mat-hint [align]="'end'">{{ nameInput.value.length }}/ 255</mat-hint>
+				@if (savedRouteForm.controls.name.invalid) {
+					<mat-error>Ime je obvezno.</mat-error>
+				}
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Dolžina poti</mat-label>
+				<input
+					[(ngModel)]="tripDistance"
+					[ngModelOptions]="{ standalone: true }"
+					autocomplete="off"
+					matInput
+					required
+					style="text-align: end" />
+				<span matTextSuffix>km</span>
+			</mat-form-field>
+			<app-input-driving-location
+				[cityFormControl]="savedRouteForm.controls.cityDriving"
+				[motorwayFormControl]="savedRouteForm.controls.motorwayDriving"
+				[ruralFormControl]="savedRouteForm.controls.ruralDriving"
+				[tripDistance]="tripDistance()" />
+			<div class="empty-space"></div>
+			<button (click)="saveRoute()" class="fixed-br" color="accent" mat-fab>
+				<mat-icon>save</mat-icon>
+			</button>
+		</form>
+	}
 </div>
