@@ -14,3 +14,10 @@
 		display: none;
 	}
 }
+
+.limit-input-width {
+	input,
+	.mat-mdc-form-field-infix {
+		width: 50px !important;
+	}
+}
