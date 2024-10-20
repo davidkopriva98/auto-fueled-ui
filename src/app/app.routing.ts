@@ -64,6 +64,11 @@ export const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
+		path: 'saved-route',
+		loadChildren: () => import('./saved-routes/saved-routes.routing').then((r) => r.savedRoutesRoutes),
+		canActivate: [AuthGuard],
+	},
+	{
 		path: 'vehicle/:vehicleId/chart',
 		loadComponent: () =>
 			import('./reports/charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
