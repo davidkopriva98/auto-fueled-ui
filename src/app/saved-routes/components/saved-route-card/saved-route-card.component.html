@@ -1,8 +1,10 @@
-<mat-card class="custom-mat-card">
+<mat-card class="custom-mat-card custom-mat-card__no-pointer">
 	<section>
 		<span>{{ savedRoute().name }}</span>
 		<span>Prevožena razdalja: {{ tripSum() }}km</span>
-		<button [routerLink]="[savedRoute().id, 'edit']" mat-icon-button><mat-icon>edit</mat-icon></button>
+		@if (showActionButtons()) {
+			<button [routerLink]="[savedRoute().id, 'edit']" mat-icon-button><mat-icon>edit</mat-icon></button>
+		}
 	</section>
 	<section>
 		@if (savedRoute().cityDriving) {
@@ -23,6 +25,8 @@
 				<span>{{ savedRoute().motorwayDriving }}km</span>
 			</div>
 		}
-		<button (click)="deleteClicked.emit()" mat-icon-button><mat-icon>delete</mat-icon></button>
+		@if (showActionButtons()) {
+			<button (click)="deleteClicked.emit()" mat-icon-button><mat-icon>delete</mat-icon></button>
+		}
 	</section>
 </mat-card>

@@ -16,6 +16,7 @@ import { RouterLink } from '@angular/router';
 })
 export class SavedRouteCardComponent {
 	savedRoute = input.required<SavedRoute>();
+	showActionButtons = input(true);
 
 	deleteClicked = output();
 
