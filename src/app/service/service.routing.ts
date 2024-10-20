@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from '@auth0/auth0-angular';
 import { AllCostsComponent } from '../cost/all-costs/all-costs.component';
 import { AddCostComponent } from '../cost/manage-cost/add-cost/add-cost.component';
 import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
@@ -10,7 +9,6 @@ export const serviceRoutes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'all' },
 	{
 		path: 'all',
-		canActivate: [AuthGuard],
 		component: AllCostsComponent,
 		title: 'Servisi - Autofueled',
 		data: {
@@ -23,7 +21,6 @@ export const serviceRoutes: Routes = [
 	{
 		path: 'add',
 		component: AddCostComponent,
-		canActivate: [AuthGuard],
 		title: 'Dodajanje servisa - Autofueled',
 		data: { title: 'Dodaj nov servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
@@ -31,14 +28,12 @@ export const serviceRoutes: Routes = [
 	{
 		path: ':costId',
 		component: CostDetailsComponent,
-		canActivate: [AuthGuard],
 		data: { title: 'Podrobnosti servisa', displayingService: true },
 		title: 'Podrobnosti servisa - Autofueled',
 	},
 	{
 		path: ':costId/edit',
 		component: EditCostComponent,
-		canActivate: [AuthGuard],
 		title: 'Urejanje servisa - Autofueled',
 		data: { title: 'Uredi servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },

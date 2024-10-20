@@ -10,7 +10,7 @@ export const routes: Routes = [
 	{
 		path: 'vehicle',
 		loadChildren: () => import('./vehicle/vehicle.routing').then((r) => r.vehicleRoutes),
-		canActivateChild: [AuthGuard],
+		canActivate: [AuthGuard],
 	},
 	{
 		path: 'vehicle/:vehicleId',
@@ -20,12 +20,12 @@ export const routes: Routes = [
 	{
 		path: 'vehicle/:vehicleId/cost',
 		loadChildren: () => import('./cost/cost.routing').then((r) => r.costRoutes),
-		canActivateChild: [AuthGuard],
+		canActivate: [AuthGuard],
 	},
 	{
 		path: 'vehicle/:vehicleId/fuel',
 		loadChildren: () => import('./fuel/fuel.routing').then((r) => r.fuelRoutes),
-		canActivateChild: [AuthGuard],
+		canActivate: [AuthGuard],
 	},
 	{
 		path: 'vehicle/:vehicleId/service',
@@ -61,7 +61,12 @@ export const routes: Routes = [
 	{
 		path: 'cost/type',
 		loadChildren: () => import('./cost-type/cost-type.routing').then((r) => r.costTypeRoutes),
-		canActivateChild: [AuthGuard],
+		canActivate: [AuthGuard],
+	},
+	{
+		path: 'saved-route',
+		loadChildren: () => import('./saved-routes/saved-routes.routing').then((r) => r.savedRoutesRoutes),
+		canActivate: [AuthGuard],
 	},
 	{
 		path: 'vehicle/:vehicleId/chart',

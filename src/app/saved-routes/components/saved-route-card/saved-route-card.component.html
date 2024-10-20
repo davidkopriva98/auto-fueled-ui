@@ -1,0 +1,32 @@
+<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+	<section>
+		<span>{{ savedRoute().name }}</span>
+		<span>Prevožena razdalja: {{ tripSum() }}km</span>
+		@if (showActionButtons()) {
+			<button [routerLink]="[savedRoute().id, 'edit']" mat-icon-button><mat-icon>edit</mat-icon></button>
+		}
+	</section>
+	<section>
+		@if (savedRoute().cityDriving) {
+			<div class="driven">
+				<img alt="City image" ngSrc="assets/icons/city.png" height="256" width="256" />
+				<span>{{ savedRoute().cityDriving }}km</span>
+			</div>
+		}
+		@if (savedRoute().ruralDriving) {
+			<div class="driven">
+				<img alt="Rural image" ngSrc="assets/icons/hills.png" height="256" width="256" />
+				<span>{{ savedRoute().ruralDriving }}km</span>
+			</div>
+		}
+		@if (savedRoute().motorwayDriving) {
+			<div class="driven">
+				<img alt="Motorway image" ngSrc="assets/icons/motorway.png" height="256" width="256" />
+				<span>{{ savedRoute().motorwayDriving }}km</span>
+			</div>
+		}
+		@if (showActionButtons()) {
+			<button (click)="deleteClicked.emit()" mat-icon-button><mat-icon>delete</mat-icon></button>
+		}
+	</section>
+</mat-card>

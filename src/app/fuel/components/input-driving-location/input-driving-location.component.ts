@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, computed, effect, input, model, output } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	DestroyRef,
+	effect,
+	inject,
+	input,
+	output,
+	signal,
+	WritableSignal,
+} from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -10,6 +21,10 @@ import { MatInput } from '@angular/material/input';
 import { MatCard } from '@angular/material/card';
 import { debounceTime, Subject } from 'rxjs';
 import { fadeSlideInOut } from '../../../animations/animations';
+import { MatDialog } from '@angular/material/dialog';
+import { SelectSavedRoutesDialogComponent } from '../../../saved-routes/dialogs/select-saved-routes-dialog/select-saved-routes-dialog.component';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { SavedRoute } from '../../../saved-routes/entities/saved-route';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -36,13 +51,14 @@ export class InputDrivingLocationComponent {
 	cityFormControl = input.required<FormControl<number | null>>();
 	ruralFormControl = input.required<FormControl<number | null>>();
 	motorwayFormControl = input.required<FormControl<number | null>>();
-	typingTrip = input(false);
+	showSavedRoutesButton = input(false);
 
 	hasErrors = output<boolean>();
+	addToDescription = output<string>();
 
-	cityKilometres = model<number | undefined>(undefined);
-	ruralKilometres = model<number | undefined>(undefined);
-	motorwayKilometres = model<number | undefined>(undefined);
+	cityKilometres: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
+	ruralKilometres: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
+	motorwayKilometres: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
 
 	protected cityInputSubject = new Subject<undefined>();
 	protected ruralInputSubject = new Subject<undefined>();
@@ -52,7 +68,20 @@ export class InputDrivingLocationComponent {
 		() => (this.cityKilometres() ?? 0) + (this.ruralKilometres() ?? 0) + (this.motorwayKilometres() ?? 0),
 	);
 
+	private dialog = inject(MatDialog);
+	private destroy = inject(DestroyRef);
+	private init = true;
+
 	constructor() {
+		effect(() => {
+			if (this.init) {
+				this.cityKilometres = signal(this.cityFormControl().value ?? undefined);
+				this.ruralKilometres = signal(this.ruralFormControl().value ?? undefined);
+				this.motorwayKilometres = signal(this.motorwayFormControl().value ?? undefined);
+			}
+			this.init = false;
+		});
+
 		this.cityInputSubject.pipe(debounceTime(250)).subscribe(() => {
 			if (this.cityKilometres() !== undefined && this.cityKilometres()! <= 0) {
 				this.cityKilometres.set(undefined);
@@ -99,5 +128,29 @@ export class InputDrivingLocationComponent {
 	magicCorrectMotorway(): void {
 		const newMagicCity = this.tripDistance()! - (this.cityKilometres() ?? 0) - (this.ruralKilometres() ?? 0);
 		this.motorwayKilometres.set(newMagicCity);
+	}
+
+	openSavedRoutes(): void {
+		const dialogRef = this.dialog.open(SelectSavedRoutesDialogComponent, { maxWidth: '80vw' });
+
+		dialogRef
+			.afterClosed()
+			.pipe(takeUntilDestroyed(this.destroy))
+			.subscribe((data) => {
+				if (data !== undefined) {
+					console.warn(data, this.tripDistance());
+					const savedData: SavedRoute = data;
+					if (savedData.cityDriving !== undefined) {
+						this.cityKilometres.set((this.cityKilometres() ?? 0) + savedData.cityDriving);
+					}
+					if (savedData.ruralDriving !== undefined) {
+						this.ruralKilometres.set((this.ruralKilometres() ?? 0) + savedData.ruralDriving);
+					}
+					if (savedData.motorwayDriving !== undefined) {
+						this.motorwayKilometres.set((this.motorwayKilometres() ?? 0) + savedData.motorwayDriving);
+					}
+					this.addToDescription.emit(savedData.name.trim());
+				}
+			});
 	}
 }

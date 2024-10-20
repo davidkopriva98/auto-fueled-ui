@@ -72,6 +72,16 @@ export class DrawerLinks {
 		};
 	}
 
+	public static getSavedRoutesLink(): DrawerLink {
+		return {
+			name: 'Shranjene poti',
+			icon: 'road',
+			imageSrc: 'assets/icons/motorway.png',
+			routerLink: `/saved-route`,
+			replaceUrl: false,
+		};
+	}
+
 	public static getColourSeverityLink(vehicleId: number): DrawerLink {
 		return {
 			name: 'Barve',
@@ -142,7 +152,12 @@ export class DrawerLinks {
 
 	public static getLinks(mode: string, vehicleId: number): DrawerLink[] {
 		if (mode === 'all-vehicles') {
-			return [this.getCreateVehicleLink(), this.getPetrolStationLink(), this.getCostTypesLink()];
+			return [
+				this.getCreateVehicleLink(),
+				this.getPetrolStationLink(),
+				this.getCostTypesLink(),
+				this.getSavedRoutesLink(),
+			];
 		} else if (mode === 'vehicle-details') {
 			return [
 				this.getConsumptionLink(vehicleId),

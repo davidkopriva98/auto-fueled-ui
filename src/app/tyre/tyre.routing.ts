@@ -12,7 +12,6 @@ import { tyresResolver } from './resolvers/tyres.resolver';
 export const tyreRoutes: Routes = [
 	{
 		path: '',
-		canActivate: [AuthGuard],
 		component: TyresMainPageComponent,
 		title: 'Pnevmatike',
 		children: [
@@ -36,7 +35,6 @@ export const tyreRoutes: Routes = [
 	},
 	{
 		path: 'add',
-		canActivate: [AuthGuard],
 		component: AddTyreComponent,
 		title: 'Dodaj novo pnevmatiko',
 		data: {
@@ -45,7 +43,6 @@ export const tyreRoutes: Routes = [
 	},
 	{
 		path: 'edit/:tyreId',
-		canActivate: [AuthGuard],
 		component: EditTyreComponent,
 		title: 'Uredi pnevmatiko',
 		data: {
@@ -54,7 +51,6 @@ export const tyreRoutes: Routes = [
 	},
 	{
 		path: 'changes/add',
-		canActivate: [AuthGuard],
 		component: AddTyreChangeComponent,
 		title: 'Dodaj novo menjavo pnevmatik',
 		resolve: {
@@ -66,7 +62,6 @@ export const tyreRoutes: Routes = [
 	},
 	{
 		path: 'changes/edit/:tyreChangeId',
-		canActivate: [AuthGuard],
 		component: EditTyreChangeComponent,
 		title: 'Uredi menjavo pnevmatik',
 		resolve: {

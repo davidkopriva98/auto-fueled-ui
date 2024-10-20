@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { AllConsumptionComponent } from './all-consumption/all-consumption.component';
 import { ConsumptionDetailsComponent } from './consumption-details/consumption-details.component';
-import { AuthGuard } from '@auth0/auth0-angular';
 import { AddConsumptionComponent } from './add-consumption/add-consumption.component';
 import { AddVehicleStopComponent } from './manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component';
 import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component';
@@ -33,7 +32,6 @@ export const fuelRoutes: Routes = [
 	{
 		path: ':consumptionId',
 		component: ConsumptionDetailsComponent,
-		canActivate: [AuthGuard],
 		title: 'Podrobnosti porabe - Autofueled',
 		resolve: {
 			consumption: consumptionResolver,
@@ -53,7 +51,6 @@ export const fuelRoutes: Routes = [
 	{
 		path: 'add/full',
 		component: AddConsumptionComponent,
-		canActivate: [AuthGuard],
 		title: 'Dodajanje porabe - Autofueled',
 		data: {
 			cache: false,
@@ -64,7 +61,6 @@ export const fuelRoutes: Routes = [
 	{
 		path: 'add/partial',
 		component: AddVehicleStopComponent,
-		canActivate: [AuthGuard],
 		title: 'Dodajanje tankanja - Autofueled',
 		data: {
 			cache: false,
@@ -75,7 +71,6 @@ export const fuelRoutes: Routes = [
 	{
 		path: ':consumptionId/edit/stop/:stopId',
 		component: EditVehicleStopComponent,
-		canActivate: [AuthGuard],
 		title: 'Uredi tankanje - Autofueled',
 		data: {
 			cache: true,
@@ -86,7 +81,6 @@ export const fuelRoutes: Routes = [
 	{
 		path: ':consumptionId/edit/driving',
 		component: EditDrivingDataComponent,
-		canActivate: [AuthGuard],
 		title: 'Urejanje lokacije in načina vožnje',
 		resolve: {
 			consumption: consumptionResolver,
@@ -99,7 +93,6 @@ export const fuelRoutes: Routes = [
 	{
 		path: ':consumptionId/edit/driving/map',
 		component: DirectionsMapComponent,
-		canActivate: [AuthGuard],
 		title: 'Urejanje lokacije vožnje',
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
@@ -110,7 +103,6 @@ export const fuelRoutes: Routes = [
 		path: ':consumptionId/edit/distance',
 		component: EditKilometresComponent,
 		title: 'Urejanje kilometrov',
-		canActivate: [AuthGuard],
 		resolve: {
 			consumption: consumptionResolver,
 		},
@@ -123,7 +115,6 @@ export const fuelRoutes: Routes = [
 		path: ':consumptionId/edit/stop',
 		component: SelectStopToEditComponent,
 		title: 'Izberi tankanje',
-		canActivate: [AuthGuard],
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
 			title: 'Izberi tankanje',

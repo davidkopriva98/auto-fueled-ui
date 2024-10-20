@@ -1,4 +1,9 @@
-<h4>Lokacije vožnje</h4>
+<div class="header">
+	<h4>Lokacije vožnje</h4>
+	@if (showSavedRoutesButton()) {
+		<button (click)="openSavedRoutes()" color="primary" mat-stroked-button>Shranjene poti</button>
+	}
+</div>
 <div id="locations">
 	<mat-card>
 		<div class="row">
@@ -67,6 +72,6 @@
 		</div>
 	</mat-card>
 	@if ((tripDistance() ?? 0) < kilometresSum()) {
-		<mat-error @fadeSlideInOut>Vsota je večja kot {{ tripDistance() }}km.</mat-error>
+		<mat-error @fadeSlideInOut>Vsota je večja kot {{ tripDistance() }}km (Vsota: {{ kilometresSum() }}).</mat-error>
 	}
 </div>

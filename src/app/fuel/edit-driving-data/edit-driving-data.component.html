@@ -19,7 +19,11 @@
 				[cityFormControl]="consumptionForm!.controls.cityDriving"
 				[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
 				[ruralFormControl]="consumptionForm!.controls.ruralDriving"
-				[tripDistance]="consumptionForm!.controls.trip.value!" />
+				[tripDistance]="consumptionForm!.controls.trip.value!"
+				[showSavedRoutesButton]="true"
+				(addToDescription)="
+					consumptionForm.controls.description.setValue(consumptionForm.value.description + ', ' + $event)
+				" />
 
 			<app-input-driving-mode
 				[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"

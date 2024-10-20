@@ -28,8 +28,7 @@
 				[cityFormControl]="tripForm.controls.cityDriving"
 				[motorwayFormControl]="tripForm.controls.motorwayDriving"
 				[ruralFormControl]="tripForm.controls.ruralDriving"
-				[tripDistance]="tripDistance"
-				[typingTrip]="typing()" />
+				[tripDistance]="tripDistance" />
 
 			@if (tripForm.hasError('distanceRequired') && tripForm.touched) {
 				<mat-error> Potrebno je nastaviti lokacijo poti. </mat-error>

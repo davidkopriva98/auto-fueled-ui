@@ -1,10 +1,10 @@
 @if (homeLink()) {
 	<div class="back-button">
 		<a
-			class="custom-button"
-			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
 			[class.disabled]="homeLink()!.disabled"
 			[id]="homeLink()!.icon"
+			class="custom-button"
+			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
 			[replaceUrl]="homeLink()!.replaceUrl"
 			[routerLink]="homeLink()!.disabled ? undefined : homeLink()!.routerLink"
 			routerLinkActive="active">
@@ -36,25 +36,6 @@
 		</a>
 	}
 </div>
-<!--@if (homeLink()) {
-	<div class="back-button">
-		<a
-			class="custom-button"
-			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
-			[class.disabled]="homeLink()!.disabled"
-			[id]="homeLink()!.icon"
-			[replaceUrl]="homeLink()!.replaceUrl"
-			[routerLink]="homeLink()!.disabled ? undefined : homeLink()!.routerLink"
-			routerLinkActive="active">
-			<mat-card class="custom-mat-card image-button">
-				<div class="image-wrapper">
-					<img [ngSrc]="homeLink()!.imageSrc" alt="Icon" fill priority="" />
-				</div>
-				<span>{{ homeLink()!.name }}</span>
-			</mat-card>
-		</a>
-	</div>
-}-->
 <div class="bottom-buttons">
 	@if (editVehicleLink()) {
 		<a
