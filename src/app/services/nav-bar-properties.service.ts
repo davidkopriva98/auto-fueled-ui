@@ -59,11 +59,25 @@ export class NavBarPropertiesService {
 				this.allowFairlyLights.set(true);
 				this.title.set(properties.title);
 				break;
+			case PageMode.ALL_SAVED_ROUTE:
+				this.allowFairlyLights.set(true);
+				this.title.set(properties.title);
+				break;
 			case PageMode.CREATE_EDIT_PETROL_STATION:
-				this.subtitle.set(properties.title);
+				this.title.set(properties.title);
+				this.showSaveButton.set(true);
+				break;
+			case PageMode.CREATE_EDIT_SAVED_ROUTE:
+				this.title.set(properties.title);
+				this.showSaveButton.set(true);
 				break;
 			case PageMode.CREATE_EDIT_VEHICLE:
-				this.subtitle.set(properties.title);
+				if (properties.vehicleId != -1) {
+					this.subtitle.set(properties.title);
+				} else {
+					this.title.set(properties.title);
+				}
+				this.showSaveButton.set(true);
 				this.vehicleId.set(properties.vehicleId);
 				break;
 			case PageMode.ADD_CONSUMPTION:
