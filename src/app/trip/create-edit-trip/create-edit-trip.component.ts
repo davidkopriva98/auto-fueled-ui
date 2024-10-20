@@ -26,7 +26,6 @@ import { atLeastOneValidator } from '../../fuel/helpers/validators';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { UserService } from '../../services/user.service';
 import { Trip } from '../../fuel/entities/trip';
-import { fromEvent } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
@@ -63,7 +62,6 @@ export class CreateEditTripComponent extends BaseComponent implements OnInit, On
 	subtitle = signal<string | undefined>(undefined);
 	tripDistance?: number;
 	savingInProgress = signal<boolean>(false);
-	typing = signal<boolean>(false);
 	disableMap = signal<boolean>(false);
 	tripForm: FormGroup<TripForm> = new FormGroup<TripForm>(
 		{
@@ -102,17 +100,6 @@ export class CreateEditTripComponent extends BaseComponent implements OnInit, On
 
 		effect(() => {
 			this.navBarProperties.disableSaveButton.set(this.savingInProgress());
-		});
-
-		effect(() => {
-			fromEvent(this.tripDistanceInput().nativeElement, 'input')
-				.pipe(takeUntilDestroyed(this.destroy))
-				.subscribe(() => {
-					this.typing.set(true);
-					setTimeout(() => {
-						this.typing.set(false);
-					}, 750);
-				});
 		});
 	}
 
