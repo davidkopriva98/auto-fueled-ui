@@ -7,6 +7,7 @@ import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { InputDrivingLocationComponent } from '../../../fuel/components/input-driving-location/input-driving-location.component';
 import { PageMode } from '../../../helpers/page-mode.enum';
+import { MtxLoader } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-edit-saved-route',
@@ -23,6 +24,7 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		MatSuffix,
 		MatLabel,
 		MatError,
+		MtxLoader,
 	],
 	templateUrl: '../create-edit-saved-route.component.html',
 	styleUrl: '../create-edit-saved-route.component.scss',
@@ -35,6 +37,7 @@ export class EditSavedRouteComponent extends CreateEditSavedRouteComponent {
 
 	constructor() {
 		super();
+		this.loading.set(true);
 
 		effect(
 			() => {
@@ -76,7 +79,18 @@ export class EditSavedRouteComponent extends CreateEditSavedRouteComponent {
 		this.savedRouteApi.getSavedRoute(this.savedRouteId()).subscribe({
 			next: (response) => {
 				if (response.ok) {
-					this.savedRouteForm.patchValue(response.body!);
+					this.savedRouteForm.setValue({
+						cityDriving: response.body!.cityDriving ?? 0,
+						motorwayDriving: response.body!.motorwayDriving ?? 0,
+						name: response.body!.name,
+						ruralDriving: response.body!.ruralDriving ?? 0,
+					});
+					this.tripDistance.set(
+						(response.body!.cityDriving ?? 0) +
+							(response.body!.ruralDriving ?? 0) +
+							(response.body!.motorwayDriving ?? 0),
+					);
+					setTimeout(() => this.loading.set(false), 300);
 				} else {
 					this.snackBar.open('Napaka med pridobivanjem poti');
 					this.location.back();
