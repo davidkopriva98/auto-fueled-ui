@@ -69,6 +69,18 @@
 				<mat-icon>info</mat-icon>
 				<span>Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!</span>
 			</div>
+			@if (
+				consumptionStopForm.value.cityDriving !== undefined ||
+				consumptionStopForm.value.ruralDriving !== undefined ||
+				consumptionStopForm.value.motorwayDriving !== undefined
+			) {
+				Podatki iz shranjenih poti:
+				<ul>
+					<li>Mestna vožnja: {{ consumptionStopForm.value.cityDriving ?? 0 }}km</li>
+					<li>Primestna vožnja: {{ consumptionStopForm.value.ruralDriving ?? 0 }}km</li>
+					<li>Avtocesta: {{ consumptionStopForm.value.motorwayDriving ?? 0 }}km</li>
+				</ul>
+			}
 
 			<div id="driving-data">
 				<app-input-driving-mode
@@ -84,7 +96,6 @@
 			<div id="other">
 				<mat-form-field>
 					<mat-label>Opis</mat-label>
-					<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
 					<textarea
 						#autosize="cdkTextareaAutosize"
 						#input
@@ -92,8 +103,7 @@
 						cdkAutosizeMinRows="2"
 						cdkTextareaAutosize
 						formControlName="description"
-						matInput
-						maxlength="255"></textarea>
+						matInput></textarea>
 				</mat-form-field>
 			</div>
 
