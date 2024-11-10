@@ -59,7 +59,7 @@ export class NavBarPropertiesService {
 				this.allowFairlyLights.set(true);
 				this.title.set(properties.title);
 				break;
-			case PageMode.ALL_SAVED_ROUTE:
+			case PageMode.ALL_TRIPS:
 				this.allowFairlyLights.set(true);
 				this.title.set(properties.title);
 				break;
@@ -67,7 +67,7 @@ export class NavBarPropertiesService {
 				this.title.set(properties.title);
 				this.showSaveButton.set(true);
 				break;
-			case PageMode.CREATE_EDIT_SAVED_ROUTE:
+			case PageMode.CREATE_EDIT_TRIP:
 				this.title.set(properties.title);
 				this.showSaveButton.set(true);
 				break;
@@ -86,11 +86,6 @@ export class NavBarPropertiesService {
 				this.vehicleId.set(properties.vehicleId);
 				break;
 			case PageMode.CREATE_EDIT_COST:
-				this.subtitle.set(properties.title);
-				this.showSaveButton.set(true);
-				this.vehicleId.set(properties.vehicleId);
-				break;
-			case PageMode.CREATE_EDIT_TRIP:
 				this.subtitle.set(properties.title);
 				this.showSaveButton.set(true);
 				this.vehicleId.set(properties.vehicleId);
