@@ -7,6 +7,7 @@
 			[ngClass]="deviceSize.isSmallScreen() ? 'custom-button__small' : 'custom-button__big'"
 			[replaceUrl]="homeLink()!.replaceUrl"
 			[routerLink]="homeLink()!.disabled ? undefined : homeLink()!.routerLink"
+			[routerLinkActiveOptions]="{ exact: true }"
 			routerLinkActive="active">
 			<mat-card class="custom-mat-card image-button">
 				<div class="image-wrapper">
