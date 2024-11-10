@@ -1,20 +1,37 @@
 <mat-nav-list>
-	@if (data.danglingStopsLitres > 0) {
-		<mat-list-item disabled>
-			<span matListItemTitle>Prisotna so nepolna tankanja!</span>
-			<span matLine>Prištelo se bo {{ data.danglingStopsLitres | number: '1.2' }} litrov.</span>
+	@if (showAdvancedTripOptions()) {
+		<mat-list-item (click)="showAdvancedTripOptions.set(false)">
+			<span matListItemTitle>
+				<mat-icon>west</mat-icon>
+				Nazaj
+			</span>
+		</mat-list-item>
+		<a (click)="bottomSheetRef.dismiss()" [routerLink]="['/vehicle', data.id, 'trip', 'add']" mat-list-item>
+			<span matListItemTitle>Začasno shrani novo vožnjo</span>
+			<span matLine>Dodaj vožnjo, ki se bo samodejno prištela k tankanju.</span>
+		</a>
+		<mat-list-item (click)="openConnectTripDialog()" mat-list-item>
+			<span matListItemTitle>Uporabi obstoječo vožnjo</span>
+			<span matLine>Uporabi vožnjo, ki se bo samodejno prištela k tankanju.</span>
+		</mat-list-item>
+	} @else {
+		@if (data.danglingStopsLitres > 0) {
+			<mat-list-item disabled>
+				<span matListItemTitle>Prisotna so nepolna tankanja!</span>
+				<span matLine>Prištelo se bo {{ data.danglingStopsLitres | number: '1.2' }} litrov.</span>
+			</mat-list-item>
+		}
+		<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'full']" mat-list-item>
+			<span matListItemTitle>Tankano polno</span>
+			<span matLine>Rezervoar je poln.</span>
+		</a>
+		<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'partial']" mat-list-item>
+			<span matListItemTitle>Delno tankanje</span>
+			<span matLine>Rezervoar ni poln.</span>
+		</a>
+		<mat-list-item (click)="showAdvancedTripOptions.set(true)">
+			<span matListItemTitle>Začasno shrani vožnjo</span>
+			<span matLine>Dodaj vožnjo, ki se bo samodejno prištela k tankanju.</span>
 		</mat-list-item>
 	}
-	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'full']" mat-list-item>
-		<span matListItemTitle>Tankano polno</span>
-		<span matLine>Rezervoar je poln.</span>
-	</a>
-	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'fuel', 'add', 'partial']" mat-list-item>
-		<span matListItemTitle>Delno tankanje</span>
-		<span matLine>Rezervoar ni poln.</span>
-	</a>
-	<a (click)="bottomSheetRef.dismiss()" [routerLink]="['/vehicle', data.id, 'trip', 'add']" mat-list-item>
-		<span matListItemTitle>Začasno shrani vožnjo</span>
-		<span matLine>Dodaj vožnjo, ki se bo samodejno prištela k tankanju.</span>
-	</a>
 </mat-nav-list>

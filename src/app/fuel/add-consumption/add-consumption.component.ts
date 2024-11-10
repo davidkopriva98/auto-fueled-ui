@@ -29,7 +29,6 @@ import { UserService } from '../../services/user.service';
 import { CreateConsumption } from '../../entities/create-consumption';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { fadeSlideInOut, slideVertical } from '../../animations/animations';
-import { TripRestApiService } from '../../trip/services/trip-rest-api.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
@@ -39,6 +38,7 @@ import { InputLitresComponent } from '../components/input-litres/input-litres.co
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
@@ -51,6 +51,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -137,7 +138,7 @@ export class AddConsumptionComponent extends BaseComponent {
 	private snackBar = inject(MatSnackBar);
 	private user = inject(UserService);
 	private calcConsumptionService = inject(CalculateConsumptionService);
-	private tripRestApi = inject(TripRestApiService);
+	private vehicleApi = inject(VehicleRestApiService);
 	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
@@ -245,25 +246,27 @@ export class AddConsumptionComponent extends BaseComponent {
 	}
 
 	private getTrips(vehicleId: number): void {
-		this.tripRestApi.getAllVehicleTrips(vehicleId).subscribe({
+		this.vehicleApi.getVehicleTrips(vehicleId).subscribe({
 			next: (response) => {
 				let rural = 0;
 				let city = 0;
 				let motorway = 0;
 				let desc = '';
 
-				response.forEach((trip) => {
+				(response.body ?? []).forEach((trip) => {
 					rural += trip.ruralDriving ?? 0;
 					city += trip.cityDriving ?? 0;
 					motorway += trip.motorwayDriving ?? 0;
-					desc += trip.description + ', ';
+					desc += trip.shortName !== undefined ? trip.shortName + ', ' : '';
 				});
-				desc = desc.slice(0, -2);
+				if (desc.length > 0) {
+					desc = desc.slice(0, -2);
+				}
 
 				setTimeout(() => {
-					this.consumptionStopForm.controls.cityDriving.setValue(city);
-					this.consumptionStopForm.controls.ruralDriving.setValue(rural);
-					this.consumptionStopForm.controls.motorwayDriving.setValue(motorway);
+					this.consumptionStopForm.controls.cityDriving.setValue(city > 0 ? city : null);
+					this.consumptionStopForm.controls.ruralDriving.setValue(rural > 0 ? rural : null);
+					this.consumptionStopForm.controls.motorwayDriving.setValue(motorway > 0 ? motorway : null);
 					this.consumptionStopForm.controls.description.setValue(desc);
 					this.loadingTrips.set(false);
 				});
@@ -353,17 +356,29 @@ export class AddConsumptionComponent extends BaseComponent {
 			sumTotalPrice += danglingStopsCostMap.reduce((sum, current) => sum + current);
 		}
 
+		let trip = this.consumptionStopForm.value.trip ?? 0;
+		let city = this.consumptionStopForm.value.cityDriving ?? undefined;
+		let rural = this.consumptionStopForm.value.ruralDriving ?? undefined;
+		let motorway = this.consumptionStopForm.value.motorwayDriving ?? undefined;
+		const drivingLocationSum = (city ?? 0) + (rural ?? 0) + (motorway ?? 0);
+		if (drivingLocationSum > trip) {
+			const divideBy = (city !== undefined ? 1 : 0) + (rural !== undefined ? 1 : 0) + (motorway !== undefined ? 1 : 0);
+			const diff = Math.round((drivingLocationSum - trip) / divideBy);
+			city = city !== undefined ? city - diff : undefined;
+			rural = rural !== undefined ? rural - diff : undefined;
+			motorway = motorway !== undefined ? motorway - diff : undefined;
+		}
 		this.consumption = {
-			cityDriving: this.consumptionStopForm.value.cityDriving ?? undefined,
 			consumption: this.consumptionFormControl.value ?? undefined,
 			date: format(this.consumptionStopForm.value.date!, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx"),
 			description: this.consumptionStopForm.value.description?.trim() ?? undefined,
 			ecoDriving: this.consumptionStopForm.value.ecoDriving,
 			endKilometres: this.consumptionStopForm.value.end ?? undefined,
 			sumLitres: sumLitres,
-			motorwayDriving: this.consumptionStopForm.value.motorwayDriving ?? undefined,
+			cityDriving: city,
+			ruralDriving: rural,
+			motorwayDriving: motorway,
 			normalDriving: this.consumptionStopForm.value.normalDriving ?? undefined,
-			ruralDriving: this.consumptionStopForm.value.ruralDriving ?? undefined,
 			spiritedDriving: this.consumptionStopForm.value.spiritedDriving,
 			startKilometres: this.consumptionStopForm.value.start ?? undefined,
 			stuckInQueues: this.consumptionStopForm.value.stuckInQueues,

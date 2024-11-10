@@ -3,6 +3,7 @@ import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Vehicle } from '../../entities/vehicle';
 import { environment } from '../../../environments/environment';
+import { Trip } from '../../trips/entities/trip';
 
 @Injectable({
 	providedIn: 'root',
@@ -26,5 +27,11 @@ export class VehicleRestApiService {
 	}
 	updateVehicle(vehicle: Vehicle): Observable<Vehicle> {
 		return this.http.put<Vehicle>(`${environment.apiUrl}/vehicle/${vehicle.id}`, vehicle);
+	}
+	getVehicleTrips(id: number): Observable<HttpResponse<Trip[]>> {
+		return this.http.get<Trip[]>(`${environment.apiUrl}/vehicle/${id}/trips`, { observe: 'response' });
+	}
+	saveVehicleTrips(vehicleId: number, ids: number[]): Observable<HttpResponse<number>> {
+		return this.http.post<number>(`${environment.apiUrl}/vehicle/${vehicleId}/trips`, ids, { observe: 'response' });
 	}
 }

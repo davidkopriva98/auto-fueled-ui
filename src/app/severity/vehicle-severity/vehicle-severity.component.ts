@@ -94,7 +94,7 @@ export class VehicleSeverityComponent extends BaseComponent {
 	addNewColour(): void {
 		this.dialog
 			.open(ColourSeverityDialogComponent, {
-				data: { title: 'Dodaj novo barvo', vehicleId: this.vehicleId! },
+				data: { title: 'Dodaj novo barvo', vehicleId: this.vehicleId()! },
 			})
 			.afterClosed()
 			.subscribe((value) => {
@@ -108,7 +108,7 @@ export class VehicleSeverityComponent extends BaseComponent {
 	editColour(severity: Severity): void {
 		this.dialog
 			.open(ColourSeverityDialogComponent, {
-				data: { title: 'Uredi barvo', vehicleId: this.vehicleId!, severity: severity },
+				data: { title: 'Uredi barvo', vehicleId: this.vehicleId()!, severity: severity },
 			})
 			.afterClosed()
 			.subscribe((value) => {
@@ -122,7 +122,7 @@ export class VehicleSeverityComponent extends BaseComponent {
 	magicSeverity(): void {
 		this.dialog
 			.open(QuickCreateSeverityDialogComponent, {
-				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId! },
+				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId()! },
 				width: smallerDialogWidth,
 				minWidth: smallerDialogMinWidth,
 			})

@@ -8,7 +8,6 @@ import {
 	input,
 	output,
 	signal,
-	WritableSignal,
 } from '@angular/core';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -22,9 +21,9 @@ import { MatCard } from '@angular/material/card';
 import { debounceTime, Subject } from 'rxjs';
 import { fadeSlideInOut } from '../../../animations/animations';
 import { MatDialog } from '@angular/material/dialog';
-import { SelectSavedRoutesDialogComponent } from '../../../saved-routes/dialogs/select-saved-routes-dialog/select-saved-routes-dialog.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { SavedRoute } from '../../../saved-routes/entities/saved-route';
+import { SelectTripDialogComponent } from '../../../trips/dialogs/select-trip-dialog/select-trip-dialog.component';
+import { Trip } from '../../../trips/entities/trip';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -56,9 +55,9 @@ export class InputDrivingLocationComponent {
 	hasErrors = output<boolean>();
 	addToDescription = output<string>();
 
-	cityKilometres: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
-	ruralKilometres: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
-	motorwayKilometres: WritableSignal<number | undefined> = signal<number | undefined>(undefined);
+	cityKilometres = signal<number | undefined>(undefined);
+	ruralKilometres = signal<number | undefined>(undefined);
+	motorwayKilometres = signal<number | undefined>(undefined);
 
 	protected cityInputSubject = new Subject<undefined>();
 	protected ruralInputSubject = new Subject<undefined>();
@@ -66,6 +65,12 @@ export class InputDrivingLocationComponent {
 
 	protected kilometresSum = computed(
 		() => (this.cityKilometres() ?? 0) + (this.ruralKilometres() ?? 0) + (this.motorwayKilometres() ?? 0),
+	);
+	protected hasNegativeValues = computed(
+		() =>
+			(this.cityKilometres() !== undefined && this.cityKilometres()! < 0) ||
+			(this.ruralKilometres() !== undefined && this.ruralKilometres()! < 0) ||
+			(this.motorwayKilometres() !== undefined && this.motorwayKilometres()! < 0),
 	);
 
 	private dialog = inject(MatDialog);
@@ -78,6 +83,16 @@ export class InputDrivingLocationComponent {
 				this.cityKilometres = signal(this.cityFormControl().value ?? undefined);
 				this.ruralKilometres = signal(this.ruralFormControl().value ?? undefined);
 				this.motorwayKilometres = signal(this.motorwayFormControl().value ?? undefined);
+
+				this.kilometresSum = computed(
+					() => (this.cityKilometres() ?? 0) + (this.ruralKilometres() ?? 0) + (this.motorwayKilometres() ?? 0),
+				);
+				this.hasNegativeValues = computed(
+					() =>
+						(this.cityKilometres() !== undefined && this.cityKilometres()! < 0) ||
+						(this.ruralKilometres() !== undefined && this.ruralKilometres()! < 0) ||
+						(this.motorwayKilometres() !== undefined && this.motorwayKilometres()! < 0),
+				);
 			}
 			this.init = false;
 		});
@@ -111,7 +126,7 @@ export class InputDrivingLocationComponent {
 		});
 
 		effect(() => {
-			this.hasErrors.emit((this.tripDistance() ?? 0) < this.kilometresSum());
+			this.hasErrors.emit((this.tripDistance() ?? 0) < this.kilometresSum() || this.hasNegativeValues());
 		});
 	}
 
@@ -131,7 +146,7 @@ export class InputDrivingLocationComponent {
 	}
 
 	openSavedRoutes(): void {
-		const dialogRef = this.dialog.open(SelectSavedRoutesDialogComponent, { maxWidth: '80vw' });
+		const dialogRef = this.dialog.open(SelectTripDialogComponent, { maxWidth: '80vw' });
 
 		dialogRef
 			.afterClosed()
@@ -139,7 +154,7 @@ export class InputDrivingLocationComponent {
 			.subscribe((data) => {
 				if (data !== undefined) {
 					console.warn(data, this.tripDistance());
-					const savedData: SavedRoute = data;
+					const savedData: Trip = data;
 					if (savedData.cityDriving !== undefined) {
 						this.cityKilometres.set((this.cityKilometres() ?? 0) + savedData.cityDriving);
 					}

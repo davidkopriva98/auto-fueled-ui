@@ -18,13 +18,13 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MtxPopoverModule } from '@ng-matero/extensions/popover';
-import { TripsPopoverComponent } from '../../trip/components/trips-popover/trips-popover.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
 import { isChristmasTime } from '../../helpers/christmas-time';
 import { RouterLink } from '@angular/router';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { TripsPopoverComponent } from '../../trips/components/trips-popover/trips-popover.component';
 
 @Component({
 	selector: 'app-nav-bar',
