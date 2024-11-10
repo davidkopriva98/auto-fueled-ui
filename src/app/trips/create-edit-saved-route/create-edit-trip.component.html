@@ -1,0 +1,52 @@
+<div class="form-wrapper">
+	@if (loading()) {
+		<mtx-loader />
+	} @else {
+		<form [formGroup]="tripForm" [class.show-temp]="allowTemporary()">
+			<mat-form-field>
+				<mat-label>Ime poti</mat-label>
+				<input
+					#nameInput
+					autocomplete="off"
+					formControlName="name"
+					matInput
+					placeholder="Ljubljana -> Rakitna (Avtocesta, Jezero)"
+					required />
+				<mat-hint [align]="'end'">{{ nameInput.value.length }}/ 255</mat-hint>
+				@if (tripForm.controls.name.invalid) {
+					<mat-error>Ime je obvezno.</mat-error>
+				}
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Kratko ime za porabo</mat-label>
+				<input #shortNameInput autocomplete="off" formControlName="shortName" matInput placeholder="Rakitna" />
+				<mat-hint [align]="'end'">{{ shortNameInput.value.length }}/ 255</mat-hint>
+			</mat-form-field>
+			<mat-form-field>
+				<mat-label>Dolžina poti</mat-label>
+				<input
+					[(ngModel)]="tripDistance"
+					[ngModelOptions]="{ standalone: true }"
+					autocomplete="off"
+					matInput
+					required
+					type="number"
+					style="text-align: end" />
+				<span matTextSuffix>km</span>
+			</mat-form-field>
+			@if (allowTemporary()) {
+				<mat-slide-toggle formControlName="temporary">Začasna vožnja</mat-slide-toggle>
+			}
+			<app-input-driving-location
+				(hasErrors)="sumError.set($event)"
+				[cityFormControl]="tripForm.controls.cityDriving"
+				[motorwayFormControl]="tripForm.controls.motorwayDriving"
+				[ruralFormControl]="tripForm.controls.ruralDriving"
+				[tripDistance]="tripDistance()" />
+			<div class="empty-space"></div>
+			<button (click)="saveTrip()" class="fixed-br" color="accent" mat-fab>
+				<mat-icon>save</mat-icon>
+			</button>
+		</form>
+	}
+</div>

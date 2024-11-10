@@ -1,0 +1,23 @@
+<div class="list-wrapper">
+	<h3>Shranjene vožnje:</h3>
+	@if (!loading()) {
+		@for (trip of trips(); track trip.id) {
+			<mat-card class="trip custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
+				<p>{{ trip.name }}</p>
+				<a [routerLink]="['/vehicle', vehicleId(), 'trip', trip.id, 'edit']" mat-icon-button>
+					<mat-icon>edit</mat-icon>
+				</a>
+				<p>Razdalja: {{ (trip.cityDriving ?? 0) + (trip.ruralDriving ?? 0) + (trip.motorwayDriving ?? 0) }}km</p>
+				<app-locations
+					[city]="trip.cityDriving"
+					[motorway]="trip.motorwayDriving"
+					[rural]="trip.ruralDriving"
+					[trip]="(trip.cityDriving ?? 0) + (trip.ruralDriving ?? 0) + (trip.motorwayDriving ?? 0)" />
+			</mat-card>
+		} @empty {
+			<span>Ni shranjenih voženj.</span>
+		}
+	} @else {
+		<mtx-loader />
+	}
+</div>
