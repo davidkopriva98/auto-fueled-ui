@@ -101,7 +101,7 @@ export class AppComponent implements OnInit {
 	onActivate(componentReference: BaseComponent) {
 		componentReference.pagePropertiesOutput.subscribe((properties) => {
 			this.cacheProperties.properties.set(componentReference.uuid, properties);
-			console.log(properties);
+			//console.log(properties);
 			this.navBarProperties.setUpNavBar(properties);
 			this.navigationButtonsProperties.setNavigationButtons(
 				properties.mode,
