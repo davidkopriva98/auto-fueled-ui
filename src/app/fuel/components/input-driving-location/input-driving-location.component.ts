@@ -51,6 +51,7 @@ export class InputDrivingLocationComponent {
 	ruralFormControl = input.required<FormControl<number | null>>();
 	motorwayFormControl = input.required<FormControl<number | null>>();
 	showSavedRoutesButton = input(false);
+	vehicleId = input<number>();
 
 	hasErrors = output<boolean>();
 	addToDescription = output<string>();
@@ -146,14 +147,16 @@ export class InputDrivingLocationComponent {
 	}
 
 	openSavedRoutes(): void {
-		const dialogRef = this.dialog.open(SelectTripDialogComponent, { maxWidth: '80vw' });
+		const dialogRef = this.dialog.open(SelectTripDialogComponent, {
+			maxWidth: '80vw',
+			data: { vehicleId: this.vehicleId() },
+		});
 
 		dialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
 			.subscribe((data) => {
 				if (data !== undefined) {
-					console.warn(data, this.tripDistance());
 					const savedData: Trip = data;
 					if (savedData.cityDriving !== undefined) {
 						this.cityKilometres.set((this.cityKilometres() ?? 0) + savedData.cityDriving);
