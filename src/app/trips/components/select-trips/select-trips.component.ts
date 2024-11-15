@@ -36,8 +36,8 @@ export class SelectTripsComponent {
 	private getAllTrips(): void {
 		this.tripApi.getAllTrips().subscribe({
 			next: (savedRoutes) => {
-				this.loading.set(false);
 				this.trips.set(savedRoutes.body ?? []);
+				setTimeout(() => this.loading.set(false), 300);
 			},
 			error: (error) => {
 				this.loading.set(false);
