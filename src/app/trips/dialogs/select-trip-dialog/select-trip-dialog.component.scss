@@ -1,7 +1,10 @@
 mtx-loader {
-	flex: 1;
+	position: absolute;
 }
 
 div#content {
+	position: relative;
 	min-height: 100px;
+	padding-top: 6px;
+	overflow-x: hidden;
 }
