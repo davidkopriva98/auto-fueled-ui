@@ -21,9 +21,8 @@
 				[ruralFormControl]="consumptionForm!.controls.ruralDriving"
 				[tripDistance]="consumptionForm!.controls.trip.value!"
 				[showSavedRoutesButton]="true"
-				(addToDescription)="
-					consumptionForm.controls.description.setValue(consumptionForm.value.description + ', ' + $event)
-				" />
+				[vehicleId]="vehicleId()"
+				(addToDescription)="combineDescriptions($event)" />
 
 			<app-input-driving-mode
 				[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"

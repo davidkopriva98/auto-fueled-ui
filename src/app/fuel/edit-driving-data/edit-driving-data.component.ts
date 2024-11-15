@@ -1,5 +1,4 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { NgIf } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { GenericEdit } from '../helpers/generic-edit';
 import { DateFnsPipe } from '../../pipes/date-fns.pipe';
@@ -13,7 +12,6 @@ import { InputDrivingModeComponent } from '../components/input-driving-mode/inpu
 import { InputDrivingLocationComponent } from '../components/input-driving-location/input-driving-location.component';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { RouterLink } from '@angular/router';
 import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
@@ -25,8 +23,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	styleUrls: ['./edit-driving-data.component.scss'],
 	standalone: true,
 	imports: [
-		NavBarComponent,
-		NgIf,
 		MtxLoaderModule,
 		LabelManageComponent,
 		InputDrivingLocationComponent,
@@ -81,6 +77,16 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 		} else {
 			let errors = this.consumptionForm!.errors ?? 'vsota kilometrov';
 			this.snackbar.open(`Prisotne so napake: ${errors}`, 'OK');
+		}
+	}
+
+	combineDescriptions(newDescription: string): void {
+		if (this.consumptionForm.value.description === null || this.consumptionForm.value.description?.length === 0) {
+			this.consumptionForm.controls.description.setValue(newDescription);
+		} else {
+			this.consumptionForm.controls.description.setValue(
+				this.consumptionForm.value.description + ', ' + newDescription,
+			);
 		}
 	}
 

@@ -32,7 +32,6 @@ import { fadeSlideInOut, slideVertical } from '../../animations/animations';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
-import { InputDrivingLocationComponent } from '../components/input-driving-location/input-driving-location.component';
 import { InputLocationComponent } from '../components/input-location/input-location.component';
 import { InputLitresComponent } from '../components/input-litres/input-litres.component';
 import { MatButtonModule } from '@angular/material/button';
@@ -43,7 +42,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ConsumptionAndStopEntity } from '../entities/consumption-and-stop-entity';
@@ -52,6 +50,7 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
+import { TripShortNameHelper } from '../../trips/helpers/trip-short-name-helper';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -60,7 +59,6 @@ import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.s
 	animations: [slideVertical, fadeSlideInOut],
 	standalone: true,
 	imports: [
-		NavBarComponent,
 		NgIf,
 		MtxLoaderModule,
 		ReactiveFormsModule,
@@ -72,7 +70,6 @@ import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.s
 		MatButtonModule,
 		InputLitresComponent,
 		InputLocationComponent,
-		InputDrivingLocationComponent,
 		InputDrivingModeComponent,
 		TextFieldModule,
 		MatSlideToggleModule,
@@ -257,10 +254,9 @@ export class AddConsumptionComponent extends BaseComponent {
 					rural += trip.ruralDriving ?? 0;
 					city += trip.cityDriving ?? 0;
 					motorway += trip.motorwayDriving ?? 0;
-					desc += trip.shortName !== undefined ? trip.shortName + ', ' : '';
 				});
-				if (desc.length > 0) {
-					desc = desc.slice(0, -2);
+				if (response.body && response.body.length > 0) {
+					desc = TripShortNameHelper.combineAndCountTrips(response.body);
 				}
 
 				setTimeout(() => {
