@@ -21,5 +21,7 @@ export class BasicTripCardComponent {
 		() => (this.trip().cityDriving ?? 0) + (this.trip().ruralDriving ?? 0) + (this.trip().motorwayDriving ?? 0),
 	);
 
-	deleteTrip(): void {}
+	deleteTrip(): void {
+		//TODO
+	}
 }

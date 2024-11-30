@@ -4,7 +4,7 @@
 		<a [routerLink]="['/vehicle', vehicleId(), 'trip', trip().id, 'edit']" mat-icon-button>
 			<mat-icon>edit</mat-icon>
 		</a>
-		<button (click)="deleteTrip()" mat-icon-button>
+		<button (click)="deleteTrip()" [disabled]="true" mat-icon-button>
 			<mat-icon>delete</mat-icon>
 		</button>
 	</div>
