@@ -62,6 +62,9 @@ export class SelectTripDialogComponent {
 		const description = TripShortNameHelper.combineShortNames(this.trips(), this.selectedTrips);
 
 		const data: Trip = {
+			comingBack: false,
+			finish: '',
+			start: '',
 			name: description,
 			cityDriving: this.sumCity,
 			ruralDriving: this.sumRural,
