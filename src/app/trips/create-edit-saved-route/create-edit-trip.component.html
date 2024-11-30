@@ -2,7 +2,7 @@
 	@if (loading()) {
 		<mtx-loader />
 	} @else {
-		<form [formGroup]="tripForm" [class.show-temp]="allowTemporary()">
+		<form [formGroup]="tripForm">
 			<mat-form-field>
 				<mat-label>Ime poti</mat-label>
 				<input
@@ -17,26 +17,49 @@
 					<mat-error>Ime je obvezno.</mat-error>
 				}
 			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Kratko ime za porabo</mat-label>
-				<input #shortNameInput autocomplete="off" formControlName="shortName" matInput placeholder="Rakitna" />
-				<mat-hint [align]="'end'">{{ shortNameInput.value.length }}/ 255</mat-hint>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Dolžina poti</mat-label>
-				<input
-					[(ngModel)]="tripDistance"
-					[ngModelOptions]="{ standalone: true }"
-					autocomplete="off"
-					matInput
-					required
-					type="number"
-					style="text-align: end" />
-				<span matTextSuffix>km</span>
-			</mat-form-field>
-			@if (allowTemporary()) {
-				<mat-slide-toggle formControlName="temporary">Začasna vožnja</mat-slide-toggle>
-			}
+			<section>
+				<mat-form-field>
+					<mat-label>Kratko ime za porabo</mat-label>
+					<input #shortNameInput autocomplete="off" formControlName="shortName" matInput placeholder="Rakitna" />
+					<mat-hint [align]="'end'">{{ shortNameInput.value.length }}/ 255</mat-hint>
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Dolžina poti</mat-label>
+					<input
+						[(ngModel)]="tripDistance"
+						[ngModelOptions]="{ standalone: true }"
+						autocomplete="off"
+						matInput
+						required
+						type="number"
+						style="text-align: end" />
+					<span matTextSuffix>km</span>
+				</mat-form-field>
+			</section>
+			<section>
+				<mat-form-field>
+					<mat-label>Začetek</mat-label>
+					<input #start autocomplete="off" formControlName="start" matInput placeholder="Ljubljana" />
+					<mat-hint [align]="'end'">{{ start.value.length }}/ 128</mat-hint>
+					@if (tripForm.controls.start.invalid) {
+						<mat-error>Ime je obvezno.</mat-error>
+					}
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Konec</mat-label>
+					<input #finish autocomplete="off" formControlName="finish" matInput placeholder="Rakitna" />
+					<mat-hint [align]="'end'">{{ finish.value.length }}/ 128</mat-hint>
+					@if (tripForm.controls.finish.invalid) {
+						<mat-error>Ime je obvezno.</mat-error>
+					}
+				</mat-form-field>
+			</section>
+			<section>
+				<mat-slide-toggle formControlName="comingBack">Vračanje na začetek</mat-slide-toggle>
+				@if (allowTemporary()) {
+					<mat-slide-toggle formControlName="temporary">Začasna vožnja</mat-slide-toggle>
+				}
+			</section>
 			<app-input-driving-location
 				(hasErrors)="sumError.set($event)"
 				[cityFormControl]="tripForm.controls.cityDriving"

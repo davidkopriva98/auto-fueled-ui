@@ -67,6 +67,7 @@ export class CreateTripComponent extends CreateEditTripComponent {
 			} else {
 				this.tripApi.createTrip(this.newTrip!).subscribe({
 					next: () => {
+						this.snackBar.open('Uspešno shranjeno.');
 						void this.location.back();
 					},
 					error: (err) => {

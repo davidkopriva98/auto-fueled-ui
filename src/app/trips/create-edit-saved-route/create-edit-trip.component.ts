@@ -44,9 +44,6 @@ export class CreateEditTripComponent extends BaseComponent {
 	vehicleId = input(undefined, { transform: (v) => numberAttribute(v, undefined) });
 
 	tripForm = new FormGroup<TripForm>({
-		cityDriving: new FormControl<number | null>(null),
-		motorwayDriving: new FormControl<number | null>(null),
-		ruralDriving: new FormControl<number | null>(null),
 		name: new FormControl<string>('', {
 			nonNullable: true,
 			validators: [Validators.required, Validators.maxLength(255)],
@@ -54,6 +51,18 @@ export class CreateEditTripComponent extends BaseComponent {
 		shortName: new FormControl<string | null>(null, {
 			validators: [Validators.maxLength(255)],
 		}),
+		start: new FormControl<string>('', {
+			nonNullable: true,
+			validators: [Validators.required, Validators.maxLength(128)],
+		}),
+		finish: new FormControl<string>('', {
+			nonNullable: true,
+			validators: [Validators.required, Validators.maxLength(128)],
+		}),
+		comingBack: new FormControl(false, { nonNullable: true, validators: [Validators.required] }),
+		cityDriving: new FormControl<number | null>(null),
+		motorwayDriving: new FormControl<number | null>(null),
+		ruralDriving: new FormControl<number | null>(null),
 		temporary: new FormControl<boolean>(false, { nonNullable: true }),
 	});
 	sumError = signal(false);
@@ -74,10 +83,13 @@ export class CreateEditTripComponent extends BaseComponent {
 
 	protected createTripEntity(): void {
 		this.newTrip = {
-			cityDriving: this.tripForm.value.cityDriving ?? undefined,
-			motorwayDriving: this.tripForm.value.motorwayDriving ?? undefined,
 			name: this.tripForm.value.name!,
 			shortName: this.tripForm.value.shortName!,
+			start: this.tripForm.value.start!,
+			finish: this.tripForm.value.finish!,
+			comingBack: this.tripForm.value.comingBack!,
+			cityDriving: this.tripForm.value.cityDriving ?? undefined,
+			motorwayDriving: this.tripForm.value.motorwayDriving ?? undefined,
 			ruralDriving: this.tripForm.value.ruralDriving ?? undefined,
 			temporary: this.tripForm.value.temporary!,
 		};
