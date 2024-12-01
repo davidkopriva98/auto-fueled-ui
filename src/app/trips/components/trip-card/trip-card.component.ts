@@ -5,11 +5,12 @@ import { NgOptimizedImage } from '@angular/common';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
+import { MtxTooltip } from '@ng-matero/extensions/tooltip';
 
 @Component({
 	selector: 'app-trip-card',
 	standalone: true,
-	imports: [MatCard, NgOptimizedImage, MatIconButton, MatIcon, RouterLink],
+	imports: [MatCard, NgOptimizedImage, MatIconButton, MatIcon, RouterLink, MtxTooltip],
 	templateUrl: './trip-card.component.html',
 	styleUrl: './trip-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

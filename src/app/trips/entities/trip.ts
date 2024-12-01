@@ -1,7 +1,9 @@
 export interface Trip {
 	id?: number;
-	shortName?: string;
 	name: string;
+	start: string;
+	finish: string;
+	comingBack: boolean;
 	cityDriving?: number;
 	ruralDriving?: number;
 	motorwayDriving?: number;

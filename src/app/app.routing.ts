@@ -1,11 +1,9 @@
 import { Routes } from '@angular/router';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { AuthGuard } from '@auth0/auth0-angular';
-import { LoggedOutComponent } from './logged-out/logged-out.component';
 import { reportsChildRoutes } from './reports/reports.routing';
 
 export const routes: Routes = [
-	{ path: 'logged-out', component: LoggedOutComponent, title: 'Autofueled' },
 	{ path: '', pathMatch: 'full', redirectTo: 'vehicle' },
 	{
 		path: 'vehicle',

@@ -50,7 +50,7 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
-import { TripShortNameHelper } from '../../trips/helpers/trip-short-name-helper';
+import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.helper';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -256,7 +256,8 @@ export class AddConsumptionComponent extends BaseComponent {
 					motorway += trip.motorwayDriving ?? 0;
 				});
 				if (response.body && response.body.length > 0) {
-					desc = TripShortNameHelper.combineAndCountTrips(response.body);
+					const trips = TripDescriptionsHelper.prepareTripsForDescription(response.body);
+					desc = TripDescriptionsHelper.getTripsDescription(trips[0], trips[1]);
 				}
 
 				setTimeout(() => {

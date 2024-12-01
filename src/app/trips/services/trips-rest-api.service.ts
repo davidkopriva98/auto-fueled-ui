@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Trip } from '../entities/trip';
 import { environment } from '../../../environments/environment';
@@ -28,6 +28,11 @@ export class TripsRestApiService {
 
 	deleteTrip(id: number): Observable<HttpResponse<object>> {
 		return this.http.delete(`${environment.apiUrl}/trip/${id}`, { observe: 'response' });
+	}
+
+	unlinkTrip(tripId: number, vehicleId: number): Observable<HttpResponse<object>> {
+		const params = new HttpParams().append('tripId', tripId).append('vehicleId', vehicleId);
+		return this.http.get(`${environment.apiUrl}/trip/unlink`, { observe: 'response', params: params });
 	}
 
 	updateTrip(id: number, savedRoute: Trip): Observable<HttpResponse<Trip>> {

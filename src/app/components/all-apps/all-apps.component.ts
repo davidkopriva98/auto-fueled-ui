@@ -7,7 +7,6 @@ import { DrawerLinks } from '../../helpers/drawer-links';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '@auth0/auth0-angular';
-import { redirectUrl } from '../../helpers/redirect-url';
 import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
@@ -37,7 +36,7 @@ export class AllAppsComponent {
 
 	protected auth = inject(AuthService);
 	protected deviceSize = inject(DeviceSizeService);
-	protected readonly redirectUrl = redirectUrl;
+	protected readonly window = window;
 
 	constructor() {
 		effect(

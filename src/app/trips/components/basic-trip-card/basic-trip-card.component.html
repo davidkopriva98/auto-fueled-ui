@@ -1,0 +1,23 @@
+<mat-card class="trip custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
+	<p>{{ trip().name }}</p>
+	<div id="actions">
+		<a [routerLink]="['/vehicle', vehicleId(), 'trip', trip().id, 'edit']" mat-icon-button>
+			<mat-icon>edit</mat-icon>
+		</a>
+		<button (click)="deleteClicked.emit()" mat-icon-button>
+			<mat-icon>delete</mat-icon>
+		</button>
+	</div>
+	<section id="details">
+		<p>{{ trip().start }} → {{ trip().finish }}</p>
+		@if (trip().comingBack) {
+			<mat-icon>amend</mat-icon>
+		}
+		<p>Razdalja: {{ tripDistance() }}km</p>
+	</section>
+	<app-locations
+		[city]="trip().cityDriving"
+		[motorway]="trip().motorwayDriving"
+		[rural]="trip().ruralDriving"
+		[trip]="tripDistance()" />
+</mat-card>

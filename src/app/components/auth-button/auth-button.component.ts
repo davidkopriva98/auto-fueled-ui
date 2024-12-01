@@ -4,7 +4,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { AsyncPipe, NgIf } from '@angular/common';
 import { DeviceSizeService } from '../../services/device-size.service';
-import { redirectUrl } from '../../helpers/redirect-url';
 
 @Component({
 	selector: 'app-auth-button',
@@ -16,5 +15,4 @@ import { redirectUrl } from '../../helpers/redirect-url';
 export class AuthButtonComponent {
 	protected auth = inject(AuthService);
 	protected deviceSize = inject(DeviceSizeService);
-	protected readonly redirectUrl = redirectUrl;
 }

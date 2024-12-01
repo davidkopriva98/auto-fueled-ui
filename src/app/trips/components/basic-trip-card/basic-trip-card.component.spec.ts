@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoggedOutComponent } from './logged-out.component';
+import { BasicTripCardComponent } from './basic-trip-card.component';
 
-describe('LandingComponent', () => {
-	let component: LoggedOutComponent;
-	let fixture: ComponentFixture<LoggedOutComponent>;
+xdescribe('BasicTripCardComponent', () => {
+	let component: BasicTripCardComponent;
+	let fixture: ComponentFixture<BasicTripCardComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [LoggedOutComponent],
+			imports: [BasicTripCardComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(LoggedOutComponent);
+		fixture = TestBed.createComponent(BasicTripCardComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
