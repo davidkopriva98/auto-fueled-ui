@@ -1,4 +1,4 @@
-import { ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, importProvidersFrom, LOCALE_ID } from '@angular/core';
 import {
 	provideRouter,
 	RouteReuseStrategy,
@@ -12,7 +12,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { AuthHttpInterceptor, AuthModule } from '@auth0/auth0-angular';
+import { AuthHttpInterceptor, AuthModule, AuthService } from '@auth0/auth0-angular';
 import { NgOptimizedImage } from '@angular/common';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
@@ -21,6 +21,7 @@ import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { checkAuthState } from './helpers/check-auth-state.helper';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -72,6 +73,7 @@ export const appConfig: ApplicationConfig = {
 			NgOptimizedImage,
 		),
 		{ provide: HTTP_INTERCEPTORS, useClass: AuthHttpInterceptor, multi: true },
+		{ provide: APP_INITIALIZER, multi: true, useFactory: checkAuthState, deps: [AuthService] },
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
 		{
 			provide: MAT_DATE_LOCALE,
