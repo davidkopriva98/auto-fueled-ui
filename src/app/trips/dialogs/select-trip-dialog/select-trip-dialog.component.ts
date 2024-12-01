@@ -10,7 +10,7 @@ import {
 import { MtxLoader } from '@ng-matero/extensions/loader';
 import { MatButton } from '@angular/material/button';
 import { SelectTripsComponent } from '../../components/select-trips/select-trips.component';
-import { TripShortNameHelper } from '../../helpers/trip-short-name-helper';
+import { TripDescriptionsHelper } from '../../helpers/trip-descriptions.helper';
 
 @Component({
 	selector: 'app-select-trip-dialog',
@@ -59,7 +59,7 @@ export class SelectTripDialogComponent {
 	}
 
 	useSelectedTrips() {
-		const description = TripShortNameHelper.combineShortNames(this.trips(), this.selectedTrips);
+		const description = TripDescriptionsHelper.getTripsDescription(this.trips(), this.selectedTrips);
 
 		const data: Trip = {
 			comingBack: false,
