@@ -1,5 +1,5 @@
 import { Component, effect, inject, OnInit, signal, viewChild } from '@angular/core';
-import { AuthService } from '@auth0/auth0-angular';
+import { AuthService, AuthState } from '@auth0/auth0-angular';
 import { UserService } from './services/user.service';
 import { CookieManagerService } from './services/cookie-manager.service';
 import {
@@ -47,6 +47,7 @@ export class AppComponent implements OnInit {
 	private navigationStatus = inject(NavigationStatusService);
 	private iconRegistry = inject(MatIconRegistry);
 	private cacheProperties = inject(CachePropertiesService);
+	private authState = inject(AuthState);
 
 	constructor() {
 		this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
@@ -76,16 +77,17 @@ export class AppComponent implements OnInit {
 			},
 			{ allowSignalWrites: true },
 		);
+
+		this.authService.user$.pipe(takeUntilDestroyed()).subscribe((value) => {
+			if (value?.email) {
+				this.userService.email = value.email;
+			}
+		});
 	}
 
 	ngOnInit(): void {
 		registerLocaleData(sl);
 
-		this.authService.user$.subscribe((value) => {
-			if (value?.email) {
-				this.userService.email = value.email;
-			}
-		});
 		this.cookieService.init();
 	}
 
