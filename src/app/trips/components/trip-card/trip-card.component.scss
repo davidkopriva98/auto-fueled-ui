@@ -29,7 +29,12 @@ img {
 	gap: 0.75rem;
 }
 
+span#name {
+	grid-column: span 2;
+}
+
 section#startFinish {
+	grid-column: span 2;
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
