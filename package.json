@@ -1,6 +1,6 @@
 {
   "name": "auto-fueled-ui",
-  "version": "2024.12.1",
+  "version": "2024.12.2",
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",
@@ -28,7 +28,7 @@
     "chartjs-plugin-zoom": "^2.0.1",
     "date-fns": "^2.30.0",
     "i18n-iso-countries": "^7.7.0",
-    "ngx-cookie-service": "^17.0.1",
+    "ngx-cookie-service": "^18.0.0",
     "ol": "^8.2.0",
     "proj4": "^2.10.0",
     "round-to": "^6.0.0",
@@ -47,8 +47,8 @@
     "chartjs-plugin-gradient": "^0.6.1",
     "eslint": "^8.31.0",
     "eslint-config-prettier": "^8.6.0",
-    "eslint-plugin-import": "^2.27.4",
-    "eslint-plugin-jsdoc": "^39.6.4",
+    "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-jsdoc": "^50.6.0",
     "eslint-plugin-prefer-arrow": "^1.2.3",
     "eslint-plugin-prettier": "^4.2.1",
     "eslint-plugin-simple-import-sort": "^8.0.0",
