@@ -3,25 +3,20 @@
 		<mtx-loader />
 	} @else {
 		<form [formGroup]="tripForm">
-			<mat-form-field>
-				<mat-label>Ime poti</mat-label>
-				<input
-					#nameInput
-					autocomplete="off"
-					formControlName="name"
-					matInput
-					placeholder="Ljubljana -> Rakitna (Avtocesta, Jezero)"
-					required />
-				<mat-hint [align]="'end'">{{ nameInput.value.length }}/ 255</mat-hint>
-				@if (tripForm.controls.name.invalid) {
-					<mat-error>Ime je obvezno.</mat-error>
-				}
-			</mat-form-field>
 			<section>
 				<mat-form-field>
-					<mat-label>Kratko ime za porabo</mat-label>
-					<input #shortNameInput autocomplete="off" formControlName="shortName" matInput placeholder="Rakitna" />
-					<mat-hint [align]="'end'">{{ shortNameInput.value.length }}/ 255</mat-hint>
+					<mat-label>Ime poti</mat-label>
+					<input
+						#nameInput
+						autocomplete="off"
+						formControlName="name"
+						matInput
+						placeholder="Ljubljana -> Rakitna (Avtocesta, Jezero)"
+						required />
+					<mat-hint [align]="'end'">{{ nameInput.value.length }}/ 255</mat-hint>
+					@if (tripForm.controls.name.invalid) {
+						<mat-error>Ime je obvezno.</mat-error>
+					}
 				</mat-form-field>
 				<mat-form-field>
 					<mat-label>Dolžina poti</mat-label>

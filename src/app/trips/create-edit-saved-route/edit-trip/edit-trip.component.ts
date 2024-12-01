@@ -84,7 +84,6 @@ export class EditTripComponent extends CreateEditTripComponent {
 				if (response.ok) {
 					this.tripForm.setValue({
 						name: response.body!.name,
-						shortName: response.body!.shortName ?? null,
 						start: response.body!.start,
 						finish: response.body!.finish,
 						comingBack: response.body!.comingBack,

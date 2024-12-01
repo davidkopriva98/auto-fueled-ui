@@ -9,9 +9,7 @@
 		</button>
 	</div>
 	<section id="details">
-		@if (trip().shortName) {
-			<p>({{ trip().shortName }})</p>
-		}
+		<p>{{ trip().start }} → {{ trip().finish }}</p>
 		@if (trip().comingBack) {
 			<mat-icon>amend</mat-icon>
 		}

@@ -48,9 +48,6 @@ export class CreateEditTripComponent extends BaseComponent {
 			nonNullable: true,
 			validators: [Validators.required, Validators.maxLength(255)],
 		}),
-		shortName: new FormControl<string | null>(null, {
-			validators: [Validators.maxLength(255)],
-		}),
 		start: new FormControl<string>('', {
 			nonNullable: true,
 			validators: [Validators.required, Validators.maxLength(128)],
@@ -83,10 +80,9 @@ export class CreateEditTripComponent extends BaseComponent {
 
 	protected createTripEntity(): void {
 		this.newTrip = {
-			name: this.tripForm.value.name!,
-			shortName: this.tripForm.value.shortName!,
-			start: this.tripForm.value.start!,
-			finish: this.tripForm.value.finish!,
+			name: this.tripForm.value.name!.trim(),
+			start: this.tripForm.value.start!.trim(),
+			finish: this.tripForm.value.finish!.trim(),
 			comingBack: this.tripForm.value.comingBack!,
 			cityDriving: this.tripForm.value.cityDriving ?? undefined,
 			motorwayDriving: this.tripForm.value.motorwayDriving ?? undefined,
