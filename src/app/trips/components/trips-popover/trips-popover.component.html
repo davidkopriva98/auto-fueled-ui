@@ -2,7 +2,7 @@
 	<h3>Shranjene vožnje:</h3>
 	@if (!loading()) {
 		@for (trip of trips(); track trip.id) {
-			<app-basic-trip-card [trip]="trip" [vehicleId]="vehicleId()" />
+			<app-basic-trip-card [trip]="trip" (deleteClicked)="deleteTrip(trip)" [vehicleId]="vehicleId()" />
 		} @empty {
 			<span>Ni shranjenih voženj.</span>
 		}

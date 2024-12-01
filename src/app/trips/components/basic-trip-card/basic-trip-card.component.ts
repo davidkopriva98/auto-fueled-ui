@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { LocationsComponent } from '../../../fuel/components/locations/locations.component';
 import { MatCard } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
@@ -20,8 +20,5 @@ export class BasicTripCardComponent {
 	tripDistance = computed(
 		() => (this.trip().cityDriving ?? 0) + (this.trip().ruralDriving ?? 0) + (this.trip().motorwayDriving ?? 0),
 	);
-
-	deleteTrip(): void {
-		//TODO
-	}
+	deleteClicked = output();
 }
