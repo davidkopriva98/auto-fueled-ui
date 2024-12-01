@@ -4,4 +4,11 @@ footer {
 	&.development {
 		background-color: red;
 	}
+
+	mat-icon {
+		font-size: 14px;
+		height: 20px;
+		width: 20px;
+		line-height: 20px;
+	}
 }
