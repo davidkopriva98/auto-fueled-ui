@@ -9,11 +9,10 @@ import {
 	Signal,
 	signal,
 } from '@angular/core';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MtxLoader } from '@ng-matero/extensions/loader';
 import { CostRestApiService } from '../services/cost-rest-api.service';
 import { Cost } from '../entities/cost';
-import { Location, NgIf, NgOptimizedImage, TitleCasePipe } from '@angular/common';
+import { Location, NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { DateFnsPipe } from '../../pipes/date-fns.pipe';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MatIcon } from '@angular/material/icon';
@@ -41,7 +40,6 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 	selector: 'app-cost-details',
 	standalone: true,
 	imports: [
-		NavBarComponent,
 		MtxLoader,
 		DateFnsPipe,
 		LabelManageComponent,
@@ -49,7 +47,6 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 		NgOptimizedImage,
 		TitleCasePipe,
 		CostItemCardComponent,
-		NgIf,
 		OpenLayersMapComponent,
 		FileCardComponent,
 		CostServiceItemCardComponent,
@@ -117,8 +114,9 @@ export class CostDetailsComponent extends BaseComponent {
 					forceHide: true,
 					mode: 'vehicle-details',
 					vehicleId: this.vehicleId(),
-					costId: this.costId(),
-					pageMode: PageMode.COST_DETAILS,
+					costId: this.displayingService() ? undefined : this.costId(),
+					serviceId: this.displayingService() ? this.costId() : undefined,
+					pageMode: this.displayingService() ? PageMode.SERVICE_DETAILS : PageMode.COST_DETAILS,
 				});
 			},
 			{ allowSignalWrites: true },

@@ -40,10 +40,16 @@
 				<mat-icon>edit</mat-icon>
 			</button>
 		}
-		@if (navBar.costId()) {
-			<a [routerLink]="['vehicle', navBar.vehicleId(), 'cost', navBar.costId(), 'edit']" mat-icon-button>
-				<mat-icon>edit</mat-icon>
-			</a>
+		@if (navBar.costId() || navBar.serviceId()) {
+			@if (navBar.costId()) {
+				<a [routerLink]="['vehicle', navBar.vehicleId(), 'cost', navBar.costId(), 'edit']" mat-icon-button>
+					<mat-icon>edit</mat-icon>
+				</a>
+			} @else {
+				<a [routerLink]="['vehicle', navBar.vehicleId(), 'service', navBar.serviceId(), 'edit']" mat-icon-button>
+					<mat-icon>edit</mat-icon>
+				</a>
+			}
 			<button mat-icon-button (click)="navBar.chooseFile.emit()">
 				<mat-icon>attach_file_add</mat-icon>
 			</button>
