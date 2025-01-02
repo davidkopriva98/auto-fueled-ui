@@ -10,21 +10,13 @@ import {
 	viewChild,
 	WritableSignal,
 } from '@angular/core';
-import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { FooterComponent } from '../../components/footer/footer.component';
-import { MatDivider } from '@angular/material/divider';
-import { MatSidenav, MatSidenavContainer, MatSidenavContent } from '@angular/material/sidenav';
 import { MtxLoader } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
-import { NgForOf, NgIf, NgOptimizedImage, TitleCasePipe } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-card/skeleton-vehicle-card.component';
-import { VehicleCardComponent } from '../../vehicle/components/vehicle-card/vehicle-card.component';
 import { CostRestApiService } from '../services/cost-rest-api.service';
 import { Cost } from '../entities/cost';
 import { isChristmasTime } from '../../helpers/christmas-time';
-import { ConsumptionCardComponent } from '../../fuel/components/consumption-card/consumption-card.component';
-import { MatButton, MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
+import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { Router } from '@angular/router';
@@ -32,8 +24,6 @@ import { CostCardComponent } from '../components/cost-card/cost-card.component';
 import { debounceTime, fromEvent, skip } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AllCostsResponse } from '../entities/all-costs-response';
-import { MatFormField, MatLabel } from '@angular/material/form-field';
-import { MatOption, MatSelect } from '@angular/material/select';
 import { FormsModule } from '@angular/forms';
 import { slideInVertical, slideOutVertical } from '../../animations/animations';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
@@ -47,34 +37,15 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	selector: 'app-all-costs',
 	standalone: true,
 	imports: [
-		AllAppsComponent,
-		BottomAllAppsButtonComponent,
-		FooterComponent,
-		MatDivider,
 		MtxLoader,
-		NavBarComponent,
-		NgForOf,
-		NgIf,
 		NgOptimizedImage,
 		SkeletonVehicleCardComponent,
-		VehicleCardComponent,
-		ConsumptionCardComponent,
-		MatButton,
 		MatFabButton,
 		MatIcon,
-		MatIconButton,
 		CostCardComponent,
 		MatMiniFabButton,
-		MatFormField,
-		MatLabel,
-		MatSelect,
 		FormsModule,
-		MatOption,
-		TitleCasePipe,
 		MatBadge,
-		MatSidenavContainer,
-		MatSidenav,
-		MatSidenavContent,
 	],
 	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
 	templateUrl: './all-costs.component.html',
@@ -83,10 +54,10 @@ import { PageMode } from '../../helpers/page-mode.enum';
 })
 export class AllCostsComponent extends BaseComponent {
 	protected costs: WritableSignal<Cost[]> = signal([]);
-	protected allCostsCount: WritableSignal<number> = signal(0);
-	protected currentCostsCount: WritableSignal<number> = signal(0);
-	protected loading: WritableSignal<boolean> = signal(true);
-	protected clearSearchFilter: WritableSignal<boolean> = signal(false);
+	protected allCostsCount = signal(0);
+	protected currentCostsCount = signal(0);
+	protected loading = signal(true);
+	protected clearSearchFilter = signal(false);
 	protected vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	protected onlyServices = input<boolean>(false);
 
@@ -116,7 +87,7 @@ export class AllCostsComponent extends BaseComponent {
 					forceHide: false,
 					mode: 'vehicle-details',
 					vehicleId: this.vehicleId(),
-					pageMode: PageMode.ALL_COST,
+					pageMode: this.onlyServices() ? PageMode.ALL_SERVICES : PageMode.ALL_COST,
 				});
 			},
 			{ allowSignalWrites: true },
@@ -195,7 +166,7 @@ export class AllCostsComponent extends BaseComponent {
 	private fetchCosts(): void {
 		const filterBy = this.onlyServices() ? 7 : this.allCostsFilters.filterByType.getValue();
 		this.costApi
-			.getAllCosts(+this.vehicleId(), this.allCostsFilters.search.getValue(), this.page, this.pageSize, filterBy)
+			.getAllCosts(this.vehicleId(), this.allCostsFilters.search.getValue(), this.page, this.pageSize, filterBy)
 			.subscribe({
 				next: (value) => {
 					if (value.status === 204) {

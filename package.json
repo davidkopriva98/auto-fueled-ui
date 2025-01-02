@@ -1,6 +1,6 @@
 {
   "name": "auto-fueled-ui",
-  "version": "2024.12.2",
+  "version": "2025.1.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o",

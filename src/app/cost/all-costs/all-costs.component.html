@@ -18,7 +18,7 @@
 						[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
 						[cost]="cost" />
 				} @empty {
-					@if (allCostsCount() === 0) {
+					@if (allCostsCount() === 0 || (this.onlyServices() && allCostsFilters.search.getValue() === '')) {
 						<div @items class="image-with-text">
 							<img alt="No cost found" height="512" ngSrc="assets/car-money.png" priority="" width="512" />
 							<h2>
