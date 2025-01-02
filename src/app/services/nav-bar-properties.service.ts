@@ -10,6 +10,7 @@ export class NavBarPropertiesService {
 	vehicleId = signal<number | undefined>(undefined);
 	consumptionId = signal<number | undefined>(undefined);
 	costId = signal<number | undefined>(undefined);
+	serviceId = signal<number | undefined>(undefined);
 	title = signal<string | undefined>(undefined);
 	subtitle = signal<string | undefined>(undefined);
 
@@ -35,6 +36,7 @@ export class NavBarPropertiesService {
 		this.vehicleId.set(undefined);
 		this.consumptionId.set(undefined);
 		this.costId.set(undefined);
+		this.serviceId.set(undefined);
 		this.title.set(undefined);
 		this.subtitle.set(undefined);
 		this.showDrawerButton.set(false);
@@ -147,6 +149,11 @@ export class NavBarPropertiesService {
 				break;
 			case PageMode.COST_DETAILS:
 				this.costId.set(properties.costId);
+				this.subtitle.set(properties.title);
+				this.vehicleId.set(properties.vehicleId);
+				break;
+			case PageMode.SERVICE_DETAILS:
+				this.serviceId.set(properties.serviceId);
 				this.subtitle.set(properties.title);
 				this.vehicleId.set(properties.vehicleId);
 				break;

@@ -6,6 +6,7 @@ export interface PageProperties {
 	vehicleId: number;
 	consumptionId?: number;
 	costId?: number;
+	serviceId?: number;
 	forceHide: boolean;
 	pageMode: PageMode;
 }
