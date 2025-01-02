@@ -22,7 +22,12 @@ export const serviceRoutes: Routes = [
 		path: 'add',
 		component: AddCostComponent,
 		title: 'Dodajanje servisa - Autofueled',
-		data: { title: 'Dodaj nov servis', onlyServices: true, resetCache: ['Stroški - Autofueled'], cache: true },
+		data: {
+			title: 'Dodaj nov servis',
+			onlyServices: true,
+			resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'],
+			cache: true,
+		},
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 	{

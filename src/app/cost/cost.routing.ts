@@ -21,7 +21,7 @@ export const costRoutes: Routes = [
 		path: 'add',
 		component: AddCostComponent,
 		title: 'Dodajanje stroška - Autofueled',
-		data: { title: 'Dodaj nov strošek', resetCache: ['Stroški - Autofueled'], cache: true },
+		data: { title: 'Dodaj nov strošek', resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 	{
@@ -34,7 +34,7 @@ export const costRoutes: Routes = [
 		path: ':costId/edit',
 		component: EditCostComponent,
 		title: 'Urejanje stroška - Autofueled',
-		data: { title: 'Uredi strošek', resetCache: ['Stroški - Autofueled'], cache: true },
+		data: { title: 'Uredi strošek', resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'], cache: true },
 		resolve: { costTypesResponse: costTypesResolver },
 	},
 ];
