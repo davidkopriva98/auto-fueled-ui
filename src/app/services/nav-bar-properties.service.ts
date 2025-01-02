@@ -125,6 +125,11 @@ export class NavBarPropertiesService {
 				this.subtitle.set(properties.title);
 				this.allowFairlyLights.set(true);
 				break;
+			case PageMode.ALL_SERVICES:
+				this.vehicleId.set(properties.vehicleId);
+				this.subtitle.set(properties.title);
+				this.allowFairlyLights.set(true);
+				break;
 			case PageMode.CONSUMPTION_DETAILS:
 				this.vehicleId.set(properties.vehicleId);
 				this.subtitle.set(properties.title);
