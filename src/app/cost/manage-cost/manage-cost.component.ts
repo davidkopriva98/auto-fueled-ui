@@ -8,8 +8,8 @@ import {
 	input,
 	numberAttribute,
 	signal,
+	untracked,
 } from '@angular/core';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CostForm } from '../entities/cost-form';
 import { CostType } from '../../cost-type/entities/cost-type';
@@ -19,7 +19,7 @@ import { MatInput } from '@angular/material/input';
 import { KeyValuePipe, Location, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
-import { MatFabButton, MatIconAnchor, MatIconButton, MatMiniFabButton } from '@angular/material/button';
+import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
@@ -37,7 +37,6 @@ import { UserService } from '../../services/user.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Cost } from '../entities/cost';
 import { format } from 'date-fns';
-import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
@@ -53,7 +52,6 @@ import { SelectLocationFromMapComponent } from '../../map/dialogs/select-locatio
 	selector: 'app-manage-cost',
 	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		MatError,
 		MatFormField,
@@ -62,7 +60,6 @@ import { SelectLocationFromMapComponent } from '../../map/dialogs/select-locatio
 		NgIf,
 		InputDateComponent,
 		MatIcon,
-		MatIconAnchor,
 		MatPrefix,
 		MatHint,
 		CdkTextareaAutosize,
@@ -74,7 +71,6 @@ import { SelectLocationFromMapComponent } from '../../map/dialogs/select-locatio
 		MatSuffix,
 		MatFabButton,
 		TitleCasePipe,
-		RouterLink,
 		MatChipListbox,
 		MatChipOption,
 		ManageCostServiceItemCardComponent,
@@ -160,7 +156,7 @@ export class ManageCostComponent extends BaseComponent {
 
 		effect(() => {
 			if (this.onlyServices()) {
-				this.costForm.controls.costType.setValue(this.costTypes().find((value) => value.id === 7)!);
+				untracked(() => this.costForm.controls.costType.setValue(this.costTypes().find((value) => value.id === 7)!));
 				this.costForm.controls.costType.disable();
 			} else {
 				this.costForm.controls.costType.enable();
