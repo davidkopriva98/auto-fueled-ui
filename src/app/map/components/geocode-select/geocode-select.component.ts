@@ -20,13 +20,12 @@ import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-	selector: 'app-geocode-select',
-	standalone: true,
-	imports: [MatButton, MatIcon, MatIconButton, NgOptimizedImage, MatButtonToggleGroup, MatButtonToggle],
-	templateUrl: './geocode-select.component.html',
-	styleUrl: './geocode-select.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [fadeInOut],
+    selector: 'app-geocode-select',
+    imports: [MatButton, MatIcon, MatIconButton, NgOptimizedImage, MatButtonToggleGroup, MatButtonToggle],
+    templateUrl: './geocode-select.component.html',
+    styleUrl: './geocode-select.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [fadeInOut]
 })
 export class GeocodeSelectComponent implements OnInit {
 	@Input({ required: true }) geoSearchLocations!: BehaviorSubject<NominatimGeocode[]>;

@@ -18,21 +18,20 @@ import { BaseComponent } from '../../helpers/base-component';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
-	selector: 'app-manage-petrol-station.ts',
-	templateUrl: './manage-petrol-station.component.html',
-	styleUrls: ['./manage-petrol-station.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		MatFormFieldModule,
-		MatInputModule,
-		NgIf,
-		ImageUploadComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSlideToggle,
-	],
+    selector: 'app-manage-petrol-station.ts',
+    templateUrl: './manage-petrol-station.component.html',
+    styleUrls: ['./manage-petrol-station.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        ImageUploadComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSlideToggle,
+    ]
 })
 export class ManagePetrolStationComponent extends BaseComponent {
 	image?: string | ArrayBuffer;

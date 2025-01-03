@@ -30,26 +30,25 @@ import { PageMode } from '../../helpers/page-mode.enum';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
-	selector: 'app-vehicle-analytics',
-	templateUrl: './vehicle-analytics.component.html',
-	styleUrls: ['./vehicle-analytics.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		MtxLoaderModule,
-		MatIconModule,
-		MatDividerModule,
-		RouterLink,
-		MatCardModule,
-		NgOptimizedImage,
-		DecimalPipe,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
-		MatSidenavModule,
-	],
+    selector: 'app-vehicle-analytics',
+    templateUrl: './vehicle-analytics.component.html',
+    styleUrls: ['./vehicle-analytics.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        MtxLoaderModule,
+        MatIconModule,
+        MatDividerModule,
+        RouterLink,
+        MatCardModule,
+        NgOptimizedImage,
+        DecimalPipe,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        BottomAllAppsButtonComponent,
+        AllAppsComponent,
+        MatSidenavModule,
+    ]
 })
 export class VehicleAnalyticsComponent extends BaseComponent {
 	vehicle: WritableSignal<Vehicle | undefined> = signal(undefined);

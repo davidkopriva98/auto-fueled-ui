@@ -9,8 +9,7 @@ import { MatListModule } from '@angular/material/list';
     selector: 'app-manage-default-sort-bottom-sheet',
     templateUrl: './manage-default-sort-bottom-sheet.component.html',
     styleUrls: ['./manage-default-sort-bottom-sheet.component.scss'],
-    standalone: true,
-    imports: [MatListModule, MatLineModule],
+    imports: [MatListModule, MatLineModule]
 })
 export class ManageDefaultSortBottomSheetComponent {
 	constructor(

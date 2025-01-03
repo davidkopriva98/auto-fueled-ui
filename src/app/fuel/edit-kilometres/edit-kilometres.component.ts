@@ -17,25 +17,24 @@ import { MatButtonModule } from '@angular/material/button';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-edit-kilometres',
-	templateUrl: './edit-kilometres.component.html',
-	styleUrls: ['./edit-kilometres.component.scss'],
-	animations: [fadeSlideInOut],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		NgIf,
-		MtxLoaderModule,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		MatFormFieldModule,
-		MatInputModule,
-		MatIconModule,
-		MatSlideToggleModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatButtonModule,
-	],
+    selector: 'app-edit-kilometres',
+    templateUrl: './edit-kilometres.component.html',
+    styleUrls: ['./edit-kilometres.component.scss'],
+    animations: [fadeSlideInOut],
+    imports: [
+        NavBarComponent,
+        NgIf,
+        MtxLoaderModule,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        MatIconModule,
+        MatSlideToggleModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatButtonModule,
+    ]
 })
 export class EditKilometresComponent extends GenericEdit {
 	showAdvancedSettings = signal(false);

@@ -5,12 +5,11 @@ import { GHRoute } from '../../entities/GHRoute';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
-	selector: 'app-route-select',
-	standalone: true,
-	imports: [MatButton, MatButtonToggle, MatButtonToggleGroup],
-	templateUrl: './route-select.component.html',
-	styleUrl: './route-select.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-route-select',
+    imports: [MatButton, MatButtonToggle, MatButtonToggleGroup],
+    templateUrl: './route-select.component.html',
+    styleUrl: './route-select.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RouteSelectComponent {
 	@Input({ required: true }) routes!: Signal<GHRoute[]>;

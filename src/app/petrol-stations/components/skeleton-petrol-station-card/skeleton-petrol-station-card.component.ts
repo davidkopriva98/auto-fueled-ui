@@ -6,7 +6,6 @@ import { MatCardModule } from '@angular/material/card';
     templateUrl: './skeleton-petrol-station-card.component.html',
     styleUrls: ['./skeleton-petrol-station-card.component.scss'],
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
-    imports: [MatCardModule],
+    imports: [MatCardModule]
 })
 export class SkeletonPetrolStationCardComponent {}

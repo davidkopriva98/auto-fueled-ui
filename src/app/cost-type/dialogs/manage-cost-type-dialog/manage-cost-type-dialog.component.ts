@@ -9,12 +9,11 @@ import { CostTypeRestApiService } from '../../services/cost-type-rest-api.servic
 import { ManageCostItemDialogComponent } from '../../../cost/dialog/manage-cost-item-dialog/manage-cost-item-dialog.component';
 
 @Component({
-	selector: 'app-manage-cost-type-dialog',
-	standalone: true,
-	imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
-	templateUrl: './manage-cost-type-dialog.component.html',
-	styleUrl: './manage-cost-type-dialog.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-manage-cost-type-dialog',
+    imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
+    templateUrl: './manage-cost-type-dialog.component.html',
+    styleUrl: './manage-cost-type-dialog.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ManageCostTypeDialogComponent {
 	protected title!: string;

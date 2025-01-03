@@ -29,12 +29,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
 @Component({
-	selector: 'app-input-litres',
-	templateUrl: './input-litres.component.html',
-	styleUrls: ['./input-litres.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, NgIf, MatButtonModule],
+    selector: 'app-input-litres',
+    templateUrl: './input-litres.component.html',
+    styleUrls: ['./input-litres.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, NgIf, MatButtonModule]
 })
 export class InputLitresComponent implements OnInit, OnDestroy {
 	@Input() showConsumption = true;

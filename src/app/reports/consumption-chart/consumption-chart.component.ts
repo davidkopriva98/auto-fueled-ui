@@ -20,11 +20,10 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 
 @Component({
-	selector: 'app-consumption-chart',
-	standalone: true,
-	imports: [CommonModule, MatSnackBarModule],
-	templateUrl: './consumption-chart.component.html',
-	styleUrls: ['./consumption-chart.component.scss'],
+    selector: 'app-consumption-chart',
+    imports: [CommonModule, MatSnackBarModule],
+    templateUrl: './consumption-chart.component.html',
+    styleUrls: ['./consumption-chart.component.scss']
 })
 export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('consumptionChart') consumptionChart?: ElementRef<HTMLCanvasElement>;

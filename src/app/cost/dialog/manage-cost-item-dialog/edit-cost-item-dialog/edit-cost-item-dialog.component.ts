@@ -12,28 +12,27 @@ import { CostItem } from '../../../entities/cost-item';
 import { DIALOG_DATA } from '@angular/cdk/dialog';
 
 @Component({
-	selector: 'app-edit-cost-item-dialog',
-	standalone: true,
-	imports: [
-		MatDialogTitle,
-		MatDialogContent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		MatError,
-		MatFormField,
-		MatHint,
-		MatInput,
-		MatLabel,
-		NgIf,
-		MatSuffix,
-		CdkTextareaAutosize,
-		MatDialogActions,
-		MatButton,
-		UpperCasePipe,
-	],
-	templateUrl: '../manage-cost-item-dialog.component.html',
-	styleUrl: '../manage-cost-item-dialog.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-edit-cost-item-dialog',
+    imports: [
+        MatDialogTitle,
+        MatDialogContent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        MatError,
+        MatFormField,
+        MatHint,
+        MatInput,
+        MatLabel,
+        NgIf,
+        MatSuffix,
+        CdkTextareaAutosize,
+        MatDialogActions,
+        MatButton,
+        UpperCasePipe,
+    ],
+    templateUrl: '../manage-cost-item-dialog.component.html',
+    styleUrl: '../manage-cost-item-dialog.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EditCostItemDialogComponent extends ManageCostItemDialogComponent {
 	private data = inject<CostItem>(DIALOG_DATA);

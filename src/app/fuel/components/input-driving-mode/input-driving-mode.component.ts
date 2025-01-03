@@ -3,11 +3,10 @@ import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/
 import { FormControl } from '@angular/forms';
 
 @Component({
-	selector: 'app-input-driving-mode',
-	templateUrl: './input-driving-mode.component.html',
-	styleUrls: ['./input-driving-mode.component.scss'],
-	standalone: true,
-	imports: [MatButtonToggleModule],
+    selector: 'app-input-driving-mode',
+    templateUrl: './input-driving-mode.component.html',
+    styleUrls: ['./input-driving-mode.component.scss'],
+    imports: [MatButtonToggleModule]
 })
 export class InputDrivingModeComponent {
 	disable = input(false);

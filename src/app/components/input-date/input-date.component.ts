@@ -7,11 +7,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-	selector: 'app-input-date',
-	templateUrl: './input-date.component.html',
-	styleUrls: ['./input-date.component.scss'],
-	standalone: true,
-	imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule],
+    selector: 'app-input-date',
+    templateUrl: './input-date.component.html',
+    styleUrls: ['./input-date.component.scss'],
+    imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule]
 })
 export class InputDateComponent {
 	datetimeFormControl = input.required<FormControl<Date | null>>();

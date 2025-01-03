@@ -17,13 +17,12 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-all-cost-types',
-	standalone: true,
-	imports: [MatFabButton, MatIcon, NavBarComponent, CostTypeRowComponent, RouterLink, MtxLoader],
-	templateUrl: './all-cost-types.component.html',
-	styleUrl: './all-cost-types.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION(150)],
+    selector: 'app-all-cost-types',
+    imports: [MatFabButton, MatIcon, NavBarComponent, CostTypeRowComponent, RouterLink, MtxLoader],
+    templateUrl: './all-cost-types.component.html',
+    styleUrl: './all-cost-types.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [ITEMS_ANIMATION, LIST_ANIMATION(150)]
 })
 export class AllCostTypesComponent extends BaseComponent {
 	costTypesResponse = input.required<HttpResponse<CostType[]>>();

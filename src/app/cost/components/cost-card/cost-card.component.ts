@@ -8,12 +8,11 @@ import { NgOptimizedImage, TitleCasePipe, UpperCasePipe } from '@angular/common'
 import { CostImageService } from '../../services/cost-image.service';
 
 @Component({
-	selector: 'app-cost-card',
-	standalone: true,
-	imports: [MatCard, RouterLink, DateFnsPipe, MatIcon, NgOptimizedImage, UpperCasePipe, TitleCasePipe],
-	templateUrl: './cost-card.component.html',
-	styleUrl: './cost-card.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-cost-card',
+    imports: [MatCard, RouterLink, DateFnsPipe, MatIcon, NgOptimizedImage, UpperCasePipe, TitleCasePipe],
+    templateUrl: './cost-card.component.html',
+    styleUrl: './cost-card.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CostCardComponent {
 	cost = input.required<Cost>();

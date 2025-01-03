@@ -27,21 +27,20 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 import { TripsPopoverComponent } from '../../trips/components/trips-popover/trips-popover.component';
 
 @Component({
-	selector: 'app-nav-bar',
-	templateUrl: './nav-bar.component.html',
-	styleUrls: ['./nav-bar.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		MatToolbarModule,
-		MatButtonModule,
-		MatIconModule,
-		AuthButtonComponent,
-		MatProgressBarModule,
-		MtxPopoverModule,
-		TripsPopoverComponent,
-		RouterLink,
-	],
+    selector: 'app-nav-bar',
+    templateUrl: './nav-bar.component.html',
+    styleUrls: ['./nav-bar.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatToolbarModule,
+        MatButtonModule,
+        MatIconModule,
+        AuthButtonComponent,
+        MatProgressBarModule,
+        MtxPopoverModule,
+        TripsPopoverComponent,
+        RouterLink,
+    ]
 })
 export class NavBarComponent {
 	showLoading: WritableSignal<boolean> = signal(false);

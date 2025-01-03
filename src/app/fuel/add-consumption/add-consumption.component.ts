@@ -53,30 +53,29 @@ import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.s
 import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.helper';
 
 @Component({
-	selector: 'app-add-consumption',
-	templateUrl: './add-consumption.component.html',
-	styleUrls: ['./add-consumption.component.scss'],
-	animations: [slideVertical, fadeSlideInOut],
-	standalone: true,
-	imports: [
-		NgIf,
-		MtxLoaderModule,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		InputDateComponent,
-		MatFormFieldModule,
-		MatInputModule,
-		MatIconModule,
-		MatButtonModule,
-		InputLitresComponent,
-		InputLocationComponent,
-		InputDrivingModeComponent,
-		TextFieldModule,
-		MatSlideToggleModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatDialogModule,
-	],
+    selector: 'app-add-consumption',
+    templateUrl: './add-consumption.component.html',
+    styleUrls: ['./add-consumption.component.scss'],
+    animations: [slideVertical, fadeSlideInOut],
+    imports: [
+        NgIf,
+        MtxLoaderModule,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        InputDateComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        MatIconModule,
+        MatButtonModule,
+        InputLitresComponent,
+        InputLocationComponent,
+        InputDrivingModeComponent,
+        TextFieldModule,
+        MatSlideToggleModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatDialogModule,
+    ]
 })
 export class AddConsumptionComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

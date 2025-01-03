@@ -37,25 +37,24 @@ import { PageMode } from '../../helpers/page-mode.enum';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
-	selector: 'app-cost-details',
-	standalone: true,
-	imports: [
-		MtxLoader,
-		DateFnsPipe,
-		LabelManageComponent,
-		MatIcon,
-		NgOptimizedImage,
-		TitleCasePipe,
-		CostItemCardComponent,
-		OpenLayersMapComponent,
-		FileCardComponent,
-		CostServiceItemCardComponent,
-	],
-	templateUrl: './cost-details.component.html',
-	styleUrl: './cost-details.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [collapse, expand],
-	providers: [FileNamePipe],
+    selector: 'app-cost-details',
+    imports: [
+        MtxLoader,
+        DateFnsPipe,
+        LabelManageComponent,
+        MatIcon,
+        NgOptimizedImage,
+        TitleCasePipe,
+        CostItemCardComponent,
+        OpenLayersMapComponent,
+        FileCardComponent,
+        CostServiceItemCardComponent,
+    ],
+    templateUrl: './cost-details.component.html',
+    styleUrl: './cost-details.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    animations: [collapse, expand],
+    providers: [FileNamePipe]
 })
 export class CostDetailsComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });

@@ -10,18 +10,17 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-	selector: 'app-colour-severity-dialog',
-	templateUrl: './colour-severity-dialog.component.html',
-	styleUrls: ['./colour-severity-dialog.component.scss'],
-	standalone: true,
-	imports: [
-		ReactiveFormsModule,
-		MtxColorpickerModule,
-		MatDialogModule,
-		MatFormFieldModule,
-		MatInputModule,
-		MatButtonModule,
-	],
+    selector: 'app-colour-severity-dialog',
+    templateUrl: './colour-severity-dialog.component.html',
+    styleUrls: ['./colour-severity-dialog.component.scss'],
+    imports: [
+        ReactiveFormsModule,
+        MtxColorpickerModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+    ]
 })
 export class ColourSeverityDialogComponent implements OnInit {
 	severityForm = new FormGroup<SeverityForm>({

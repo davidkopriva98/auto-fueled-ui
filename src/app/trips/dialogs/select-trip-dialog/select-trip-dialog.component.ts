@@ -13,20 +13,19 @@ import { SelectTripsComponent } from '../../components/select-trips/select-trips
 import { TripDescriptionsHelper } from '../../helpers/trip-descriptions.helper';
 
 @Component({
-	selector: 'app-select-trip-dialog',
-	standalone: true,
-	imports: [
-		MatDialogTitle,
-		MatDialogContent,
-		MtxLoader,
-		MatDialogActions,
-		MatButton,
-		MatDialogClose,
-		SelectTripsComponent,
-	],
-	templateUrl: './select-trip-dialog.component.html',
-	styleUrl: './select-trip-dialog.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-select-trip-dialog',
+    imports: [
+        MatDialogTitle,
+        MatDialogContent,
+        MtxLoader,
+        MatDialogActions,
+        MatButton,
+        MatDialogClose,
+        SelectTripsComponent,
+    ],
+    templateUrl: './select-trip-dialog.component.html',
+    styleUrl: './select-trip-dialog.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SelectTripDialogComponent {
 	loading = signal(true);

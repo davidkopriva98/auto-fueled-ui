@@ -30,24 +30,23 @@ import { PageMode } from '../../helpers/page-mode.enum';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
 
 @Component({
-	selector: 'app-vehicle-severity',
-	templateUrl: './vehicle-severity.component.html',
-	styleUrls: ['./vehicle-severity.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		MtxLoaderModule,
-		ColourCardComponent,
-		SkeletonColourCardComponent,
-		NgOptimizedImage,
-		NavBarComponent,
-		MatIconModule,
-		MatButtonModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatDialogModule,
-	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
+    selector: 'app-vehicle-severity',
+    templateUrl: './vehicle-severity.component.html',
+    styleUrls: ['./vehicle-severity.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MtxLoaderModule,
+        ColourCardComponent,
+        SkeletonColourCardComponent,
+        NgOptimizedImage,
+        NavBarComponent,
+        MatIconModule,
+        MatButtonModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatDialogModule,
+    ],
+    animations: [ITEMS_ANIMATION, LIST_ANIMATION()]
 })
 export class VehicleSeverityComponent extends BaseComponent {
 	loading: WritableSignal<boolean> = signal(true);

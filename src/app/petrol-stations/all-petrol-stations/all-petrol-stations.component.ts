@@ -17,23 +17,22 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-all-petrol-stations',
-	templateUrl: './all-petrol-stations.component.html',
-	styleUrls: ['./all-petrol-stations.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		PetrolStationCardComponent,
-		MtxLoaderModule,
-		SkeletonPetrolStationCardComponent,
-		MatButtonModule,
-		RouterLink,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION(50)],
+    selector: 'app-all-petrol-stations',
+    templateUrl: './all-petrol-stations.component.html',
+    styleUrls: ['./all-petrol-stations.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        PetrolStationCardComponent,
+        MtxLoaderModule,
+        SkeletonPetrolStationCardComponent,
+        MatButtonModule,
+        RouterLink,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+    ],
+    animations: [ITEMS_ANIMATION, LIST_ANIMATION(50)]
 })
 export class AllPetrolStationsComponent extends BaseComponent {
 	petrolStations: PetrolStation[] = [];

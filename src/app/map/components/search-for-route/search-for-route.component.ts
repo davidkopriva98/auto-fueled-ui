@@ -26,24 +26,23 @@ import { NgOptimizedImage } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
-	selector: 'app-search-for-route',
-	standalone: true,
-	imports: [
-		FormsModule,
-		MatFabButton,
-		MatFormField,
-		MatIcon,
-		ReactiveFormsModule,
-		MatInput,
-		MatIconButton,
-		MatSuffix,
-		NgOptimizedImage,
-		MatMenuModule,
-	],
-	templateUrl: './search-for-route.component.html',
-	styleUrl: './search-for-route.component.scss',
-	animations: [fadeInExpand(), fadeOutCollapse()],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-search-for-route',
+    imports: [
+        FormsModule,
+        MatFabButton,
+        MatFormField,
+        MatIcon,
+        ReactiveFormsModule,
+        MatInput,
+        MatIconButton,
+        MatSuffix,
+        NgOptimizedImage,
+        MatMenuModule,
+    ],
+    templateUrl: './search-for-route.component.html',
+    styleUrl: './search-for-route.component.scss',
+    animations: [fadeInExpand(), fadeOutCollapse()],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SearchForRouteComponent implements OnInit {
 	@Input({ required: true }) gpsDisabled!: WritableSignal<boolean>;

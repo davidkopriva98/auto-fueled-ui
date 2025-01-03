@@ -8,11 +8,10 @@ import { BaseComponent } from '../helpers/base-component';
 import { PageMode } from '../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-page-not-found',
-	templateUrl: './page-not-found.component.html',
-	styleUrls: ['./page-not-found.component.scss'],
-	standalone: true,
-	imports: [NavBarComponent, NgOptimizedImage, MatButtonModule, RouterLink, MatBottomSheetModule],
+    selector: 'app-page-not-found',
+    templateUrl: './page-not-found.component.html',
+    styleUrls: ['./page-not-found.component.scss'],
+    imports: [NavBarComponent, NgOptimizedImage, MatButtonModule, RouterLink, MatBottomSheetModule]
 })
 export class PageNotFoundComponent extends BaseComponent {
 	constructor() {

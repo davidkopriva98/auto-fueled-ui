@@ -13,20 +13,19 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-all-stops-map',
-	templateUrl: './all-stops-map.component.html',
-	styleUrls: ['./all-stops-map.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		MtxLoaderModule,
-		NavBarComponent,
-		OpenLayersMapComponent,
-		NgOptimizedImage,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-	],
+    selector: 'app-all-stops-map',
+    templateUrl: './all-stops-map.component.html',
+    styleUrls: ['./all-stops-map.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MtxLoaderModule,
+        NavBarComponent,
+        OpenLayersMapComponent,
+        NgOptimizedImage,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        BottomAllAppsButtonComponent,
+    ]
 })
 export class AllStopsMapComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

@@ -9,11 +9,10 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog.component';
 
 @Component({
-	selector: 'app-edit-part-consumption-bottom-sheet',
-	templateUrl: './edit-part-consumption-bottom-sheet.component.html',
-	styleUrls: ['./edit-part-consumption-bottom-sheet.component.scss'],
-	standalone: true,
-	imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule],
+    selector: 'app-edit-part-consumption-bottom-sheet',
+    templateUrl: './edit-part-consumption-bottom-sheet.component.html',
+    styleUrls: ['./edit-part-consumption-bottom-sheet.component.scss'],
+    imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule]
 })
 export class EditPartConsumptionBottomSheetComponent {
 	constructor(

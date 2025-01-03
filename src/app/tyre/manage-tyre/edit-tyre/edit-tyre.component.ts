@@ -21,30 +21,29 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
-	selector: 'app-edit-tyre',
-	templateUrl: '../manage-tyre.component.html',
-	styleUrls: ['../manage-tyre.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		MatFormFieldModule,
-		MatInputModule,
-		NgIf,
-		MatSelectModule,
-		NgFor,
-		MatOptionModule,
-		MatButtonModule,
-		MatIconModule,
-		KeyValuePipe,
-		TyreTypeFriendlyNamePipe,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatChipsModule,
-		TyreLocationFriendlyNamePipe,
-		MatSlideToggleModule,
-	],
+    selector: 'app-edit-tyre',
+    templateUrl: '../manage-tyre.component.html',
+    styleUrls: ['../manage-tyre.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        MatSelectModule,
+        NgFor,
+        MatOptionModule,
+        MatButtonModule,
+        MatIconModule,
+        KeyValuePipe,
+        TyreTypeFriendlyNamePipe,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatChipsModule,
+        TyreLocationFriendlyNamePipe,
+        MatSlideToggleModule,
+    ]
 })
 export class EditTyreComponent extends ManageTyreComponent {
 	tyreId = input.required({ transform: (v) => numberAttribute(v, -1) });

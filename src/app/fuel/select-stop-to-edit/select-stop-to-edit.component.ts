@@ -12,21 +12,20 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-select-stop-to-edit',
-	templateUrl: './select-stop-to-edit.component.html',
-	styleUrls: ['./select-stop-to-edit.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		NavBarComponent,
-		NgIf,
-		MtxLoaderModule,
-		NgFor,
-		StopInsetComponent,
-		RouterLink,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-	],
+    selector: 'app-select-stop-to-edit',
+    templateUrl: './select-stop-to-edit.component.html',
+    styleUrls: ['./select-stop-to-edit.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        NgIf,
+        MtxLoaderModule,
+        NgFor,
+        StopInsetComponent,
+        RouterLink,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+    ]
 })
 export class SelectStopToEditComponent extends BaseComponent {
 	consumptionId = input.required<number>();

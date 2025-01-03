@@ -26,30 +26,29 @@ import { PageMode } from '../../helpers/page-mode.enum';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
-	selector: 'app-manage-tyre',
-	templateUrl: './manage-tyre.component.html',
-	styleUrls: ['./manage-tyre.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		MatFormFieldModule,
-		MatInputModule,
-		NgIf,
-		MatSelectModule,
-		NgFor,
-		MatOptionModule,
-		MatButtonModule,
-		MatIconModule,
-		KeyValuePipe,
-		TyreTypeFriendlyNamePipe,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatChipsModule,
-		TyreLocationFriendlyNamePipe,
-		MatSlideToggleModule,
-	],
+    selector: 'app-manage-tyre',
+    templateUrl: './manage-tyre.component.html',
+    styleUrls: ['./manage-tyre.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        MatSelectModule,
+        NgFor,
+        MatOptionModule,
+        MatButtonModule,
+        MatIconModule,
+        KeyValuePipe,
+        TyreTypeFriendlyNamePipe,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatChipsModule,
+        TyreLocationFriendlyNamePipe,
+        MatSlideToggleModule,
+    ]
 })
 export class ManageTyreComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

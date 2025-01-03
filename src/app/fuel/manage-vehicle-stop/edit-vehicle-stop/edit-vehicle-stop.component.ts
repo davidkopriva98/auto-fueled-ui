@@ -26,25 +26,24 @@ import countryDataSl from 'i18n-iso-countries/langs/sl.json';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
 
 @Component({
-	selector: 'app-edit-vehicle-stop',
-	templateUrl: '../manage-vehicle-stop.component.html',
-	styleUrls: ['../manage-vehicle-stop.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		InputDateComponent,
-		InputLitresComponent,
-		InputLocationComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatDialogModule,
-		MtxLoaderModule,
-		NgIf,
-	],
+    selector: 'app-edit-vehicle-stop',
+    templateUrl: '../manage-vehicle-stop.component.html',
+    styleUrls: ['../manage-vehicle-stop.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        InputDateComponent,
+        InputLitresComponent,
+        InputLocationComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatDialogModule,
+        MtxLoaderModule,
+        NgIf,
+    ]
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent {
 	stopId = input.required<number>();

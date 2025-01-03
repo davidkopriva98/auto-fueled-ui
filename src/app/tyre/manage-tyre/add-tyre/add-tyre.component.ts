@@ -20,30 +20,29 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 @Component({
-	selector: 'app-add-tyre',
-	templateUrl: '../manage-tyre.component.html',
-	styleUrls: ['../manage-tyre.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		MatFormFieldModule,
-		MatInputModule,
-		NgIf,
-		MatSelectModule,
-		NgFor,
-		MatOptionModule,
-		MatButtonModule,
-		MatIconModule,
-		KeyValuePipe,
-		TyreTypeFriendlyNamePipe,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatChipsModule,
-		TyreLocationFriendlyNamePipe,
-		MatSlideToggleModule,
-	],
+    selector: 'app-add-tyre',
+    templateUrl: '../manage-tyre.component.html',
+    styleUrls: ['../manage-tyre.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        MatSelectModule,
+        NgFor,
+        MatOptionModule,
+        MatButtonModule,
+        MatIconModule,
+        KeyValuePipe,
+        TyreTypeFriendlyNamePipe,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatChipsModule,
+        TyreLocationFriendlyNamePipe,
+        MatSlideToggleModule,
+    ]
 })
 export class AddTyreComponent extends ManageTyreComponent {
 	private tyreApi = inject(TyreRestApiService);

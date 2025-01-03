@@ -23,24 +23,23 @@ import { MatDialog } from '@angular/material/dialog';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
 
 @Component({
-	selector: 'app-input-location',
-	templateUrl: './input-location.component.html',
-	styleUrls: ['./input-location.component.scss'],
-	standalone: true,
-	imports: [
-		MatFormFieldModule,
-		MatInputModule,
-		ReactiveFormsModule,
-		MatIconModule,
-		MatButtonModule,
-		NgIf,
-		MatAutocompleteModule,
-		NgFor,
-		MatOptionModule,
-		MatProgressSpinnerModule,
-		AsyncPipe,
-		RouterLink,
-	],
+    selector: 'app-input-location',
+    templateUrl: './input-location.component.html',
+    styleUrls: ['./input-location.component.scss'],
+    imports: [
+        MatFormFieldModule,
+        MatInputModule,
+        ReactiveFormsModule,
+        MatIconModule,
+        MatButtonModule,
+        NgIf,
+        MatAutocompleteModule,
+        NgFor,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        AsyncPipe,
+        RouterLink,
+    ]
 })
 export class InputLocationComponent implements OnInit {
 	@Input() latitudeFormControl?: FormControl<number | null>;

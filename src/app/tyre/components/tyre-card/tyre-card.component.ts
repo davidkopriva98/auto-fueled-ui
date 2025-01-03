@@ -16,27 +16,26 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 
 @Component({
-	selector: 'app-tyre-card',
-	templateUrl: './tyre-card.component.html',
-	styleUrls: ['./tyre-card.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		MatCardModule,
-		MatDividerModule,
-		TyreIconComponent,
-		NgIf,
-		MatButtonModule,
-		RouterLink,
-		MatIconModule,
-		TyreTypeFriendlyNamePipe,
-		SplitPipe,
-		KeyValuePipe,
-		TyreLocationFriendlyNamePipe,
-		NgForOf,
-		MatSnackBarModule,
-		UpperCasePipe,
-	],
+    selector: 'app-tyre-card',
+    templateUrl: './tyre-card.component.html',
+    styleUrls: ['./tyre-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatCardModule,
+        MatDividerModule,
+        TyreIconComponent,
+        NgIf,
+        MatButtonModule,
+        RouterLink,
+        MatIconModule,
+        TyreTypeFriendlyNamePipe,
+        SplitPipe,
+        KeyValuePipe,
+        TyreLocationFriendlyNamePipe,
+        NgForOf,
+        MatSnackBarModule,
+        UpperCasePipe,
+    ]
 })
 export class TyreCardComponent {
 	@Input({ required: true }) tyre!: Tyre;

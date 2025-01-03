@@ -7,12 +7,11 @@ import { NgOptimizedImage } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 
 @Component({
-	selector: 'app-petrol-station-card',
-	templateUrl: './petrol-station-card.component.html',
-	styleUrls: ['./petrol-station-card.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MatCardModule, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
+    selector: 'app-petrol-station-card',
+    templateUrl: './petrol-station-card.component.html',
+    styleUrls: ['./petrol-station-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [MatCardModule, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage]
 })
 export class PetrolStationCardComponent {
 	petrolStation = input.required<PetrolStation>();

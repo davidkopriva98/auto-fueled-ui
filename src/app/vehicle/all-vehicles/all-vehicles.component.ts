@@ -25,30 +25,29 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-all-vehicles',
-	templateUrl: './all-vehicles.component.html',
-	styleUrls: ['./all-vehicles.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		NavBarComponent,
-		MatSidenavModule,
-		MatMenuModule,
-		RouterLink,
-		MatIconModule,
-		VehicleCardComponent,
-		MatDividerModule,
-		MtxLoaderModule,
-		SkeletonVehicleCardComponent,
-		NgOptimizedImage,
-		MatButtonModule,
-		FooterComponent,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
-	],
-	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
+    selector: 'app-all-vehicles',
+    templateUrl: './all-vehicles.component.html',
+    styleUrls: ['./all-vehicles.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        MatSidenavModule,
+        MatMenuModule,
+        RouterLink,
+        MatIconModule,
+        VehicleCardComponent,
+        MatDividerModule,
+        MtxLoaderModule,
+        SkeletonVehicleCardComponent,
+        NgOptimizedImage,
+        MatButtonModule,
+        FooterComponent,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        BottomAllAppsButtonComponent,
+        AllAppsComponent,
+    ],
+    animations: [LIST_ANIMATION(), ITEMS_ANIMATION]
 })
 export class AllVehiclesComponent extends BaseComponent implements OnInit {
 	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);

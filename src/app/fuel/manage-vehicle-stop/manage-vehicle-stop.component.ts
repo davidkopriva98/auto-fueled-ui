@@ -25,26 +25,25 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-manage-vehicle-stop',
-	templateUrl: './manage-vehicle-stop.component.html',
-	styleUrls: ['./manage-vehicle-stop.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		InputDateComponent,
-		InputLitresComponent,
-		InputLocationComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatDialogModule,
-		MtxLoaderModule,
-		NgIf,
-	],
-	providers: [],
+    selector: 'app-manage-vehicle-stop',
+    templateUrl: './manage-vehicle-stop.component.html',
+    styleUrls: ['./manage-vehicle-stop.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        InputDateComponent,
+        InputLitresComponent,
+        InputLocationComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatDialogModule,
+        MtxLoaderModule,
+        NgIf,
+    ],
+    providers: []
 })
 export class ManageVehicleStopComponent extends BaseComponent {
 	//vehicleId = input.required<number>();

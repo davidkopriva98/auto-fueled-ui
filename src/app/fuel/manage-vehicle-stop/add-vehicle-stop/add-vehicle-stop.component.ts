@@ -16,25 +16,24 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
-	selector: 'app-add-vehicle-stop',
-	templateUrl: '../manage-vehicle-stop.component.html',
-	styleUrls: ['../manage-vehicle-stop.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		LabelManageComponent,
-		InputDateComponent,
-		InputLitresComponent,
-		InputLocationComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatDialogModule,
-		MtxLoaderModule,
-		NgIf,
-	],
+    selector: 'app-add-vehicle-stop',
+    templateUrl: '../manage-vehicle-stop.component.html',
+    styleUrls: ['../manage-vehicle-stop.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        LabelManageComponent,
+        InputDateComponent,
+        InputLitresComponent,
+        InputLocationComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatDialogModule,
+        MtxLoaderModule,
+        NgIf,
+    ]
 })
 export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 	constructor() {

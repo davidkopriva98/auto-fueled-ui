@@ -12,22 +12,21 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 import { MatDialog } from '@angular/material/dialog';
 
 @Component({
-	selector: 'app-all-changes',
-	templateUrl: './all-changes.component.html',
-	styleUrls: ['./all-changes.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		NgIf,
-		MtxLoaderModule,
-		NgFor,
-		TyreChangeCardComponent,
-		MatButtonModule,
-		RouterLink,
-		MatIconModule,
-		NgOptimizedImage,
-	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
+    selector: 'app-all-changes',
+    templateUrl: './all-changes.component.html',
+    styleUrls: ['./all-changes.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgIf,
+        MtxLoaderModule,
+        NgFor,
+        TyreChangeCardComponent,
+        MatButtonModule,
+        RouterLink,
+        MatIconModule,
+        NgOptimizedImage,
+    ],
+    animations: [ITEMS_ANIMATION, LIST_ANIMATION()]
 })
 export class AllChangesComponent implements OnInit {
 	tyreChanges: WritableSignal<TyreChange[]> = signal([]);

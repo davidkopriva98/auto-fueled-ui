@@ -13,24 +13,23 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
-	selector: 'app-bottom-cost-search-filter-type',
-	standalone: true,
-	imports: [
-		NgIf,
-		MatFormField,
-		MatLabel,
-		MatOption,
-		MatSelect,
-		TitleCasePipe,
-		FormsModule,
-		MatInput,
-		MatIconButton,
-		MatIcon,
-		MatSuffix,
-	],
-	templateUrl: './bottom-cost-search-filter-type.component.html',
-	styleUrl: './bottom-cost-search-filter-type.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-bottom-cost-search-filter-type',
+    imports: [
+        NgIf,
+        MatFormField,
+        MatLabel,
+        MatOption,
+        MatSelect,
+        TitleCasePipe,
+        FormsModule,
+        MatInput,
+        MatIconButton,
+        MatIcon,
+        MatSuffix,
+    ],
+    templateUrl: './bottom-cost-search-filter-type.component.html',
+    styleUrl: './bottom-cost-search-filter-type.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class BottomCostSearchFilterTypeComponent {
 	protected searchOrFilter = signal<string>('');

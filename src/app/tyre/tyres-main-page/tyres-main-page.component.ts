@@ -20,27 +20,26 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-tyres-main-page',
-	templateUrl: './tyres-main-page.component.html',
-	styleUrls: ['./tyres-main-page.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		NavBarComponent,
-		MatSidenavModule,
-		NgIf,
-		NgFor,
-		MatMenuModule,
-		RouterLink,
-		MatIconModule,
-		MatDividerModule,
-		MatTabsModule,
-		RouterOutlet,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
-	],
+    selector: 'app-tyres-main-page',
+    templateUrl: './tyres-main-page.component.html',
+    styleUrls: ['./tyres-main-page.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        MatSidenavModule,
+        NgIf,
+        NgFor,
+        MatMenuModule,
+        RouterLink,
+        MatIconModule,
+        MatDividerModule,
+        MatTabsModule,
+        RouterOutlet,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        BottomAllAppsButtonComponent,
+        AllAppsComponent,
+    ]
 })
 export class TyresMainPageComponent extends BaseComponent {
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });

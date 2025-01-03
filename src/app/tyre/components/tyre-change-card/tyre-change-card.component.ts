@@ -13,26 +13,25 @@ import { LabelManageComponent } from '../../../components/label-manage/label-man
 import { ITEMS_ANIMATION, LIST_ANIMATION_WITH_LEAVE } from '../../../animations/list-items.animation';
 
 @Component({
-	selector: 'app-tyre-change-card',
-	templateUrl: './tyre-change-card.component.html',
-	styleUrls: ['./tyre-change-card.component.scss'],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		MatCardModule,
-		MatIconModule,
-		MatDividerModule,
-		TyreIconComponent,
-		NgIf,
-		MatButtonModule,
-		RouterLink,
-		DateFnsPipe,
-		NgForOf,
-		TyreLocationFriendlyNamePipe,
-		NgOptimizedImage,
-		LabelManageComponent,
-	],
-	animations: [LIST_ANIMATION_WITH_LEAVE(), ITEMS_ANIMATION],
+    selector: 'app-tyre-change-card',
+    templateUrl: './tyre-change-card.component.html',
+    styleUrls: ['./tyre-change-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatCardModule,
+        MatIconModule,
+        MatDividerModule,
+        TyreIconComponent,
+        NgIf,
+        MatButtonModule,
+        RouterLink,
+        DateFnsPipe,
+        NgForOf,
+        TyreLocationFriendlyNamePipe,
+        NgOptimizedImage,
+        LabelManageComponent,
+    ],
+    animations: [LIST_ANIMATION_WITH_LEAVE(), ITEMS_ANIMATION]
 })
 export class TyreChangeCardComponent {
 	showChangeDetails: WritableSignal<boolean> = signal(false);

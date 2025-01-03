@@ -11,26 +11,25 @@ import { MtxLoader } from '@ng-matero/extensions/loader';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
-	selector: 'app-create-trip',
-	standalone: true,
-	imports: [
-		ReactiveFormsModule,
-		MatFormField,
-		MatInput,
-		MatHint,
-		MatFabButton,
-		MatIcon,
-		InputDrivingLocationComponent,
-		FormsModule,
-		MatSuffix,
-		MatLabel,
-		MatError,
-		MtxLoader,
-		MatSlideToggle,
-	],
-	templateUrl: '../create-edit-trip.component.html',
-	styleUrl: '../create-edit-trip.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-create-trip',
+    imports: [
+        ReactiveFormsModule,
+        MatFormField,
+        MatInput,
+        MatHint,
+        MatFabButton,
+        MatIcon,
+        InputDrivingLocationComponent,
+        FormsModule,
+        MatSuffix,
+        MatLabel,
+        MatError,
+        MtxLoader,
+        MatSlideToggle,
+    ],
+    templateUrl: '../create-edit-trip.component.html',
+    styleUrl: '../create-edit-trip.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CreateTripComponent extends CreateEditTripComponent {
 	constructor() {

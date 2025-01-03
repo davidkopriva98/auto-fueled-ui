@@ -32,28 +32,27 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-consumption-details',
-	templateUrl: './consumption-details.component.html',
-	styleUrls: ['./consumption-details.component.scss'],
-	animations: [fadeSlideInOut],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		MtxLoaderModule,
-		AlertComponent,
-		LabelManageComponent,
-		MatIconModule,
-		MatButtonToggleModule,
-		StopInsetComponent,
-		OpenLayersMapComponent,
-		DecimalPipe,
-		DateFnsPipe,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		LocationsComponent,
-		InputDrivingModeComponent,
-	],
+    selector: 'app-consumption-details',
+    templateUrl: './consumption-details.component.html',
+    styleUrls: ['./consumption-details.component.scss'],
+    animations: [fadeSlideInOut],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        MtxLoaderModule,
+        AlertComponent,
+        LabelManageComponent,
+        MatIconModule,
+        MatButtonToggleModule,
+        StopInsetComponent,
+        OpenLayersMapComponent,
+        DecimalPipe,
+        DateFnsPipe,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        LocationsComponent,
+        InputDrivingModeComponent,
+    ]
 })
 export class ConsumptionDetailsComponent extends BaseComponent {
 	consumptionEntity = input.required<Consumption>({ alias: 'consumption' });

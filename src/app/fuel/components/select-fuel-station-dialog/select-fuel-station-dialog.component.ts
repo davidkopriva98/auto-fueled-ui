@@ -10,7 +10,6 @@ import { MatRadioModule } from '@angular/material/radio';
     selector: 'app-select-fuel-station-dialog',
     templateUrl: './select-fuel-station-dialog.component.html',
     styleUrls: ['./select-fuel-station-dialog.component.scss'],
-    standalone: true,
     imports: [
         MatDialogModule,
         MatRadioModule,
@@ -18,7 +17,7 @@ import { MatRadioModule } from '@angular/material/radio';
         FormsModule,
         NgFor,
         MatButtonModule,
-    ],
+    ]
 })
 export class SelectFuelStationDialogComponent {
 	selectedStation?: NearestFuelPrices;

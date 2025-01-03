@@ -26,24 +26,23 @@ import { SelectTripDialogComponent } from '../../../trips/dialogs/select-trip-di
 import { Trip } from '../../../trips/entities/trip';
 
 @Component({
-	selector: 'app-input-driving-location',
-	templateUrl: './input-driving-location.component.html',
-	styleUrls: ['./input-driving-location.component.scss'],
-	animations: [fadeSlideInOut],
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		MatCheckboxModule,
-		ReactiveFormsModule,
-		FormsModule,
-		MatSliderModule,
-		MatButtonModule,
-		MatIconModule,
-		MatFormFieldModule,
-		NgOptimizedImage,
-		MatInput,
-		MatCard,
-	],
+    selector: 'app-input-driving-location',
+    templateUrl: './input-driving-location.component.html',
+    styleUrls: ['./input-driving-location.component.scss'],
+    animations: [fadeSlideInOut],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatCheckboxModule,
+        ReactiveFormsModule,
+        FormsModule,
+        MatSliderModule,
+        MatButtonModule,
+        MatIconModule,
+        MatFormFieldModule,
+        NgOptimizedImage,
+        MatInput,
+        MatCard,
+    ]
 })
 export class InputDrivingLocationComponent {
 	tripDistance = input.required<number | undefined>();

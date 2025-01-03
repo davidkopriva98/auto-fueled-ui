@@ -4,12 +4,11 @@ import { MatIcon } from '@angular/material/icon';
 import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-	selector: 'app-part-route-type-select',
-	standalone: true,
-	imports: [MatButton, MatIcon, MatIconButton, NgOptimizedImage],
-	templateUrl: './part-route-type-select.component.html',
-	styleUrl: './part-route-type-select.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-part-route-type-select',
+    imports: [MatButton, MatIcon, MatIconButton, NgOptimizedImage],
+    templateUrl: './part-route-type-select.component.html',
+    styleUrl: './part-route-type-select.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PartRouteTypeSelectComponent {
 	@Output() addToCity = new EventEmitter<unknown>();

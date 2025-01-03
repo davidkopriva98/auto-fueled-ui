@@ -17,27 +17,26 @@ import { MtxPopover, MtxPopoverTrigger } from '@ng-matero/extensions/popover';
 import { roundTo } from 'round-to';
 
 @Component({
-	selector: 'app-consumption-card',
-	templateUrl: './consumption-card.component.html',
-	styleUrls: ['./consumption-card.component.scss'],
-	standalone: true,
-	imports: [
-		MatCardModule,
-		RouterLink,
-		NgIf,
-		AlertComponent,
-		MatIconModule,
-		MatDividerModule,
-		NgFor,
-		StopInsetComponent,
-		DecimalPipe,
-		DateFnsPipe,
-		MatIconButton,
-		MatRipple,
-		MtxPopover,
-		MtxPopoverTrigger,
-		NgOptimizedImage,
-	],
+    selector: 'app-consumption-card',
+    templateUrl: './consumption-card.component.html',
+    styleUrls: ['./consumption-card.component.scss'],
+    imports: [
+        MatCardModule,
+        RouterLink,
+        NgIf,
+        AlertComponent,
+        MatIconModule,
+        MatDividerModule,
+        NgFor,
+        StopInsetComponent,
+        DecimalPipe,
+        DateFnsPipe,
+        MatIconButton,
+        MatRipple,
+        MtxPopover,
+        MtxPopoverTrigger,
+        NgOptimizedImage,
+    ]
 })
 export class ConsumptionCardComponent {
 	consumptionInput = input.required<Consumption>({ alias: 'consumption' });

@@ -20,24 +20,23 @@ import { BaseComponent } from '../../helpers/base-component';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
-	selector: 'app-manage-vehicle',
-	templateUrl: './manage-vehicle.component.html',
-	styleUrls: ['./manage-vehicle.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		MatFormFieldModule,
-		MatInputModule,
-		MatSelectModule,
-		MatOptionModule,
-		ImageUploadComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatSlideToggle,
-	],
+    selector: 'app-manage-vehicle',
+    templateUrl: './manage-vehicle.component.html',
+    styleUrls: ['./manage-vehicle.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatOptionModule,
+        ImageUploadComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatSlideToggle,
+    ]
 })
 export class ManageVehicleComponent extends BaseComponent {
 	image?: string | ArrayBuffer;

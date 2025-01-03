@@ -10,18 +10,17 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-	selector: 'app-colour-severity-dialog',
-	templateUrl: './quick-create-severity-dialog.component.html',
-	styleUrls: ['./quick-create-severity-dialog.component.scss'],
-	standalone: true,
-	imports: [
-		ReactiveFormsModule,
-		MtxColorpickerModule,
-		MatDialogModule,
-		MatFormFieldModule,
-		MatInputModule,
-		MatButtonModule,
-	],
+    selector: 'app-colour-severity-dialog',
+    templateUrl: './quick-create-severity-dialog.component.html',
+    styleUrls: ['./quick-create-severity-dialog.component.scss'],
+    imports: [
+        ReactiveFormsModule,
+        MtxColorpickerModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+    ]
 })
 export class QuickCreateSeverityDialogComponent {
 	severityForm = new FormGroup<QuickCreateSeverityForm>({

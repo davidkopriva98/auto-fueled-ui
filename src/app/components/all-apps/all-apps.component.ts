@@ -10,20 +10,19 @@ import { AuthService } from '@auth0/auth0-angular';
 import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
-	selector: 'app-all-apps',
-	standalone: true,
-	imports: [
-		CommonModule,
-		MatCardModule,
-		RouterLink,
-		NgOptimizedImage,
-		MatButtonModule,
-		MatIconModule,
-		RouterLinkActive,
-	],
-	templateUrl: './all-apps.component.html',
-	styleUrls: ['./all-apps.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-all-apps',
+    imports: [
+        CommonModule,
+        MatCardModule,
+        RouterLink,
+        NgOptimizedImage,
+        MatButtonModule,
+        MatIconModule,
+        RouterLinkActive,
+    ],
+    templateUrl: './all-apps.component.html',
+    styleUrls: ['./all-apps.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AllAppsComponent {
 	vehicleId = input.required<number>();

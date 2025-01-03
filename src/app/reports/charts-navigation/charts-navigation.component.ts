@@ -20,29 +20,28 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-charts-navigation',
-	standalone: true,
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		CommonModule,
-		MatButtonModule,
-		MatDividerModule,
-		MatIconModule,
-		MatMenuModule,
-		MatSidenavModule,
-		MtxLoaderModule,
-		NgOptimizedImage,
-		RouterLink,
-		MatTabsModule,
-		RouterOutlet,
-		ChartTypePipe,
-		NavBarComponent,
-		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
-	],
-	templateUrl: './charts-navigation.component.html',
-	styleUrls: ['./charts-navigation.component.scss'],
+    selector: 'app-charts-navigation',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        CommonModule,
+        MatButtonModule,
+        MatDividerModule,
+        MatIconModule,
+        MatMenuModule,
+        MatSidenavModule,
+        MtxLoaderModule,
+        NgOptimizedImage,
+        RouterLink,
+        MatTabsModule,
+        RouterOutlet,
+        ChartTypePipe,
+        NavBarComponent,
+        MatBottomSheetModule,
+        BottomAllAppsButtonComponent,
+        AllAppsComponent,
+    ],
+    templateUrl: './charts-navigation.component.html',
+    styleUrls: ['./charts-navigation.component.scss']
 })
 export class ChartsNavigationComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

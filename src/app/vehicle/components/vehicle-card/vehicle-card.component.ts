@@ -11,12 +11,11 @@ import { MatCardModule } from '@angular/material/card';
 import { isChristmasTime } from '../../../helpers/christmas-time';
 
 @Component({
-	selector: 'app-vehicle-card',
-	templateUrl: './vehicle-card.component.html',
-	styleUrls: ['./vehicle-card.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [MatCardModule, MatRippleModule, RouterLink, MatButtonModule, MatIconModule, NgOptimizedImage],
+    selector: 'app-vehicle-card',
+    templateUrl: './vehicle-card.component.html',
+    styleUrls: ['./vehicle-card.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [MatCardModule, MatRippleModule, RouterLink, MatButtonModule, MatIconModule, NgOptimizedImage]
 })
 export class VehicleCardComponent {
 	vehicle = input.required<Vehicle>();

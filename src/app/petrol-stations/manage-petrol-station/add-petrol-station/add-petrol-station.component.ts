@@ -15,23 +15,22 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-add-petrol-station',
-	templateUrl: '../manage-petrol-station.component.html',
-	styleUrls: ['../manage-petrol-station.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		MatFormFieldModule,
-		MatInputModule,
-		NgIf,
-		ImageUploadComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatSlideToggle,
-	],
+    selector: 'app-add-petrol-station',
+    templateUrl: '../manage-petrol-station.component.html',
+    styleUrls: ['../manage-petrol-station.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        NgIf,
+        ImageUploadComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatSlideToggle,
+    ]
 })
 export class AddPetrolStationComponent extends ManagePetrolStationComponent {
 	constructor() {

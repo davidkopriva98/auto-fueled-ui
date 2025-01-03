@@ -49,28 +49,27 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-all-consumption',
-	templateUrl: './all-consumption.component.html',
-	styleUrls: ['./all-consumption.component.scss'],
-	animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION, PREVENT_ANIMATION],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		MatSidenavModule,
-		MatMenuModule,
-		RouterLink,
-		MatIconModule,
-		MatDividerModule,
-		ConsumptionCardComponent,
-		MatButtonModule,
-		MtxLoaderModule,
-		SkeletonVehicleCardComponent,
-		NgOptimizedImage,
-		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
-	],
+    selector: 'app-all-consumption',
+    templateUrl: './all-consumption.component.html',
+    styleUrls: ['./all-consumption.component.scss'],
+    animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION, PREVENT_ANIMATION],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NavBarComponent,
+        MatSidenavModule,
+        MatMenuModule,
+        RouterLink,
+        MatIconModule,
+        MatDividerModule,
+        ConsumptionCardComponent,
+        MatButtonModule,
+        MtxLoaderModule,
+        SkeletonVehicleCardComponent,
+        NgOptimizedImage,
+        MatBottomSheetModule,
+        BottomAllAppsButtonComponent,
+        AllAppsComponent,
+    ]
 })
 export class AllConsumptionComponent extends BaseComponent implements OnDestroy {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

@@ -11,22 +11,21 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 
 @Component({
-	selector: 'app-all-tyres',
-	templateUrl: './all-tyres.component.html',
-	styleUrls: ['./all-tyres.component.scss'],
-	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [
-		NgIf,
-		MtxLoaderModule,
-		NgFor,
-		TyreCardComponent,
-		MatButtonModule,
-		RouterLink,
-		MatIconModule,
-		NgOptimizedImage,
-	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
+    selector: 'app-all-tyres',
+    templateUrl: './all-tyres.component.html',
+    styleUrls: ['./all-tyres.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgIf,
+        MtxLoaderModule,
+        NgFor,
+        TyreCardComponent,
+        MatButtonModule,
+        RouterLink,
+        MatIconModule,
+        NgOptimizedImage,
+    ],
+    animations: [ITEMS_ANIMATION, LIST_ANIMATION()]
 })
 export class AllTyresComponent implements OnInit {
 	activeTyres: WritableSignal<Tyre[]> = signal([]);

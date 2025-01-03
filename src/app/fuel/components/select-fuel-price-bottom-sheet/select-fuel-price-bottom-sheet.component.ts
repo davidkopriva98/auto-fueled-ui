@@ -9,12 +9,11 @@ import { MatListModule } from '@angular/material/list';
     selector: 'app-select-fuel-price-bottom-sheet',
     templateUrl: './select-fuel-price-bottom-sheet.component.html',
     styleUrls: ['./select-fuel-price-bottom-sheet.component.scss'],
-    standalone: true,
     imports: [
         MatListModule,
         NgFor,
         MatLineModule,
-    ],
+    ]
 })
 export class SelectFuelPriceBottomSheetComponent {
 	constructor(

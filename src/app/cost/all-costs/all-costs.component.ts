@@ -34,23 +34,22 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-all-costs',
-	standalone: true,
-	imports: [
-		MtxLoader,
-		NgOptimizedImage,
-		SkeletonVehicleCardComponent,
-		MatFabButton,
-		MatIcon,
-		CostCardComponent,
-		MatMiniFabButton,
-		FormsModule,
-		MatBadge,
-	],
-	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
-	templateUrl: './all-costs.component.html',
-	styleUrl: './all-costs.component.scss',
-	changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-all-costs',
+    imports: [
+        MtxLoader,
+        NgOptimizedImage,
+        SkeletonVehicleCardComponent,
+        MatFabButton,
+        MatIcon,
+        CostCardComponent,
+        MatMiniFabButton,
+        FormsModule,
+        MatBadge,
+    ],
+    animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
+    templateUrl: './all-costs.component.html',
+    styleUrl: './all-costs.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AllCostsComponent extends BaseComponent {
 	protected costs: WritableSignal<Cost[]> = signal([]);

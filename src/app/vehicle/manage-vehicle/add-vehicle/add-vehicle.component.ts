@@ -17,24 +17,23 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
-	selector: 'app-add-vehicle',
-	templateUrl: '../manage-vehicle.component.html',
-	styleUrls: ['../manage-vehicle.component.scss'],
-	standalone: true,
-	imports: [
-		NavBarComponent,
-		ReactiveFormsModule,
-		MatFormFieldModule,
-		MatInputModule,
-		MatSelectModule,
-		MatOptionModule,
-		ImageUploadComponent,
-		MatButtonModule,
-		MatIconModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		MatSlideToggle,
-	],
+    selector: 'app-add-vehicle',
+    templateUrl: '../manage-vehicle.component.html',
+    styleUrls: ['../manage-vehicle.component.scss'],
+    imports: [
+        NavBarComponent,
+        ReactiveFormsModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatSelectModule,
+        MatOptionModule,
+        ImageUploadComponent,
+        MatButtonModule,
+        MatIconModule,
+        MatSnackBarModule,
+        MatBottomSheetModule,
+        MatSlideToggle,
+    ]
 })
 export class AddVehicleComponent extends ManageVehicleComponent {
 	private snackBar = inject(MatSnackBar);

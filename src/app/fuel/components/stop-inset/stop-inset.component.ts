@@ -12,7 +12,6 @@ import { NgClass, NgIf, UpperCasePipe, DecimalPipe } from '@angular/common';
     selector: 'app-stop-inset',
     templateUrl: './stop-inset.component.html',
     styleUrls: ['./stop-inset.component.scss'],
-    standalone: true,
     imports: [
         NgClass,
         NgIf,
@@ -22,7 +21,7 @@ import { NgClass, NgIf, UpperCasePipe, DecimalPipe } from '@angular/common';
         UpperCasePipe,
         DecimalPipe,
         DateFnsPipe,
-    ],
+    ]
 })
 export class StopInsetComponent implements OnDestroy {
 	@Input() stop?: Stop;
