@@ -100,5 +100,6 @@ export class GenericEdit extends BaseComponent {
 	}
 
 	protected convertConsumptionToData(): void {}
+
 	protected save(): void {}
 }

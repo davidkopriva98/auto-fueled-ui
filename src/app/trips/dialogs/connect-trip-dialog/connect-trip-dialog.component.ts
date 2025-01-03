@@ -15,19 +15,19 @@ import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-ap
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-    selector: 'app-connect-trip-dialog',
-    imports: [
-        MatButton,
-        MatDialogActions,
-        MatDialogTitle,
-        MatDialogContent,
-        MtxLoader,
-        SelectTripsComponent,
-        MatDialogClose,
-    ],
-    templateUrl: './connect-trip-dialog.component.html',
-    styleUrl: './connect-trip-dialog.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-connect-trip-dialog',
+	imports: [
+		MatButton,
+		MatDialogActions,
+		MatDialogTitle,
+		MatDialogContent,
+		MtxLoader,
+		SelectTripsComponent,
+		MatDialogClose,
+	],
+	templateUrl: './connect-trip-dialog.component.html',
+	styleUrl: './connect-trip-dialog.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConnectTripDialogComponent {
 	loading = signal(true);

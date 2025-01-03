@@ -101,11 +101,13 @@
 					maxlength="255"></textarea>
 				<mat-hint align="end">{{ locationInput.value.length }}/255</mat-hint>
 				@if (tyreChangeForm.controls.location.hasError('maxLength')) {
-					<mat-error> Največja dovoljena dolžina je 255 znakov. </mat-error>
+					<mat-error> Največja dovoljena dolžina je 255 znakov.</mat-error>
 				}
 			</mat-form-field>
 		</div>
 	</form>
 </div>
 
-<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+<button class="fixed-br" form="form" mat-fab type="submit">
+	<mat-icon>save</mat-icon>
+</button>

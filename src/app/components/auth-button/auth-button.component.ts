@@ -6,10 +6,10 @@ import { AsyncPipe, NgIf } from '@angular/common';
 import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
-    selector: 'app-auth-button',
-    templateUrl: './auth-button.component.html',
-    styleUrls: ['./auth-button.component.scss'],
-    imports: [NgIf, MatButtonModule, MatIconModule, AsyncPipe]
+	selector: 'app-auth-button',
+	templateUrl: './auth-button.component.html',
+	styleUrls: ['./auth-button.component.scss'],
+	imports: [NgIf, MatButtonModule, MatIconModule, AsyncPipe],
 })
 export class AuthButtonComponent {
 	protected auth = inject(AuthService);

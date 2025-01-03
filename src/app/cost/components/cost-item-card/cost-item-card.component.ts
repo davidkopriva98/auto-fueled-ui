@@ -5,11 +5,11 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
-    selector: 'app-cost-item-card',
-    imports: [MatCard, MatIconButton, MatIcon],
-    templateUrl: './cost-item-card.component.html',
-    styleUrl: './cost-item-card.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-cost-item-card',
+	imports: [MatCard, MatIconButton, MatIcon],
+	templateUrl: './cost-item-card.component.html',
+	styleUrl: './cost-item-card.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostItemCardComponent {
 	costItem = input.required<CostItem>();

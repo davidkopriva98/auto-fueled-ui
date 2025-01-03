@@ -27,7 +27,7 @@ export class ConsumptionRestApiService {
 		vehicleId: number,
 		sort: string,
 		page: number | undefined = undefined,
-		pageSize: number | undefined = undefined
+		pageSize: number | undefined = undefined,
 	): Observable<ConsumptionResponse> {
 		let params = new HttpParams().append('sortDirection', sort);
 		if (page !== undefined) {
@@ -56,7 +56,7 @@ export class ConsumptionRestApiService {
 	updateConsumption(vehicleId: number, consumption: CreateConsumption): Observable<Consumption> {
 		return this.http.put<Consumption>(
 			`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumption.id}`,
-			consumption
+			consumption,
 		);
 	}
 

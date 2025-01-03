@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
-import { NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,36 +12,32 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
 import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
 
 @Component({
-    selector: 'app-add-tyre-change',
-    templateUrl: '../manage-tyre-change.component.html',
-    styleUrls: ['../manage-tyre-change.component.scss'],
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        LabelManageComponent,
-        InputDateComponent,
-        MatFormFieldModule,
-        MatInputModule,
-        NgIf,
-        MatSelectModule,
-        NgFor,
-        MatOptionModule,
-        MatButtonModule,
-        MatIconModule,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        MatCardModule,
-        NgOptimizedImage,
-        TyreLocationFriendlyNamePipe,
-    ],
-    providers: [TyreLocationFriendlyNamePipe],
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-add-tyre-change',
+	templateUrl: '../manage-tyre-change.component.html',
+	styleUrls: ['../manage-tyre-change.component.scss'],
+	imports: [
+		ReactiveFormsModule,
+		LabelManageComponent,
+		InputDateComponent,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSelectModule,
+		MatOptionModule,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatCardModule,
+		NgOptimizedImage,
+		TyreLocationFriendlyNamePipe,
+	],
+	providers: [TyreLocationFriendlyNamePipe],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddTyreChangeComponent extends ManageTyreChangeComponent implements OnInit {
 	constructor() {

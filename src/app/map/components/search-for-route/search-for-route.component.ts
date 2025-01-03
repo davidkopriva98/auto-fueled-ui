@@ -11,7 +11,7 @@ import {
 	WritableSignal,
 } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatFormField, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { Coordinate, toStringXY } from 'ol/coordinate';
@@ -26,23 +26,22 @@ import { NgOptimizedImage } from '@angular/common';
 import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
-    selector: 'app-search-for-route',
-    imports: [
-        FormsModule,
-        MatFabButton,
-        MatFormField,
-        MatIcon,
-        ReactiveFormsModule,
-        MatInput,
-        MatIconButton,
-        MatSuffix,
-        NgOptimizedImage,
-        MatMenuModule,
-    ],
-    templateUrl: './search-for-route.component.html',
-    styleUrl: './search-for-route.component.scss',
-    animations: [fadeInExpand(), fadeOutCollapse()],
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-search-for-route',
+	imports: [
+		FormsModule,
+		MatFormField,
+		MatIcon,
+		ReactiveFormsModule,
+		MatInput,
+		MatIconButton,
+		MatSuffix,
+		NgOptimizedImage,
+		MatMenuModule,
+	],
+	templateUrl: './search-for-route.component.html',
+	styleUrl: './search-for-route.component.scss',
+	animations: [fadeInExpand(), fadeOutCollapse()],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SearchForRouteComponent implements OnInit {
 	@Input({ required: true }) gpsDisabled!: WritableSignal<boolean>;

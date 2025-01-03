@@ -16,30 +16,28 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { RouterLink } from '@angular/router';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
 
 @Component({
-    selector: 'app-input-location',
-    templateUrl: './input-location.component.html',
-    styleUrls: ['./input-location.component.scss'],
-    imports: [
-        MatFormFieldModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatIconModule,
-        MatButtonModule,
-        NgIf,
-        MatAutocompleteModule,
-        NgFor,
-        MatOptionModule,
-        MatProgressSpinnerModule,
-        AsyncPipe,
-        RouterLink,
-    ]
+	selector: 'app-input-location',
+	templateUrl: './input-location.component.html',
+	styleUrls: ['./input-location.component.scss'],
+	imports: [
+		MatFormFieldModule,
+		MatInputModule,
+		ReactiveFormsModule,
+		MatIconModule,
+		MatButtonModule,
+		NgIf,
+		MatAutocompleteModule,
+		NgFor,
+		MatOptionModule,
+		MatProgressSpinnerModule,
+		AsyncPipe,
+	],
 })
 export class InputLocationComponent implements OnInit {
 	@Input() latitudeFormControl?: FormControl<number | null>;
@@ -176,6 +174,7 @@ export class InputLocationComponent implements OnInit {
 	displayPetrolStationBrand(user: PetrolStation): string {
 		return user && user.brand ? user.brand : '';
 	}
+
 	displayCountry(country: Country): string {
 		return country && country.country ? country.country : '';
 	}

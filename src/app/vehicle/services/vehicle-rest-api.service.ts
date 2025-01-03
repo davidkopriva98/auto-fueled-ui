@@ -22,15 +22,19 @@ export class VehicleRestApiService {
 		}
 		return this.http.get<Vehicle>(`${environment.apiUrl}/vehicle/${id}`, { params: params });
 	}
+
 	createVehicle(vehicle: Vehicle): Observable<Vehicle> {
 		return this.http.post<Vehicle>(`${environment.apiUrl}/vehicle`, vehicle);
 	}
+
 	updateVehicle(vehicle: Vehicle): Observable<Vehicle> {
 		return this.http.put<Vehicle>(`${environment.apiUrl}/vehicle/${vehicle.id}`, vehicle);
 	}
+
 	getVehicleTrips(id: number): Observable<HttpResponse<Trip[]>> {
 		return this.http.get<Trip[]>(`${environment.apiUrl}/vehicle/${id}/trips`, { observe: 'response' });
 	}
+
 	saveVehicleTrips(vehicleId: number, ids: number[]): Observable<HttpResponse<number>> {
 		return this.http.post<number>(`${environment.apiUrl}/vehicle/${vehicleId}/trips`, ids, { observe: 'response' });
 	}

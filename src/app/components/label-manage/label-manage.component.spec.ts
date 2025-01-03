@@ -8,8 +8,8 @@ describe('LabelManageComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-    imports: [LabelManageComponent],
-}).compileComponents();
+			imports: [LabelManageComponent],
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(LabelManageComponent);
 		component = fixture.componentInstance;

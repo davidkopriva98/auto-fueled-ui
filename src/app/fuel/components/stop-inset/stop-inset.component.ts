@@ -6,22 +6,22 @@ import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { NgClass, NgIf, UpperCasePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe, NgClass, NgIf, UpperCasePipe } from '@angular/common';
 
 @Component({
-    selector: 'app-stop-inset',
-    templateUrl: './stop-inset.component.html',
-    styleUrls: ['./stop-inset.component.scss'],
-    imports: [
-        NgClass,
-        NgIf,
-        MatIconModule,
-        MatDividerModule,
-        MatFormFieldModule,
-        UpperCasePipe,
-        DecimalPipe,
-        DateFnsPipe,
-    ]
+	selector: 'app-stop-inset',
+	templateUrl: './stop-inset.component.html',
+	styleUrls: ['./stop-inset.component.scss'],
+	imports: [
+		NgClass,
+		NgIf,
+		MatIconModule,
+		MatDividerModule,
+		MatFormFieldModule,
+		UpperCasePipe,
+		DecimalPipe,
+		DateFnsPipe,
+	],
 })
 export class StopInsetComponent implements OnDestroy {
 	@Input() stop?: Stop;
@@ -30,6 +30,7 @@ export class StopInsetComponent implements OnDestroy {
 	padding = '0.5rem';
 
 	private destroyed = new Subject<void>();
+
 	constructor(private breakpointObserver: BreakpointObserver) {
 		breakpointObserver
 			.observe([Breakpoints.XSmall, Breakpoints.Small])

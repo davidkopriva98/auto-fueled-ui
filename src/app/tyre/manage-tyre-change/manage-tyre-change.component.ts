@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
 import { UserService } from '../../services/user.service';
-import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { Location, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreChangeForm } from '../entities/tyre-change-form';
@@ -15,7 +15,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { TyreChangeDetails } from '../entities/tyre-change-details';
 import { MatCardModule } from '@angular/material/card';
@@ -29,31 +28,28 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-manage-tyre-change',
-    templateUrl: './manage-tyre-change.component.html',
-    styleUrls: ['./manage-tyre-change.component.scss'],
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        LabelManageComponent,
-        InputDateComponent,
-        MatFormFieldModule,
-        MatInputModule,
-        NgIf,
-        MatSelectModule,
-        NgFor,
-        MatOptionModule,
-        MatButtonModule,
-        MatIconModule,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        MatCardModule,
-        NgOptimizedImage,
-        TyreLocationFriendlyNamePipe,
-    ],
-    providers: [TyreLocationFriendlyNamePipe],
-    animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-manage-tyre-change',
+	templateUrl: './manage-tyre-change.component.html',
+	styleUrls: ['./manage-tyre-change.component.scss'],
+	imports: [
+		ReactiveFormsModule,
+		LabelManageComponent,
+		InputDateComponent,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSelectModule,
+		MatOptionModule,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatCardModule,
+		NgOptimizedImage,
+		TyreLocationFriendlyNamePipe,
+	],
+	providers: [TyreLocationFriendlyNamePipe],
+	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManageTyreChangeComponent extends BaseComponent {
 	vehicleId = input.required({

@@ -7,12 +7,12 @@ import { NgIf } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
-    selector: 'app-label-manage',
-    templateUrl: './label-manage.component.html',
-    styleUrls: ['./label-manage.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    animations: [rotate],
-    imports: [MatDividerModule, NgIf, MatButtonModule, MatIconModule]
+	selector: 'app-label-manage',
+	templateUrl: './label-manage.component.html',
+	styleUrls: ['./label-manage.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	animations: [rotate],
+	imports: [MatDividerModule, NgIf, MatButtonModule, MatIconModule],
 })
 export class LabelManageComponent {
 	@Input() title?: string;

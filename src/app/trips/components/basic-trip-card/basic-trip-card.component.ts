@@ -7,11 +7,11 @@ import { Trip } from '../../entities/trip';
 import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-basic-trip-card',
-    imports: [LocationsComponent, MatCard, MatIcon, MatIconAnchor, RouterLink, MatIconButton],
-    templateUrl: './basic-trip-card.component.html',
-    styleUrl: './basic-trip-card.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-basic-trip-card',
+	imports: [LocationsComponent, MatCard, MatIcon, MatIconAnchor, RouterLink, MatIconButton],
+	templateUrl: './basic-trip-card.component.html',
+	styleUrl: './basic-trip-card.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BasicTripCardComponent {
 	trip = input.required<Trip>();

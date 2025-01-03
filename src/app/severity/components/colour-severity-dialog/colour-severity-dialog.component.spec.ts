@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ColourSeverityDialogComponent } from './colour-severity-dialog.component';
 
 describe('ColourSeverityDialogComponent', () => {
-  let component: ColourSeverityDialogComponent;
-  let fixture: ComponentFixture<ColourSeverityDialogComponent>;
+	let component: ColourSeverityDialogComponent;
+	let fixture: ComponentFixture<ColourSeverityDialogComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-    imports: [ColourSeverityDialogComponent]
-})
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [ColourSeverityDialogComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(ColourSeverityDialogComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(ColourSeverityDialogComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

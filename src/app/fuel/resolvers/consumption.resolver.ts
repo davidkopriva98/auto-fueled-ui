@@ -6,6 +6,6 @@ import { ConsumptionRestApiService } from '../../services/consumption-rest-api.s
 export const consumptionResolver: ResolveFn<Consumption> = (route, state) => {
 	return inject(ConsumptionRestApiService).getConsumptionById(
 		+route.paramMap.get('vehicleId')!,
-		+route.paramMap.get('consumptionId')!
+		+route.paramMap.get('consumptionId')!,
 	);
 };

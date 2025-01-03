@@ -11,7 +11,6 @@ import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
@@ -20,23 +19,22 @@ import { BaseComponent } from '../../helpers/base-component';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
-    selector: 'app-manage-vehicle',
-    templateUrl: './manage-vehicle.component.html',
-    styleUrls: ['./manage-vehicle.component.scss'],
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatSelectModule,
-        MatOptionModule,
-        ImageUploadComponent,
-        MatButtonModule,
-        MatIconModule,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        MatSlideToggle,
-    ]
+	selector: 'app-manage-vehicle',
+	templateUrl: './manage-vehicle.component.html',
+	styleUrls: ['./manage-vehicle.component.scss'],
+	imports: [
+		ReactiveFormsModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSelectModule,
+		MatOptionModule,
+		ImageUploadComponent,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatSlideToggle,
+	],
 })
 export class ManageVehicleComponent extends BaseComponent {
 	image?: string | ArrayBuffer;

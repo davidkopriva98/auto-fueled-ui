@@ -17,10 +17,10 @@ import { sl } from 'date-fns/locale';
 import { Gradient } from 'chartjs-plugin-gradient/types/options';
 
 @Component({
-    selector: 'app-fuel-price-chart',
-    imports: [CommonModule],
-    templateUrl: './fuel-price-chart.component.html',
-    styleUrls: ['./fuel-price-chart.component.scss']
+	selector: 'app-fuel-price-chart',
+	imports: [CommonModule],
+	templateUrl: './fuel-price-chart.component.html',
+	styleUrls: ['./fuel-price-chart.component.scss'],
 })
 export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('pricePerLitreChart') pricePerLitreChart?: ElementRef<HTMLCanvasElement>;

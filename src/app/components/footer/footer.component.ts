@@ -4,10 +4,10 @@ import { environment } from '../../../environments/environment';
 import { InfoRestApiService } from '../../services/api/info-rest-api.service';
 
 @Component({
-    selector: 'app-footer',
-    templateUrl: './footer.component.html',
-    styleUrls: ['./footer.component.scss'],
-    imports: []
+	selector: 'app-footer',
+	templateUrl: './footer.component.html',
+	styleUrls: ['./footer.component.scss'],
+	imports: [],
 })
 export class FooterComponent {
 	frontVersion = packageJson.version;

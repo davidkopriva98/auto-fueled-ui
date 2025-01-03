@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CostItemForm } from '../../entities/cost-item-form';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { NgIf, UpperCasePipe } from '@angular/common';
@@ -12,27 +11,26 @@ import { CostItem } from '../../entities/cost-item';
 import { UserService } from '../../../services/user.service';
 
 @Component({
-    selector: 'app-manage-cost-item-dialog',
-    imports: [
-        MatDialogTitle,
-        MatDialogContent,
-        ReactiveFormsModule,
-        LabelManageComponent,
-        MatError,
-        MatFormField,
-        MatHint,
-        MatInput,
-        MatLabel,
-        NgIf,
-        MatSuffix,
-        CdkTextareaAutosize,
-        MatDialogActions,
-        MatButton,
-        UpperCasePipe,
-    ],
-    templateUrl: './manage-cost-item-dialog.component.html',
-    styleUrl: './manage-cost-item-dialog.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-manage-cost-item-dialog',
+	imports: [
+		MatDialogTitle,
+		MatDialogContent,
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatHint,
+		MatInput,
+		MatLabel,
+		NgIf,
+		MatSuffix,
+		CdkTextareaAutosize,
+		MatDialogActions,
+		MatButton,
+		UpperCasePipe,
+	],
+	templateUrl: './manage-cost-item-dialog.component.html',
+	styleUrl: './manage-cost-item-dialog.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManageCostItemDialogComponent {
 	protected confirmButton!: string;

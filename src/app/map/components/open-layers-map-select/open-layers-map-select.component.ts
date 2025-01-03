@@ -7,11 +7,11 @@ import { GenericMap } from '../generic-map';
 import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-    selector: 'app-open-layers-map-select',
-    imports: [NgOptimizedImage],
-    templateUrl: './open-layers-map-select.component.html',
-    styleUrl: './open-layers-map-select.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-open-layers-map-select',
+	imports: [NgOptimizedImage],
+	templateUrl: './open-layers-map-select.component.html',
+	styleUrl: './open-layers-map-select.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OpenLayersMapSelectComponent extends GenericMap implements AfterViewInit {
 	selectedLatLon = output<string[]>();

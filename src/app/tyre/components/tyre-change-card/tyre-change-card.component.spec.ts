@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TyreChangeCardComponent } from './tyre-change-card.component';
 
 describe('TyreChangeCardComponent', () => {
-  let component: TyreChangeCardComponent;
-  let fixture: ComponentFixture<TyreChangeCardComponent>;
+	let component: TyreChangeCardComponent;
+	let fixture: ComponentFixture<TyreChangeCardComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-    imports: [TyreChangeCardComponent]
-})
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [TyreChangeCardComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(TyreChangeCardComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(TyreChangeCardComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

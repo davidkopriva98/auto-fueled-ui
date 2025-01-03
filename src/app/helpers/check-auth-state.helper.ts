@@ -12,6 +12,7 @@ export function checkAuthState(authService: AuthService) {
 		}
 	};
 }
+
 export async function checkAuthStateV2(authService: AuthService) {
 	const state = await firstValueFrom(authService.isAuthenticated$);
 	if (!state) {

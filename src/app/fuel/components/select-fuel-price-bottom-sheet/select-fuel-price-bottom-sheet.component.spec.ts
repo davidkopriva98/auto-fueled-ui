@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { SelectFuelPriceBottomSheetComponent } from './select-fuel-price-bottom-sheet.component';
 
 describe('SelectFuelPriceBottomSheetComponent', () => {
-  let component: SelectFuelPriceBottomSheetComponent;
-  let fixture: ComponentFixture<SelectFuelPriceBottomSheetComponent>;
+	let component: SelectFuelPriceBottomSheetComponent;
+	let fixture: ComponentFixture<SelectFuelPriceBottomSheetComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-    imports: [SelectFuelPriceBottomSheetComponent]
-})
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [SelectFuelPriceBottomSheetComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(SelectFuelPriceBottomSheetComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(SelectFuelPriceBottomSheetComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

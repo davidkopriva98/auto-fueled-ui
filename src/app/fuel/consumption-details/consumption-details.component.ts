@@ -23,7 +23,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { AlertComponent } from '../../components/alert/alert.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { LocationsComponent } from '../components/locations/locations.component';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
@@ -32,27 +31,26 @@ import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-consumption-details',
-    templateUrl: './consumption-details.component.html',
-    styleUrls: ['./consumption-details.component.scss'],
-    animations: [fadeSlideInOut],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NavBarComponent,
-        MtxLoaderModule,
-        AlertComponent,
-        LabelManageComponent,
-        MatIconModule,
-        MatButtonToggleModule,
-        StopInsetComponent,
-        OpenLayersMapComponent,
-        DecimalPipe,
-        DateFnsPipe,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        LocationsComponent,
-        InputDrivingModeComponent,
-    ]
+	selector: 'app-consumption-details',
+	templateUrl: './consumption-details.component.html',
+	styleUrls: ['./consumption-details.component.scss'],
+	animations: [fadeSlideInOut],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		MtxLoaderModule,
+		AlertComponent,
+		LabelManageComponent,
+		MatIconModule,
+		MatButtonToggleModule,
+		StopInsetComponent,
+		OpenLayersMapComponent,
+		DecimalPipe,
+		DateFnsPipe,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		LocationsComponent,
+		InputDrivingModeComponent,
+	],
 })
 export class ConsumptionDetailsComponent extends BaseComponent {
 	consumptionEntity = input.required<Consumption>({ alias: 'consumption' });

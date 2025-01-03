@@ -12,29 +12,27 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-edit-vehicle',
-    templateUrl: '../manage-vehicle.component.html',
-    styleUrls: ['../manage-vehicle.component.scss'],
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatSelectModule,
-        MatOptionModule,
-        ImageUploadComponent,
-        MatButtonModule,
-        MatIconModule,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        MatSlideToggle,
-    ]
+	selector: 'app-edit-vehicle',
+	templateUrl: '../manage-vehicle.component.html',
+	styleUrls: ['../manage-vehicle.component.scss'],
+	imports: [
+		ReactiveFormsModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatSelectModule,
+		MatOptionModule,
+		ImageUploadComponent,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatSlideToggle,
+	],
 })
 export class EditVehicleComponent extends ManageVehicleComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

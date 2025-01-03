@@ -9,11 +9,11 @@ import { MatDialog } from '@angular/material/dialog';
 import { ConnectTripDialogComponent } from '../../../trips/dialogs/connect-trip-dialog/connect-trip-dialog.component';
 
 @Component({
-    selector: 'app-add-stop-consumption-bottom-sheet',
-    templateUrl: './add-stop-consumption-bottom-sheet.component.html',
-    styleUrls: ['./add-stop-consumption-bottom-sheet.component.scss'],
-    imports: [MatListModule, MatLineModule, RouterLink, DecimalPipe, MatIcon],
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-add-stop-consumption-bottom-sheet',
+	templateUrl: './add-stop-consumption-bottom-sheet.component.html',
+	styleUrls: ['./add-stop-consumption-bottom-sheet.component.scss'],
+	imports: [MatListModule, MatLineModule, RouterLink, DecimalPipe, MatIcon],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddStopConsumptionBottomSheetComponent {
 	public bottomSheetRef = inject<MatBottomSheetRef<AddStopConsumptionBottomSheetComponent>>(MatBottomSheetRef);

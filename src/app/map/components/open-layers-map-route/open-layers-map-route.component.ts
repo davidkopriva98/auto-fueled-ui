@@ -28,11 +28,11 @@ import { createEmpty, extend } from 'ol/extent';
 import { GenericMap } from '../generic-map';
 
 @Component({
-    selector: 'app-open-layers-map-route',
-    imports: [],
-    templateUrl: './open-layers-map-route.component.html',
-    styleUrl: './open-layers-map-route.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-open-layers-map-route',
+	imports: [],
+	templateUrl: './open-layers-map-route.component.html',
+	styleUrl: './open-layers-map-route.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OpenLayersMapRouteComponent extends GenericMap implements AfterViewInit {
 	@Input({ required: true }) override gpsDisabled!: WritableSignal<boolean>;

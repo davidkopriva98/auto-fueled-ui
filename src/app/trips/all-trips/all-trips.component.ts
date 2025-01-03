@@ -14,11 +14,11 @@ import { PageMode } from '../../helpers/page-mode.enum';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
-    selector: 'app-all-trips',
-    imports: [MtxLoader, NgOptimizedImage, TripCardComponent, MatFabButton, MatIcon, RouterLink],
-    templateUrl: './all-trips.component.html',
-    styleUrl: './all-trips.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-all-trips',
+	imports: [MtxLoader, NgOptimizedImage, TripCardComponent, MatFabButton, MatIcon, RouterLink],
+	templateUrl: './all-trips.component.html',
+	styleUrl: './all-trips.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AllTripsComponent extends BaseComponent {
 	loading = signal(true);

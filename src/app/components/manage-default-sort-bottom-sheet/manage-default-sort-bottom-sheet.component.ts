@@ -6,16 +6,16 @@ import { MatLineModule } from '@angular/material/core';
 import { MatListModule } from '@angular/material/list';
 
 @Component({
-    selector: 'app-manage-default-sort-bottom-sheet',
-    templateUrl: './manage-default-sort-bottom-sheet.component.html',
-    styleUrls: ['./manage-default-sort-bottom-sheet.component.scss'],
-    imports: [MatListModule, MatLineModule]
+	selector: 'app-manage-default-sort-bottom-sheet',
+	templateUrl: './manage-default-sort-bottom-sheet.component.html',
+	styleUrls: ['./manage-default-sort-bottom-sheet.component.scss'],
+	imports: [MatListModule, MatLineModule],
 })
 export class ManageDefaultSortBottomSheetComponent {
 	constructor(
 		private _bottomSheetRef: MatBottomSheetRef<ManageDefaultSortBottomSheetComponent>,
 		public defaultSort: DefaultSortService,
-		private cookie: CookieManagerService
+		private cookie: CookieManagerService,
 	) {}
 
 	clickButton(event: MouseEvent): void {

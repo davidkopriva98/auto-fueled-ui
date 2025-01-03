@@ -28,10 +28,12 @@ export class CacheRouteReuseStrategy implements RouteReuseStrategy {
 		const path = route.routeConfig?.path;
 		return path != undefined && route.data['cache'] && !!this.routeStore.get(this.getKey(route));
 	}
+
 	retrieve(route: ActivatedRouteSnapshot): DetachedRouteHandle {
 		this.routeCache.attached.emit(route.title);
 		return this.routeStore.get(this.getKey(route))!;
 	}
+
 	shouldReuseRoute(future: ActivatedRouteSnapshot, curr: ActivatedRouteSnapshot): boolean {
 		const currRoute = this.getChild(curr);
 		if (currRoute.routeConfig && currRoute.data['resetCache']) {

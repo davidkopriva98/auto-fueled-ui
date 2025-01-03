@@ -20,7 +20,6 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ColourCardComponent } from '../components/colour-card/colour-card.component';
 import { SkeletonColourCardComponent } from '../components/skeleton-colour-card/skeleton-colour-card.component';
 import { QuickCreateSeverityDialogComponent } from '../components/quick-create-severity-dialog/quick-create-severity-dialog.component';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
@@ -30,23 +29,22 @@ import { PageMode } from '../../helpers/page-mode.enum';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
 
 @Component({
-    selector: 'app-vehicle-severity',
-    templateUrl: './vehicle-severity.component.html',
-    styleUrls: ['./vehicle-severity.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        MtxLoaderModule,
-        ColourCardComponent,
-        SkeletonColourCardComponent,
-        NgOptimizedImage,
-        NavBarComponent,
-        MatIconModule,
-        MatButtonModule,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        MatDialogModule,
-    ],
-    animations: [ITEMS_ANIMATION, LIST_ANIMATION()]
+	selector: 'app-vehicle-severity',
+	templateUrl: './vehicle-severity.component.html',
+	styleUrls: ['./vehicle-severity.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		MtxLoaderModule,
+		ColourCardComponent,
+		SkeletonColourCardComponent,
+		NgOptimizedImage,
+		MatIconModule,
+		MatButtonModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatDialogModule,
+	],
+	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class VehicleSeverityComponent extends BaseComponent {
 	loading: WritableSignal<boolean> = signal(true);

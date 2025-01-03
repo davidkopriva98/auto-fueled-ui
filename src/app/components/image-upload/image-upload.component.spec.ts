@@ -8,8 +8,8 @@ describe('ImageUploadComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-    imports: [ImageUploadComponent],
-}).compileComponents();
+			imports: [ImageUploadComponent],
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(ImageUploadComponent);
 		component = fixture.componentInstance;

@@ -12,42 +12,34 @@ import { MatDividerModule } from '@angular/material/divider';
 import { VehicleCardComponent } from '../components/vehicle-card/vehicle-card.component';
 import { NgOptimizedImage } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { VehicleIdName } from '../../helpers/vehicle-id-name';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-all-vehicles',
-    templateUrl: './all-vehicles.component.html',
-    styleUrls: ['./all-vehicles.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NavBarComponent,
-        MatSidenavModule,
-        MatMenuModule,
-        RouterLink,
-        MatIconModule,
-        VehicleCardComponent,
-        MatDividerModule,
-        MtxLoaderModule,
-        SkeletonVehicleCardComponent,
-        NgOptimizedImage,
-        MatButtonModule,
-        FooterComponent,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        BottomAllAppsButtonComponent,
-        AllAppsComponent,
-    ],
-    animations: [LIST_ANIMATION(), ITEMS_ANIMATION]
+	selector: 'app-all-vehicles',
+	templateUrl: './all-vehicles.component.html',
+	styleUrls: ['./all-vehicles.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		MatSidenavModule,
+		MatMenuModule,
+		MatIconModule,
+		VehicleCardComponent,
+		MatDividerModule,
+		MtxLoaderModule,
+		SkeletonVehicleCardComponent,
+		NgOptimizedImage,
+		MatButtonModule,
+		FooterComponent,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+	],
+	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
 })
 export class AllVehiclesComponent extends BaseComponent implements OnInit {
 	priorityVehicles: WritableSignal<Vehicle[]> = signal([]);

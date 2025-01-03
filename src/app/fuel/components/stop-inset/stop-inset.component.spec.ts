@@ -8,8 +8,8 @@ describe('StopInsetComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-    imports: [StopInsetComponent],
-}).compileComponents();
+			imports: [StopInsetComponent],
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(StopInsetComponent);
 		component = fixture.componentInstance;

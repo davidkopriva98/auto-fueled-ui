@@ -21,20 +21,20 @@ import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 
 @Component({
-    selector: 'app-manage-cost-service-item-card',
-    imports: [
-        MatCard,
-        MatFormField,
-        MatInput,
-        ReactiveFormsModule,
-        MatError,
-        MatIconButton,
-        MatIcon,
-        TranslateServiceItemTypePipe,
-    ],
-    templateUrl: './manage-cost-service-item-card.component.html',
-    styleUrl: './manage-cost-service-item-card.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-manage-cost-service-item-card',
+	imports: [
+		MatCard,
+		MatFormField,
+		MatInput,
+		ReactiveFormsModule,
+		MatError,
+		MatIconButton,
+		MatIcon,
+		TranslateServiceItemTypePipe,
+	],
+	templateUrl: './manage-cost-service-item-card.component.html',
+	styleUrl: './manage-cost-service-item-card.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ManageCostServiceItemCardComponent {
 	type = input<string | undefined>(undefined);

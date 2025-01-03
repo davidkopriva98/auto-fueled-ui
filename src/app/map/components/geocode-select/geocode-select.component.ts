@@ -9,9 +9,7 @@ import {
 	Output,
 	signal,
 } from '@angular/core';
-import { MatButton, MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { NgOptimizedImage } from '@angular/common';
+import { MatButton } from '@angular/material/button';
 import { fadeInOut } from '../../../animations/animations';
 import { NominatimGeocode } from '../../entities/NominatimGeocode';
 import { BehaviorSubject } from 'rxjs';
@@ -20,12 +18,12 @@ import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
-    selector: 'app-geocode-select',
-    imports: [MatButton, MatIcon, MatIconButton, NgOptimizedImage, MatButtonToggleGroup, MatButtonToggle],
-    templateUrl: './geocode-select.component.html',
-    styleUrl: './geocode-select.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    animations: [fadeInOut]
+	selector: 'app-geocode-select',
+	imports: [MatButton, MatButtonToggleGroup, MatButtonToggle],
+	templateUrl: './geocode-select.component.html',
+	styleUrl: './geocode-select.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	animations: [fadeInOut],
 })
 export class GeocodeSelectComponent implements OnInit {
 	@Input({ required: true }) geoSearchLocations!: BehaviorSubject<NominatimGeocode[]>;

@@ -4,14 +4,14 @@ import { ResolveFn } from '@angular/router';
 import { vehicleSeverityResolver } from './vehicle-severity.resolver';
 
 describe('vehicleSeverityResolver', () => {
-  const executeResolver: ResolveFn<boolean> = (...resolverParameters) => 
-      TestBed.runInInjectionContext(() => vehicleSeverityResolver(...resolverParameters));
+	const executeResolver: ResolveFn<boolean> = (...resolverParameters) =>
+		TestBed.runInInjectionContext(() => vehicleSeverityResolver(...resolverParameters));
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
-  });
+	beforeEach(() => {
+		TestBed.configureTestingModule({});
+	});
 
-  it('should be created', () => {
-    expect(executeResolver).toBeTruthy();
-  });
+	it('should be created', () => {
+		expect(executeResolver).toBeTruthy();
+	});
 });

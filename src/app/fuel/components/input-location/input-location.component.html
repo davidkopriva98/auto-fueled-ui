@@ -9,7 +9,9 @@
 			<mat-label>Širina</mat-label>
 			<input (change)="coordinatesChange()" [formControl]="longitudeFormControl!" matInput type="number" />
 		</mat-form-field>
-		<button (click)="openMapDialog()" mat-icon-button type="button"><mat-icon>map</mat-icon></button>
+		<button (click)="openMapDialog()" mat-icon-button type="button">
+			<mat-icon>map</mat-icon>
+		</button>
 	</div>
 	<div id="details">
 		<mat-form-field>

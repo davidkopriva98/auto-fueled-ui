@@ -6,12 +6,12 @@ import { MatIcon } from '@angular/material/icon';
 import { FilesRestApiService } from '../../files-rest-api.service';
 
 @Component({
-    selector: 'app-file-card',
-    imports: [MatCard, FileNamePipe, MatIconButton, MatIcon],
-    templateUrl: './file-card.component.html',
-    styleUrl: './file-card.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [FileNamePipe]
+	selector: 'app-file-card',
+	imports: [MatCard, FileNamePipe, MatIconButton, MatIcon],
+	templateUrl: './file-card.component.html',
+	styleUrl: './file-card.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	providers: [FileNamePipe],
 })
 export class FileCardComponent {
 	fileName = input.required<string>();

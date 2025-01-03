@@ -10,17 +10,17 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-    selector: 'app-colour-severity-dialog',
-    templateUrl: './colour-severity-dialog.component.html',
-    styleUrls: ['./colour-severity-dialog.component.scss'],
-    imports: [
-        ReactiveFormsModule,
-        MtxColorpickerModule,
-        MatDialogModule,
-        MatFormFieldModule,
-        MatInputModule,
-        MatButtonModule,
-    ]
+	selector: 'app-colour-severity-dialog',
+	templateUrl: './colour-severity-dialog.component.html',
+	styleUrls: ['./colour-severity-dialog.component.scss'],
+	imports: [
+		ReactiveFormsModule,
+		MtxColorpickerModule,
+		MatDialogModule,
+		MatFormFieldModule,
+		MatInputModule,
+		MatButtonModule,
+	],
 })
 export class ColourSeverityDialogComponent implements OnInit {
 	severityForm = new FormGroup<SeverityForm>({
@@ -34,7 +34,7 @@ export class ColourSeverityDialogComponent implements OnInit {
 	constructor(
 		@Inject(MAT_DIALOG_DATA) public data: { title: string; severity?: Severity; vehicleId: number },
 		private severityApi: SeverityRestApiService,
-		private dialogRef: MatDialogRef<ColourSeverityDialogComponent>
+		private dialogRef: MatDialogRef<ColourSeverityDialogComponent>,
 	) {}
 
 	ngOnInit() {

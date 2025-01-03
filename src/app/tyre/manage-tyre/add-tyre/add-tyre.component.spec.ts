@@ -8,8 +8,8 @@ describe('CreateTyreComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-    imports: [AddTyreComponent],
-}).compileComponents();
+			imports: [AddTyreComponent],
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(AddTyreComponent);
 		component = fixture.componentInstance;

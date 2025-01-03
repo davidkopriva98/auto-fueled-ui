@@ -9,14 +9,15 @@ import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { CostType } from '../../../entities/cost-type';
 
 @Component({
-    selector: 'app-edit-cost-type-dialog',
-    imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
-    templateUrl: '../manage-cost-type-dialog.component.html',
-    styleUrl: '../manage-cost-type-dialog.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-edit-cost-type-dialog',
+	imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
+	templateUrl: '../manage-cost-type-dialog.component.html',
+	styleUrl: '../manage-cost-type-dialog.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditCostTypeDialogComponent extends ManageCostTypeDialogComponent implements OnInit {
 	private data = inject<CostType>(DIALOG_DATA);
+
 	constructor() {
 		super();
 		this.title = 'Uredi vrsto stroška';

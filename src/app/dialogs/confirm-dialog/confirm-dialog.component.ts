@@ -10,11 +10,11 @@ import {
 import { MatButton } from '@angular/material/button';
 
 @Component({
-    selector: 'app-confirm-dialog',
-    imports: [MatDialogContent, MatDialogTitle, MatDialogActions, MatButton, MatDialogClose],
-    templateUrl: './confirm-dialog.component.html',
-    styleUrl: './confirm-dialog.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-confirm-dialog',
+	imports: [MatDialogContent, MatDialogTitle, MatDialogActions, MatButton, MatDialogClose],
+	templateUrl: './confirm-dialog.component.html',
+	styleUrl: './confirm-dialog.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmDialogComponent {
 	public data = inject(MAT_DIALOG_DATA);

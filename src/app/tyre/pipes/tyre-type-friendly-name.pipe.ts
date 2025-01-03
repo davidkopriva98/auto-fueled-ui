@@ -2,8 +2,8 @@ import { Pipe, PipeTransform } from '@angular/core';
 import { TyreType } from '../helpers/tyre-type';
 
 @Pipe({
-    name: 'tyreTypeFriendlyName',
-    standalone: true,
+	name: 'tyreTypeFriendlyName',
+	standalone: true,
 })
 export class TyreTypeFriendlyNamePipe implements PipeTransform {
 	transform(value: TyreType): string {

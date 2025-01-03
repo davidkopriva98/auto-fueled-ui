@@ -8,11 +8,11 @@ import { MatInput } from '@angular/material/input';
 import { MatButton } from '@angular/material/button';
 
 @Component({
-    selector: 'app-add-cost-type-dialog',
-    imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
-    templateUrl: '../manage-cost-type-dialog.component.html',
-    styleUrl: '../manage-cost-type-dialog.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-add-cost-type-dialog',
+	imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
+	templateUrl: '../manage-cost-type-dialog.component.html',
+	styleUrl: '../manage-cost-type-dialog.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AddCostTypeDialogComponent extends ManageCostTypeDialogComponent {
 	constructor() {

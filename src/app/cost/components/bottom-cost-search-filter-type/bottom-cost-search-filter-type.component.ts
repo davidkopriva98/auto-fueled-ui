@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { NgIf, TitleCasePipe } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatOption } from '@angular/material/autocomplete';
 import { MatSelect } from '@angular/material/select';
@@ -13,23 +13,22 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
-    selector: 'app-bottom-cost-search-filter-type',
-    imports: [
-        NgIf,
-        MatFormField,
-        MatLabel,
-        MatOption,
-        MatSelect,
-        TitleCasePipe,
-        FormsModule,
-        MatInput,
-        MatIconButton,
-        MatIcon,
-        MatSuffix,
-    ],
-    templateUrl: './bottom-cost-search-filter-type.component.html',
-    styleUrl: './bottom-cost-search-filter-type.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-bottom-cost-search-filter-type',
+	imports: [
+		MatFormField,
+		MatLabel,
+		MatOption,
+		MatSelect,
+		TitleCasePipe,
+		FormsModule,
+		MatInput,
+		MatIconButton,
+		MatIcon,
+		MatSuffix,
+	],
+	templateUrl: './bottom-cost-search-filter-type.component.html',
+	styleUrl: './bottom-cost-search-filter-type.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BottomCostSearchFilterTypeComponent {
 	protected searchOrFilter = signal<string>('');

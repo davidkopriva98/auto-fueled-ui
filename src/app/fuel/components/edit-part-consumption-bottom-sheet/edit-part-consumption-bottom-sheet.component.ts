@@ -9,10 +9,10 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog.component';
 
 @Component({
-    selector: 'app-edit-part-consumption-bottom-sheet',
-    templateUrl: './edit-part-consumption-bottom-sheet.component.html',
-    styleUrls: ['./edit-part-consumption-bottom-sheet.component.scss'],
-    imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule]
+	selector: 'app-edit-part-consumption-bottom-sheet',
+	templateUrl: './edit-part-consumption-bottom-sheet.component.html',
+	styleUrls: ['./edit-part-consumption-bottom-sheet.component.scss'],
+	imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule],
 })
 export class EditPartConsumptionBottomSheetComponent {
 	constructor(
@@ -20,7 +20,7 @@ export class EditPartConsumptionBottomSheetComponent {
 		private location: Location,
 		private consumptionApi: ConsumptionRestApiService,
 		private dialog: MatDialog,
-		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { consumptionId: number; vehicleId: number }
+		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { consumptionId: number; vehicleId: number },
 	) {}
 
 	closeSheet(): void {

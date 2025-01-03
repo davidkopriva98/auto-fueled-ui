@@ -6,11 +6,11 @@ import { TapLocation } from '../../enums/tap-location';
 import { NgOptimizedImage } from '@angular/common';
 
 @Component({
-    selector: 'app-routing-point-bottom-sheet',
-    imports: [MatListModule, MatLineModule, NgOptimizedImage],
-    templateUrl: './routing-point-bottom-sheet.component.html',
-    styleUrl: './routing-point-bottom-sheet.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-routing-point-bottom-sheet',
+	imports: [MatListModule, MatLineModule, NgOptimizedImage],
+	templateUrl: './routing-point-bottom-sheet.component.html',
+	styleUrl: './routing-point-bottom-sheet.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RoutingPointBottomSheetComponent {
 	protected bottomSheetRef = inject<MatBottomSheetRef<RoutingPointBottomSheetComponent>>(

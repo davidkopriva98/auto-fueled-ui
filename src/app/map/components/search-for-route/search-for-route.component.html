@@ -13,7 +13,7 @@
 			</button>
 		</mat-form-field>
 		<button [matMenuTriggerFor]="moreOptions" mat-icon-button type="button">
-			<mat-icon> more_vert </mat-icon>
+			<mat-icon> more_vert</mat-icon>
 		</button>
 		<mat-menu #moreOptions="matMenu">
 			<button (click)="getGpsLocation(true, false)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
@@ -48,11 +48,13 @@
 					Trenutna lokacija kot vmesna točka
 				</button>
 				<button (click)="locationCleared.emit(TapLocation.WAY_POINT)" mat-menu-item>
-					<mat-icon>cancel</mat-icon>Odstrani vmesno točko
+					<mat-icon>cancel</mat-icon>
+					Odstrani vmesno točko
 				</button>
 			} @else {
 				<button (click)="enableWaypoint.set(true)" mat-menu-item>
-					<mat-icon>add_circle</mat-icon>Dodaj vmesno točko
+					<mat-icon>add_circle</mat-icon>
+					Dodaj vmesno točko
 				</button>
 			}
 		</mat-menu>

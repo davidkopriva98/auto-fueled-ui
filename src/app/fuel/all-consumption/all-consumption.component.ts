@@ -15,7 +15,6 @@ import {
 	WritableSignal,
 } from '@angular/core';
 import { Vehicle } from '../../entities/vehicle';
-import { RouterLink } from '@angular/router';
 import { fadeInOut, rotate, slideInOut } from '../../animations/animations';
 import { Consumption } from '../../entities/consumption';
 import { Stop } from '../../entities/stop';
@@ -39,37 +38,30 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { isChristmasTime } from '../../helpers/christmas-time';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-all-consumption',
-    templateUrl: './all-consumption.component.html',
-    styleUrls: ['./all-consumption.component.scss'],
-    animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION, PREVENT_ANIMATION],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NavBarComponent,
-        MatSidenavModule,
-        MatMenuModule,
-        RouterLink,
-        MatIconModule,
-        MatDividerModule,
-        ConsumptionCardComponent,
-        MatButtonModule,
-        MtxLoaderModule,
-        SkeletonVehicleCardComponent,
-        NgOptimizedImage,
-        MatBottomSheetModule,
-        BottomAllAppsButtonComponent,
-        AllAppsComponent,
-    ]
+	selector: 'app-all-consumption',
+	templateUrl: './all-consumption.component.html',
+	styleUrls: ['./all-consumption.component.scss'],
+	animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION, PREVENT_ANIMATION],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		MatSidenavModule,
+		MatMenuModule,
+		MatIconModule,
+		MatDividerModule,
+		ConsumptionCardComponent,
+		MatButtonModule,
+		MtxLoaderModule,
+		SkeletonVehicleCardComponent,
+		NgOptimizedImage,
+		MatBottomSheetModule,
+	],
 })
 export class AllConsumptionComponent extends BaseComponent implements OnDestroy {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

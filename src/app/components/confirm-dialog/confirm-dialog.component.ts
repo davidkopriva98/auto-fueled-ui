@@ -4,9 +4,9 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-    selector: 'app-confirm-dialog',
-    imports: [CommonModule, MatDialogModule, MatButtonModule],
-    template: `
+	selector: 'app-confirm-dialog',
+	imports: [CommonModule, MatDialogModule, MatButtonModule],
+	template: `
 		<h1 mat-dialog-title>Izbrisali boste porabo</h1>
 		<div mat-dialog-content>
 			Z porabo se bodo izbrisala tudi vsa povezana tankanja. Tega dejanja se ne da preklicati in obnoviti.
@@ -16,6 +16,6 @@ import { MatButtonModule } from '@angular/material/button';
 			<button mat-button [mat-dialog-close]="true" color="warn">Izbriši</button>
 		</div>
 	`,
-    styles: []
+	styles: [],
 })
 export class ConfirmDialogComponent {}

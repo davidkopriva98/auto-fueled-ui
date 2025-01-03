@@ -8,11 +8,11 @@ import { AllAppsBottomSheetComponent } from '../all-apps-bottom-sheet/all-apps-b
 import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
-    selector: 'app-bottom-all-apps-button',
-    imports: [CommonModule, MatButtonModule, MatIconModule],
-    templateUrl: './bottom-all-apps-button.component.html',
-    styleUrls: ['./bottom-all-apps-button.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-bottom-all-apps-button',
+	imports: [CommonModule, MatButtonModule, MatIconModule],
+	templateUrl: './bottom-all-apps-button.component.html',
+	styleUrls: ['./bottom-all-apps-button.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BottomAllAppsButtonComponent {
 	openBottomSheet = input(new EventEmitter<unknown>());

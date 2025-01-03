@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { NgIf } from '@angular/common';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -10,30 +9,27 @@ import { InputLitresComponent } from '../../components/input-litres/input-litres
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 @Component({
-    selector: 'app-add-vehicle-stop',
-    templateUrl: '../manage-vehicle-stop.component.html',
-    styleUrls: ['../manage-vehicle-stop.component.scss'],
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        LabelManageComponent,
-        InputDateComponent,
-        InputLitresComponent,
-        InputLocationComponent,
-        MatButtonModule,
-        MatIconModule,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        MatDialogModule,
-        MtxLoaderModule,
-        NgIf,
-    ]
+	selector: 'app-add-vehicle-stop',
+	templateUrl: '../manage-vehicle-stop.component.html',
+	styleUrls: ['../manage-vehicle-stop.component.scss'],
+	imports: [
+		ReactiveFormsModule,
+		LabelManageComponent,
+		InputDateComponent,
+		InputLitresComponent,
+		InputLocationComponent,
+		MatButtonModule,
+		MatIconModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatDialogModule,
+		MtxLoaderModule,
+	],
 })
 export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 	constructor() {

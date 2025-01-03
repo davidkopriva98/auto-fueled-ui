@@ -5,27 +5,17 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { OpenLayersMapComponent } from '../components/open-layers-map/open-layers-map.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-all-stops-map',
-    templateUrl: './all-stops-map.component.html',
-    styleUrls: ['./all-stops-map.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        MtxLoaderModule,
-        NavBarComponent,
-        OpenLayersMapComponent,
-        NgOptimizedImage,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        BottomAllAppsButtonComponent,
-    ]
+	selector: 'app-all-stops-map',
+	templateUrl: './all-stops-map.component.html',
+	styleUrls: ['./all-stops-map.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [MtxLoaderModule, OpenLayersMapComponent, NgOptimizedImage, MatSnackBarModule, MatBottomSheetModule],
 })
 export class AllStopsMapComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });

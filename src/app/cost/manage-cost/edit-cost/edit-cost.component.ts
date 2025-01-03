@@ -1,18 +1,16 @@
 import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { KeyValuePipe, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
-import { MatFabButton, MatIconAnchor, MatIconButton, MatMiniFabButton } from '@angular/material/button';
+import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { ManageCostComponent } from '../manage-cost.component';
-import { RouterLink } from '@angular/router';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
@@ -20,40 +18,37 @@ import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
 import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-edit-cost',
-    imports: [
-        NavBarComponent,
-        ReactiveFormsModule,
-        MatError,
-        MatFormField,
-        MatInput,
-        MatLabel,
-        NgIf,
-        InputDateComponent,
-        MatIcon,
-        MatIconAnchor,
-        MatPrefix,
-        MatHint,
-        CdkTextareaAutosize,
-        MatSelect,
-        MatOption,
-        LabelManageComponent,
-        MatMiniFabButton,
-        CostItemCardComponent,
-        MatSuffix,
-        MatFabButton,
-        TitleCasePipe,
-        RouterLink,
-        MatChipListbox,
-        MatChipOption,
-        ManageCostServiceItemCardComponent,
-        KeyValuePipe,
-        TranslateServiceItemTypePipe,
-        MatIconButton,
-    ],
-    templateUrl: '../manage-cost.component.html',
-    styleUrl: '../manage-cost.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-edit-cost',
+	imports: [
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatInput,
+		MatLabel,
+		NgIf,
+		InputDateComponent,
+		MatIcon,
+		MatPrefix,
+		MatHint,
+		CdkTextareaAutosize,
+		MatSelect,
+		MatOption,
+		LabelManageComponent,
+		MatMiniFabButton,
+		CostItemCardComponent,
+		MatSuffix,
+		MatFabButton,
+		TitleCasePipe,
+		MatChipListbox,
+		MatChipOption,
+		ManageCostServiceItemCardComponent,
+		KeyValuePipe,
+		TranslateServiceItemTypePipe,
+		MatIconButton,
+	],
+	templateUrl: '../manage-cost.component.html',
+	styleUrl: '../manage-cost.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditCostComponent extends ManageCostComponent {
 	protected costId = input.required({

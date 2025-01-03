@@ -26,10 +26,10 @@ import { CachePropertiesService } from './services/cache-properties.service';
 import { BaseComponent } from './helpers/base-component';
 
 @Component({
-    selector: 'app-root',
-    templateUrl: './app.component.html',
-    styleUrls: ['./app.component.scss'],
-    imports: [RouterOutlet, AllAppsComponent, BottomAllAppsButtonComponent, MatSidenavModule, NavBarComponent]
+	selector: 'app-root',
+	templateUrl: './app.component.html',
+	styleUrls: ['./app.component.scss'],
+	imports: [RouterOutlet, AllAppsComponent, BottomAllAppsButtonComponent, MatSidenavModule, NavBarComponent],
 })
 export class AppComponent implements OnInit {
 	title = 'auto-fueled-ui';

@@ -6,11 +6,11 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 
 @Component({
-    selector: 'app-upload-file-bottom-sheet',
-    imports: [MatButton, DragAndDropDirective],
-    templateUrl: './upload-file-bottom-sheet.component.html',
-    styleUrl: './upload-file-bottom-sheet.component.scss',
-    changeDetection: ChangeDetectionStrategy.OnPush
+	selector: 'app-upload-file-bottom-sheet',
+	imports: [MatButton, DragAndDropDirective],
+	templateUrl: './upload-file-bottom-sheet.component.html',
+	styleUrl: './upload-file-bottom-sheet.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UploadFileBottomSheetComponent {
 	selectedFile = signal<File | undefined>(undefined);

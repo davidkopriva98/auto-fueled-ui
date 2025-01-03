@@ -18,25 +18,25 @@ import { RouteToDrivingLocationsService } from '../../map/services/route-to-driv
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
-    selector: 'app-edit-driving-data',
-    templateUrl: './edit-driving-data.component.html',
-    styleUrls: ['./edit-driving-data.component.scss'],
-    imports: [
-        MtxLoaderModule,
-        LabelManageComponent,
-        InputDrivingLocationComponent,
-        InputDrivingModeComponent,
-        MatFormFieldModule,
-        TextFieldModule,
-        MatInputModule,
-        ReactiveFormsModule,
-        MatButtonModule,
-        MatIconModule,
-        DateFnsPipe,
-        MatSnackBarModule,
-        MatBottomSheetModule,
-        RouterLink,
-    ]
+	selector: 'app-edit-driving-data',
+	templateUrl: './edit-driving-data.component.html',
+	styleUrls: ['./edit-driving-data.component.scss'],
+	imports: [
+		MtxLoaderModule,
+		LabelManageComponent,
+		InputDrivingLocationComponent,
+		InputDrivingModeComponent,
+		MatFormFieldModule,
+		TextFieldModule,
+		MatInputModule,
+		ReactiveFormsModule,
+		MatButtonModule,
+		MatIconModule,
+		DateFnsPipe,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		RouterLink,
+	],
 })
 export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	selectedDrivingModes: string[] = [];
