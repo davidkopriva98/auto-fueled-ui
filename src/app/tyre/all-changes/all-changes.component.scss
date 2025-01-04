@@ -1,19 +1,19 @@
-@import '../../../styles/mixins';
-@import '../../../styles/wrappers';
+@use '../../../styles/mixins';
+@use '../../../styles/wrappers';
 
 :host {
-	@include manage-host();
+	@include wrappers.manage-host();
 }
 
 .list-wrapper {
-	@include form-wrapper();
+	@include wrappers.form-wrapper();
 
 	& > * {
-		@include limit-width(0rem);
+		@include mixins.limit-width(0rem);
 	}
 }
 
 .list__tyre-changes {
-	@include form-flex();
+	@include wrappers.form-flex();
 	row-gap: 0.5rem;
 }

@@ -10,6 +10,7 @@
 
 .main-view {
 	display: grid;
+	grid-template: 'img' 'data';
 	@include limit-width(0rem);
 
 	@media screen and (min-width: 960px) {
@@ -18,9 +19,9 @@
 		@include limit-width(2rem);
 	}
 
-	grid-template: 'img' 'data';
-
 	img {
+		object-fit: contain;
+
 		@media screen and (min-width: 960px) {
 			max-width: calc(35vw - 3rem);
 		}
@@ -28,7 +29,6 @@
 			max-width: 100%;
 			max-height: 40vh;
 		}
-		object-fit: contain;
 	}
 
 	.data {
