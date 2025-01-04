@@ -8,7 +8,6 @@ import { NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-open-layers-map-select',
-	standalone: true,
 	imports: [NgOptimizedImage],
 	templateUrl: './open-layers-map-select.component.html',
 	styleUrl: './open-layers-map-select.component.scss',

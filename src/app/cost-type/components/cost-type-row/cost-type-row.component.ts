@@ -7,7 +7,6 @@ import { TitleCasePipe } from '@angular/common';
 
 @Component({
 	selector: 'app-cost-type-row',
-	standalone: true,
 	imports: [MatCardModule, MatIcon, MatIconButton, TitleCasePipe],
 	templateUrl: './cost-type-row.component.html',
 	styleUrl: './cost-type-row.component.scss',

@@ -20,7 +20,7 @@
 							{{ commonServiceItem.key | translateServiceItemType }}
 						</mat-chip-option>
 					}
-					<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo </mat-chip-option>
+					<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo</mat-chip-option>
 				</mat-chip-listbox>
 				@for (item of serviceItems; track item) {
 					<app-manage-cost-service-item-card
@@ -76,7 +76,9 @@
 							<mat-label>Širina</mat-label>
 							<input formControlName="longitude" matInput type="number" />
 						</mat-form-field>
-						<button (click)="openMapDialog()" mat-icon-button type="button"><mat-icon>map</mat-icon></button>
+						<button (click)="openMapDialog()" mat-icon-button type="button">
+							<mat-icon>map</mat-icon>
+						</button>
 					</div>
 				</div>
 				<mat-form-field>
@@ -110,7 +112,9 @@
 		<div class="cost-items-wrapper">
 			<div class="header">
 				<app-label-manage title="Postavke"></app-label-manage>
-				<button (click)="addCostItem()" mat-mini-fab type="button"><mat-icon>add</mat-icon></button>
+				<button (click)="addCostItem()" mat-mini-fab type="button">
+					<mat-icon>add</mat-icon>
+				</button>
 			</div>
 			<div @costList class="cost-items">
 				@if (costItems().length > 0) {

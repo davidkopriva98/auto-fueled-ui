@@ -30,7 +30,6 @@ import { Trip } from '../../../trips/entities/trip';
 	templateUrl: './input-driving-location.component.html',
 	styleUrls: ['./input-driving-location.component.scss'],
 	animations: [fadeSlideInOut],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatCheckboxModule,

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { Tyre } from '../entities/tyre';
 import { RouterLink } from '@angular/router';
-import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { Location, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreRestApiService } from '../services/tyre-rest-api.service';
 import { MatIconModule } from '@angular/material/icon';
@@ -15,17 +15,7 @@ import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.ani
 	templateUrl: './all-tyres.component.html',
 	styleUrls: ['./all-tyres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
-	imports: [
-		NgIf,
-		MtxLoaderModule,
-		NgFor,
-		TyreCardComponent,
-		MatButtonModule,
-		RouterLink,
-		MatIconModule,
-		NgOptimizedImage,
-	],
+	imports: [MtxLoaderModule, TyreCardComponent, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class AllTyresComponent implements OnInit {
@@ -35,7 +25,11 @@ export class AllTyresComponent implements OnInit {
 	loading: WritableSignal<boolean> = signal(true);
 	@Input({ required: true }) vehicleId!: number;
 
-	constructor(private location: Location, private tyreApi: TyreRestApiService, protected snackbar: MatSnackBar) {}
+	constructor(
+		private location: Location,
+		private tyreApi: TyreRestApiService,
+		protected snackbar: MatSnackBar,
+	) {}
 
 	ngOnInit(): void {
 		this.vehicleId = +this.vehicleId;

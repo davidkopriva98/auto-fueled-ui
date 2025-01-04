@@ -39,7 +39,7 @@
 		@if (!consumption().firstFuel) {
 			<mat-divider id="divider2" />
 			<div id="consumption">
-				<mat-icon [style.color]="consumptionColour()" class="fill"> water_drop </mat-icon>
+				<mat-icon [style.color]="consumptionColour()" class="fill"> water_drop</mat-icon>
 				&nbsp;
 				<div class="key-value">
 					{{ consumption().consumption | number: '1.2' }}

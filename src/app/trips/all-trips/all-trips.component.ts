@@ -15,7 +15,6 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
 	selector: 'app-all-trips',
-	standalone: true,
 	imports: [MtxLoader, NgOptimizedImage, TripCardComponent, MatFabButton, MatIcon, RouterLink],
 	templateUrl: './all-trips.component.html',
 	styleUrl: './all-trips.component.scss',

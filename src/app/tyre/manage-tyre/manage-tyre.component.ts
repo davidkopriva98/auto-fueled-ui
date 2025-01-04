@@ -4,7 +4,7 @@ import { TyreForm } from '../entities/tyre-form';
 import { TyreType } from '../helpers/tyre-type';
 import { Tyre } from '../entities/tyre';
 import { UserService } from '../../services/user.service';
-import { KeyValuePipe, Location, NgFor, NgIf } from '@angular/common';
+import { KeyValuePipe, Location, NgFor } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TyreTypeFriendlyNamePipe } from '../pipes/tyre-type-friendly-name.pipe';
 import { MatIconModule } from '@angular/material/icon';
@@ -14,7 +14,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
 import { TyreLocationEnum } from '../helpers/tyre-location-enum';
@@ -29,14 +28,11 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 	selector: 'app-manage-tyre',
 	templateUrl: './manage-tyre.component.html',
 	styleUrls: ['./manage-tyre.component.scss'],
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		LabelManageComponent,
 		MatFormFieldModule,
 		MatInputModule,
-		NgIf,
 		MatSelectModule,
 		NgFor,
 		MatOptionModule,

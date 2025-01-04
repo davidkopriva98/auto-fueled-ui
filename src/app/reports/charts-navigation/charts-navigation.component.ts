@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
@@ -12,16 +12,12 @@ import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import gradient from 'chartjs-plugin-gradient';
 import { ChartTypePipe } from '../pipes/chart-type.pipe';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-charts-navigation',
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		CommonModule,
@@ -31,15 +27,11 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatMenuModule,
 		MatSidenavModule,
 		MtxLoaderModule,
-		NgOptimizedImage,
 		RouterLink,
 		MatTabsModule,
 		RouterOutlet,
 		ChartTypePipe,
-		NavBarComponent,
 		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
 	],
 	templateUrl: './charts-navigation.component.html',
 	styleUrls: ['./charts-navigation.component.scss'],

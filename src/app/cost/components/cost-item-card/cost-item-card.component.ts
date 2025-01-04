@@ -6,7 +6,6 @@ import { MatIcon } from '@angular/material/icon';
 
 @Component({
 	selector: 'app-cost-item-card',
-	standalone: true,
 	imports: [MatCard, MatIconButton, MatIcon],
 	templateUrl: './cost-item-card.component.html',
 	styleUrl: './cost-item-card.component.scss',

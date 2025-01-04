@@ -15,7 +15,6 @@ import { isChristmasTime } from '../../../helpers/christmas-time';
 	templateUrl: './vehicle-card.component.html',
 	styleUrls: ['./vehicle-card.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
 	imports: [MatCardModule, MatRippleModule, RouterLink, MatButtonModule, MatIconModule, NgOptimizedImage],
 })
 export class VehicleCardComponent {

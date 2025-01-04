@@ -30,7 +30,6 @@ import { TripsPopoverComponent } from '../../trips/components/trips-popover/trip
 	selector: 'app-nav-bar',
 	templateUrl: './nav-bar.component.html',
 	styleUrls: ['./nav-bar.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatToolbarModule,

@@ -12,7 +12,6 @@ import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confi
 	selector: 'app-edit-part-consumption-bottom-sheet',
 	templateUrl: './edit-part-consumption-bottom-sheet.component.html',
 	styleUrls: ['./edit-part-consumption-bottom-sheet.component.scss'],
-	standalone: true,
 	imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule],
 })
 export class EditPartConsumptionBottomSheetComponent {
@@ -21,7 +20,7 @@ export class EditPartConsumptionBottomSheetComponent {
 		private location: Location,
 		private consumptionApi: ConsumptionRestApiService,
 		private dialog: MatDialog,
-		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { consumptionId: number; vehicleId: number }
+		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { consumptionId: number; vehicleId: number },
 	) {}
 
 	closeSheet(): void {

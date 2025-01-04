@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { NgIf } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
 import { GenericEdit } from '../helpers/generic-edit';
@@ -11,7 +10,6 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { PageMode } from '../../helpers/page-mode.enum';
@@ -21,10 +19,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	templateUrl: './edit-kilometres.component.html',
 	styleUrls: ['./edit-kilometres.component.scss'],
 	animations: [fadeSlideInOut],
-	standalone: true,
 	imports: [
-		NavBarComponent,
-		NgIf,
 		MtxLoaderModule,
 		ReactiveFormsModule,
 		LabelManageComponent,

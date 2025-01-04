@@ -14,14 +14,14 @@
 				<mat-label>Model</mat-label>
 				<input formControlName="model" matInput placeholder="Angel Scooter Max" type="text" />
 				@if (tyreForm.controls.model.invalid) {
-					<mat-error> Model je obvezen. </mat-error>
+					<mat-error> Model je obvezen.</mat-error>
 				}
 			</mat-form-field>
 			<mat-form-field>
 				<mat-label>Velikost</mat-label>
 				<input formControlName="size" matInput placeholder="110/70R18" type="text" />
 				@if (tyreForm.controls.size.invalid) {
-					<mat-error> Velikost je obvezna. </mat-error>
+					<mat-error> Velikost je obvezna.</mat-error>
 				}
 			</mat-form-field>
 		</div>
@@ -37,7 +37,7 @@
 					</mat-option>
 				</mat-select>
 				@if (tyreForm.controls.type.invalid) {
-					<mat-error> Vrsta je obvezna. </mat-error>
+					<mat-error> Vrsta je obvezna.</mat-error>
 				}
 			</mat-form-field>
 			<p>Pozicija pnevmatike</p>
@@ -65,4 +65,6 @@
 	</form>
 </div>
 
-<button class="fixed-br" form="form" mat-fab type="submit"><mat-icon>save</mat-icon></button>
+<button class="fixed-br" form="form" mat-fab type="submit">
+	<mat-icon>save</mat-icon>
+</button>

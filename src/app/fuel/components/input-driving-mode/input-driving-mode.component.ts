@@ -6,7 +6,6 @@ import { FormControl } from '@angular/forms';
 	selector: 'app-input-driving-mode',
 	templateUrl: './input-driving-mode.component.html',
 	styleUrls: ['./input-driving-mode.component.scss'],
-	standalone: true,
 	imports: [MatButtonToggleModule],
 })
 export class InputDrivingModeComponent {

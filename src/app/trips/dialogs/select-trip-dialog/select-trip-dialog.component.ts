@@ -14,7 +14,6 @@ import { TripDescriptionsHelper } from '../../helpers/trip-descriptions.helper';
 
 @Component({
 	selector: 'app-select-trip-dialog',
-	standalone: true,
 	imports: [
 		MatDialogTitle,
 		MatDialogContent,

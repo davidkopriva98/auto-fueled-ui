@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { InputDrivingLocationComponent } from './input-driving-location.component';
 
 describe('InputDrivingLocationComponent', () => {
-  let component: InputDrivingLocationComponent;
-  let fixture: ComponentFixture<InputDrivingLocationComponent>;
+	let component: InputDrivingLocationComponent;
+	let fixture: ComponentFixture<InputDrivingLocationComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-    imports: [InputDrivingLocationComponent]
-})
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [InputDrivingLocationComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(InputDrivingLocationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(InputDrivingLocationComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

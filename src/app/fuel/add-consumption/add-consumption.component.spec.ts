@@ -8,8 +8,8 @@ describe('ManageVehicleFuelComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-    imports: [AddConsumptionComponent],
-}).compileComponents();
+			imports: [AddConsumptionComponent],
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(AddConsumptionComponent);
 		component = fixture.componentInstance;

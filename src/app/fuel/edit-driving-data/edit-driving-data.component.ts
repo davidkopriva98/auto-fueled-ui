@@ -21,7 +21,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	selector: 'app-edit-driving-data',
 	templateUrl: './edit-driving-data.component.html',
 	styleUrls: ['./edit-driving-data.component.scss'],
-	standalone: true,
 	imports: [
 		MtxLoaderModule,
 		LabelManageComponent,

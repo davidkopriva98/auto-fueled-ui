@@ -8,8 +8,8 @@ describe('VehicleBottomSheetComponent', () => {
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-    imports: [EditPartConsumptionBottomSheetComponent],
-}).compileComponents();
+			imports: [EditPartConsumptionBottomSheetComponent],
+		}).compileComponents();
 
 		fixture = TestBed.createComponent(EditPartConsumptionBottomSheetComponent);
 		component = fixture.componentInstance;

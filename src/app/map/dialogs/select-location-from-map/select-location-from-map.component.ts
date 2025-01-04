@@ -6,7 +6,6 @@ import { MtxLoader } from '@ng-matero/extensions/loader';
 
 @Component({
 	selector: 'app-select-location-map',
-	standalone: true,
 	imports: [MatDialogContent, OpenLayersMapSelectComponent, MatDialogActions, MatDialogClose, MatButton, MtxLoader],
 	templateUrl: './select-location-from-map.component.html',
 	styleUrl: './select-location-from-map.component.scss',

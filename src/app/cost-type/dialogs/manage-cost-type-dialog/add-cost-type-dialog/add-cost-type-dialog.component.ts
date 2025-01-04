@@ -9,7 +9,6 @@ import { MatButton } from '@angular/material/button';
 
 @Component({
 	selector: 'app-add-cost-type-dialog',
-	standalone: true,
 	imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
 	templateUrl: '../manage-cost-type-dialog.component.html',
 	styleUrl: '../manage-cost-type-dialog.component.scss',

@@ -11,7 +11,6 @@ import { MatButton } from '@angular/material/button';
 
 @Component({
 	selector: 'app-confirm-dialog',
-	standalone: true,
 	imports: [MatDialogContent, MatDialogTitle, MatDialogActions, MatButton, MatDialogClose],
 	templateUrl: './confirm-dialog.component.html',
 	styleUrl: './confirm-dialog.component.scss',

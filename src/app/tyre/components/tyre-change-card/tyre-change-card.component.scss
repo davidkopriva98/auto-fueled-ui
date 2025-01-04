@@ -13,6 +13,7 @@ mat-card {
 		grid-auto-rows: auto;
 		--num-rows: 2;
 		--num-columns: 3;
+		gap: 0.5rem;
 
 		#location,
 		#trip,
@@ -80,7 +81,6 @@ mat-card {
 				grid-column-end: unset;
 			}
 		}
-		gap: 0.5rem;
 	}
 }
 

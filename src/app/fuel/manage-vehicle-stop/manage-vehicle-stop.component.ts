@@ -13,11 +13,10 @@ import { InputLocationComponent } from '../components/input-location/input-locat
 import { InputLitresComponent } from '../components/input-litres/input-litres.component';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { Location, NgIf } from '@angular/common';
+import { Location } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
@@ -28,9 +27,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	selector: 'app-manage-vehicle-stop',
 	templateUrl: './manage-vehicle-stop.component.html',
 	styleUrls: ['./manage-vehicle-stop.component.scss'],
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		LabelManageComponent,
 		InputDateComponent,
@@ -42,7 +39,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatBottomSheetModule,
 		MatDialogModule,
 		MtxLoaderModule,
-		NgIf,
 	],
 	providers: [],
 })

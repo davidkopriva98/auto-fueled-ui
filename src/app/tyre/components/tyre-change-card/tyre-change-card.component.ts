@@ -16,7 +16,6 @@ import { ITEMS_ANIMATION, LIST_ANIMATION_WITH_LEAVE } from '../../../animations/
 	selector: 'app-tyre-change-card',
 	templateUrl: './tyre-change-card.component.html',
 	styleUrls: ['./tyre-change-card.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatCardModule,

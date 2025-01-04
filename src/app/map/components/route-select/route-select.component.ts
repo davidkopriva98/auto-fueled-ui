@@ -6,7 +6,6 @@ import { BehaviorSubject } from 'rxjs';
 
 @Component({
 	selector: 'app-route-select',
-	standalone: true,
 	imports: [MatButton, MatButtonToggle, MatButtonToggleGroup],
 	templateUrl: './route-select.component.html',
 	styleUrl: './route-select.component.scss',

@@ -7,7 +7,6 @@ import { FilesRestApiService } from '../../files-rest-api.service';
 
 @Component({
 	selector: 'app-file-card',
-	standalone: true,
 	imports: [MatCard, FileNamePipe, MatIconButton, MatIcon],
 	templateUrl: './file-card.component.html',
 	styleUrl: './file-card.component.scss',

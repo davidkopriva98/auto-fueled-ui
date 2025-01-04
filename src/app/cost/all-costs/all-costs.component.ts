@@ -35,7 +35,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-costs',
-	standalone: true,
 	imports: [
 		MtxLoader,
 		NgOptimizedImage,

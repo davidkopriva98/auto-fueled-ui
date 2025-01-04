@@ -1,12 +1,12 @@
-@import 'styles/overrides/scrollbar.override';
-@import 'styles/overrides/nav-tabs.override';
-@import 'styles/overrides/mat-icon.override';
-@import 'styles/overrides/bottom-sheet.override';
-@import 'styles/overrides/mat-form-field.override';
-@import 'styles/overrides/mat-tabs.override';
-@import 'styles/dimensions';
-@import 'styles/keyframes';
-@import 'node_modules/ol/ol.css';
+@use 'styles/overrides/scrollbar.override';
+@use 'styles/overrides/nav-tabs.override';
+@use 'styles/overrides/mat-icon.override';
+@use 'styles/overrides/bottom-sheet.override';
+@use 'styles/overrides/mat-form-field.override';
+@use 'styles/overrides/mat-tabs.override';
+@use 'styles/dimensions';
+@use 'styles/keyframes';
+@use 'node_modules/ol/ol.css';
 
 html,
 body {
@@ -109,10 +109,11 @@ app-nav-bar {
 app-nav-bar + div,
 app-nav-bar ~ .apply-margin,
 app-nav-bar + form {
+	margin-top: 52px;
+
 	@media (min-width: 600px) {
 		margin-top: 60px;
 	}
-	margin-top: 52px;
 }
 
 .image-with-text {
@@ -136,6 +137,7 @@ app-nav-bar + form {
 .icon-key-value {
 	display: flex;
 	align-items: center;
+
 	mat-icon,
 	img.icon {
 		margin-right: 1rem;

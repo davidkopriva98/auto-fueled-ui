@@ -9,7 +9,6 @@ import { DeviceSizeService } from '../../services/device-size.service';
 	selector: 'app-auth-button',
 	templateUrl: './auth-button.component.html',
 	styleUrls: ['./auth-button.component.scss'],
-	standalone: true,
 	imports: [NgIf, MatButtonModule, MatIconModule, AsyncPipe],
 })
 export class AuthButtonComponent {

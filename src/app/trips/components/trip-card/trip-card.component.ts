@@ -9,7 +9,6 @@ import { MtxTooltip } from '@ng-matero/extensions/tooltip';
 
 @Component({
 	selector: 'app-trip-card',
-	standalone: true,
 	imports: [MatCard, NgOptimizedImage, MatIconButton, MatIcon, RouterLink, MtxTooltip],
 	templateUrl: './trip-card.component.html',
 	styleUrl: './trip-card.component.scss',

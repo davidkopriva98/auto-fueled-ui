@@ -12,7 +12,6 @@ import { MatDividerModule } from '@angular/material/divider';
 	styleUrls: ['./label-manage.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [rotate],
-	standalone: true,
 	imports: [MatDividerModule, NgIf, MatButtonModule, MatIconModule],
 })
 export class LabelManageComponent {

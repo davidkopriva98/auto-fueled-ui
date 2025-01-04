@@ -13,16 +13,19 @@ export class TyreChangeRestApiService {
 	getTyreChanges(vehicleId: number): Observable<TyreChange[]> {
 		return this.http.get<TyreChange[]>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change`);
 	}
+
 	getTyreChange(vehicleId: number, tyreChangeId: number): Observable<TyreChange> {
 		return this.http.get<TyreChange>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change/${tyreChangeId}`);
 	}
+
 	createTyreChange(vehicleId: number, tyreChange: TyreChange): Observable<TyreChange> {
 		return this.http.post<TyreChange>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change`, tyreChange);
 	}
+
 	updateTyreChange(vehicleId: number, tyreChangeId: number, tyreChange: TyreChange): Observable<TyreChange> {
 		return this.http.put<TyreChange>(
 			`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change/${tyreChangeId}`,
-			tyreChange
+			tyreChange,
 		);
 	}
 }

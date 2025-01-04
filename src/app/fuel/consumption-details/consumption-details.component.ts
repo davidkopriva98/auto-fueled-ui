@@ -23,7 +23,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { AlertComponent } from '../../components/alert/alert.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { LocationsComponent } from '../components/locations/locations.component';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
@@ -37,9 +36,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	styleUrls: ['./consumption-details.component.scss'],
 	animations: [fadeSlideInOut],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		MtxLoaderModule,
 		AlertComponent,
 		LabelManageComponent,

@@ -33,7 +33,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 	templateUrl: './input-litres.component.html',
 	styleUrls: ['./input-litres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
 	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, NgIf, MatButtonModule],
 })
 export class InputLitresComponent implements OnInit, OnDestroy {

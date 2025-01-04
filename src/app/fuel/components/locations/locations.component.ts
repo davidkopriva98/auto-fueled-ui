@@ -3,7 +3,6 @@ import { CommonModule, NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-locations',
-	standalone: true,
 	imports: [CommonModule, NgOptimizedImage],
 	templateUrl: './locations.component.html',
 	styleUrls: ['./locations.component.scss'],

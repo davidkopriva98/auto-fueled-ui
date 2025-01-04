@@ -4,13 +4,12 @@ import { MatCard } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { MatIcon } from '@angular/material/icon';
-import { NgOptimizedImage, TitleCasePipe, UpperCasePipe } from '@angular/common';
+import { NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { CostImageService } from '../../services/cost-image.service';
 
 @Component({
 	selector: 'app-cost-card',
-	standalone: true,
-	imports: [MatCard, RouterLink, DateFnsPipe, MatIcon, NgOptimizedImage, UpperCasePipe, TitleCasePipe],
+	imports: [MatCard, RouterLink, DateFnsPipe, MatIcon, NgOptimizedImage, TitleCasePipe],
 	templateUrl: './cost-card.component.html',
 	styleUrl: './cost-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

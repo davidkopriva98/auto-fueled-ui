@@ -1,18 +1,16 @@
 import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { KeyValuePipe, NgIf, TitleCasePipe } from '@angular/common';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { MatIcon } from '@angular/material/icon';
-import { MatFabButton, MatIconAnchor, MatIconButton, MatMiniFabButton } from '@angular/material/button';
+import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { ManageCostComponent } from '../manage-cost.component';
-import { RouterLink } from '@angular/router';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
@@ -21,9 +19,7 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-edit-cost',
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		MatError,
 		MatFormField,
@@ -32,7 +28,6 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		NgIf,
 		InputDateComponent,
 		MatIcon,
-		MatIconAnchor,
 		MatPrefix,
 		MatHint,
 		CdkTextareaAutosize,
@@ -44,7 +39,6 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		MatSuffix,
 		MatFabButton,
 		TitleCasePipe,
-		RouterLink,
 		MatChipListbox,
 		MatChipOption,
 		ManageCostServiceItemCardComponent,

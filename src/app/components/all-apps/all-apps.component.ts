@@ -11,7 +11,6 @@ import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
 	selector: 'app-all-apps',
-	standalone: true,
 	imports: [
 		CommonModule,
 		MatCardModule,

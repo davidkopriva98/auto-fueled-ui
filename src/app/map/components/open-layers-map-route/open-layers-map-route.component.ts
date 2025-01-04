@@ -29,7 +29,6 @@ import { GenericMap } from '../generic-map';
 
 @Component({
 	selector: 'app-open-layers-map-route',
-	standalone: true,
 	imports: [],
 	templateUrl: './open-layers-map-route.component.html',
 	styleUrl: './open-layers-map-route.component.scss',

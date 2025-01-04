@@ -4,9 +4,7 @@ import { CostType } from '../entities/cost-type';
 import { HttpResponse } from '@angular/common/http';
 import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { CostTypeRowComponent } from '../components/cost-type-row/cost-type-row.component';
-import { RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { AddCostTypeDialogComponent } from '../dialogs/manage-cost-type-dialog/add-cost-type-dialog/add-cost-type-dialog.component';
 import { CostTypeRestApiService } from '../services/cost-type-rest-api.service';
@@ -18,8 +16,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-all-cost-types',
-	standalone: true,
-	imports: [MatFabButton, MatIcon, NavBarComponent, CostTypeRowComponent, RouterLink, MtxLoader],
+	imports: [MatFabButton, MatIcon, CostTypeRowComponent, MtxLoader],
 	templateUrl: './all-cost-types.component.html',
 	styleUrl: './all-cost-types.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

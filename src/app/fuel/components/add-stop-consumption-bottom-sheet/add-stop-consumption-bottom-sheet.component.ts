@@ -12,7 +12,6 @@ import { ConnectTripDialogComponent } from '../../../trips/dialogs/connect-trip-
 	selector: 'app-add-stop-consumption-bottom-sheet',
 	templateUrl: './add-stop-consumption-bottom-sheet.component.html',
 	styleUrls: ['./add-stop-consumption-bottom-sheet.component.scss'],
-	standalone: true,
 	imports: [MatListModule, MatLineModule, RouterLink, DecimalPipe, MatIcon],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })

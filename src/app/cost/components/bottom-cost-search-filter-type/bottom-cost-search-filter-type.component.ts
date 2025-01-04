@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { NgIf, TitleCasePipe } from '@angular/common';
+import { TitleCasePipe } from '@angular/common';
 import { MatFormField, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatOption } from '@angular/material/autocomplete';
 import { MatSelect } from '@angular/material/select';
@@ -14,9 +14,7 @@ import { MatIcon } from '@angular/material/icon';
 
 @Component({
 	selector: 'app-bottom-cost-search-filter-type',
-	standalone: true,
 	imports: [
-		NgIf,
 		MatFormField,
 		MatLabel,
 		MatOption,

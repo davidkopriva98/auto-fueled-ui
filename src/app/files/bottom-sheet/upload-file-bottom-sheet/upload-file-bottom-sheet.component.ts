@@ -7,7 +7,6 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 
 @Component({
 	selector: 'app-upload-file-bottom-sheet',
-	standalone: true,
 	imports: [MatButton, DragAndDropDirective],
 	templateUrl: './upload-file-bottom-sheet.component.html',
 	styleUrl: './upload-file-bottom-sheet.component.scss',

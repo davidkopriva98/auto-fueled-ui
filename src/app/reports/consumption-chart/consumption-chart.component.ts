@@ -21,7 +21,6 @@ import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 
 @Component({
 	selector: 'app-consumption-chart',
-	standalone: true,
 	imports: [CommonModule, MatSnackBarModule],
 	templateUrl: './consumption-chart.component.html',
 	styleUrls: ['./consumption-chart.component.scss'],
@@ -63,7 +62,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 						.open(
 							`Poraba: ${cons.consumption}, dne: ${format(new Date(cons.date), 'eee MMM yyyy', { locale: sl })}`,
 							'Odpri',
-							{ duration: 4000 }
+							{ duration: 4000 },
 						)
 						.onAction()
 						.subscribe((value) => {
@@ -99,7 +98,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 			type: 'line',
 			data: {
 				labels: this.consumptions.map((consumption) =>
-					format(new Date(consumption.date), 'eee MMM yyyy', { locale: sl })
+					format(new Date(consumption.date), 'eee MMM yyyy', { locale: sl }),
 				),
 				datasets: [
 					{

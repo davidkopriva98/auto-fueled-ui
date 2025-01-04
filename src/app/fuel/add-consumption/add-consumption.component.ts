@@ -57,7 +57,6 @@ import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.he
 	templateUrl: './add-consumption.component.html',
 	styleUrls: ['./add-consumption.component.scss'],
 	animations: [slideVertical, fadeSlideInOut],
-	standalone: true,
 	imports: [
 		NgIf,
 		MtxLoaderModule,

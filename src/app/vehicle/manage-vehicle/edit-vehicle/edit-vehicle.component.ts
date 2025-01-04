@@ -12,7 +12,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { PageMode } from '../../../helpers/page-mode.enum';
@@ -21,9 +20,7 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 	selector: 'app-edit-vehicle',
 	templateUrl: '../manage-vehicle.component.html',
 	styleUrls: ['../manage-vehicle.component.scss'],
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		MatFormFieldModule,
 		MatInputModule,

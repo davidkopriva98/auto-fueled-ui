@@ -18,7 +18,6 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-add-cost',
-	standalone: true,
 	imports: [
 		ReactiveFormsModule,
 		MatError,

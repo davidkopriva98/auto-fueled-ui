@@ -10,7 +10,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { SkeletonPetrolStationCardComponent } from '../components/skeleton-petrol-station-card/skeleton-petrol-station-card.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { PetrolStationCardComponent } from '../components/petrol-station-card/petrol-station-card.component';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 import { BaseComponent } from '../../helpers/base-component';
@@ -21,9 +20,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	templateUrl: './all-petrol-stations.component.html',
 	styleUrls: ['./all-petrol-stations.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		PetrolStationCardComponent,
 		MtxLoaderModule,
 		SkeletonPetrolStationCardComponent,

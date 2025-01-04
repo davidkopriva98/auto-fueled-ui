@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Location, NgFor, NgIf } from '@angular/common';
+import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Stop } from '../../entities/stop';
 import { StopInsetComponent } from '../components/stop-inset/stop-inset.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
@@ -15,18 +14,8 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	selector: 'app-select-stop-to-edit',
 	templateUrl: './select-stop-to-edit.component.html',
 	styleUrls: ['./select-stop-to-edit.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		NavBarComponent,
-		NgIf,
-		MtxLoaderModule,
-		NgFor,
-		StopInsetComponent,
-		RouterLink,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-	],
+	imports: [MtxLoaderModule, StopInsetComponent, RouterLink, MatSnackBarModule, MatBottomSheetModule],
 })
 export class SelectStopToEditComponent extends BaseComponent {
 	consumptionId = input.required<number>();

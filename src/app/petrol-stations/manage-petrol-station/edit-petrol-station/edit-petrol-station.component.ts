@@ -1,14 +1,12 @@
 import { Component, effect, input } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { NgIf } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NavBarComponent } from '../../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PetrolStation } from '../../../entities/petrol-station';
@@ -19,13 +17,10 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 	selector: 'app-edit-petrol-station',
 	templateUrl: '../manage-petrol-station.component.html',
 	styleUrls: ['../manage-petrol-station.component.scss'],
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		MatFormFieldModule,
 		MatInputModule,
-		NgIf,
 		ImageUploadComponent,
 		MatButtonModule,
 		MatIconModule,

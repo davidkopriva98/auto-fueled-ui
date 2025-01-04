@@ -8,7 +8,6 @@ import { AllAppsComponent } from '../all-apps/all-apps.component';
 
 @Component({
 	selector: 'app-all-apps-bottom-sheet',
-	standalone: true,
 	imports: [CommonModule, AllAppsComponent],
 	templateUrl: './all-apps-bottom-sheet.component.html',
 	styleUrls: ['./all-apps-bottom-sheet.component.scss'],
@@ -25,7 +24,7 @@ export class AllAppsBottomSheetComponent {
 			.pipe(
 				takeUntilDestroyed(),
 				filter((event) => event instanceof NavigationStart),
-				filter(() => !!this.bottomSheet)
+				filter(() => !!this.bottomSheet),
 			)
 			.subscribe(() => this.bottomSheet.dismiss());
 	}

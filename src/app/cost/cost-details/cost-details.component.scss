@@ -1,4 +1,4 @@
-@import '../../../styles/mixins';
+@use '../../../styles/mixins';
 
 :host {
 	display: flex;
@@ -19,7 +19,7 @@ div.cost-detail {
 	display: flex;
 	flex-direction: column;
 	height: 100%;
-	@include limit-width(0px);
+	@include mixins.limit-width(0px);
 
 	& > *:not(:last-child) {
 		margin-bottom: 0;
@@ -110,6 +110,9 @@ div.tbl-header {
 div.cost-items,
 div.cost-service-items,
 div.files {
+	display: flex;
+	flex-direction: column;
+
 	@media screen and (max-width: 599.98px) {
 		gap: 0.5rem;
 	}
@@ -117,7 +120,4 @@ div.files {
 		padding: 1rem;
 		gap: 1rem;
 	}
-
-	display: flex;
-	flex-direction: column;
 }

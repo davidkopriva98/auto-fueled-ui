@@ -10,7 +10,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 	selector: 'app-input-date',
 	templateUrl: './input-date.component.html',
 	styleUrls: ['./input-date.component.scss'],
-	standalone: true,
 	imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule],
 })
 export class InputDateComponent {
@@ -53,10 +52,10 @@ export class InputDateComponent {
 				this.datetimeFormControl()
 					.valueChanges.pipe(takeUntilDestroyed(this.destroy))
 					.subscribe(() => {
-						this.setDateTime()
+						this.setDateTime();
 					});
 
-				this.setDateTime()
+				this.setDateTime();
 			}
 		});
 	}
@@ -80,6 +79,7 @@ export class InputDateComponent {
 			}),
 		);
 	}
+
 	timeChanged() {
 		this.datetimeFormControl().setValue(
 			set(this.datetimeFormControl().value!, {

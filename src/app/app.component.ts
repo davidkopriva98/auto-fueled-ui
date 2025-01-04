@@ -29,7 +29,6 @@ import { BaseComponent } from './helpers/base-component';
 	selector: 'app-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
-	standalone: true,
 	imports: [RouterOutlet, AllAppsComponent, BottomAllAppsButtonComponent, MatSidenavModule, NavBarComponent],
 })
 export class AppComponent implements OnInit {

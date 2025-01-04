@@ -9,13 +9,11 @@ import {
 	signal,
 } from '@angular/core';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
-import { DecimalPipe, KeyValuePipe, Location, NgIf, NgOptimizedImage } from '@angular/common';
-import { OpenLayersMapComponent } from '../components/open-layers-map/open-layers-map.component';
+import { Location } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { OpenLayersMapRouteComponent } from '../components/open-layers-map-route/open-layers-map-route.component';
-import { MatButtonModule, MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { ReactiveFormsModule } from '@angular/forms';
 import { GHRoute, GHRouteBySpeed } from '../entities/GHRoute';
@@ -35,25 +33,16 @@ import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-directions-map',
-	standalone: true,
 	imports: [
 		MtxLoaderModule,
-		NavBarComponent,
-		NgIf,
-		OpenLayersMapComponent,
 		MatFormFieldModule,
 		MatInputModule,
 		OpenLayersMapRouteComponent,
-		MatIconButton,
 		MatIconModule,
-		MatFabButton,
 		ReactiveFormsModule,
 		MatButtonModule,
 		MatButtonToggleModule,
-		DecimalPipe,
-		KeyValuePipe,
 		SearchForRouteComponent,
-		NgOptimizedImage,
 		GeocodeSelectComponent,
 		RouteSelectComponent,
 		PartRouteTypeSelectComponent,

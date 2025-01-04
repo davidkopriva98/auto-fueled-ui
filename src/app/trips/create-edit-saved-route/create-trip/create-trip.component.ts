@@ -12,7 +12,6 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 @Component({
 	selector: 'app-create-trip',
-	standalone: true,
 	imports: [
 		ReactiveFormsModule,
 		MatFormField,

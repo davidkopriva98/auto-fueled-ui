@@ -16,7 +16,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-connect-trip-dialog',
-	standalone: true,
 	imports: [
 		MatButton,
 		MatDialogActions,

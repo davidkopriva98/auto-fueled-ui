@@ -16,7 +16,6 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { RouterLink } from '@angular/router';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatDialog } from '@angular/material/dialog';
@@ -26,7 +25,6 @@ import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-loca
 	selector: 'app-input-location',
 	templateUrl: './input-location.component.html',
 	styleUrls: ['./input-location.component.scss'],
-	standalone: true,
 	imports: [
 		MatFormFieldModule,
 		MatInputModule,
@@ -39,7 +37,6 @@ import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-loca
 		MatOptionModule,
 		MatProgressSpinnerModule,
 		AsyncPipe,
-		RouterLink,
 	],
 })
 export class InputLocationComponent implements OnInit {
@@ -177,6 +174,7 @@ export class InputLocationComponent implements OnInit {
 	displayPetrolStationBrand(user: PetrolStation): string {
 		return user && user.brand ? user.brand : '';
 	}
+
 	displayCountry(country: Country): string {
 		return country && country.country ? country.country : '';
 	}

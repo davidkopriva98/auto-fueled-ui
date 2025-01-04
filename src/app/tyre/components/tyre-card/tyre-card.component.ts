@@ -4,11 +4,10 @@ import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pi
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { KeyValuePipe, NgForOf, NgIf, UpperCasePipe } from '@angular/common';
+import { NgIf } from '@angular/common';
 import { TyreIconComponent } from '../tyre-icon/tyre-icon.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatCardModule } from '@angular/material/card';
-import { SplitPipe } from '../../pipes/split.pipe';
 import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -19,7 +18,6 @@ import { BehaviorSubject } from 'rxjs';
 	selector: 'app-tyre-card',
 	templateUrl: './tyre-card.component.html',
 	styleUrls: ['./tyre-card.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatCardModule,
@@ -30,19 +28,18 @@ import { BehaviorSubject } from 'rxjs';
 		RouterLink,
 		MatIconModule,
 		TyreTypeFriendlyNamePipe,
-		SplitPipe,
-		KeyValuePipe,
 		TyreLocationFriendlyNamePipe,
-		NgForOf,
 		MatSnackBarModule,
-		UpperCasePipe,
 	],
 })
 export class TyreCardComponent {
 	@Input({ required: true }) tyre!: Tyre;
 	@Output() fetchData = new BehaviorSubject<boolean>(false);
 
-	constructor(private tyreApi: TyreRestApiService, private snackbar: MatSnackBar) {}
+	constructor(
+		private tyreApi: TyreRestApiService,
+		private snackbar: MatSnackBar,
+	) {}
 
 	retireTyre(): void {
 		this.tyre.retired = !this.tyre.retired;

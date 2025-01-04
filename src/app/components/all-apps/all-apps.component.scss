@@ -23,6 +23,9 @@ div {
 }
 
 a.custom-button {
+	color: rgba(0, 0, 0, 0.87) !important;
+	text-decoration: none !important;
+
 	&__big {
 		min-height: 105px;
 		min-width: 105px;
@@ -47,6 +50,7 @@ a.custom-button {
 			height: 30px;
 			width: 30px;
 		}
+
 		.image-button {
 			flex-direction: row;
 			padding: 0.75rem;
@@ -54,13 +58,11 @@ a.custom-button {
 		}
 	}
 
-	color: rgba(0, 0, 0, 0.87) !important;
-	text-decoration: none !important;
-
 	.image-wrapper {
 		overflow: hidden;
 		position: relative;
 	}
+
 	.image-button {
 		display: flex;
 		align-items: center;

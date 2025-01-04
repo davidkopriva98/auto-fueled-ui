@@ -14,16 +14,13 @@ import { Vehicle } from '../../entities/vehicle';
 import { ConsumptionStatistics } from '../../entities/consumption-statistics';
 import { RouterLink } from '@angular/router';
 import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
-import { DecimalPipe, Location, NgOptimizedImage } from '@angular/common';
+import { DecimalPipe, Location } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
-import { AllAppsComponent } from '../../components/all-apps/all-apps.component';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
@@ -34,20 +31,15 @@ import { SafeUrl } from '@angular/platform-browser';
 	templateUrl: './vehicle-analytics.component.html',
 	styleUrls: ['./vehicle-analytics.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		MtxLoaderModule,
 		MatIconModule,
 		MatDividerModule,
 		RouterLink,
 		MatCardModule,
-		NgOptimizedImage,
 		DecimalPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
-		AllAppsComponent,
 		MatSidenavModule,
 	],
 })

@@ -10,7 +10,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-select-trips',
-	standalone: true,
 	imports: [MatFormField, MatIcon, MatIconButton, MatInput, TripCardComponent],
 	templateUrl: './select-trips.component.html',
 	styleUrl: './select-trips.component.scss',

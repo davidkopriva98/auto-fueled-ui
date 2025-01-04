@@ -11,7 +11,6 @@ import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { NavBarComponent } from '../../components/nav-bar/nav-bar.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
@@ -23,9 +22,7 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 	selector: 'app-manage-vehicle',
 	templateUrl: './manage-vehicle.component.html',
 	styleUrls: ['./manage-vehicle.component.scss'],
-	standalone: true,
 	imports: [
-		NavBarComponent,
 		ReactiveFormsModule,
 		MatFormFieldModule,
 		MatInputModule,

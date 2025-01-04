@@ -8,19 +8,15 @@ import { StopInsetComponent } from '../stop-inset/stop-inset.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { AlertComponent } from '../../../components/alert/alert.component';
-import { DecimalPipe, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { DecimalPipe, NgIf, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
-import { MatIconButton } from '@angular/material/button';
-import { MatRipple } from '@angular/material/core';
-import { MtxPopover, MtxPopoverTrigger } from '@ng-matero/extensions/popover';
 import { roundTo } from 'round-to';
 
 @Component({
 	selector: 'app-consumption-card',
 	templateUrl: './consumption-card.component.html',
 	styleUrls: ['./consumption-card.component.scss'],
-	standalone: true,
 	imports: [
 		MatCardModule,
 		RouterLink,
@@ -28,14 +24,9 @@ import { roundTo } from 'round-to';
 		AlertComponent,
 		MatIconModule,
 		MatDividerModule,
-		NgFor,
 		StopInsetComponent,
 		DecimalPipe,
 		DateFnsPipe,
-		MatIconButton,
-		MatRipple,
-		MtxPopover,
-		MtxPopoverTrigger,
 		NgOptimizedImage,
 	],
 })

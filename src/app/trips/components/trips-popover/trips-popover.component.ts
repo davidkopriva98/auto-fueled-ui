@@ -13,7 +13,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
 	selector: 'app-trips-popover',
-	standalone: true,
 	imports: [CommonModule, MatCardModule, MatButtonModule, MatIconModule, MtxLoader, BasicTripCardComponent],
 	templateUrl: './trips-popover.component.html',
 	styleUrls: ['./trips-popover.component.scss'],

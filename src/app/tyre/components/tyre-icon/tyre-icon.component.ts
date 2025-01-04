@@ -6,7 +6,6 @@ import { NgOptimizedImage, NgSwitch, NgSwitchCase } from '@angular/common';
 	selector: 'app-tyre-icon',
 	templateUrl: './tyre-icon.component.html',
 	styleUrls: ['./tyre-icon.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [NgSwitch, NgSwitchCase, NgOptimizedImage],
 })

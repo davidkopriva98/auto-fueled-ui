@@ -33,8 +33,12 @@
 	</div>
 	@if (showActionButtons()) {
 		<div class="actions">
-			<button [routerLink]="[trip().id, 'edit']" mat-icon-button><mat-icon>edit</mat-icon></button>
-			<button (click)="deleteClicked.emit()" mat-icon-button><mat-icon>delete</mat-icon></button>
+			<button [routerLink]="[trip().id, 'edit']" mat-icon-button>
+				<mat-icon>edit</mat-icon>
+			</button>
+			<button (click)="deleteClicked.emit()" mat-icon-button>
+				<mat-icon>delete</mat-icon>
+			</button>
 		</div>
 	}
 </mat-card>

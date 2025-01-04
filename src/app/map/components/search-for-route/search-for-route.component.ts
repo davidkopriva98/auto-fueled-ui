@@ -11,7 +11,7 @@ import {
 	WritableSignal,
 } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatFabButton, MatIconButton } from '@angular/material/button';
+import { MatIconButton } from '@angular/material/button';
 import { MatFormField, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { Coordinate, toStringXY } from 'ol/coordinate';
@@ -27,10 +27,8 @@ import { MatMenuModule } from '@angular/material/menu';
 
 @Component({
 	selector: 'app-search-for-route',
-	standalone: true,
 	imports: [
 		FormsModule,
-		MatFabButton,
 		MatFormField,
 		MatIcon,
 		ReactiveFormsModule,

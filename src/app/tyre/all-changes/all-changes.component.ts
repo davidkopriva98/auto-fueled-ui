@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, Input, OnInit, signal, WritableSignal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Location, NgFor, NgIf, NgOptimizedImage } from '@angular/common';
+import { Location, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { TyreChange } from '../entities/tyre-change';
 import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
@@ -15,18 +15,8 @@ import { MatDialog } from '@angular/material/dialog';
 	selector: 'app-all-changes',
 	templateUrl: './all-changes.component.html',
 	styleUrls: ['./all-changes.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [
-		NgIf,
-		MtxLoaderModule,
-		NgFor,
-		TyreChangeCardComponent,
-		MatButtonModule,
-		RouterLink,
-		MatIconModule,
-		NgOptimizedImage,
-	],
+	imports: [MtxLoaderModule, TyreChangeCardComponent, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class AllChangesComponent implements OnInit {

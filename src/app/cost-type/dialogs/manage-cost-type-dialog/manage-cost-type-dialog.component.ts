@@ -10,7 +10,6 @@ import { ManageCostItemDialogComponent } from '../../../cost/dialog/manage-cost-
 
 @Component({
 	selector: 'app-manage-cost-type-dialog',
-	standalone: true,
 	imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
 	templateUrl: './manage-cost-type-dialog.component.html',
 	styleUrl: './manage-cost-type-dialog.component.scss',

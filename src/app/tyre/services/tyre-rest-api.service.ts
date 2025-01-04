@@ -14,12 +14,15 @@ export class TyreRestApiService {
 	getTyres(vehicleId: number): Observable<TyreResponse> {
 		return this.http.get<TyreResponse>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre`);
 	}
+
 	getTyre(vehicleId: number, tyreId: number): Observable<Tyre> {
 		return this.http.get<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre/${tyreId}`);
 	}
+
 	createTyre(vehicleId: number, tyre: Tyre): Observable<Tyre[]> {
 		return this.http.post<Tyre[]>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre`, tyre);
 	}
+
 	updateTyre(vehicleId: number, tyreId: number, tyre: Tyre): Observable<Tyre> {
 		return this.http.put<Tyre>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre/${tyreId}`, tyre);
 	}

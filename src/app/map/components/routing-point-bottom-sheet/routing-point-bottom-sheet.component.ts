@@ -7,7 +7,6 @@ import { NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-routing-point-bottom-sheet',
-	standalone: true,
 	imports: [MatListModule, MatLineModule, NgOptimizedImage],
 	templateUrl: './routing-point-bottom-sheet.component.html',
 	styleUrl: './routing-point-bottom-sheet.component.scss',

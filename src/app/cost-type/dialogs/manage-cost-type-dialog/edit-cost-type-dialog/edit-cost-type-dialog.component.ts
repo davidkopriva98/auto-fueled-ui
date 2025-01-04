@@ -10,7 +10,6 @@ import { CostType } from '../../../entities/cost-type';
 
 @Component({
 	selector: 'app-edit-cost-type-dialog',
-	standalone: true,
 	imports: [ReactiveFormsModule, MatFormField, MatInput, MatDialogModule, MatButton, MatError, MatHint, MatLabel],
 	templateUrl: '../manage-cost-type-dialog.component.html',
 	styleUrl: '../manage-cost-type-dialog.component.scss',
@@ -18,6 +17,7 @@ import { CostType } from '../../../entities/cost-type';
 })
 export class EditCostTypeDialogComponent extends ManageCostTypeDialogComponent implements OnInit {
 	private data = inject<CostType>(DIALOG_DATA);
+
 	constructor() {
 		super();
 		this.title = 'Uredi vrsto stroška';

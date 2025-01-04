@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ManageVehicleStopComponent } from './manage-vehicle-stop.component';
 
 describe('ManageVehicleStopComponent', () => {
-  let component: ManageVehicleStopComponent;
-  let fixture: ComponentFixture<ManageVehicleStopComponent>;
+	let component: ManageVehicleStopComponent;
+	let fixture: ComponentFixture<ManageVehicleStopComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-    imports: [ManageVehicleStopComponent]
-})
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [ManageVehicleStopComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(ManageVehicleStopComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(ManageVehicleStopComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

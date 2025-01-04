@@ -13,7 +13,6 @@ import { MatButtonModule } from '@angular/material/button';
 	selector: 'app-colour-severity-dialog',
 	templateUrl: './quick-create-severity-dialog.component.html',
 	styleUrls: ['./quick-create-severity-dialog.component.scss'],
-	standalone: true,
 	imports: [
 		ReactiveFormsModule,
 		MtxColorpickerModule,
@@ -34,7 +33,7 @@ export class QuickCreateSeverityDialogComponent {
 	constructor(
 		@Inject(MAT_DIALOG_DATA) public data: { title: string; vehicleId: number },
 		private severityApi: SeverityRestApiService,
-		private dialogRef: MatDialogRef<QuickCreateSeverityDialogComponent>
+		private dialogRef: MatDialogRef<QuickCreateSeverityDialogComponent>,
 	) {}
 
 	saveColours(): void {

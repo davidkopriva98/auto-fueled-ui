@@ -18,24 +18,28 @@ export class StopRestApiService {
 	getDanglingStop(vehicleId: number): Observable<Stop[]> {
 		return this.http.get<Stop[]>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/dangling`);
 	}
+
 	getAllStops(vehicleId: number): Observable<Stop[]> {
 		return this.http.get<Stop[]>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/all`);
 	}
+
 	saveStop(vehicleId: number, stop: Stop): Observable<Stop> {
 		return this.http.post<Stop>(`${environment.apiUrl}/vehicle/${vehicleId}/stop`, stop);
 	}
+
 	updateStop(vehicleId: number, stopId: number, stop: Stop): Observable<Stop> {
 		return this.http.put<Stop>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/${stopId}`, stop);
 	}
+
 	updateStopAndConsumption(
 		vehicleId: number,
 		stopId: number,
 		consumptionId: number,
-		stopAndConsumption: ConsumptionAndStopEntity
+		stopAndConsumption: ConsumptionAndStopEntity,
 	): Observable<HttpResponse<any>> {
 		return this.http.put<any>(
 			`${environment.apiUrl}/vehicle/${vehicleId}/stop/${stopId}/with-consumption/${consumptionId}`,
-			stopAndConsumption
+			stopAndConsumption,
 		);
 	}
 }

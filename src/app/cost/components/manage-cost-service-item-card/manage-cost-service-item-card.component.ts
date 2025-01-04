@@ -22,7 +22,6 @@ import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item
 
 @Component({
 	selector: 'app-manage-cost-service-item-card',
-	standalone: true,
 	imports: [
 		MatCard,
 		MatFormField,

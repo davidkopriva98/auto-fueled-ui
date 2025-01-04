@@ -9,7 +9,6 @@ import { MatButtonModule } from '@angular/material/button';
 	selector: 'app-colour-card',
 	templateUrl: './colour-card.component.html',
 	styleUrls: ['./colour-card.component.scss'],
-	standalone: true,
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [DecimalPipe, MatCardModule, MatIconModule, MatButtonModule],
 })

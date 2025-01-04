@@ -19,10 +19,12 @@ div.card {
 		display: flex;
 		flex-direction: row;
 	}
+
 	div.header {
 		justify-content: space-between;
 		align-items: center;
 	}
+
 	div.buttons {
 		justify-content: space-around;
 	}

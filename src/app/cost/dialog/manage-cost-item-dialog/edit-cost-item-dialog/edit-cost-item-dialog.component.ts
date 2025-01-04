@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, inject } from '@angular/core';
 import { MatDialogActions, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
-import { LabelManageComponent } from '../../../../components/label-manage/label-manage.component';
 import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { NgIf, UpperCasePipe } from '@angular/common';
@@ -13,12 +12,10 @@ import { DIALOG_DATA } from '@angular/cdk/dialog';
 
 @Component({
 	selector: 'app-edit-cost-item-dialog',
-	standalone: true,
 	imports: [
 		MatDialogTitle,
 		MatDialogContent,
 		ReactiveFormsModule,
-		LabelManageComponent,
 		MatError,
 		MatFormField,
 		MatHint,

@@ -50,7 +50,6 @@ import { SelectLocationFromMapComponent } from '../../map/dialogs/select-locatio
 
 @Component({
 	selector: 'app-manage-cost',
-	standalone: true,
 	imports: [
 		ReactiveFormsModule,
 		MatError,

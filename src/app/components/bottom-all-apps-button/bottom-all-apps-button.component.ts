@@ -9,7 +9,6 @@ import { DeviceSizeService } from '../../services/device-size.service';
 
 @Component({
 	selector: 'app-bottom-all-apps-button',
-	standalone: true,
 	imports: [CommonModule, MatButtonModule, MatIconModule],
 	templateUrl: './bottom-all-apps-button.component.html',
 	styleUrls: ['./bottom-all-apps-button.component.scss'],

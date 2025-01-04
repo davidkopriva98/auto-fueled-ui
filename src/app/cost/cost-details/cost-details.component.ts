@@ -38,7 +38,6 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 
 @Component({
 	selector: 'app-cost-details',
-	standalone: true,
 	imports: [
 		MtxLoader,
 		DateFnsPipe,
