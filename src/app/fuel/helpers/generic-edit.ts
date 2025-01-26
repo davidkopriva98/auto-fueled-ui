@@ -14,7 +14,7 @@ import { NavBarPropertiesService } from '../../services/nav-bar-properties.servi
 
 @Directive()
 export class GenericEdit extends BaseComponent {
-	consumptionId = input.required<number>();
+	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	consumption = input.required<Consumption>();
 

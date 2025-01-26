@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink, RouterLinkActive } from '@angular/router';
@@ -25,7 +25,7 @@ import { DeviceSizeService } from '../../services/device-size.service';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AllAppsComponent {
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v) => numberAttribute(v) });
 	mode = input.required<string>();
 	drawer = input<boolean>(true);
 

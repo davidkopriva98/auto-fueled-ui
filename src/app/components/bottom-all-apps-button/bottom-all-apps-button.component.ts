@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, effect, EventEmitter, inject, input } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	DestroyRef,
+	effect,
+	EventEmitter,
+	inject,
+	input,
+	numberAttribute,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
@@ -17,7 +26,7 @@ import { DeviceSizeService } from '../../services/device-size.service';
 export class BottomAllAppsButtonComponent {
 	openBottomSheet = input(new EventEmitter<unknown>());
 	currentPage = input.required<string>();
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v) => numberAttribute(v) });
 	forceHide = input(false);
 
 	protected deviceSize = inject(DeviceSizeService);

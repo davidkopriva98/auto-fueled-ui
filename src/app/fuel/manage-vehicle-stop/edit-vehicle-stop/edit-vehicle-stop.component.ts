@@ -1,4 +1,4 @@
-import { Component, effect, inject, input } from '@angular/core';
+import { Component, effect, inject, input, numberAttribute } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
@@ -42,8 +42,8 @@ import countryDataEn from 'i18n-iso-countries/langs/en.json';
 	],
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent {
-	stopId = input.required<number>();
-	consumptionId = input.required<number>();
+	stopId = input.required({ transform: (v) => numberAttribute(v) });
+	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 	protected consumptionApi = inject(ConsumptionRestApiService);
 	protected calculateConsumption = inject(CalculateConsumptionService);
 	private originalStop?: Stop;

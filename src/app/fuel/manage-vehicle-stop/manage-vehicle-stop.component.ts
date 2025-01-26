@@ -43,7 +43,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	providers: [],
 })
 export class ManageVehicleStopComponent extends BaseComponent {
-	//vehicleId = input.required<number>();
+	//vehicleId = input.required({transform: v => numberAttribute(v)});
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	loadingData = signal(false);
