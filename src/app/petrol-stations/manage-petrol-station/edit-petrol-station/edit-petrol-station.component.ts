@@ -1,4 +1,4 @@
-import { Component, effect, input } from '@angular/core';
+import { Component, effect, input, numberAttribute } from '@angular/core';
 import { ManagePetrolStationComponent } from '../manage-petrol-station.component';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatIconModule } from '@angular/material/icon';
@@ -30,7 +30,7 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 	],
 })
 export class EditPetrolStationComponent extends ManagePetrolStationComponent {
-	petrolStationId = input.required<number>();
+	petrolStationId = input.required({ transform: (v) => numberAttribute(v) });
 	private originalPetrolStation?: PetrolStation;
 
 	constructor() {

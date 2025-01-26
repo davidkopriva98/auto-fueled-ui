@@ -56,7 +56,7 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 	consumptionEntity = input.required<Consumption>({ alias: 'consumption' });
 	previousConsumption = input<number | undefined>(undefined);
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
-	consumptionId = input.required<number>();
+	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 
 	selectedDrivingModes: string[] = [];
 	selectedDrivingLocations: string[] = [];

@@ -18,7 +18,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	imports: [MtxLoaderModule, StopInsetComponent, RouterLink, MatSnackBarModule, MatBottomSheetModule],
 })
 export class SelectStopToEditComponent extends BaseComponent {
-	consumptionId = input.required<number>();
+	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	stops: Stop[] = [];

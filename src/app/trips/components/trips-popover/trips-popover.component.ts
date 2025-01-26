@@ -1,4 +1,13 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	effect,
+	inject,
+	input,
+	numberAttribute,
+	signal,
+	WritableSignal,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
@@ -19,7 +28,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TripsPopoverComponent {
-	vehicleId = input.required<number>();
+	vehicleId = input.required({ transform: (v) => numberAttribute(v) });
 
 	trips: WritableSignal<Trip[]> = signal([]);
 	loading: WritableSignal<boolean> = signal(true);
