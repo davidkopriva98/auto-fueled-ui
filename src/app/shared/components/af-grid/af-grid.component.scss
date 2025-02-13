@@ -1,0 +1,20 @@
+$sizes: 'none', 'small', 'medium', 'large', 'extra-large';
+
+.af-grid {
+	display: grid;
+	overflow: hidden;
+
+	&--overflow {
+		overflow: auto;
+	}
+
+	@each $size in $sizes {
+		&--gap-#{$size} {
+			gap: var(--af-gap-#{$size});
+		}
+
+		&--padding-#{$size} {
+			padding: var(--af-gap-#{$size});
+		}
+	}
+}

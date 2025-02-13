@@ -1,0 +1,19 @@
+.af-navbar {
+	display: flex;
+	flex-direction: row;
+	gap: var(--af-gap-small);
+	padding: 0 var(--af-gap-extra-large);
+	align-items: center;
+	height: 64px; //TODO based on screen size
+	background-color: blueviolet;
+}
+
+div#logo > span {
+	font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
+	user-select: none;
+	margin-bottom: 0;
+
+	&#colour {
+		color: #ffd740;
+	}
+}
