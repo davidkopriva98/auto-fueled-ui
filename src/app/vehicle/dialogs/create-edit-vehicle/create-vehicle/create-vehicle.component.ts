@@ -1,0 +1,59 @@
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CreateEditVehicleComponent } from '../create-edit-vehicle.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
+import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
+import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
+import { MatInput } from '@angular/material/input';
+import { MatOption } from '@angular/material/autocomplete';
+import { MatSelect } from '@angular/material/select';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+
+@Component({
+	selector: 'app-create-vehicle',
+	imports: [
+		MatDialogContent,
+		ImageUploadComponent,
+		MatError,
+		MatFormField,
+		MatInput,
+		MatLabel,
+		MatOption,
+		MatSelect,
+		MatSlideToggle,
+		ReactiveFormsModule,
+		MatButton,
+		MatDialogClose,
+		MatDialogTitle,
+		MatDialogActions,
+	],
+	templateUrl: '../create-edit-vehicle.component.html',
+	styleUrl: '../create-edit-vehicle.component.scss',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { class: 'af-dialog' },
+})
+export class CreateVehicleComponent extends CreateEditVehicleComponent {
+	private snackBar = inject(MatSnackBar);
+	private vehicleApi = inject(VehicleRestApiService);
+
+	override saveVehicle() {
+		if (this.vehicleForm.valid) {
+			super.createVehicleEntity();
+			this.vehicleApi.createVehicle(this.newVehicle!).subscribe({
+				next: () => {
+					this.dialogRef.close(true);
+				},
+				error: (err) => {
+					this.snackBar.open('Napaka pri shranjevanju.', 'OK');
+					console.error('Error while saving vehicle', err);
+					this.dialogRef.close(false);
+				},
+			});
+		} else {
+			this.snackBar.open('Nepopolni podatki.', 'OK');
+		}
+	}
+}
