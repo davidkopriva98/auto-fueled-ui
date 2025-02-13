@@ -1,5 +1,4 @@
 <app-af-navbar />
-<!--<div class="main-view">-->
 <app-af-card [margin]="cardMargin()" flexOne neutral overflow="hidden" padding="none">
 	<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
 		@for (vehicle of vehicles(); track vehicle.id) {
@@ -20,5 +19,4 @@
 		}
 	</app-af-grid>
 </app-af-card>
-<!--</div>-->
 <app-footer />

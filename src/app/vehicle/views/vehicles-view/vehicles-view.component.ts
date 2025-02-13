@@ -14,11 +14,9 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../../helpers/base-component';
-import { PageMode } from '../../../helpers/page-mode.enum';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { DeviceSizeService } from '../../../services/device-size.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { Vehicle } from '../../../entities/vehicle';
 
@@ -47,15 +45,14 @@ import { Vehicle } from '../../../entities/vehicle';
 })
 export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
+	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'small' : 'extra-large'));
+	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
 	private vehiclesApi = inject(VehicleRestApiService);
 	private readonly vehicleResource = rxResource({
 		loader: () => this.vehiclesApi.getAllVehicles(),
 	});
 	readonly isLoading = this.vehicleResource.isLoading;
-	private deviceSizeService = inject(DeviceSizeService);
-	readonly gridColumns = computed(() => (this.deviceSizeService.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSizeService.isHandset() ? 'small' : 'extra-large'));
-	readonly gridPadding = computed(() => (this.deviceSizeService.isHandset() ? 'medium' : 'extra-large'));
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
 	private readonly favVehicles = signal(new Set<number>());
@@ -80,19 +77,6 @@ export class VehiclesViewComponent extends BaseComponent {
 
 	constructor() {
 		super();
-
-		effect(() => {
-			if (this.title()) {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: false,
-					mode: 'all-vehicles',
-					vehicleId: -1,
-					pageMode: PageMode.ALL_VEHICLES,
-				});
-			}
-		});
-
 		this.favVehicles.set(new Set(this.cookie.favouriteVehicles));
 
 		effect(() => {
