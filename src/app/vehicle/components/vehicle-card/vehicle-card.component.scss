@@ -29,6 +29,8 @@ mat-card-title {
 mat-card {
 	height: 250px;
 	justify-content: flex-end;
+	cursor: pointer;
+	position: relative;
 }
 
 .image-wrapper {
