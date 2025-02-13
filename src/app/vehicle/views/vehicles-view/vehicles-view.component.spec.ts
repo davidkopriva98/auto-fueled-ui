@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AllVehiclesComponent } from './all-vehicles.component';
+import { VehiclesViewComponent } from './vehicles-view.component';
 
 describe('AllVehiclesComponent', () => {
-	let component: AllVehiclesComponent;
-	let fixture: ComponentFixture<AllVehiclesComponent>;
+	let component: VehiclesViewComponent;
+	let fixture: ComponentFixture<VehiclesViewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [AllVehiclesComponent],
+			imports: [VehiclesViewComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(AllVehiclesComponent);
+		fixture = TestBed.createComponent(VehiclesViewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

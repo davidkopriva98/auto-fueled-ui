@@ -1,6 +1,6 @@
-@use '../../style/all-list';
-@import '../../../styles/mixins';
-@import '../../../styles/wrappers';
+@use '../../../style/all-list';
+@import '../../../../styles/mixins';
+@import '../../../../styles/wrappers';
 
 :host {
 	display: flex;
