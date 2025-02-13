@@ -19,6 +19,8 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { DeviceSizeService } from '../../../services/device-size.service';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { Vehicle } from '../../../entities/vehicle';
 
 @Component({
 	selector: 'app-vehicles-view',
@@ -39,7 +41,9 @@ import { DeviceSizeService } from '../../../services/device-size.service';
 		MatBottomSheetModule,
 		AfNavbarComponent,
 		AfGridComponent,
+		AfCardComponent,
 	],
+	host: { class: 'page-column' },
 })
 export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
@@ -50,10 +54,12 @@ export class VehiclesViewComponent extends BaseComponent {
 	readonly isLoading = this.vehicleResource.isLoading;
 	private deviceSizeService = inject(DeviceSizeService);
 	readonly gridColumns = computed(() => (this.deviceSizeService.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
+	readonly cardMargin = computed(() => (this.deviceSizeService.isHandset() ? 'small' : 'extra-large'));
+	readonly gridPadding = computed(() => (this.deviceSizeService.isHandset() ? 'medium' : 'extra-large'));
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
 	private readonly favVehicles = signal(new Set<number>());
-	protected readonly vehicles = computed(() => {
+	protected readonly vehicles = computed<Vehicle[]>(() => {
 		if (
 			this.vehicleResource.hasValue() &&
 			this.vehicleResource.value() &&

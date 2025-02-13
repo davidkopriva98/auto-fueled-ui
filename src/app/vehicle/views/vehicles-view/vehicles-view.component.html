@@ -1,22 +1,24 @@
 <app-af-navbar />
-<div class="main-view">
-	<app-af-grid [gridTemplateColumns]="gridColumns()" gridAutoRows="min-content">
+<!--<div class="main-view">-->
+<app-af-card [margin]="cardMargin()" flexOne neutral overflow="hidden" padding="none">
+	<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
 		@for (vehicle of vehicles(); track vehicle.id) {
 			<app-vehicle-card (changedFavourite)="moveVehicle()" [vehicle]="vehicle" class="vehicle-card" />
 		} @empty {
 			<div class="image-with-text">
 				<img alt="No vehicle found" height="512" ngSrc="../../../../assets/car.png" priority width="512" />
-				<h2>Nobeno vozilo še ni dodano.</h2>
-				<h3>Dodaj novo vozilo.</h3>
+				<span>Nobeno vozilo še ni dodano.</span>
+				<span>Dodaj novo vozilo.</span>
 			</div>
 		}
 		@if (!isLoading() && displayError()) {
 			<div class="image-with-text">
 				<img alt="Crying robot" height="512" ngSrc="../../../../assets/not-found.png" priority width="512" />
-				<h2>Napaka {{ displayError() }}.</h2>
-				<h3>Poskusite osvežiti stran čez nekaj trenutkov.</h3>
+				<span>Napaka {{ displayError() }}.</span>
+				<span>Poskusite osvežiti stran čez nekaj trenutkov.</span>
 			</div>
 		}
 	</app-af-grid>
-</div>
+</app-af-card>
+<!--</div>-->
 <app-footer />
