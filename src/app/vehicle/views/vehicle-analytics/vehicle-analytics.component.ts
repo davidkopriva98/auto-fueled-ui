@@ -9,11 +9,11 @@ import {
 	signal,
 	WritableSignal,
 } from '@angular/core';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { Vehicle } from '../../entities/vehicle';
-import { ConsumptionStatistics } from '../../entities/consumption-statistics';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { Vehicle } from '../../../entities/vehicle';
+import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
 import { RouterLink } from '@angular/router';
-import { VehicleRestApiService } from '../services/vehicle-rest-api.service';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { DecimalPipe, Location } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
@@ -22,8 +22,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { BaseComponent } from '../../../helpers/base-component';
+import { PageMode } from '../../../helpers/page-mode.enum';
 import { SafeUrl } from '@angular/platform-browser';
 
 @Component({
