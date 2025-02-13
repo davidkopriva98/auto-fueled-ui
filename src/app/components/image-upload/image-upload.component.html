@@ -1,10 +1,10 @@
 <div (fileDropped)="validateImage($event)" appDragAndDrop class="drag-and-drop">
 	@if (!imageFormControl?.value && !imagePreview) {
-		<button (click)="imageUpload.click()" color="accent" mat-raised-button>Izberite sliko</button>
+		<button (click)="imageUpload.click()" class="tertiary" type="button" mat-raised-button>Izberite sliko</button>
 		<span>ali spustite sliko tukaj</span>
 	}
 	@if (imageFormControl?.value || imagePreview) {
-		<button (click)="removeImage()" color="accent" mat-button>Odstrani sliko</button>
+		<button (click)="removeImage()" type="button" mat-button>Odstrani sliko</button>
 	}
 	<!--<ng-container *ngIf="imageFormControl?.value">-->
 	@if (imagePreview !== undefined) {
