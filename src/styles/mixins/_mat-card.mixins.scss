@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -different-colours();
+	@include -hover-colour();
+}
+
+@mixin -hover-colour() {
+	mat-card.hover {
+		transition: background-color 280ms cubic-bezier(0.4, 0, 0.2, 1);
+		&:hover {
+			@include mat.card-overrides(
+				(
+					elevated-container-color: var(--mat-sys-surface-dim),
+				)
+			);
+		}
+	}
+}
+
+@mixin -different-colours() {
+	mat-card.neutral {
+		@include mat.card-overrides(
+			(
+				elevated-container-color: var(--mat-sys-surface-container-lowest),
+			)
+		);
+	}
+}

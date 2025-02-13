@@ -1,0 +1,13 @@
+@mixin colours() {
+	@include -navbar();
+}
+
+@mixin -navbar() {
+	.af-navbar {
+		background-color: var(--mat-sys-primary-fixed-dim);
+
+		div#logo span#colour {
+			color: var(--mat-sys-tertiary-fixed);
+		}
+	}
+}

@@ -1,0 +1,12 @@
+@mixin af() {
+	body {
+		@include -af-variables();
+	}
+}
+
+@mixin -af-variables() {
+	--af-gap-small: 8px;
+	--af-gap-medium: 12px;
+	--af-gap-large: 18px;
+	--af-gap-extra-large: 24px;
+}
