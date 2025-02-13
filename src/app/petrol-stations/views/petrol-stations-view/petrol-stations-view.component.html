@@ -1,0 +1,13 @@
+<app-af-navbar backToHome location="Bencinske postaje" shortLogo />
+<app-af-card [margin]="cardMargin()" flexOne neutral overflow="hidden" padding="none">
+	<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
+		@for (petrolStation of petrolStations(); track petrolStation.id) {
+			<app-petrol-station-card [petrolStation]="petrolStation" />
+		} @empty {
+			Nobena bencinska postaja ne obstaja.
+		}
+	</app-af-grid>
+</app-af-card>
+<button [routerLink]="['..', 'add']" class="fixed-br tertiary" mat-fab>
+	<mat-icon>add</mat-icon>
+</button>
