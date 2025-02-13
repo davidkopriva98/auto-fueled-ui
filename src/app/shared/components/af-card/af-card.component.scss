@@ -2,6 +2,7 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 
 .af-card {
 	display: flex;
+	flex-direction: column;
 	background-color: var(--mat-sys-surface-container-low);
 	border-radius: var(--mat-sys-corner-medium);
 	box-shadow: var(--mat-sys-level1);
@@ -25,6 +26,20 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 
 		&--margin-#{$size} {
 			margin: var(--af-gap-#{$size});
+		}
+
+		&.child-padding-#{$size} {
+			& > *:first-child {
+				padding: var(--af-gap-#{$size}) var(--af-gap-#{$size}) 0;
+			}
+
+			& > *:not(:first-child):not(:last-child) {
+				padding: 0 var(--af-gap-#{$size});
+			}
+
+			& > *:last-child {
+				padding: 0 var(--af-gap-#{$size}) var(--af-gap-#{$size});
+			}
 		}
 	}
 }
