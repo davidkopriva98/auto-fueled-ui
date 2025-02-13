@@ -1,0 +1,30 @@
+$sizes: 'none', 'small', 'medium', 'large', 'extra-large';
+
+.af-card {
+	display: flex;
+	background-color: var(--mat-sys-surface-container-low);
+	border-radius: var(--mat-sys-corner-medium);
+	box-shadow: var(--mat-sys-level1);
+
+	&--flex-one {
+		flex: 1;
+	}
+
+	&--neutral {
+		background-color: var(--mat-sys-surface-container-lowest);
+	}
+
+	@each $size in $sizes {
+		&--gap-#{$size} {
+			gap: var(--af-gap-#{$size});
+		}
+
+		&--padding-#{$size} {
+			padding: var(--af-gap-#{$size});
+		}
+
+		&--margin-#{$size} {
+			margin: var(--af-gap-#{$size});
+		}
+	}
+}

@@ -14,13 +14,14 @@ import { CreateVehicleComponent } from '../../../vehicle/dialogs/create-edit-veh
 	styleUrl: './af-navbar.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	encapsulation: ViewEncapsulation.None,
-	host: { class: 'af-navbar' },
+	host: { class: 'af-navbar', '[class.af-navbar--mobile]': 'deviceSizeService.isHandset()' },
 })
 export class AfNavbarComponent {
 	protected deviceSizeService = inject(DeviceSizeService);
 	private dialog = inject(MatDialog);
 
 	openCreateNewVehicleDialog(): void {
-		this.dialog.open(CreateVehicleComponent);
+		//TODO change max width based on device
+		this.dialog.open(CreateVehicleComponent, { maxWidth: '80vw' });
 	}
 }

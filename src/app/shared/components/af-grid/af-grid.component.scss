@@ -3,6 +3,7 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 .af-grid {
 	display: grid;
 	overflow: hidden;
+	flex: 1;
 
 	&--overflow {
 		overflow: auto;

@@ -25,5 +25,4 @@ export class AfGridComponent extends AfCommonPropertiesDirective {
 
 	readonly gapClass = computed(() => `af-grid--gap-${this.gap()}`);
 	readonly paddingClass = computed(() => `af-grid--padding-${this.padding()}`);
-	readonly overflowClass = computed(() => `af-grid--padding-${this.padding()}`);
 }

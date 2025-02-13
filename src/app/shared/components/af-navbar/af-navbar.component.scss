@@ -1,19 +1,22 @@
 .af-navbar {
 	display: flex;
 	flex-direction: row;
-	gap: var(--af-gap-small);
-	padding: 0 var(--af-gap-extra-large);
+	gap: var(--af-gap-large);
+	padding: 0 var(--af-gap-large);
 	align-items: center;
-	height: 64px; //TODO based on screen size
-	background-color: blueviolet;
-}
+	height: 64px;
 
-div#logo > span {
-	font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
-	user-select: none;
-	margin-bottom: 0;
+	&--mobile {
+		height: 52px;
 
-	&#colour {
-		color: #ffd740;
+		div#logo > span {
+			font-size: var(--mat-sys-headline-small-size) !important;
+		}
+	}
+
+	div#logo > span {
+		font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
+		user-select: none;
+		font-size: var(--mat-sys-headline-medium-size);
 	}
 }
