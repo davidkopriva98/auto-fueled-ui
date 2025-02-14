@@ -8,6 +8,6 @@
 		}
 	</app-af-grid>
 </app-af-card>
-<button [routerLink]="['..', 'add']" class="fixed-br tertiary" mat-fab>
+<button (click)="openCreateDialog()" class="fixed-br tertiary" mat-fab>
 	<mat-icon>add</mat-icon>
 </button>

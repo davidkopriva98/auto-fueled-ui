@@ -4,7 +4,6 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { PetrolStationCardComponent } from '../../components/petrol-station-card/petrol-station-card.component';
@@ -14,6 +13,9 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatDialog } from '@angular/material/dialog';
+import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';
+import { take } from 'rxjs';
 
 @Component({
 	selector: 'app-petrol-stations-view',
@@ -24,7 +26,6 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 		PetrolStationCardComponent,
 		MtxLoaderModule,
 		MatButtonModule,
-		RouterLink,
 		MatIconModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
@@ -51,6 +52,7 @@ export class PetrolStationsViewComponent extends BaseComponent {
 		return [];
 	});
 	readonly isLoading = this.petrolStationsResource.isLoading;
+	private dialog = inject(MatDialog);
 
 	constructor() {
 		super();
@@ -63,5 +65,17 @@ export class PetrolStationsViewComponent extends BaseComponent {
 				this.location.back();
 			}
 		});
+	}
+
+	protected openCreateDialog() {
+		this.dialog
+			.open(CreatePetrolStationComponent, { maxWidth: '80vw' })
+			.afterClosed()
+			.pipe(take(1))
+			.subscribe((result) => {
+				if (result) {
+					this.petrolStationsResource.reload();
+				}
+			});
 	}
 }

@@ -6,9 +6,9 @@
 			}
 			<mat-card-title>{{ petrolStation().brand }}</mat-card-title>
 			<mat-card-subtitle>
-				<a [routerLink]="['..', 'edit', petrolStation().id]" mat-icon-button>
+				<button (click)="openEditDialog()" mat-icon-button>
 					<mat-icon>edit</mat-icon>
-				</a>
+				</button>
 				<button disabled="" mat-icon-button>
 					<mat-icon>delete</mat-icon>
 				</button>
