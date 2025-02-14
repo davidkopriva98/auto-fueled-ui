@@ -1,0 +1,16 @@
+<app-af-navbar backToHome location="Vrste stroškov" shortLogo />
+<app-af-card [margin]="cardMargin()" flexOne neutral overflow="hidden" padding="none">
+	<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
+		@for (costType of costTypes(); track costType.id) {
+			<app-cost-type-row
+				[costType]="costType"
+				(delete)="deleteCostType(costType.id!)"
+				(edit)="editCostType(costType)" />
+		} @empty {
+			<span>Nobena vrsta stroška še ni dodana.</span>
+		}
+	</app-af-grid>
+</app-af-card>
+<button (click)="addCostType()" class="fixed-br tertiary" mat-fab>
+	<mat-icon>add</mat-icon>
+</button>

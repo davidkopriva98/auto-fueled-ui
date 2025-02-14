@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AllCostTypesComponent } from './all-cost-types.component';
+import { CostTypesViewComponent } from './cost-types-view.component';
 
 xdescribe('AllCostTypesComponent', () => {
-	let component: AllCostTypesComponent;
-	let fixture: ComponentFixture<AllCostTypesComponent>;
+	let component: CostTypesViewComponent;
+	let fixture: ComponentFixture<CostTypesViewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [AllCostTypesComponent],
+			imports: [CostTypesViewComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(AllCostTypesComponent);
+		fixture = TestBed.createComponent(CostTypesViewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
