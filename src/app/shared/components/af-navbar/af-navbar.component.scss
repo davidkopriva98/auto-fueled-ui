@@ -14,9 +14,13 @@
 		}
 	}
 
-	div#logo > span {
-		font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
-		user-select: none;
-		font-size: var(--mat-sys-headline-medium-size);
+	div#logo {
+		display: flex;
+
+		span {
+			font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
+			user-select: none;
+			font-size: var(--mat-sys-headline-medium-size);
+		}
 	}
 }
