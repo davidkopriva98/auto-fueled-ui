@@ -13,7 +13,7 @@ import { AfCommonPropertiesDirective } from '../../directives/af-common-properti
 		'[class.af-grid--overflow]': 'allowOverflow()',
 		'[class]': '[gapClass(), paddingClass()]',
 		'[style]':
-			'{"grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows()}',
+			'{"grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows(), "padding-top": topPadding()}',
 	},
 })
 export class AfGridComponent extends AfCommonPropertiesDirective {
@@ -22,6 +22,7 @@ export class AfGridComponent extends AfCommonPropertiesDirective {
 	readonly gridTemplateRows = input<string>();
 	readonly gridAutoRows = input<string>();
 	readonly gridTemplateAreas = input<string>();
+	readonly topPadding = input<string>();
 
 	readonly gapClass = computed(() => `af-grid--gap-${this.gap()}`);
 	readonly paddingClass = computed(() => `af-grid--padding-${this.padding()}`);
