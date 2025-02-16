@@ -1,0 +1,32 @@
+<app-af-navbar backToHome location="Shranjene poti" shortLogo />
+<app-af-card [margin]="cardMargin()" [padding]="gridPadding()" flexOne neutral overflow="hidden">
+	<mat-chip-listbox [(ngModel)]="selectedLocationFilter" [style.padding]="chipPadding()">
+		@for (location of tripLocations(); track location) {
+			<mat-chip-option [selected]="selectedLocationFilter() === location" [value]="location">
+				{{ location }}
+			</mat-chip-option>
+		}
+	</mat-chip-listbox>
+	<app-af-grid
+		[gridTemplateColumns]="gridColumns()"
+		[padding]="gridPadding()"
+		gridAutoRows="min-content"
+		topPadding="0">
+		@for (trip of trips(); track trip.id) {
+			<app-trip-card (editClicked)="openEditDialog(trip)" [trip]="trip" (deleteClicked)="deleteTrip(trip)" />
+		} @empty {
+			<div class="image-with-text">
+				<img alt="No vehicle found" height="512" ngSrc="../../../../assets/car.png" priority width="512" />
+				<span>Nobena shranjena pot še ni dodana.</span>
+				<span>Dodaj novo.</span>
+			</div>
+		}
+	</app-af-grid>
+</app-af-card>
+<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
+	@if (isChristmasTime()) {
+		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</button>
