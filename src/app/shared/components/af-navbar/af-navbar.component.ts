@@ -6,6 +6,9 @@ import { RouterLink } from '@angular/router';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDialog } from '@angular/material/dialog';
 import { CreateVehicleComponent } from '../../../vehicle/dialogs/create-edit-vehicle/create-vehicle/create-vehicle.component';
+import { InfoRestApiService } from '../../../services/api/info-rest-api.service';
+import packageJson from '../../../../../package.json';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-af-navbar',
@@ -22,7 +25,12 @@ export class AfNavbarComponent {
 	shortLogo = input(false, { transform: (v) => booleanAttribute(v) });
 
 	protected deviceSizeService = inject(DeviceSizeService);
+	protected readonly frontVersion = packageJson.version;
 	private dialog = inject(MatDialog);
+	private infoApi = inject(InfoRestApiService);
+	protected readonly backVersion = rxResource({
+		loader: () => this.infoApi.getInfo(),
+	});
 
 	openCreateNewVehicleDialog(): void {
 		//TODO change max width based on device
