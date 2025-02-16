@@ -3,22 +3,24 @@
 		<mat-icon>west</mat-icon>
 	</a>
 }
-<div id="logo">
-	<span>
-		@if (shortLogo()) {
-			a
-		} @else {
-			auto
-		}
-	</span>
-	<span class="no-colour">
-		@if (shortLogo()) {
-			f
-		} @else {
-			fueled
-		}
-	</span>
-</div>
+@if (!location()) {
+	<div id="logo">
+		<span>
+			@if (shortLogo()) {
+				a
+			} @else {
+				auto
+			}
+		</span>
+		<span class="no-colour">
+			@if (shortLogo()) {
+				f
+			} @else {
+				fueled
+			}
+		</span>
+	</div>
+}
 <div>
 	<h3>{{ location() }}</h3>
 </div>
