@@ -4,10 +4,10 @@
 		@for (petrolStation of petrolStations(); track petrolStation.id) {
 			<app-petrol-station-card [petrolStation]="petrolStation" />
 		} @empty {
-			Nobena bencinska postaja ne obstaja.
+			<span>Nobena bencinska postaja ne obstaja.</span>
 		}
 	</app-af-grid>
 </app-af-card>
-<button (click)="openCreateDialog()" class="fixed-br tertiary" mat-fab>
+<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
 	<mat-icon>add</mat-icon>
 </button>

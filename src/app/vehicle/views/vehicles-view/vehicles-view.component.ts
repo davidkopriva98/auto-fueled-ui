@@ -3,7 +3,6 @@ import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { CookieManagerService } from '../../../services/cookie-manager.service';
-import { FooterComponent } from '../../../components/footer/footer.component';
 import { MatButtonModule } from '@angular/material/button';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatDividerModule } from '@angular/material/divider';
@@ -34,7 +33,6 @@ import { Vehicle } from '../../../entities/vehicle';
 		MtxLoaderModule,
 		NgOptimizedImage,
 		MatButtonModule,
-		FooterComponent,
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		AfNavbarComponent,
@@ -46,8 +44,8 @@ import { Vehicle } from '../../../entities/vehicle';
 export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'small' : 'extra-large'));
-	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
+	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
+	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'large' : 'extra-large'));
 	private vehiclesApi = inject(VehicleRestApiService);
 	private readonly vehicleResource = rxResource({
 		loader: () => this.vehiclesApi.getAllVehicles(),

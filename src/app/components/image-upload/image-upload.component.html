@@ -1,6 +1,6 @@
 <div (fileDropped)="validateImage($event)" appDragAndDrop class="drag-and-drop">
 	@if (!imageFormControl?.value && !imagePreview) {
-		<button (click)="imageUpload.click()" class="tertiary" type="button" mat-raised-button>Izberite sliko</button>
+		<button (click)="imageUpload.click()" class="primary" type="button" mat-raised-button>Izberite sliko</button>
 		<span>ali spustite sliko tukaj</span>
 	}
 	@if (imageFormControl?.value || imagePreview) {

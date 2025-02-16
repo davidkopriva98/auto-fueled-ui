@@ -1,4 +1,4 @@
-<mat-card class="custom-mat-card custom-mat-card__no-pointer">
+<mat-card>
 	<div class="main">
 		<span id="name">Opis: {{ trip().name }}</span>
 		<section id="startFinish">
@@ -33,7 +33,7 @@
 	</div>
 	@if (showActionButtons()) {
 		<div class="actions">
-			<button [routerLink]="[trip().id, 'edit']" mat-icon-button>
+			<button (click)="editClicked.emit()" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</button>
 			<button (click)="deleteClicked.emit()" mat-icon-button>
