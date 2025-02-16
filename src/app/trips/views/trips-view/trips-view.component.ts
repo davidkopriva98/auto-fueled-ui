@@ -41,7 +41,7 @@ import { take } from 'rxjs';
 })
 export class TripsViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'small' : 'extra-large'));
+	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
 	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	readonly chipPadding = computed(() =>
 		this.deviceSize.isHandset()

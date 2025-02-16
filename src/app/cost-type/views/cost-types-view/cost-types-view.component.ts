@@ -28,8 +28,8 @@ import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-ty
 })
 export class CostTypesViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(4, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'small' : 'extra-large'));
-	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
+	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
+	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'large' : 'extra-large'));
 	private matDialog = inject(MatDialog);
 	private snackbar = inject(MatSnackBar);
 	private location = inject(Location);
