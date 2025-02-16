@@ -21,6 +21,7 @@ import { AfCommonPropertiesDirective } from '../../directives/af-common-properti
 		'[class.af-card--neutral]': 'neutral()',
 		'[class]': '[gapClass(), paddingClass(), marginClass()]',
 		'[style.overflow]': 'overflow()',
+		'[style.box-shadow]': 'boxShadowProperty()',
 	},
 })
 export class AfCardComponent extends AfCommonPropertiesDirective {
@@ -31,4 +32,5 @@ export class AfCardComponent extends AfCommonPropertiesDirective {
 	readonly gapClass = computed(() => `af-card--gap-${this.gap()}`);
 	readonly paddingClass = computed(() => `af-card--padding-${this.padding()}`);
 	readonly marginClass = computed(() => `af-card--margin-${this.margin()}`);
+	readonly boxShadowProperty = computed(() => (this.level() ? `var(--mat-sys-level${this.level()})` : undefined));
 }

@@ -5,7 +5,6 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 	flex-direction: column;
 	background-color: var(--mat-sys-surface-container-low);
 	border-radius: var(--mat-sys-corner-medium);
-	box-shadow: var(--mat-sys-level1);
 
 	&--flex-one {
 		flex: 1;
