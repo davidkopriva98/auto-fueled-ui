@@ -1,6 +1,19 @@
 <app-af-navbar backToHome location="Vrste stroškov" shortLogo />
-<app-af-card [margin]="cardMargin()" flexOne neutral overflow="hidden" padding="none">
-	<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
+<app-af-card [margin]="cardMargin()" display="grid" flexOne neutral overflow="hidden" padding="none">
+	@if (isLoading()) {
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			applyMainGridArea
+			numOfLines="2"
+			[gridTemplateColumns]="gridColumns()"
+			[padding]="gridPadding()"
+			skeletonHeight="100" />
+	}
+	<app-af-grid
+		[gridTemplateColumns]="gridColumns()"
+		[padding]="gridPadding()"
+		applyMainGridArea
+		gridAutoRows="min-content">
 		@for (costType of costTypes(); track costType.id) {
 			<app-cost-type-row
 				[costType]="costType"

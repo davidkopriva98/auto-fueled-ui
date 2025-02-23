@@ -1,6 +1,20 @@
 <app-af-navbar />
-<app-af-card [margin]="cardMargin()" flexOne neutral overflow="hidden" padding="none">
-	<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
+<app-af-card [margin]="cardMargin()" display="grid" flexOne neutral overflow="hidden" padding="none">
+	@if (isLoading()) {
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			[gridTemplateColumns]="gridColumns()"
+			applyMainGridArea
+			skeletonHeight="250"
+			squareLine
+			numOfBigLines="1"
+			[padding]="gridPadding()" />
+	}
+	<app-af-grid
+		[gridTemplateColumns]="gridColumns()"
+		[padding]="gridPadding()"
+		applyMainGridArea
+		gridAutoRows="min-content">
 		@for (vehicle of vehicles(); track vehicle.id) {
 			<app-vehicle-card (changedFavourite)="moveVehicle()" [vehicle]="vehicle" class="vehicle-card" />
 		} @empty {

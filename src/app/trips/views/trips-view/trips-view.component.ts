@@ -19,6 +19,9 @@ import { FormsModule } from '@angular/forms';
 import { CreateTripComponent } from '../../dialogs/create-edit-trip/create-trip/create-trip.component';
 import { EditTripComponent } from '../../dialogs/create-edit-trip/edit-trip/edit-trip.component';
 import { take } from 'rxjs';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { AfSkeletonCardComponent } from '../../../shared/components/skeletons/af-skeleton-card/af-skeleton-card.component';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 
 @Component({
 	selector: 'app-trips-view',
@@ -33,11 +36,14 @@ import { take } from 'rxjs';
 		FormsModule,
 		MatChipOption,
 		MatChipListbox,
+		AfSkeletonGridCardsComponent,
+		AfSkeletonCardComponent,
 	],
 	templateUrl: './trips-view.component.html',
 	styleUrl: './trips-view.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: { class: 'page-column' },
+	animations: [skeletonFadeOut],
 })
 export class TripsViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));

@@ -1,5 +1,15 @@
 <app-af-navbar backToHome location="Shranjene poti" shortLogo />
-<app-af-card [margin]="cardMargin()" [padding]="gridPadding()" flexOne neutral overflow="hidden">
+<app-af-card [margin]="cardMargin()" [padding]="gridPadding()" display="grid" flexOne neutral overflow="hidden">
+	@if (isLoading()) {
+		<app-af-skeleton-card numOfLines="2" [style.height]="'100px'" />
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			applyMainGridArea
+			numOfLines="2"
+			[gridTemplateColumns]="gridColumns()"
+			[padding]="gridPadding()"
+			skeletonHeight="112" />
+	}
 	<mat-chip-listbox [(ngModel)]="selectedLocationFilter" [style.padding]="chipPadding()">
 		@for (location of tripLocations(); track location) {
 			<mat-chip-option [selected]="selectedLocationFilter() === location" [value]="location">
@@ -10,6 +20,7 @@
 	<app-af-grid
 		[gridTemplateColumns]="gridColumns()"
 		[padding]="gridPadding()"
+		applyMainGridArea
 		gridAutoRows="min-content"
 		topPadding="0">
 		@for (trip of trips(); track trip.id) {

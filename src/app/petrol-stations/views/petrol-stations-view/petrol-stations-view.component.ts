@@ -16,6 +16,8 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 import { MatDialog } from '@angular/material/dialog';
 import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';
 import { take } from 'rxjs';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 
 @Component({
 	selector: 'app-petrol-stations-view',
@@ -32,8 +34,10 @@ import { take } from 'rxjs';
 		AfNavbarComponent,
 		AfCardComponent,
 		AfGridComponent,
+		AfSkeletonGridCardsComponent,
 	],
 	host: { class: 'page-column' },
+	animations: [skeletonFadeOut],
 })
 export class PetrolStationsViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));

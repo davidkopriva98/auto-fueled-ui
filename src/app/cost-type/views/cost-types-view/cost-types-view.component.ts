@@ -16,14 +16,24 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { Location } from '@angular/common';
 import { EditCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/edit-cost-type-dialog/edit-cost-type-dialog.component';
 import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/create-cost-type-dialog/create-cost-type-dialog.component';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 
 @Component({
 	selector: 'app-cost-types-view',
-	imports: [MatFabButton, MatIcon, CostTypeRowComponent, AfNavbarComponent, AfCardComponent, AfGridComponent],
+	imports: [
+		MatFabButton,
+		MatIcon,
+		CostTypeRowComponent,
+		AfNavbarComponent,
+		AfCardComponent,
+		AfGridComponent,
+		AfSkeletonGridCardsComponent,
+	],
 	templateUrl: './cost-types-view.component.html',
 	styleUrl: './cost-types-view.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	animations: [],
+	animations: [skeletonFadeOut],
 	host: { class: 'page-column' },
 })
 export class CostTypesViewComponent extends BaseComponent {

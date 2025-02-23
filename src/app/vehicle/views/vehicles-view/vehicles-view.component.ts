@@ -18,12 +18,15 @@ import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navba
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { Vehicle } from '../../../entities/vehicle';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 
 @Component({
 	selector: 'app-vehicles-view',
 	templateUrl: './vehicles-view.component.html',
 	styleUrls: ['./vehicles-view.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	animations: [skeletonFadeOut],
 	imports: [
 		MatSidenavModule,
 		MatMenuModule,
@@ -38,6 +41,7 @@ import { Vehicle } from '../../../entities/vehicle';
 		AfNavbarComponent,
 		AfGridComponent,
 		AfCardComponent,
+		AfSkeletonGridCardsComponent,
 	],
 	host: { class: 'page-column' },
 })
