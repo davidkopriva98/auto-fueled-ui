@@ -1,0 +1,9 @@
+<app-af-grid
+	[gridAutoRows]="skeletonHeight()"
+	[gridTemplateColumns]="gridTemplateColumns()"
+	[padding]="padding()"
+	allowOverflow="false">
+	@for (skeleton of skeletonArray; track $index) {
+		<app-af-skeleton-card [numOfBigLines]="numOfBigLines()" [numOfLines]="numOfLines()" [squareLine]="squareLine()" />
+	}
+</app-af-grid>

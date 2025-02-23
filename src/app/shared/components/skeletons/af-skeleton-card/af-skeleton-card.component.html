@@ -1,1 +1,9 @@
-<div class="skeleton-animation"></div>
+@if (squareLine()) {
+	<div class="square"></div>
+}
+@for (line of bigLineArray(); track $index) {
+	<div class="big-line"></div>
+}
+@for (line of lineArray(); track $index) {
+	<div class="line"></div>
+}
