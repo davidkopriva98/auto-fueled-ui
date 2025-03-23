@@ -1,0 +1,14 @@
+@if (dot() !== undefined) {
+	<div
+		[class.af-card-dot--left]="dot() === 'left'"
+		[class.af-card-dot--right]="dot() === 'right'"
+		class="af-card-dot"></div>
+}
+<app-af-card
+	[class.no-dot]="dot() === undefined"
+	[display]="display()"
+	[padding]="padding()"
+	class="af-card-next-to-dot"
+	flexOne>
+	<ng-content />
+</app-af-card>
