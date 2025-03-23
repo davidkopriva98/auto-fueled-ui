@@ -9,6 +9,10 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 		overflow: auto;
 	}
 
+	&--main-area {
+		grid-area: main;
+	}
+
 	@each $size in $sizes {
 		&--gap-#{$size} {
 			gap: var(--af-gap-#{$size});

@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, input, ViewEncapsulation } from '@angular/core';
-import { AfCommonPropertiesDirective } from '../../directives/af-common-properties.directive';
+import {
+	booleanAttribute,
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	input,
+	ViewEncapsulation,
+} from '@angular/core';
+import { AfCommonGridPropertiesDirective } from '../../directives/af-common-grid-properties.directive';
 
 @Component({
 	selector: 'app-af-grid',
@@ -11,19 +18,15 @@ import { AfCommonPropertiesDirective } from '../../directives/af-common-properti
 	host: {
 		class: 'af-grid',
 		'[class.af-grid--overflow]': 'allowOverflow()',
+		'[class.af-grid--main-area]': 'applyMainGridArea()',
 		'[class]': '[gapClass(), paddingClass()]',
 		'[style]':
 			'{"grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows(), "padding-top": topPadding()}',
 	},
 })
-export class AfGridComponent extends AfCommonPropertiesDirective {
-	readonly allowOverflow = input(true);
-	readonly gridTemplateColumns = input<string>();
-	readonly gridTemplateRows = input<string>();
-	readonly gridAutoRows = input<string>();
-	readonly gridTemplateAreas = input<string>();
+export class AfGridComponent extends AfCommonGridPropertiesDirective {
+	readonly allowOverflow = input(true, { transform: (v) => booleanAttribute(v) });
 	readonly topPadding = input<string>();
-
 	readonly gapClass = computed(() => `af-grid--gap-${this.gap()}`);
 	readonly paddingClass = computed(() => `af-grid--padding-${this.padding()}`);
 }
