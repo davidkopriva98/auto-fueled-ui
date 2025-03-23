@@ -1,4 +1,39 @@
-@if (loading()) {
+@if (isLoading()) {
+	<app-af-skeleton-special-grid-cards
+		[padding]="padding()"
+		@skeletonFadeOut
+		applyMainGridArea
+		numOfLines="4"
+		gridTemplateColumns="1fr"
+		skeletonHeight="auto" />
+}
+<app-af-grid #consumptionGrid [padding]="padding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@for (fuel of consumptions(); track fuel.id) {
+		<app-consumption-card
+			[padding]="padding()"
+			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
+			[consumption]="fuel"
+			[petrolStations]="petrolStations()"
+			[prevConsumption]="getConsumptionByIndex($index)"
+			[severity]="severities()"
+			[sortDescending]="sortDescending()"
+			class="consumption-card" />
+	} @empty {
+		<div class="image-with-text">
+			<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority="" width="512" />
+			<h2>Nobeno tankanje goriva še ni dodano.</h2>
+			<h3>Dodaj novo tankanje.</h3>
+		</div>
+	}
+</app-af-grid>
+<button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
+	@if (isChristmasTime()) {
+		<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</button>
+<!--@if (loading()) {
 	<mtx-loader>
 		<div class="list list__fuel-consumption no-overflow">
 			@for (skeleton of skeletonFuels; track $index) {
@@ -13,21 +48,20 @@
 			@for (fuel of consumptions(); track fuel.id) {
 				<app-consumption-card
 					@items
-					[circlePosition]="deviceSize.isSmallScreen() ? undefined : $even ? 'right' : 'left'"
+					[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
 					[consumption]="fuel"
 					[petrolStations]="petrolStations()"
 					[prevConsumption]="getConsumptionByIndex($index)"
 					[severity]="severities()"
 					[sortDescending]="sortDescending"
-					class="consumption-card">
-				</app-consumption-card>
+					class="consumption-card" />
 			}
 			<div class="actions">
 				<button (click)="openSortBottomSheet()" id="list-options" mat-icon-button>
 					<mat-icon>more_vert</mat-icon>
 				</button>
 			</div>
-			@if (!deviceSize.isSmallScreen()) {
+			@if (!deviceSize.isHandset()) {
 				<div class="centre-divider"></div>
 			}
 		</div>
@@ -39,19 +73,19 @@
 			<h3>Dodaj novo tankanje.</h3>
 		</div>
 	}
-	<!--<div class="search-sort">
+	&lt;!&ndash;<div class="search-sort">
 						<button mat-mini-fab>
 							<mat-icon>search</mat-icon>
 						</button>
 						<button mat-mini-fab>
 							<mat-icon>filter_alt</mat-icon>
 						</button>
-					</div>-->
-	<button (click)="openBottomSheet()" class="fixed-br" mat-fab>
+					</div>&ndash;&gt;
+	<button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
 		@if (isChristmasTime()) {
 			<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
 		} @else {
 			<mat-icon>add</mat-icon>
 		}
 	</button>
-</div>
+</div>-->

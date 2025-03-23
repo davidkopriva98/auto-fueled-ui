@@ -1,6 +1,6 @@
 import {
+	afterRenderEffect,
 	ChangeDetectionStrategy,
-	ChangeDetectorRef,
 	Component,
 	computed,
 	effect,
@@ -11,25 +11,21 @@ import {
 	OnDestroy,
 	Signal,
 	signal,
+	untracked,
 	viewChild,
-	WritableSignal,
 } from '@angular/core';
 import { Vehicle } from '../../entities/vehicle';
-import { fadeInOut, rotate, slideInOut } from '../../animations/animations';
-import { Consumption } from '../../entities/consumption';
-import { Stop } from '../../entities/stop';
 import { Severity } from '../../entities/severity';
 import { PetrolStation } from '../../entities/petrol-station';
-import { debounceTime, fromEvent } from 'rxjs';
+import { debounceTime, fromEvent, of } from 'rxjs';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { DefaultSortService } from '../../services/default-sort.service';
-import { ScrollPositionService } from '../../services/scroll-position.service';
+import { AllConsumptionService } from '../../services/all-consumption.service';
 import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { CommunicatorService } from '../services/communicator.service';
 import { ManageDefaultSortBottomSheetComponent } from '../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
-import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-card/skeleton-vehicle-card.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatButtonModule } from '@angular/material/button';
 import { ConsumptionCardComponent } from '../components/consumption-card/consumption-card.component';
@@ -38,17 +34,21 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { isChristmasTime } from '../../helpers/christmas-time';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { Consumption } from '../../entities/consumption';
+import { PetrolStationLogosHolderService } from '../../petrol-stations/services/petrol-station-logos-holder.service';
+import { load } from 'ol/Image';
+import { AfSkeletonSpecialGridCardsComponent } from '../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { skeletonFadeIn, skeletonFadeOut } from '../../shared/animations/skeleton.animations';
 
 @Component({
 	selector: 'app-all-consumption',
 	templateUrl: './all-consumption.component.html',
 	styleUrls: ['./all-consumption.component.scss'],
-	animations: [rotate, slideInOut, fadeInOut, LIST_ANIMATION(100), ITEMS_ANIMATION, PREVENT_ANIMATION],
+	animations: [skeletonFadeOut, skeletonFadeIn],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MatSidenavModule,
@@ -58,126 +58,170 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		ConsumptionCardComponent,
 		MatButtonModule,
 		MtxLoaderModule,
-		SkeletonVehicleCardComponent,
 		NgOptimizedImage,
 		MatBottomSheetModule,
+		AfGridComponent,
+		AfSkeletonSpecialGridCardsComponent,
 	],
+	host: { class: 'selected-vehicle-page' },
 })
 export class AllConsumptionComponent extends BaseComponent implements OnDestroy {
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
-
-	petrolStations = input<PetrolStation[]>([]);
-	severities = input<Severity[]>([]);
-	vehicle = input.required<Vehicle>();
-
-	loadingConsumptions: WritableSignal<boolean> = signal(true);
-	loadingDanglingStops: WritableSignal<boolean> = signal(true);
-	loading: Signal<boolean> = computed(() => this.loadingConsumptions() || this.loadingDanglingStops());
-	consumptions: WritableSignal<Consumption[]> = signal([]);
-	allConsumptionCount: WritableSignal<number> = signal(0);
-
-	danglingStops: Stop[] = [];
-	skeletonFuels = new Array(20);
-	sortDescending = true;
-	pageSize = 15;
-	page!: number;
-
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v) });
+	readonly petrolStations = input<PetrolStation[]>([]);
+	readonly severities = input<Severity[]>([]);
+	readonly vehicle = input.required<Vehicle>();
+	readonly sortDescending = signal(true);
+	readonly consumptions = signal<Consumption[]>([]);
+	readonly padding = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'large'));
 	protected internalScrollPosition: number = 0;
 	protected readonly isChristmasTime = isChristmasTime;
-
-	protected scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
+	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
+	protected readonly load = load;
+	private readonly pageSize = signal(15);
+	private readonly page = signal(0);
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private bottomSheet = inject(MatBottomSheet);
 	private defaultSort = inject(DefaultSortService);
-	private scrollPosition = inject(ScrollPositionService);
+	private allConsumptionService = inject(AllConsumptionService);
 	private communicator = inject(CommunicatorService);
 	private previousScrollPosition?: number;
 	private firstLoad = true;
-	private cd = inject(ChangeDetectorRef);
+	private skipFetch = false;
+	private readonly danglingStopsResource = rxResource({
+		request: () => this.vehicleId(),
+		loader: (params) => this.stopRestApi.getDanglingStop(params.request),
+	});
+	private readonly addedLitres = computed(() => {
+		if (this.danglingStopsResource.hasValue() && this.danglingStopsResource.value()) {
+			const allLitres = this.danglingStopsResource.value()!.map((stop) => stop.litres);
+			let sumLitres = 0;
+			if (allLitres.length > 0) {
+				sumLitres = allLitres.reduce((sum, currentValue) => sum + currentValue);
+			}
+			return sumLitres;
+		}
+		return 0;
+	});
+	private readonly pageRendered = signal(false);
+	private readonly requestParams = computed(() => {
+		return {
+			page: this.page(),
+			pageSize: this.pageSize(),
+			sort: this.defaultSort.defaultSort(),
+			pageRendered: this.pageRendered(),
+		};
+	});
+	private readonly consumptionResource = rxResource({
+		request: () => this.requestParams(),
+		loader: (params) => {
+			if (this.pageRendered() && !this.skipFetch) {
+				return this.consumptionRestApi.getAllConsumptionsByVehicleId(
+					this.vehicleId(),
+					params.request.sort,
+					params.request.page,
+					params.request.pageSize,
+				);
+			}
+			this.skipFetch = false;
+			return of(undefined);
+		},
+	});
+	readonly isLoading: Signal<boolean> = computed(
+		() => this.consumptionResource.isLoading() || this.danglingStopsResource.isLoading(),
+	);
+	private readonly consumptionCount = computed(() => this.consumptionResource.value()?.allCount ?? 0);
+	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 
 	constructor() {
 		super();
 
 		effect(() => {
+			this.petrolStations().forEach((petrolStation) => {
+				this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
+			});
+		});
+
+		effect(() => {
 			this.communicator.severities = this.severities();
 		});
 
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: false,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.ALL_CONSUMPTIONS,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
+		afterRenderEffect(() => {
+			if (this.allConsumptionService.consumptions.has(this.vehicleId())) {
+				this.skipFetch = true;
+				this.consumptions.set(this.allConsumptionService.consumptions.get(this.vehicleId())!);
+			}
+			this.page.set(this.allConsumptionService.consumptionPagePosition.get(this.vehicleId()) ?? 0);
+			this.previousScrollPosition = this.allConsumptionService.consumptionScrollPosition.get(this.vehicleId());
+			this.allConsumptionService.consumptionScrollPosition.delete(this.vehicleId());
+			this.allConsumptionService.consumptionPagePosition.delete(this.vehicleId());
+			this.allConsumptionService.consumptions.delete(this.vehicleId());
 
-		effect(() => {
-			this.page = this.scrollPosition.consumptionPagePosition.get(this.vehicleId()) ?? 0;
-			this.previousScrollPosition = this.scrollPosition.consumptionScrollPosition.get(this.vehicleId());
-			this.scrollPosition.consumptionScrollPosition.clear();
-			this.scrollPosition.consumptionPagePosition.clear();
-			this.getDanglingStops(this.vehicleId());
-		});
+			console.warn('AfterRenderEffect', this.consumptionGrid());
 
-		effect(() => {
-			if (this.scrollList()) {
-				fromEvent(this.scrollList()!.nativeElement, 'scroll')
+			if (this.consumptionGrid()) {
+				console.warn('here');
+				fromEvent(this.consumptionGrid()!.nativeElement, 'scroll')
 					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
 					.subscribe(() => {
-						const scrollPosition = this.scrollList()!.nativeElement.scrollTop;
+						const scrollPosition = this.consumptionGrid()!.nativeElement.scrollTop;
 						const scrollWindow =
-							this.scrollList()!.nativeElement.scrollHeight - this.scrollList()!.nativeElement.offsetHeight;
-						this.internalScrollPosition = this.scrollList()!.nativeElement.scrollTop;
+							this.consumptionGrid()!.nativeElement.scrollHeight - this.consumptionGrid()!.nativeElement.offsetHeight;
+						this.internalScrollPosition = this.consumptionGrid()!.nativeElement.scrollTop;
+
+						//when we restore consumptions we can't set count
+						const consmpCount =
+							this.consumptionCount() < this.consumptions().length
+								? this.allConsumptionService.consumptionsCount.get(this.vehicleId()) ?? 0
+								: this.consumptionCount();
 
 						//Load new page if possible when 65% is scrolled
-						if (scrollPosition * 1.35 >= scrollWindow && (this.page + 1) * this.pageSize < this.allConsumptionCount()) {
+						if (scrollPosition * 1.35 >= scrollWindow && (this.page() + 1) * this.pageSize() < consmpCount) {
 							this.fetchNewPage();
 						}
 					});
 			}
+			this.pageRendered.set(true);
 		});
 
-		effect(
-			() => {
-				this.loadingConsumptions.set(true);
-				this.consumptions.set([]);
-				this.sortDescending = this.defaultSort.defaultSort() === 'DESCENDING';
+		effect(() => {
+			if (this.consumptionResource.hasValue() && this.consumptionResource.value()) {
+				untracked(() => {
+					this.consumptions.set([...this.consumptions(), ...this.consumptionResource.value()!.consumptionBasicDtos]);
+				});
+			}
+		});
 
-				if (this.firstLoad) {
-					this.fetchConsumptions(this.defaultSort.defaultSort(), true, 0, (this.page + 1) * this.pageSize);
-				} else {
-					this.fetchConsumptions(this.defaultSort.defaultSort());
-				}
-			},
-			{ allowSignalWrites: true },
-		);
-	}
+		effect(() => {
+			console.debug(
+				`Consumptions changed ${this.consumptions().length} and isRendered ${untracked(() => this.pageRendered())}`,
+			);
+			if (untracked(() => this.pageRendered())) {
+				untracked(() => {
+					if (this.requestParams().sort === 'ASCENDING' && this.firstLoad) {
+						setTimeout(() => this.scrollBottom(this.previousScrollPosition));
+					} else if (this.requestParams().sort === 'DESCENDING' && this.firstLoad) {
+						setTimeout(() => this.scrollTop(this.previousScrollPosition));
+					}
+					this.firstLoad = false;
+				});
+			}
+		});
 
-	getDanglingStops(vehicleId: number): void {
-		this.stopRestApi.getDanglingStop(vehicleId).subscribe({
-			next: (response) => {
-				this.danglingStops = response;
-				this.loadingDanglingStops.set(false);
-			},
-			error: (err) => {
-				this.loadingDanglingStops.set(false);
-				console.warn(err);
-			},
+		effect(() => {
+			this.sortDescending.set(this.defaultSort.defaultSort() === 'DESCENDING');
 		});
 	}
 
 	ngOnDestroy(): void {
 		if (this.consumptions() && this.consumptions().length > 0) {
-			this.scrollPosition.consumptionScrollPosition.set(
-				this.vehicleId()!,
-				(this.scrollList()!.nativeElement as HTMLElement).scrollTop,
+			this.allConsumptionService.consumptionScrollPosition.set(
+				this.vehicleId(),
+				(this.consumptionGrid()!.nativeElement as HTMLElement).scrollTop,
 			);
-			this.scrollPosition.consumptionPagePosition.set(this.vehicleId()!, this.page);
+			this.allConsumptionService.consumptionPagePosition.set(this.vehicleId(), this.page());
+			this.allConsumptionService.consumptions.set(this.vehicleId(), this.consumptions());
+			this.allConsumptionService.consumptionsCount.set(this.vehicleId(), this.consumptionCount());
 		}
 	}
 
@@ -190,68 +234,24 @@ export class AllConsumptionComponent extends BaseComponent implements OnDestroy 
 	}
 
 	openBottomSheet(): void {
-		const allLitres = this.danglingStops.map((stop) => stop.litres);
-		let sumLitres = 0;
-		if (allLitres.length > 0) {
-			sumLitres = allLitres.reduce((sum, currentValue) => sum + currentValue);
-		}
-
 		this.bottomSheet.open(AddStopConsumptionBottomSheetComponent, {
-			data: { id: this.vehicleId(), danglingStopsLitres: sumLitres },
+			data: { id: this.vehicleId(), danglingStopsLitres: this.addedLitres() },
 			restoreFocus: false,
 		});
 	}
 
 	protected scrollTop(scrollTo: number | undefined): void {
-		setTimeout(() => {
-			const wrapper = document.getElementById('scroll-list');
-			if (wrapper != null) {
-				wrapper.scroll({
-					top: scrollTo ?? 0,
-					left: 0,
-					behavior: 'smooth',
-				});
-			}
-		});
+		if (this.consumptionGrid() && this.consumptionGrid()!.nativeElement) {
+			(this.consumptionGrid()!.nativeElement as HTMLElement).scroll({
+				top: scrollTo ?? 0,
+				left: 0,
+				behavior: 'smooth',
+			});
+		}
 	}
 
 	private fetchNewPage(): void {
-		this.page++;
-		this.fetchConsumptions(this.sortDescending ? 'DESCENDING' : 'ASCENDING');
-	}
-
-	private fetchConsumptions(
-		sort: string,
-		scrollToElement = false,
-		page: number | undefined = undefined,
-		pageSize: number | undefined = undefined,
-	): void {
-		page = page ?? this.page;
-		pageSize = pageSize ?? this.pageSize;
-		this.consumptionRestApi.getAllConsumptionsByVehicleId(this.vehicleId()!, sort, page, pageSize).subscribe({
-			next: (response) => {
-				this.allConsumptionCount.set(response.allCount);
-				this.consumptions.update((value) => {
-					value.push(...response.consumptionBasicDtos);
-					return value;
-				});
-
-				this.cd.detectChanges();
-				setTimeout(() => {
-					this.loadingConsumptions.set(false);
-					if (sort === 'ASCENDING' && scrollToElement) {
-						this.scrollBottom(this.previousScrollPosition);
-					} else if (sort === 'DESCENDING' && scrollToElement) {
-						this.scrollTop(this.previousScrollPosition);
-					}
-				}, 250);
-			},
-			error: (err) => {
-				//TODO
-				console.warn(err);
-				this.loadingConsumptions.set(false);
-			},
-		});
+		this.page.set(this.page() + 1);
 	}
 
 	private scrollBottom(scrollTo: number | undefined): void {
