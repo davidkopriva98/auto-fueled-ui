@@ -14,40 +14,40 @@ import {
 	untracked,
 	viewChild,
 } from '@angular/core';
-import { Vehicle } from '../../entities/vehicle';
-import { Severity } from '../../entities/severity';
-import { PetrolStation } from '../../entities/petrol-station';
+import { Vehicle } from '../../../entities/vehicle';
+import { Severity } from '../../../entities/severity';
+import { PetrolStation } from '../../../entities/petrol-station';
 import { debounceTime, fromEvent, of } from 'rxjs';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { DefaultSortService } from '../../services/default-sort.service';
-import { AllConsumptionService } from '../../services/all-consumption.service';
-import { AddStopConsumptionBottomSheetComponent } from '../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
-import { CommunicatorService } from '../services/communicator.service';
-import { ManageDefaultSortBottomSheetComponent } from '../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
+import { DefaultSortService } from '../../../services/default-sort.service';
+import { AllConsumptionService } from '../../../services/all-consumption.service';
+import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import { CommunicatorService } from '../../services/communicator.service';
+import { ManageDefaultSortBottomSheetComponent } from '../../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatButtonModule } from '@angular/material/button';
-import { ConsumptionCardComponent } from '../components/consumption-card/consumption-card.component';
+import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { NgOptimizedImage } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { isChristmasTime } from '../../helpers/christmas-time';
+import { isChristmasTime } from '../../../helpers/christmas-time';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BaseComponent } from '../../helpers/base-component';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
-import { Consumption } from '../../entities/consumption';
-import { PetrolStationLogosHolderService } from '../../petrol-stations/services/petrol-station-logos-holder.service';
+import { BaseComponent } from '../../../helpers/base-component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { Consumption } from '../../../entities/consumption';
+import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 import { load } from 'ol/Image';
-import { AfSkeletonSpecialGridCardsComponent } from '../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
-import { skeletonFadeIn, skeletonFadeOut } from '../../shared/animations/skeleton.animations';
+import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 
 @Component({
-	selector: 'app-all-consumption',
-	templateUrl: './all-consumption.component.html',
-	styleUrls: ['./all-consumption.component.scss'],
+	selector: 'app-all-consumptions-view',
+	templateUrl: './all-consumptions-view.component.html',
+	styleUrls: ['./all-consumptions-view.component.scss'],
 	animations: [skeletonFadeOut, skeletonFadeIn],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
@@ -65,7 +65,7 @@ import { skeletonFadeIn, skeletonFadeOut } from '../../shared/animations/skeleto
 	],
 	host: { class: 'selected-vehicle-page' },
 })
-export class AllConsumptionComponent extends BaseComponent implements OnDestroy {
+export class AllConsumptionsViewComponent extends BaseComponent implements OnDestroy {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v) });
 	readonly petrolStations = input<PetrolStation[]>([]);
 	readonly severities = input<Severity[]>([]);

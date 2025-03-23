@@ -20,7 +20,7 @@
 			class="consumption-card" />
 	} @empty {
 		<div class="image-with-text">
-			<img alt="No consumption found" height="512" ngSrc="assets/gas-station.png" priority="" width="512" />
+			<img alt="No consumption found" height="512" ngSrc="../../../../assets/gas-station.png" priority="" width="512" />
 			<h2>Nobeno tankanje goriva še ni dodano.</h2>
 			<h3>Dodaj novo tankanje.</h3>
 		</div>
@@ -28,7 +28,7 @@
 </app-af-grid>
 <button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
 	@if (isChristmasTime()) {
-		<img alt="Add" ngSrc="assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}
