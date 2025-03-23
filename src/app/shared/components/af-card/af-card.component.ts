@@ -19,12 +19,16 @@ import { AfCommonPropertiesDirective } from '../../directives/af-common-properti
 		class: 'af-card',
 		'[class.af-card--flex-one]': 'flexOne()',
 		'[class.af-card--neutral]': 'neutral()',
+		'[class.af-card--flex]': 'display() === "flex"',
+		'[class.af-card--grid]': 'display() === "grid"',
 		'[class]': '[gapClass(), paddingClass(), marginClass()]',
 		'[style.overflow]': 'overflow()',
 		'[style.box-shadow]': 'boxShadowProperty()',
 	},
 })
 export class AfCardComponent extends AfCommonPropertiesDirective {
+	readonly display = input.required<'grid' | 'flex'>();
+
 	readonly flexOne = input(false, { transform: (v) => booleanAttribute(v) });
 	readonly neutral = input(false, { transform: (v) => booleanAttribute(v) });
 	readonly overflow = input<string>();

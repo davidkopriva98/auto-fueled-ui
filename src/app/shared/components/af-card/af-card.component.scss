@@ -1,10 +1,20 @@
 $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 
 .af-card {
-	display: flex;
-	flex-direction: column;
+	display: block;
 	background-color: var(--mat-sys-surface-container-low);
 	border-radius: var(--mat-sys-corner-medium);
+
+	&--grid {
+		display: grid;
+		grid-template-areas: var(--af-card-grid-template-areas, 'main');
+		grid-template-rows: var(--af-card-grid-template-rows);
+	}
+
+	&--flex {
+		display: flex;
+		flex-direction: column;
+	}
 
 	&--flex-one {
 		flex: 1;
