@@ -20,15 +20,18 @@ import { OpenLayersMapComponent } from '../../map/components/open-layers-map/ope
 import { StopInsetComponent } from '../components/stop-inset/stop-inset.component';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { AlertComponent } from '../../components/alert/alert.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { LocationsComponent } from '../components/locations/locations.component';
-import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
 import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { AfLabelValueComponent } from '../../shared/components/af-label-value/af-label-value.component';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { RouterLink } from '@angular/router';
+import { LocationsComponent } from '../components/locations/locations.component';
+import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
 
 @Component({
 	selector: 'app-consumption-details',
@@ -39,7 +42,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	imports: [
 		MtxLoaderModule,
 		AlertComponent,
-		LabelManageComponent,
 		MatIconModule,
 		MatButtonToggleModule,
 		StopInsetComponent,
@@ -48,11 +50,18 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		DateFnsPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
+		AfCardComponent,
+		AfTitleComponent,
+		AfLabelValueComponent,
+		AfGridComponent,
+		RouterLink,
 		LocationsComponent,
 		InputDrivingModeComponent,
 	],
+	host: { class: 'selected-vehicle-page' },
 })
 export class ConsumptionDetailsComponent extends BaseComponent {
+	readonly numOfColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
 	consumptionEntity = input.required<Consumption>({ alias: 'consumption' });
 	previousConsumption = input<number | undefined>(undefined);
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
@@ -128,7 +137,7 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 
 		this.severities = this.communicator.severities;
 
-		effect(
+		/*effect(
 			() => {
 				this.pageProperties.set({
 					title: this.title(),
@@ -140,7 +149,7 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 				});
 			},
 			{ allowSignalWrites: true },
-		);
+		);*/
 
 		effect(() => {
 			if (this.consumptionEntity().motorwayDriving) {

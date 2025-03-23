@@ -1,3 +1,4 @@
+/*
 @import '../../../styles/mixins';
 
 :host {
@@ -104,13 +105,7 @@ app-label-manage:not(:first-child) {
 	}
 }
 
-#footer {
-	margin-top: 1rem;
-	display: flex;
-	flex-direction: column;
-	row-gap: 0.5rem;
-	padding: 0 1rem;
-}
+
 
 #locations {
 	display: flex;
@@ -133,6 +128,9 @@ app-label-manage:not(:first-child) {
 		margin-top: 0.5em;
 	}
 }
+
+
+*/
 
 #map {
 	min-height: 50vh;
