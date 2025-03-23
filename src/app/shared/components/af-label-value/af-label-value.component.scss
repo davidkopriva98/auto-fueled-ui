@@ -1,0 +1,10 @@
+.af-label-value {
+	display: flex;
+	align-items: center;
+
+	#text {
+		display: flex;
+		align-items: baseline;
+		gap: inherit;
+	}
+}
