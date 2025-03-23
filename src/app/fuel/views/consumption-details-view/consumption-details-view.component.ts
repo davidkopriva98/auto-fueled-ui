@@ -8,35 +8,34 @@ import {
 	numberAttribute,
 	signal,
 } from '@angular/core';
-import { Consumption } from '../../entities/consumption';
+import { Consumption } from '../../../entities/consumption';
 import { DecimalPipe } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { fadeSlideInOut } from '../../animations/animations';
-import { Severity } from '../../entities/severity';
-import { CommunicatorService } from '../services/communicator.service';
-import { ConsumptionIconColour } from '../helpers/consumption-icon-colour';
-import { DateFnsPipe } from '../../pipes/date-fns.pipe';
-import { OpenLayersMapComponent } from '../../map/components/open-layers-map/open-layers-map.component';
-import { StopInsetComponent } from '../components/stop-inset/stop-inset.component';
+import { fadeSlideInOut } from '../../../animations/animations';
+import { Severity } from '../../../entities/severity';
+import { CommunicatorService } from '../../services/communicator.service';
+import { ConsumptionIconColour } from '../../helpers/consumption-icon-colour';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
+import { StopInsetComponent } from '../../components/stop-inset/stop-inset.component';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
-import { AlertComponent } from '../../components/alert/alert.component';
+import { AlertComponent } from '../../../components/alert/alert.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
-import { BaseComponent } from '../../helpers/base-component';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
-import { AfLabelValueComponent } from '../../shared/components/af-label-value/af-label-value.component';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { BaseComponent } from '../../../helpers/base-component';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { RouterLink } from '@angular/router';
-import { LocationsComponent } from '../components/locations/locations.component';
-import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
+import { LocationsComponent } from '../../components/locations/locations.component';
+import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
 
 @Component({
-	selector: 'app-consumption-details',
-	templateUrl: './consumption-details.component.html',
-	styleUrls: ['./consumption-details.component.scss'],
+	selector: 'app-consumption-details-view',
+	templateUrl: './consumption-details-view.component.html',
+	styleUrls: ['./consumption-details-view.component.scss'],
 	animations: [fadeSlideInOut],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
@@ -60,21 +59,21 @@ import { InputDrivingModeComponent } from '../components/input-driving-mode/inpu
 	],
 	host: { class: 'selected-vehicle-page' },
 })
-export class ConsumptionDetailsComponent extends BaseComponent {
+export class ConsumptionDetailsViewComponent extends BaseComponent {
 	readonly numOfColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
-	consumptionEntity = input.required<Consumption>({ alias: 'consumption' });
-	previousConsumption = input<number | undefined>(undefined);
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
-	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
+	readonly consumptionEntity = input.required<Consumption>({ alias: 'consumption' });
+	readonly previousConsumption = input<number | undefined>(undefined);
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 
 	selectedDrivingModes: string[] = [];
 	selectedDrivingLocations: string[] = [];
-	sumLitres = computed(() =>
+	readonly sumLitres = computed(() =>
 		this.consumptionEntity()
 			.stopDtos?.map((stop) => stop.litres)
 			.reduce((previousValue, currentValue) => previousValue + currentValue),
 	);
-	sumCosts = computed(() =>
+	readonly sumCosts = computed(() =>
 		this.consumptionEntity()
 			.stopDtos?.map((stop) => stop.totalPrice ?? 0)
 			.reduce((previousValue, currentValue) => previousValue + currentValue),
@@ -89,7 +88,7 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 		}
 		return undefined;
 	});*/
-	unknownDistanceType = computed(() =>
+	readonly unknownDistanceType = computed(() =>
 		this.consumptionEntity().tripKilometres! -
 			((this.consumptionEntity().cityDriving ?? 0) +
 				(this.consumptionEntity().motorwayDriving ?? 0) +
@@ -103,15 +102,15 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 	);
 	severities: Severity[] = [];
 
-	showMap = signal(false);
-	hasFuelCost = computed(() => this.consumptionEntity().stopDtos.every((value) => value.pricePerLitre));
-	showLocation = computed(
+	readonly showMap = signal(false);
+	readonly hasFuelCost = computed(() => this.consumptionEntity().stopDtos.every((value) => value.pricePerLitre));
+	readonly showLocation = computed(
 		() =>
 			(this.consumptionEntity().cityDriving !== 0 && this.consumptionEntity().cityDriving != null) ||
 			(this.consumptionEntity().ruralDriving !== 0 && this.consumptionEntity().ruralDriving != null) ||
 			(this.consumptionEntity().motorwayDriving !== 0 && this.consumptionEntity().motorwayDriving != null),
 	);
-	showDrivingStyle = computed(
+	readonly showDrivingStyle = computed(
 		() =>
 			this.consumptionEntity().normalDriving ||
 			this.consumptionEntity().ecoDriving ||
@@ -119,8 +118,10 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 			this.consumptionEntity().spiritedDriving ||
 			this.consumptionEntity().roofBox,
 	);
-	showOptionForMap = computed(() => this.consumptionEntity().stopDtos.some((stop) => stop.latitude && stop.longitude));
-	priceOfKilometre = computed(
+	readonly showOptionForMap = computed(() =>
+		this.consumptionEntity().stopDtos.some((stop) => stop.latitude && stop.longitude),
+	);
+	readonly priceOfKilometre = computed(
 		() =>
 			(this.consumptionEntity()
 				.stopDtos.map((value) => value.pricePerLitre!)
@@ -130,26 +131,11 @@ export class ConsumptionDetailsComponent extends BaseComponent {
 	);
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 	private communicator = inject(CommunicatorService);
-	private navBar = inject(NavBarPropertiesService);
 
 	constructor() {
 		super();
 
 		this.severities = this.communicator.severities;
-
-		/*effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: true,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					consumptionId: this.consumptionId(),
-					pageMode: PageMode.CONSUMPTION_DETAILS,
-				});
-			},
-			{ allowSignalWrites: true },
-		);*/
 
 		effect(() => {
 			if (this.consumptionEntity().motorwayDriving) {
