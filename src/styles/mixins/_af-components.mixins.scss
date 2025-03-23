@@ -1,5 +1,8 @@
+@use '@angular/material' as mat;
+
 @mixin colours() {
 	@include -navbar();
+	@include -card-button();
 }
 
 @mixin -navbar() {
@@ -12,5 +15,33 @@
 	}*/
 	.af-navbar {
 		color: var(--mat-sys-primary);
+	}
+}
+
+@mixin -card-button() {
+	.card-button {
+		.mat-icon {
+			margin: 0 !important;
+		}
+		@include mat.button-overrides(
+			(
+				filled-container-color: var(--mat-sys-surface-container-low),
+				filled-label-text-color: var(--mat-sys-on-surface),
+				filled-container-shape: var(--mat-sys-corner-large-top),
+				filled-state-layer-color: var(--mat-sys-on-primary),
+				filled-hover-state-layer-opacity: 0.5,
+			)
+		);
+
+		&--active {
+			@include mat.button-overrides(
+				(
+					filled-container-color: var(--mat-sys-surface-container-lowest),
+					filled-label-text-color: var(--mat-sys-on-surface),
+					filled-state-layer-color: var(--mat-sys-on-surface),
+					filled-hover-state-layer-opacity: 0.04,
+				)
+			);
+		}
 	}
 }
