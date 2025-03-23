@@ -1,37 +1,24 @@
 @if (detailView()) {
-	<div class="image-value" id="datetime">
-		<mat-icon>today</mat-icon>
-		&nbsp;
-		{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}
-	</div>
+	<app-af-label-value
+		id="datetime"
+		iconName="today"
+		value="{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}"
+		gap="half-ch" />
 }
 @if (stationLogo()) {
 	<div id="logo">
 		<img [src]="stationLogo()" alt="Petrol station logo" />
 	</div>
 }
-
-<div class="image-value" id="litre">
-	<mat-icon>local_gas_station</mat-icon>
-	&nbsp;
-	<div class="key-value">
-		{{ stop().litres | number: '1.2' }}
-		<span class="unit">&nbsp;l</span>
-	</div>
-</div>
+<app-af-label-value
+	gap="half-ch"
+	iconName="local_gas_station"
+	id="litre"
+	unit="l"
+	value="{{ stop().litres | number: '1.2' }}" />
 @if (stop().totalPrice) {
-	<div class="image-value" id="ppl">
-		<div class="key-value">
-			{{ stop().pricePerLitre | number: '1.3' }}
-			<span class="unit">&nbsp;€/l</span>
-		</div>
-	</div>
-	<div class="image-value" id="cost">
-		<div class="key-value">
-			{{ stop().totalPrice | number: '1.2' }}
-			<span class="unit">&nbsp;€</span>
-		</div>
-	</div>
+	<app-af-label-value gap="half-ch" id="ppl" unit="€/l" value="{{ stop().pricePerLitre | number: '1.3' }}" />
+	<app-af-label-value gap="half-ch" class="bold" id="cost" unit="€" value="{{ stop().totalPrice | number: '1.2' }}" />
 }
 
 @if (stop().countryCode) {
@@ -41,16 +28,15 @@
 }
 
 @if (detailView() && (stop().location || stop().latitude || stop().longitude)) {
-	<div *ngIf="stop().location && stop().location!.trim().length > 0" class="image-value" id="location">
-		<mat-icon matIconPrefix>where_to_vote</mat-icon>
-		&nbsp;
-		{{ stop().location }}
-	</div>
-	<div *ngIf="stop().latitude" class="image-value" id="latlon">
-		<mat-icon matIconPrefix>share_location</mat-icon>
-		&nbsp; Dolžina: &nbsp;
-		{{ stop().latitude }}
-		&nbsp;Širina: &nbsp;
-		{{ stop().longitude }}
-	</div>
+	@if (stop().location && stop().location!.trim().length > 0) {
+		<app-af-label-value gap="half-ch" iconName="where_to_vote" id="location" [value]="stop().location!.trim()" />
+	}
+	@if (stop().latitude) {
+		<app-af-label-value
+			gap="half-ch"
+			iconName="share_location"
+			id="latlon"
+			label="{{ 'Dolžina: ' + stop().latitude }},"
+			value="{{ 'Širina: ' + stop().longitude }}" />
+	}
 }

@@ -7,12 +7,22 @@ import { MatIconModule } from '@angular/material/icon';
 import { DecimalPipe, NgIf, UpperCasePipe } from '@angular/common';
 import { DeviceSizeService } from '../../../services/device-size.service';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 
 @Component({
 	selector: 'app-stop-inset',
 	templateUrl: './stop-inset.component.html',
 	styleUrls: ['./stop-inset.component.scss'],
-	imports: [NgIf, MatIconModule, MatDividerModule, MatFormFieldModule, UpperCasePipe, DecimalPipe, DateFnsPipe],
+	imports: [
+		NgIf,
+		MatIconModule,
+		MatDividerModule,
+		MatFormFieldModule,
+		UpperCasePipe,
+		DecimalPipe,
+		DateFnsPipe,
+		AfLabelValueComponent,
+	],
 	encapsulation: ViewEncapsulation.None,
 	host: {
 		class: 'stop-inset',
