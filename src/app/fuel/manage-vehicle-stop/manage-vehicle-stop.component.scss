@@ -1,19 +1,4 @@
-@import '../../../styles/mixins';
-@import '../../../styles/wrappers';
-
-:host {
-	@include manage-host();
-}
-
-.form-wrapper {
-	@include form-wrapper();
-}
-
 form {
-	@include form-flex();
-	@include limit-width(0px);
-}
-
-mat-form-field {
-	width: 100%;
+	gap: inherit;
+	display: inherit;
 }
