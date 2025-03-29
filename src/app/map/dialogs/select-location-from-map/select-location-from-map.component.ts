@@ -12,15 +12,12 @@ import { MtxLoader } from '@ng-matero/extensions/loader';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectLocationFromMapComponent {
-	protected selectedLocation = signal<string[]>([]);
-	protected saveDisabled = signal(true);
+	protected readonly selectedLocation = signal<string[]>([]);
+	protected readonly saveDisabled = signal(true);
 
 	constructor() {
-		effect(
-			() => {
-				this.saveDisabled.set(this.selectedLocation().length !== 2);
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			this.saveDisabled.set(this.selectedLocation().length !== 2);
+		});
 	}
 }
