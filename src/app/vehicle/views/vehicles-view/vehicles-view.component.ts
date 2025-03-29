@@ -48,8 +48,6 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
-	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'large' : 'extra-large'));
 	private vehiclesApi = inject(VehicleRestApiService);
 	private readonly vehicleResource = rxResource({
 		loader: () => this.vehiclesApi.getAllVehicles(),

@@ -41,8 +41,6 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 })
 export class PetrolStationsViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
-	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'large' : 'extra-large'));
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private location = inject(Location);

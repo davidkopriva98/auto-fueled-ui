@@ -47,8 +47,6 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 })
 export class TripsViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
-	readonly cardMargin = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'extra-large'));
-	readonly gridPadding = computed(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	readonly chipPadding = computed(() =>
 		this.deviceSize.isHandset()
 			? 'var(--af-gap-small) var(--af-gap-small) 0'
@@ -82,7 +80,7 @@ export class TripsViewComponent extends BaseComponent {
 	readonly isLoading = computed(() => this.tripsResource.isLoading() || this.tripLocationsResource.isLoading());
 
 	constructor() {
-		super();
+		super('small', 'medium');
 
 		effect(() => {
 			if (this.tripsResource.error()) {
