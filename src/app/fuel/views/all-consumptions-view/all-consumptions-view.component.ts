@@ -72,7 +72,6 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	readonly vehicle = input.required<Vehicle>();
 	readonly sortDescending = signal(true);
 	readonly consumptions = signal<Consumption[]>([]);
-	readonly padding = computed(() => (this.deviceSize.isHandset() ? 'medium' : 'large'));
 	protected internalScrollPosition: number = 0;
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
@@ -134,7 +133,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 
 	constructor() {
-		super();
+		super('medium', 'large');
 
 		effect(() => {
 			this.petrolStations().forEach((petrolStation) => {
@@ -157,10 +156,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			this.allConsumptionService.consumptionPagePosition.delete(this.vehicleId());
 			this.allConsumptionService.consumptions.delete(this.vehicleId());
 
-			console.warn('AfterRenderEffect', this.consumptionGrid());
-
 			if (this.consumptionGrid()) {
-				console.warn('here');
 				fromEvent(this.consumptionGrid()!.nativeElement, 'scroll')
 					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
 					.subscribe(() => {
