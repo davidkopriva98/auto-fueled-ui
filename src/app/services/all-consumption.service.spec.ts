@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ScrollPositionService } from './scroll-position.service';
+import { AllConsumptionService } from './all-consumption.service';
 
 describe('ScrollPositionService', () => {
-	let service: ScrollPositionService;
+	let service: AllConsumptionService;
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({});
-		service = TestBed.inject(ScrollPositionService);
+		service = TestBed.inject(AllConsumptionService);
 	});
 
 	it('should be created', () => {
