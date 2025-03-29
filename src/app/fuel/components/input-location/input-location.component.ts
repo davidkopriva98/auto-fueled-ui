@@ -1,4 +1,15 @@
-import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import {
+	Component,
+	DestroyRef,
+	effect,
+	EventEmitter,
+	inject,
+	input,
+	Input,
+	OnInit,
+	Output,
+	untracked,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { PetrolStation } from '../../../entities/petrol-station';
@@ -18,8 +29,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
+import { DeviceSizeService } from '../../../services/device-size.service';
 
 @Component({
 	selector: 'app-input-location',
@@ -45,7 +57,8 @@ export class InputLocationComponent implements OnInit {
 	@Input() locationFormControl?: FormControl<string | null>;
 	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
 	@Input() countryCodeFormControl?: FormControl<Country | null>;
-	@Input() selectedPetrolStation?: EventEmitter<string>;
+	//@Input() selectedPetrolStation?: EventEmitter<string>;
+	readonly petrolStationNameFromPrice = input<string>();
 	@Input() autoGetLocation: boolean = true;
 	@Output() gpsDisabled = new EventEmitter<boolean>();
 	petrolStations: PetrolStation[] = [];
@@ -61,6 +74,10 @@ export class InputLocationComponent implements OnInit {
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
 	private dialog = inject(MatDialog);
+	private deviceSize = inject(DeviceSizeService);
+	private mapDialogRef: MatDialogRef<SelectLocationFromMapComponent> | undefined;
+	private mapDialogHeight = '80vh';
+	private mapDialogWidth = '80vw';
 
 	constructor() {
 		countries.registerLocale(countryDataSl);
@@ -68,14 +85,38 @@ export class InputLocationComponent implements OnInit {
 		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
 			this.countriesOfficial.push({ countryCode: key, country: value });
 		}
+
+		effect(() => {
+			this.updateDialogSizeValues(this.deviceSize.isHandset() ?? false);
+			untracked(() => {
+				if (this.mapDialogRef) {
+					this.mapDialogRef?.updateSize(this.mapDialogWidth, this.mapDialogHeight);
+				}
+			});
+		});
+
+		effect(() => {
+			if (this.petrolStationNameFromPrice()) {
+				const correctStation = this.petrolStations.find((petrolStation) =>
+					this.petrolStationNameFromPrice()!.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
+				);
+				if (correctStation) {
+					this.petrolStationFormControl?.setValue(correctStation);
+				}
+			}
+		});
 	}
 
 	openMapDialog(): void {
-		this.dialog
-			.open(SelectLocationFromMapComponent, { width: 'var(--map-dialog-width)', height: 'var(--map-dialog-height)' })
+		this.mapDialogRef = this.dialog.open(SelectLocationFromMapComponent, {
+			width: this.mapDialogWidth,
+			height: this.mapDialogHeight,
+		});
+		this.mapDialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
 			.subscribe((result) => {
+				this.mapDialogRef = undefined;
 				if (result !== undefined) {
 					this.latitudeFormControl!.setValue(+result[1]);
 					this.longitudeFormControl!.setValue(+result[0]);
@@ -85,17 +126,6 @@ export class InputLocationComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.selectedPetrolStation?.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
-			if (value !== undefined) {
-				const correctStation = this.petrolStations.find((petrolStation) =>
-					value.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
-				);
-				if (correctStation) {
-					this.petrolStationFormControl?.setValue(correctStation);
-				}
-			}
-		});
-
 		this.petrolStationApi.getAllPetrolStations(false).subscribe({
 			next: (response) => {
 				this.petrolStations = response;
@@ -182,6 +212,16 @@ export class InputLocationComponent implements OnInit {
 	coordinatesChange(): void {
 		if (this.latitudeFormControl!.value && this.longitudeFormControl!.value) {
 			this.getCountryFromLocation(this.latitudeFormControl!.value, this.longitudeFormControl!.value);
+		}
+	}
+
+	private updateDialogSizeValues(isHandset: boolean) {
+		if (isHandset) {
+			this.mapDialogHeight = '100vh';
+			this.mapDialogWidth = '100vw';
+		} else {
+			this.mapDialogHeight = '80vh';
+			this.mapDialogWidth = '80vw';
 		}
 	}
 
