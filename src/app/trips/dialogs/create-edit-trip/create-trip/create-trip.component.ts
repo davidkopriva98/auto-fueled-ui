@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { CreateEditTripComponent } from '../create-edit-trip.component';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
-import { InputDrivingLocationComponent } from '../../../../fuel/components/input-driving-location/input-driving-location.component';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatButton, MatFabButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
@@ -14,12 +12,9 @@ import { AfDrivingLocationsComponent } from '../../../../shared/components/af-dr
 	selector: 'app-create-trip',
 	imports: [
 		MatDialogContent,
-		InputDrivingLocationComponent,
 		MatError,
-		MatFabButton,
 		MatFormField,
 		MatHint,
-		MatIcon,
 		MatInput,
 		MatDialogActions,
 		MatDialogTitle,
