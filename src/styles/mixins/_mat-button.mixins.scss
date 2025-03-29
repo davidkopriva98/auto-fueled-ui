@@ -19,11 +19,14 @@
 	}
 }
 @mixin -primary-fab() {
-	button[mat-fab].primary {
+	button[mat-fab].primary,
+	button[mat-mini-fab].primary {
 		@include mat.fab-overrides(
 			(
 				container-color: var(--mat-sys-primary),
+				small-container-color: var(--mat-sys-primary),
 				foreground-color: var(--mat-sys-on-primary),
+				small-foreground-color: var(--mat-sys-on-primary),
 			)
 		);
 	}
@@ -40,10 +43,12 @@
 	}
 }
 @mixin -tertiary-fab() {
-	button[mat-fab].tertiary {
+	button[mat-fab].tertiary,
+	button[mat-mini-fab].tertiary {
 		@include mat.fab-overrides(
 			(
 				container-color: var(--mat-sys-tertiary-container),
+				small-container-color: var(--mat-sys-tertiary-container),
 			)
 		);
 	}
