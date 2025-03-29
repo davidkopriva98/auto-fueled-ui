@@ -126,8 +126,8 @@ export class InputLitresComponent {
 
 	private selectFuelPrice(fuelPrices: NearestFuelPrices[]): void {
 		for (const fuelStation of fuelPrices) {
-			if (fuelStation.name.toLowerCase().includes('fe trading')) {
-				fuelStation.name = 'FE Trading - AVANTI';
+			if (fuelStation.name.toUpperCase().includes('MOL PAY&GO')) {
+				fuelStation.name = fuelStation.name.replace('MOL PAY&GO', 'INA');
 			}
 		}
 
@@ -139,8 +139,6 @@ export class InputLitresComponent {
 		} else if (fuelPrices.length > 1) {
 			const dialogRef = this.dialog.open(SelectFuelStationDialogComponent, {
 				data: { nearestStations: fuelPrices },
-				maxWidth: '95vw',
-				disableClose: true,
 			});
 
 			dialogRef.afterClosed().subscribe((result: NearestFuelPrices) => {
