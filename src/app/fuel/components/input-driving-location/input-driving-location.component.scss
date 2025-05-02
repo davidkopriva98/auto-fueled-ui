@@ -1,3 +1,44 @@
+:host {
+	--af-card-flex-direction: row;
+}
+
+app-af-card.driving-location {
+	--af-card-grid-template-areas: 'img text magic' 'input input input';
+	--af-card-grid-template-rows: 50px 1fr;
+	--af-card-grid-template-columns: 50px 1fr 44px;
+	--af-card-align-items: center;
+
+	@media screen and (min-width: 960px) {
+		--af-card-grid-template-columns: 50px 1fr auto 44px;
+		--af-card-grid-template-rows: 1fr;
+		--af-card-grid-template-areas: 'img text input magic';
+	}
+
+	& > img {
+		grid-area: img;
+		max-width: 50px;
+		max-height: 50px;
+		object-fit: contain;
+		padding: 0;
+	}
+
+	& > span {
+		grid-area: text;
+	}
+
+	& > .spacer {
+		grid-area: spacer;
+	}
+
+	& > mat-form-field {
+		grid-area: input;
+	}
+
+	& > button {
+		grid-area: magic;
+	}
+}
+
 div.header {
 	display: flex;
 	align-items: center;

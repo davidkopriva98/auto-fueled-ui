@@ -1,76 +1,70 @@
 <div class="header">
 	<h4>Lokacije vožnje</h4>
 	@if (showSavedRoutesButton()) {
-		<button (click)="openSavedRoutes()" color="primary" mat-stroked-button>Shranjene poti</button>
+		<button (click)="openSavedRoutes()" class="tertiary" type="button" mat-raised-button>Shranjene poti</button>
 	}
 </div>
 <div id="locations">
-	<mat-card>
-		<div class="row">
-			<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
-			<span>Mestna vožnja</span>
-			<mat-form-field class="no-error-no-hint">
-				<input
-					(input)="cityInputSubject.next(undefined)"
-					[(ngModel)]="cityKilometres"
-					[disabled]="tripDistance() === undefined"
-					[max]="tripDistance() ?? 0"
-					autocomplete="off"
-					class="right-align"
-					matInput
-					min="0"
-					type="number" />
-				<span matTextSuffix>&nbsp;km</span>
-			</mat-form-field>
-			<button (click)="magicCorrectCity()" mat-icon-button type="button">
-				<mat-icon>auto_fix_normal</mat-icon>
-			</button>
-		</div>
-	</mat-card>
-	<mat-card>
-		<div class="row">
-			<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
-			<span>Zunajmestna vožnja</span>
-			<mat-form-field class="no-error-no-hint">
-				<input
-					(input)="ruralInputSubject.next(undefined)"
-					[(ngModel)]="ruralKilometres"
-					[disabled]="tripDistance() === undefined"
-					[max]="tripDistance() ?? 0"
-					autocomplete="off"
-					class="right-align"
-					matInput
-					min="0"
-					type="number" />
-				<span matTextSuffix>&nbsp;km</span>
-			</mat-form-field>
-			<button (click)="magicCorrectRural()" mat-icon-button type="button">
-				<mat-icon>auto_fix_normal</mat-icon>
-			</button>
-		</div>
-	</mat-card>
-	<mat-card>
-		<div class="row">
-			<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
-			<span>Avtocestna vožnja</span>
-			<mat-form-field class="no-error-no-hint">
-				<input
-					(input)="motorwayInputSubject.next(undefined)"
-					[(ngModel)]="motorwayKilometres"
-					[disabled]="tripDistance() === undefined"
-					[max]="tripDistance() ?? 0"
-					autocomplete="off"
-					class="right-align"
-					matInput
-					min="0"
-					type="number" />
-				<span matTextSuffix>&nbsp;km</span>
-			</mat-form-field>
-			<button (click)="magicCorrectMotorway()" mat-icon-button type="button">
-				<mat-icon>auto_fix_normal</mat-icon>
-			</button>
-		</div>
-	</mat-card>
+	<app-af-card [neutral]="neutral()" class="driving-location" display="grid" gap="small" padding="medium">
+		<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
+		<span>Mestna vožnja</span>
+		<mat-form-field class="no-error-no-hint">
+			<input
+				(input)="cityInputSubject.next(undefined)"
+				[(ngModel)]="cityKilometres"
+				[disabled]="tripDistance() === undefined"
+				[max]="tripDistance() ?? 0"
+				autocomplete="off"
+				class="right-align"
+				matInput
+				min="0"
+				type="number" />
+			<span matTextSuffix>&nbsp;km</span>
+		</mat-form-field>
+		<button (click)="magicCorrectCity()" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
+	</app-af-card>
+	<app-af-card [neutral]="neutral()" class="driving-location" display="grid" gap="small" padding="medium">
+		<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
+		<span>Zunajmestna vožnja</span>
+		<mat-form-field class="no-error-no-hint">
+			<input
+				(input)="ruralInputSubject.next(undefined)"
+				[(ngModel)]="ruralKilometres"
+				[disabled]="tripDistance() === undefined"
+				[max]="tripDistance() ?? 0"
+				autocomplete="off"
+				class="right-align"
+				matInput
+				min="0"
+				type="number" />
+			<span matTextSuffix>&nbsp;km</span>
+		</mat-form-field>
+		<button (click)="magicCorrectRural()" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
+	</app-af-card>
+	<app-af-card [neutral]="neutral()" class="driving-location" display="grid" gap="small" padding="medium">
+		<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
+		<span>Avtocestna vožnja</span>
+		<mat-form-field class="no-error-no-hint">
+			<input
+				(input)="motorwayInputSubject.next(undefined)"
+				[(ngModel)]="motorwayKilometres"
+				[disabled]="tripDistance() === undefined"
+				[max]="tripDistance() ?? 0"
+				autocomplete="off"
+				class="right-align"
+				matInput
+				min="0"
+				type="number" />
+			<span matTextSuffix>&nbsp;km</span>
+		</mat-form-field>
+		<button (click)="magicCorrectMotorway()" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
+	</app-af-card>
 	@if ((tripDistance() ?? 0) < kilometresSum()) {
 		<mat-error @fadeSlideInOut>Vsota je večja kot {{ tripDistance() }}km (Vsota: {{ kilometresSum() }}).</mat-error>
 	}
