@@ -22,7 +22,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { AlertComponent } from '../../../components/alert/alert.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../../helpers/base-component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
@@ -31,6 +31,8 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 import { RouterLink } from '@angular/router';
 import { LocationsComponent } from '../../components/locations/locations.component';
 import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
+import { MatAnchor, MatIconButton } from '@angular/material/button';
+import { EditPartConsumptionBottomSheetComponent } from '../../components/edit-part-consumption-bottom-sheet/edit-part-consumption-bottom-sheet.component';
 
 @Component({
 	selector: 'app-consumption-details-view',
@@ -56,6 +58,8 @@ import { InputDrivingModeComponent } from '../../components/input-driving-mode/i
 		RouterLink,
 		LocationsComponent,
 		InputDrivingModeComponent,
+		MatIconButton,
+		MatAnchor,
 	],
 	host: { class: 'selected-vehicle-page' },
 })
@@ -101,7 +105,6 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 			: undefined,
 	);
 	severities: Severity[] = [];
-
 	readonly showMap = signal(false);
 	readonly hasFuelCost = computed(() => this.consumptionEntity().stopDtos.every((value) => value.pricePerLitre));
 	readonly showLocation = computed(
@@ -132,8 +135,10 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 	protected readonly ConsumptionIconColour = ConsumptionIconColour;
 	private communicator = inject(CommunicatorService);
 
+	private bottomSheet = inject(MatBottomSheet);
+
 	constructor() {
-		super();
+		super('medium', 'large');
 
 		this.severities = this.communicator.severities;
 
@@ -162,6 +167,12 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 			if (this.consumptionEntity().roofBox) {
 				this.selectedDrivingModes.push('roofBox');
 			}
+		});
+	}
+
+	openConsumptionEditBottomSheet(): void {
+		this.bottomSheet.open(EditPartConsumptionBottomSheetComponent, {
+			data: { consumptionId: this.consumptionId(), vehicleId: this.vehicleId() },
 		});
 	}
 }

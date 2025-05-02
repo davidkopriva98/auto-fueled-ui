@@ -1,5 +1,13 @@
-<app-af-grid applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
-	<a routerLink=".."><- Nazaj</a>
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	<div class="fake-header">
+		<a class="normal" mat-button routerLink="..">
+			<mat-icon>west</mat-icon>
+			Nazaj
+		</a>
+		<button (click)="openConsumptionEditBottomSheet()" mat-icon-button>
+			<mat-icon>edit</mat-icon>
+		</button>
+	</div>
 	@defer (when consumptionEntity()) {
 		@if (consumptionEntity().firstFuel) {
 			<app-alert text="Prvo polno tankanje vozila." />
