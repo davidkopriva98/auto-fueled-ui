@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CommonModule, NgOptimizedImage } from '@angular/common';
 
 @Component({
@@ -9,11 +9,11 @@ import { CommonModule, NgOptimizedImage } from '@angular/common';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LocationsComponent {
-	@Input() city?: number;
-	@Input() rural?: number;
-	@Input() motorway?: number;
-	@Input() unknown?: number;
-	@Input({ required: true }) trip!: number;
+	readonly city = input<number>();
+	readonly rural = input<number>();
+	readonly motorway = input<number>();
+	readonly unknown = input<number>();
+	readonly trip = input.required<number>();
 
 	protected readonly Math = Math;
 }
