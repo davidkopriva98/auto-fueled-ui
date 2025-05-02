@@ -1,0 +1,22 @@
+<div class="af-dialog-header" mat-dialog-title>
+	<span> Izberi porabo </span>
+</div>
+<div mat-dialog-content>
+	@if (loading()) {
+		<mtx-loader />
+	} @else {
+		<div class="data">
+			@for (stop of stops; track stop.id) {
+				<app-stop-inset
+					[detailView]="true"
+					(click)="dialog.close(true)"
+					[routerLink]="['vehicle', stop.vehicleId, 'edit', 'fuel', stop.partOfConsumptionId, 'stop', stop.id]"
+					[stop]="stop"
+					class="pointer" />
+			}
+		</div>
+	}
+</div>
+<div class="af-dialog-actions" mat-dialog-actions>
+	<button mat-button mat-dialog-close="false" type="button">Prekliči</button>
+</div>

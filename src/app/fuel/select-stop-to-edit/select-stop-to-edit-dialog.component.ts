@@ -1,0 +1,64 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Stop } from '../../entities/stop';
+import { StopInsetComponent } from '../components/stop-inset/stop-inset.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import {
+	MAT_DIALOG_DATA,
+	MatDialogActions,
+	MatDialogClose,
+	MatDialogContent,
+	MatDialogRef,
+	MatDialogTitle,
+} from '@angular/material/dialog';
+import { MatButton } from '@angular/material/button';
+
+@Component({
+	selector: 'app-select-stop-to-edit-dialog',
+	templateUrl: './select-stop-to-edit-dialog.component.html',
+	styleUrls: ['./select-stop-to-edit-dialog.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	imports: [
+		MtxLoaderModule,
+		StopInsetComponent,
+		RouterLink,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		MatDialogContent,
+		MatDialogTitle,
+		MatButton,
+		MatDialogActions,
+		MatDialogClose,
+	],
+})
+export class SelectStopToEditDialogComponent {
+	stops: Stop[] = [];
+	loading = signal(true);
+	protected dialog = inject<MatDialogRef<SelectStopToEditDialogComponent>>(MatDialogRef);
+	protected snackbar = inject(MatSnackBar);
+	private data: { vehicleId: number; consumptionId: number } = inject(MAT_DIALOG_DATA);
+	private consumptionApi = inject(ConsumptionRestApiService);
+
+	constructor() {
+		if (this.data.vehicleId && this.data.consumptionId) {
+			this.getConsumptionStops(this.data.vehicleId, this.data.consumptionId);
+		}
+	}
+
+	private getConsumptionStops(vehicleId: number, consumptionId: number): void {
+		this.consumptionApi.getConsumptionById(vehicleId, consumptionId).subscribe({
+			next: (value) => {
+				this.stops = value.stopDtos;
+				this.loading.set(false);
+			},
+			error: (err) => {
+				this.dialog.close(undefined);
+				this.snackbar.open(`Napaka med pridobivanjem tankanj (${err.status})`, 'OK');
+				console.error('Error while getting consumption', err);
+			},
+		});
+	}
+}

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SelectStopToEditComponent } from './select-stop-to-edit.component';
+import { SelectStopToEditDialogComponent } from './select-stop-to-edit-dialog.component';
 
 describe('SelectStopToEditComponent', () => {
-	let component: SelectStopToEditComponent;
-	let fixture: ComponentFixture<SelectStopToEditComponent>;
+	let component: SelectStopToEditDialogComponent;
+	let fixture: ComponentFixture<SelectStopToEditDialogComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [SelectStopToEditComponent],
+			imports: [SelectStopToEditDialogComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(SelectStopToEditComponent);
+		fixture = TestBed.createComponent(SelectStopToEditDialogComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
