@@ -7,6 +7,8 @@ import { MatListModule } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { ConnectTripDialogComponent } from '../../../trips/dialogs/connect-trip-dialog/connect-trip-dialog.component';
+import { CreateTripComponent } from '../../../trips/dialogs/create-edit-trip/create-trip/create-trip.component';
+import { take } from 'rxjs';
 
 @Component({
 	selector: 'app-add-stop-consumption-bottom-sheet',
@@ -28,6 +30,19 @@ export class AddStopConsumptionBottomSheetComponent {
 			maxHeight: '95vh',
 			data: { vehicleId: this.data.id },
 		});
-		dialogRef.afterOpened().subscribe(() => this.bottomSheetRef.dismiss());
+		dialogRef
+			.afterOpened()
+			.pipe(take(1))
+			.subscribe(() => this.bottomSheetRef.dismiss());
+	}
+
+	openCreateNewTripDialog(): void {
+		this.dialog
+			.open(CreateTripComponent, { maxWidth: '80vw', data: { allowTemporary: true, vehicleId: this.data.id } })
+			.afterOpened()
+			.pipe(take(1))
+			.subscribe(() => {
+				this.bottomSheetRef.dismiss();
+			});
 	}
 }
