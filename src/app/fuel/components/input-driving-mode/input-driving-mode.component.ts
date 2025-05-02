@@ -1,4 +1,4 @@
-import { Component, effect, input, signal } from '@angular/core';
+import { booleanAttribute, Component, effect, input, signal } from '@angular/core';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { FormControl } from '@angular/forms';
 
@@ -17,6 +17,7 @@ export class InputDrivingModeComponent {
 	stuckInQueuesControl = input<FormControl>();
 	spiritedDrivingControl = input<FormControl>();
 	roofBoxControl = input<FormControl>();
+	showTitle = input(true, { transform: booleanAttribute });
 
 	protected selectedModes = signal<string[]>([]);
 
