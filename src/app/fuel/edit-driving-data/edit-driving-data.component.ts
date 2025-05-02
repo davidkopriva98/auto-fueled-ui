@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { GenericEdit } from '../helpers/generic-edit';
 import { DateFnsPipe } from '../../pipes/date-fns.pipe';
@@ -10,12 +10,14 @@ import { TextFieldModule } from '@angular/cdk/text-field';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
 import { InputDrivingLocationComponent } from '../components/input-driving-location/input-driving-location.component';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { RouterLink } from '@angular/router';
 import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-driving-data',
@@ -23,7 +25,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	styleUrls: ['./edit-driving-data.component.scss'],
 	imports: [
 		MtxLoaderModule,
-		LabelManageComponent,
 		InputDrivingLocationComponent,
 		InputDrivingModeComponent,
 		MatFormFieldModule,
@@ -36,9 +37,14 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		RouterLink,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
+	host: { class: 'selected-vehicle-page' },
 })
-export class EditDrivingDataComponent extends GenericEdit implements OnInit {
+export class EditDrivingDataComponent extends GenericEdit {
 	selectedDrivingModes: string[] = [];
 
 	protected routeToDrivingLocations = inject(RouteToDrivingLocationsService);
@@ -46,11 +52,6 @@ export class EditDrivingDataComponent extends GenericEdit implements OnInit {
 	constructor() {
 		super();
 
-		this.subtitle.set('Uredi podatke');
-		this.pageMode.set(PageMode.EDIT_DRIVING_DATA);
-	}
-
-	ngOnInit() {
 		if (
 			this.routeToDrivingLocations.citySum > 0 ||
 			this.routeToDrivingLocations.motorwaySum > 0 ||

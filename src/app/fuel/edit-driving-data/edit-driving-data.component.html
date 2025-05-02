@@ -1,62 +1,68 @@
-@if (loadingData()) {
-	<mtx-loader />
-} @else {
-	<div class="wrapper">
-		<div class="data">
-			<div id="header">
-				Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
-				<a mat-icon-button routerLink="map">
-					<mat-icon>map</mat-icon>
-				</a>
-			</div>
-			<ul>
-				<li>{{ consumption()!.date | dateFns: 'd. MMM, yyyy, HH:mm' }}</li>
-				<li>Prevoženih kilometrov: {{ consumption()!.tripKilometres }}km</li>
-				<li>Poraba goriva: {{ consumption()!.consumption }}l/100km</li>
-			</ul>
-			<app-label-manage title="Podatki o vožnji" />
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	<h2 class="no-margin">Urejanje lokacije vožnje</h2>
+	@if (loadingData() || hasErrors() || savingInProgress()) {
+		<mat-spinner mode="indeterminate" />
+	} @else {
+		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form">
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<div id="header">
+					Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
+					<!-- TODO reimplement map?  Or is saved trips good enough -->
+					<!--<a mat-icon-button routerLink="map">
+						<mat-icon>map</mat-icon>
+					</a>-->
+				</div>
+				<ul>
+					<li>{{ consumption()!.date | dateFns: 'd. MMM, yyyy, HH:mm' }}</li>
+					<li>Prevoženih kilometrov: {{ consumption()!.tripKilometres }}km</li>
+					<li>Poraba goriva: {{ consumption()!.consumption }}l/100km</li>
+				</ul>
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Podatki o vožnji" />
+				<app-input-driving-location
+					neutral
+					(hasErrors)="hasErrors.set($event)"
+					[cityFormControl]="consumptionForm!.controls.cityDriving"
+					[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
+					[ruralFormControl]="consumptionForm!.controls.ruralDriving"
+					[tripDistance]="consumptionForm!.controls.trip.value!"
+					showSavedRoutesButton
+					[vehicleId]="vehicleId()"
+					(addToDescription)="combineDescriptions($event)" />
 
-			<app-input-driving-location
-				(hasErrors)="hasErrors.set($event)"
-				[cityFormControl]="consumptionForm!.controls.cityDriving"
-				[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
-				[ruralFormControl]="consumptionForm!.controls.ruralDriving"
-				[tripDistance]="consumptionForm!.controls.trip.value!"
-				[showSavedRoutesButton]="true"
-				[vehicleId]="vehicleId()"
-				(addToDescription)="combineDescriptions($event)" />
+				<app-input-driving-mode
+					[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"
+					[isFirstFuel]="consumption()!.firstFuel"
+					[normalDrivingControl]="consumptionForm!.controls.normalDriving"
+					[roofBoxControl]="consumptionForm!.controls.roofBox"
+					[selectedDrivingModes]="selectedDrivingModes"
+					[spiritedDrivingControl]="consumptionForm!.controls.spiritedDriving"
+					[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues" />
 
-			<app-input-driving-mode
-				[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"
-				[isFirstFuel]="consumption()!.firstFuel"
-				[normalDrivingControl]="consumptionForm!.controls.normalDriving"
-				[roofBoxControl]="consumptionForm!.controls.roofBox"
-				[selectedDrivingModes]="selectedDrivingModes"
-				[spiritedDrivingControl]="consumptionForm!.controls.spiritedDriving"
-				[stuckInQueuesControl]="consumptionForm!.controls.stuckInQueues" />
-
-			<app-label-manage title="Ostali podatki" />
-			<mat-form-field>
-				<mat-label>Opis</mat-label>
-				<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
-				<textarea
-					#autosize="cdkTextareaAutosize"
-					#input
-					[formControl]="consumptionForm.controls.description"
-					cdkAutosizeMaxRows="10"
-					cdkAutosizeMinRows="2"
-					cdkTextareaAutosize
-					matInput
-					maxlength="255"></textarea>
-			</mat-form-field>
-		</div>
-	</div>
-	<button
-		[disabled]="loadingData() || hasErrors() || savingInProgress()"
-		(click)="save()"
-		class="fixed-br"
-		mat-fab
-		type="button">
-		<mat-icon>save</mat-icon>
-	</button>
-}
+				<mat-form-field>
+					<mat-label>Opis</mat-label>
+					<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+					<textarea
+						#autosize="cdkTextareaAutosize"
+						#input
+						formControlName="description"
+						cdkAutosizeMaxRows="10"
+						cdkAutosizeMinRows="2"
+						cdkTextareaAutosize
+						matInput
+						maxlength="255"></textarea>
+				</mat-form-field>
+			</app-af-card>
+		</form>
+		@if (deviceSize.isHandset()) {
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		} @else {
+			<button class="fixed-br primary" form="form" mat-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		}
+	}
+</app-af-grid>

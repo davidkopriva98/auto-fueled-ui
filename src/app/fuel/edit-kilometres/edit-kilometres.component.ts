@@ -8,11 +8,13 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-kilometres',
@@ -22,7 +24,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	imports: [
 		MtxLoaderModule,
 		ReactiveFormsModule,
-		LabelManageComponent,
 		MatFormFieldModule,
 		MatInputModule,
 		MatIconModule,
@@ -30,18 +31,16 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatButtonModule,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
+	host: { class: 'selected-vehicle-page' },
 })
 export class EditKilometresComponent extends GenericEdit {
-	showAdvancedSettings = signal(false);
+	readonly showAdvancedSettings = signal(false);
 	private calculateConsumption = inject(CalculateConsumptionService);
-
-	constructor() {
-		super();
-
-		this.subtitle.set('Uredi kilometre');
-		this.pageMode.set(PageMode.EDIT_KM);
-	}
 
 	override save(): void {
 		if (this.consumptionForm!.valid) {

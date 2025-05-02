@@ -1,26 +1,18 @@
-@import '../../../styles/mixins';
-@import '../../../styles/wrappers';
-
-:host {
-	@include manage-host();
+form {
+	gap: inherit;
+	display: inherit;
 }
 
-.wrapper {
-	@include form-wrapper();
-}
-
-.data {
-	@include form-flex();
-	@include limit-width(2rem);
-	row-gap: 0.5rem;
-}
-
-#odo {
+div#kilometres {
 	display: flex;
-	flex-direction: column;
-	row-gap: 0.5rem;
+	gap: var(--af-gap-medium);
+	flex-wrap: wrap;
 
 	mat-form-field {
 		flex: 1;
+	}
+
+	@media screen and (max-width: 599.98px) {
+		flex-direction: column;
 	}
 }

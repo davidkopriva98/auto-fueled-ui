@@ -1,21 +1,10 @@
-@import '../../../styles/mixins';
-@import '../../../styles/wrappers';
-
-:host {
-	@include manage-host();
+form {
+	gap: inherit;
+	display: inherit;
 }
 
-.wrapper {
-	@include form-wrapper();
-}
-
-.data {
-	@include form-flex();
-	@include limit-width(0rem);
-	@media screen and (min-width: 960px) {
-		@include limit-width(2rem);
-	}
-	row-gap: 0.5rem;
+mat-spinner {
+	justify-self: center;
 }
 
 ul {

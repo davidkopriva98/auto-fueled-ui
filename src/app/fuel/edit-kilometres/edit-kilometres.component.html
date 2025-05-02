@@ -1,54 +1,67 @@
-@if (loadingData()) {
-	<mtx-loader />
-} @else {
-	<div class="wrapper">
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	<h2 class="no-margin">Urejanje kilometrov</h2>
+	@if (loadingData() || savingInProgress()) {
+		<mat-spinner mode="indeterminate" />
+	} @else {
 		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form">
-			<app-label-manage title="Kilometri" />
-			<div id="kilometres">
-				<mat-form-field>
-					<mat-label>Končni kilometri</mat-label>
-					<input (keyup)="calculateKilometres('end')" formControlName="end" matInput type="number" />
-					<span matSuffix>&nbsp; km&nbsp;</span>
-					<mat-icon matIconPrefix>sports_score</mat-icon>
-					@if (consumptionForm!.controls.end.hasError('min')) {
-						<mat-error>Neveljavna vrednost!</mat-error>
-					}
-				</mat-form-field>
-				<mat-form-field>
-					<mat-label>Trip kilometri</mat-label>
-					<input (keyup)="calculateKilometres('trip')" formControlName="trip" matInput type="number" />
-					<span matSuffix>&nbsp; km&nbsp;</span>
-					<mat-icon matIconPrefix>route</mat-icon>
-				</mat-form-field>
-				<mat-form-field>
-					<mat-label>Začetni kilometri</mat-label>
-					<input (keyup)="calculateKilometres('start')" formControlName="start" matInput type="number" />
-					<span matSuffix>&nbsp; km&nbsp;</span>
-					<mat-icon matIconPrefix>start</mat-icon>
-				</mat-form-field>
-			</div>
-			<app-label-manage title="Poraba" />
-			<mat-form-field>
-				<mat-label>Poraba goriva</mat-label>
-				<input formControlName="consumption" matInput type="number" />
-				<mat-icon matIconPrefix>water_drop</mat-icon>
-				<span matSuffix>&nbsp; l/100km &nbsp;</span>
-			</mat-form-field>
-			<app-label-manage (toggled)="showAdvancedSettings.set($event)" [showToggle]="true" title="Napredne nastavitve" />
-			@if (showAdvancedSettings()) {
-				<div @fadeSlideInOut id="advanced">
-					<mat-slide-toggle
-						(change)="firstFuelToggled()"
-						class="spaced-label"
-						color="accent"
-						formControlName="firstFuel">
-						Prvo polno tankanje
-					</mat-slide-toggle>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Kilometri" />
+				<div id="kilometres">
+					<mat-form-field>
+						<mat-label>Končni kilometri</mat-label>
+						<input (keyup)="calculateKilometres('end')" formControlName="end" matInput type="number" />
+						<span matSuffix>&nbsp; km&nbsp;</span>
+						<mat-icon matIconPrefix>sports_score</mat-icon>
+						@if (consumptionForm!.controls.end.hasError('min')) {
+							<mat-error>Neveljavna vrednost!</mat-error>
+						}
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Trip kilometri</mat-label>
+						<input (keyup)="calculateKilometres('trip')" formControlName="trip" matInput type="number" />
+						<span matSuffix>&nbsp; km&nbsp;</span>
+						<mat-icon matIconPrefix>route</mat-icon>
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Začetni kilometri</mat-label>
+						<input (keyup)="calculateKilometres('start')" formControlName="start" matInput type="number" />
+						<span matSuffix>&nbsp; km&nbsp;</span>
+						<mat-icon matIconPrefix>start</mat-icon>
+					</mat-form-field>
 				</div>
-			}
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Poraba" />
+				<mat-form-field>
+					<mat-label>Poraba goriva</mat-label>
+					<input formControlName="consumption" matInput type="number" />
+					<mat-icon matIconPrefix>water_drop</mat-icon>
+					<span matSuffix>&nbsp; l/100km &nbsp;</span>
+				</mat-form-field>
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title (toggledChange)="showAdvancedSettings.set($event)" showToggle title="Napredne nastavitve" />
+				@if (showAdvancedSettings()) {
+					<div @fadeSlideInOut id="advanced">
+						<mat-slide-toggle
+							(change)="firstFuelToggled()"
+							class="spaced-label"
+							color="accent"
+							formControlName="firstFuel">
+							Prvo polno tankanje
+						</mat-slide-toggle>
+					</div>
+				}
+			</app-af-card>
 		</form>
-	</div>
-	<button class="fixed-br" form="form" mat-fab type="submit">
-		<mat-icon>save</mat-icon>
-	</button>
-}
+		@if (deviceSize.isHandset()) {
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		} @else {
+			<button class="fixed-br primary" form="form" mat-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		}
+	}
+</app-af-grid>
