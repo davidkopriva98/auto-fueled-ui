@@ -1,88 +1,73 @@
-@if (loading()) {
-	<mtx-loader />
-} @else {
-	<div class="form-wrapper">
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@if (loading()) {
+		<mat-spinner mode="indeterminate" />
+	} @else {
 		<form #form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
-			<app-label-manage title="Datum in čas tankanja" />
-			<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date" />
-			<app-label-manage title="Kilometri" />
-			<div id="odo">
-				@if (enterTripKilometres) {
-					<mat-form-field>
-						<mat-label>Trip kilometri</mat-label>
-						<input (keyup)="calculateKilometres()" formControlName="trip" matInput required type="number" />
-						<span matSuffix>&nbsp; km&nbsp;</span>
-						<mat-icon matIconPrefix>route</mat-icon>
-						<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
-					</mat-form-field>
-				} @else {
-					<mat-form-field>
-						<mat-label>Končni kilometri</mat-label>
-						<input (keyup)="calculateKilometres()" formControlName="end" matInput required type="number" />
-						<span matSuffix>&nbsp; km&nbsp;</span>
-						<mat-icon matIconPrefix>sports_score</mat-icon>
-						<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
-						<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
-					</mat-form-field>
-				}
-				<button (click)="switchKilometreMode()" mat-icon-button type="button">
-					<mat-icon>change_circle</mat-icon>
-				</button>
-			</div>
-
-			<app-label-manage title="Litri" />
-			<app-input-litres
-				(calculateConsumption)="calculateConsumption()"
-				(selectedPetrolStation)="petrolStationFromPrice.emit($event)"
-				[consumptionFormControl]="consumptionFormControl"
-				[disableOnlinePrice]="disableOnlinePrice"
-				[latitude]="consumptionStopForm.value.lat ?? undefined"
-				[litresFormControl]="consumptionStopForm.controls.litres"
-				[longitude]="consumptionStopForm.value.lon ?? undefined"
-				[pricePerLitreFormControl]="consumptionStopForm.controls.pricePerLitre"
-				[showConsumption]="true"
-				[totalCostFormControl]="consumptionStopForm.controls.totalPrice"
-				[triggerErrors]="triggerErrors"
-				[tripFormControl]="consumptionStopForm.controls.trip"
-				[vehicleId]="vehicleId()" />
-
-			@if (danglingStops.length > 0) {
-				<div class="sum">
-					<p>Skupaj litrov od prejšnjih tankanj:</p>
-					<span>{{ sumLitres }} l</span>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Datum in čas tankanja" />
+				<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date" />
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Kilometri" />
+				<div id="odo">
+					@if (enterTripKilometres) {
+						<mat-form-field>
+							<mat-label>Trip kilometri</mat-label>
+							<input (keyup)="calculateKilometres()" formControlName="trip" matInput required type="number" />
+							<span matSuffix>&nbsp; km&nbsp;</span>
+							<mat-icon matIconPrefix>route</mat-icon>
+							<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+						</mat-form-field>
+					} @else {
+						<mat-form-field>
+							<mat-label>Končni kilometri</mat-label>
+							<input (keyup)="calculateKilometres()" formControlName="end" matInput required type="number" />
+							<span matSuffix>&nbsp; km&nbsp;</span>
+							<mat-icon matIconPrefix>sports_score</mat-icon>
+							<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+							<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
+						</mat-form-field>
+					}
+					<button (click)="switchKilometreMode()" mat-icon-button type="button">
+						<mat-icon>change_circle</mat-icon>
+					</button>
 				</div>
-			}
-
-			<app-label-manage title="Lokacija" />
-
-			<app-input-location
-				[countryCodeFormControl]="consumptionStopForm.controls.countryCode"
-				[latitudeFormControl]="consumptionStopForm.controls.lat"
-				[locationFormControl]="consumptionStopForm.controls.location"
-				[longitudeFormControl]="consumptionStopForm.controls.lon"
-				[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"
-				[selectedPetrolStation]="petrolStationFromPrice"
-				[vehicleId]="vehicleId()" />
-
-			<app-label-manage title="Podatki o vožnji" />
-			<div id="driving-location-warn">
-				<mat-icon>info</mat-icon>
-				<span>Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!</span>
-			</div>
-			@if (
-				consumptionStopForm.value.cityDriving !== undefined ||
-				consumptionStopForm.value.ruralDriving !== undefined ||
-				consumptionStopForm.value.motorwayDriving !== undefined
-			) {
-				Podatki iz shranjenih poti:
-				<ul>
-					<li>Mestna vožnja: {{ consumptionStopForm.value.cityDriving ?? 0 }}km</li>
-					<li>Primestna vožnja: {{ consumptionStopForm.value.ruralDriving ?? 0 }}km</li>
-					<li>Avtocesta: {{ consumptionStopForm.value.motorwayDriving ?? 0 }}km</li>
-				</ul>
-			}
-
-			<div id="driving-data">
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Litri" />
+				<app-input-litres
+					(calculateConsumption)="calculateConsumption()"
+					(selectedPetrolStation)="petrolStationFromPrice.set($event)"
+					[consumptionFormControl]="consumptionFormControl"
+					[disableOnlinePrice]="disableOnlinePrice"
+					[latitude]="consumptionStopForm.value.lat ?? undefined"
+					[litresFormControl]="consumptionStopForm.controls.litres"
+					[longitude]="consumptionStopForm.value.lon ?? undefined"
+					[pricePerLitreFormControl]="consumptionStopForm.controls.pricePerLitre"
+					showConsumption
+					[totalCostFormControl]="consumptionStopForm.controls.totalPrice"
+					[tripFormControl]="consumptionStopForm.controls.trip"
+					[vehicleId]="vehicleId()" />
+				@if (danglingStops.length > 0) {
+					<div class="sum">
+						<p>Skupaj litrov od prejšnjih tankanj:</p>
+						<span>{{ sumLitres }} l</span>
+					</div>
+				}
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Lokacija" />
+				<app-input-location
+					[countryCodeFormControl]="consumptionStopForm.controls.countryCode"
+					[latitudeFormControl]="consumptionStopForm.controls.lat"
+					[locationFormControl]="consumptionStopForm.controls.location"
+					[longitudeFormControl]="consumptionStopForm.controls.lon"
+					[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"
+					[petrolStationNameFromPrice]="petrolStationFromPrice()"
+					[vehicleId]="vehicleId()" />
+			</app-af-card>
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Podatki o vožnji" />
 				<app-input-driving-mode
 					[ecoDrivingControl]="consumptionStopForm.controls.ecoDriving"
 					[isFirstFuel]="consumptionStopForm.value.firstFuel!"
@@ -90,10 +75,23 @@
 					[roofBoxControl]="consumptionStopForm.controls.roofBox"
 					[spiritedDrivingControl]="consumptionStopForm.controls.spiritedDriving"
 					[stuckInQueuesControl]="consumptionStopForm.controls.stuckInQueues" />
-			</div>
-
-			<app-label-manage title="Ostali podatki" />
-			<div id="other">
+				<h4>Lokacija vožnje</h4>
+				<div id="driving-location-warn">
+					<mat-icon>info</mat-icon>
+					<span>Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!</span>
+				</div>
+				@if (
+					consumptionStopForm.value.cityDriving !== undefined ||
+					consumptionStopForm.value.ruralDriving !== undefined ||
+					consumptionStopForm.value.motorwayDriving !== undefined
+				) {
+					Podatki iz shranjenih poti:
+					<ul>
+						<li>Mestna vožnja: {{ consumptionStopForm.value.cityDriving ?? 0 }}km</li>
+						<li>Primestna vožnja: {{ consumptionStopForm.value.ruralDriving ?? 0 }}km</li>
+						<li>Avtocesta: {{ consumptionStopForm.value.motorwayDriving ?? 0 }}km</li>
+					</ul>
+				}
 				<mat-form-field>
 					<mat-label>Opis</mat-label>
 					<textarea
@@ -105,29 +103,36 @@
 						formControlName="description"
 						matInput></textarea>
 				</mat-form-field>
-			</div>
+			</app-af-card>
 
-			<app-label-manage (toggled)="showAdvancedSettings = $event" [showToggle]="true" title="Napredne nastavitve" />
-			@if (showAdvancedSettings) {
-				<div @fadeSlideInOut id="advanced">
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title title="Napredne nastavitve" showToggle (toggledChange)="showAdvancedSettings.set($event)" />
+				@if (showAdvancedSettings()) {
 					<mat-slide-toggle
+						@fadeSlideInOut
 						(toggleChange)="firstFuelToggled()"
 						class="spaced-label"
 						color="accent"
 						formControlName="firstFuel">
 						Prvo polno tankanje
 					</mat-slide-toggle>
-					<mat-form-field>
+					<mat-form-field @fadeSlideInOut>
 						<mat-label>Začetni kilometri</mat-label>
 						<input (keyup)="calculateKilometres()" formControlName="start" matInput type="number" />
 						<span matSuffix>&nbsp; km&nbsp;</span>
 						<mat-icon matIconPrefix>start</mat-icon>
 					</mat-form-field>
-				</div>
-			}
+				}
+			</app-af-card>
 		</form>
-	</div>
-	<button [disabled]="loading()" class="fixed-br" form="form" mat-fab type="submit">
-		<mat-icon>save</mat-icon>
-	</button>
-}
+		@if (deviceSize.isHandset()) {
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		} @else {
+			<button class="fixed-br primary" form="form" mat-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		}
+	}
+</app-af-grid>

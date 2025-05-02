@@ -3,12 +3,12 @@ import {
 	computed,
 	effect,
 	ElementRef,
-	EventEmitter,
 	inject,
 	input,
 	numberAttribute,
 	Signal,
 	signal,
+	untracked,
 	viewChild,
 	WritableSignal,
 } from '@angular/core';
@@ -40,17 +40,20 @@ import { MatInputModule } from '@angular/material/input';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ConsumptionAndStopEntity } from '../entities/consumption-and-stop-entity';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.helper';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { Gap } from '../../shared/types/gap.type';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -61,7 +64,6 @@ import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.he
 		NgIf,
 		MtxLoaderModule,
 		ReactiveFormsModule,
-		LabelManageComponent,
 		InputDateComponent,
 		MatFormFieldModule,
 		MatInputModule,
@@ -75,7 +77,12 @@ import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.he
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
+	host: { class: 'selected-vehicle-page' },
 })
 export class AddConsumptionComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
@@ -83,7 +90,7 @@ export class AddConsumptionComponent extends BaseComponent {
 	form = viewChild<ElementRef<HTMLFormElement>>('form');
 
 	enterTripKilometres = false;
-	showAdvancedSettings = false;
+	readonly showAdvancedSettings = signal(false);
 
 	loadingTrips: WritableSignal<boolean> = signal(true);
 	loadingDangling: WritableSignal<boolean> = signal(true);
@@ -119,15 +126,14 @@ export class AddConsumptionComponent extends BaseComponent {
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
 	firstFuelling = false;
 	previousFuel?: Consumption;
-	triggerErrors = new EventEmitter<unknown>();
-	petrolStationFromPrice = new EventEmitter<string>();
+	petrolStationFromPrice = signal<string | undefined>(undefined);
 	disableOnlinePrice = false;
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
 	private consumption?: CreateConsumption;
 	private stop?: Stop;
 	private sumDanglingLitres = 0;
-
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private location = inject(Location);
@@ -135,10 +141,10 @@ export class AddConsumptionComponent extends BaseComponent {
 	private user = inject(UserService);
 	private calcConsumptionService = inject(CalculateConsumptionService);
 	private vehicleApi = inject(VehicleRestApiService);
-	private navBarProperties = inject(NavBarPropertiesService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
-		super();
+		super('medium', 'large');
 
 		effect(() => {
 			this.getDanglingStops(this.vehicleId());
@@ -146,29 +152,13 @@ export class AddConsumptionComponent extends BaseComponent {
 			this.getTrips(this.vehicleId());
 		});
 
-		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveConsumption());
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(this.savingInProgress());
+		});
 
-		effect(
-			() => {
-				this.navBarProperties.disableSaveButton.set(this.loading());
-			},
-			{ allowSignalWrites: true },
-		);
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveConsumption());
 
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: 'Vnesi novo točenje',
-					forceHide: true,
-					mode: 'all-vehicles',
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.ADD_CONSUMPTION,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
-
-		this.consumptionStopForm.controls.date.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		this.consumptionStopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value!, new Date());
 		});
 	}
@@ -196,7 +186,6 @@ export class AddConsumptionComponent extends BaseComponent {
 			});
 		} else {
 			this.consumptionStopForm.markAllAsTouched();
-			this.triggerErrors.emit();
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
 		}
 	}
