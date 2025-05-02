@@ -46,8 +46,8 @@ import { AfTitleComponent } from '../../../shared/components/af-title/af-title.c
 	],
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent {
-	stopId = input.required({ transform: (v) => numberAttribute(v) });
-	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
+	readonly stopId = input.required({ transform: (v) => numberAttribute(v) });
+	readonly consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 	protected consumptionApi = inject(ConsumptionRestApiService);
 	protected calculateConsumption = inject(CalculateConsumptionService);
 	private originalStop?: Stop;
