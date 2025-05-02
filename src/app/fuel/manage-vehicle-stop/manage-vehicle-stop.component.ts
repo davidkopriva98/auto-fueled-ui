@@ -1,4 +1,14 @@
-import { Component, inject, input, numberAttribute, signal, WritableSignal } from '@angular/core';
+import {
+	Component,
+	computed,
+	effect,
+	inject,
+	input,
+	numberAttribute,
+	signal,
+	untracked,
+	WritableSignal,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
@@ -22,6 +32,8 @@ import { AfGridComponent } from '../../shared/components/af-grid/af-grid.compone
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
 import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { Gap } from '../../shared/types/gap.type';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -69,22 +81,30 @@ export class ManageVehicleStopComponent extends BaseComponent {
 	readonly petrolStationNameFromPrice = signal<string | undefined>(undefined);
 
 	disableOnlinePrice = false;
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected snackBar = inject(MatSnackBar);
 	protected location = inject(Location);
 	protected stopApi = inject(StopRestApiService);
 	protected stop?: Stop;
 	private user = inject(UserService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
 		super('medium', 'large');
 
-		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(this.savingInProgress() || this.loadingData());
+		});
+
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveStop());
+
+		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
-		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
-		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
 	}
