@@ -1,4 +1,5 @@
-.af-label-value {
+.af-label-value,
+a {
 	display: flex;
 	align-items: center;
 
@@ -7,4 +8,16 @@
 		align-items: baseline;
 		gap: inherit;
 	}
+}
+
+a {
+	text-decoration: none;
+	color: inherit;
+	gap: inherit;
+}
+
+mat-icon.size-14 {
+	height: 14px;
+	width: 14px;
+	font-size: 14px;
 }

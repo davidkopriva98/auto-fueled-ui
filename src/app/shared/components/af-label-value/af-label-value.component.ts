@@ -7,10 +7,12 @@ import {
 	ViewEncapsulation,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
+import { RouterLink, UrlTree } from '@angular/router';
+import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
 	selector: 'app-af-label-value',
-	imports: [MatIcon],
+	imports: [MatIcon, NgTemplateOutlet, RouterLink],
 	templateUrl: './af-label-value.component.html',
 	styleUrl: './af-label-value.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -18,6 +20,7 @@ import { MatIcon } from '@angular/material/icon';
 	host: {
 		class: 'af-label-value',
 		'[style.gap]': 'gapStyle()',
+		'[routerLink]': 'link()',
 	},
 })
 export class AfLabelValueComponent {
@@ -30,4 +33,5 @@ export class AfLabelValueComponent {
 	readonly colourIcon = input<string>();
 
 	readonly gapStyle = computed(() => `var(--af-gap-${this.gap()})`);
+	readonly link = input<any[] | string | UrlTree | undefined>(undefined);
 }
