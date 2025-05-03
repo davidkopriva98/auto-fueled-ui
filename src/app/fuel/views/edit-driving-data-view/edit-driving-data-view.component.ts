@@ -1,28 +1,27 @@
 import { Component, inject } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { GenericEdit } from '../helpers/generic-edit';
-import { DateFnsPipe } from '../../pipes/date-fns.pipe';
+import { GenericEdit } from '../../helpers/generic-edit';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
-import { InputDrivingLocationComponent } from '../components/input-driving-location/input-driving-location.component';
+import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
+import { InputDrivingLocationComponent } from '../../components/input-driving-location/input-driving-location.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { RouterLink } from '@angular/router';
-import { RouteToDrivingLocationsService } from '../../map/services/route-to-driving-locations.service';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { RouteToDrivingLocationsService } from '../../../map/services/route-to-driving-locations.service';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-driving-data',
-	templateUrl: './edit-driving-data.component.html',
-	styleUrls: ['./edit-driving-data.component.scss'],
+	templateUrl: './edit-driving-data-view.component.html',
+	styleUrls: ['./edit-driving-data-view.component.scss'],
 	imports: [
 		MtxLoaderModule,
 		InputDrivingLocationComponent,
@@ -36,7 +35,6 @@ import { AfTitleComponent } from '../../shared/components/af-title/af-title.comp
 		DateFnsPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
-		RouterLink,
 		AfGridComponent,
 		MatProgressSpinner,
 		AfCardComponent,
@@ -44,7 +42,7 @@ import { AfTitleComponent } from '../../shared/components/af-title/af-title.comp
 	],
 	host: { class: 'selected-vehicle-page' },
 })
-export class EditDrivingDataComponent extends GenericEdit {
+export class EditDrivingDataViewComponent extends GenericEdit {
 	selectedDrivingModes: string[] = [];
 
 	protected routeToDrivingLocations = inject(RouteToDrivingLocationsService);

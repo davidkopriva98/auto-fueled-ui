@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EditDrivingDataComponent } from './edit-driving-data.component';
+import { EditDrivingDataViewComponent } from './edit-driving-data-view.component';
 
 describe('EditDrivingDataComponent', () => {
-	let component: EditDrivingDataComponent;
-	let fixture: ComponentFixture<EditDrivingDataComponent>;
+	let component: EditDrivingDataViewComponent;
+	let fixture: ComponentFixture<EditDrivingDataViewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [EditDrivingDataComponent],
+			imports: [EditDrivingDataViewComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(EditDrivingDataComponent);
+		fixture = TestBed.createComponent(EditDrivingDataViewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

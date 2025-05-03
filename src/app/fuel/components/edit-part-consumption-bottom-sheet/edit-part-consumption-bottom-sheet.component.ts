@@ -7,7 +7,7 @@ import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog.component';
-import { SelectStopToEditDialogComponent } from '../../select-stop-to-edit/select-stop-to-edit-dialog.component';
+import { SelectStopToEditDialogComponent } from '../../dialog/select-stop-to-edit-dialog/select-stop-to-edit-dialog.component';
 
 @Component({
 	selector: 'app-edit-part-consumption-bottom-sheet',

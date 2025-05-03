@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { Stop } from '../../entities/stop';
-import { StopInsetComponent } from '../components/stop-inset/stop-inset.component';
+import { Stop } from '../../../entities/stop';
+import { StopInsetComponent } from '../../components/stop-inset/stop-inset.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import {

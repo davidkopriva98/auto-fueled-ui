@@ -1,6 +1,6 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ConsumptionForm } from '../../entities/consumption-form';
-import { Directive, effect, inject, input, numberAttribute, signal } from '@angular/core';
+import { computed, Directive, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
 import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -8,19 +8,19 @@ import { ConvertTypesService } from '../services/convert-types.service';
 import { UserService } from '../../services/user.service';
 import { Consumption } from '../../entities/consumption';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { Gap } from '../../shared/types/gap.type';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
 
 @Directive()
 export class GenericEdit extends BaseComponent {
-	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
-	consumption = input.required<Consumption>();
+	readonly consumptionId = input.required({ transform: (v) => numberAttribute(v) });
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly consumption = input.required<Consumption>();
 
-	loadingData = signal(true);
-	savingInProgress = signal(false);
-	hasErrors = signal(false);
+	readonly loadingData = signal(true);
+	readonly savingInProgress = signal(false);
+	readonly hasErrors = signal(false);
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -38,46 +38,30 @@ export class GenericEdit extends BaseComponent {
 		description: new FormControl(null),
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
-	protected subtitle = signal<string | undefined>(undefined);
-	protected pageMode = signal<PageMode | undefined>(undefined);
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
+	//protected readonly subtitle = signal<string | undefined>(undefined);
+	//protected readonly pageMode = signal<PageMode | undefined>(undefined);
 	protected snackbar = inject(MatSnackBar);
 	protected convertTypes = inject(ConvertTypesService);
 	private location = inject(Location);
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private user = inject(UserService);
-	private navBarProperties = inject(NavBarPropertiesService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
-		super();
-
-		effect(
-			() => {
-				if (this.vehicleId() && this.subtitle() && this.pageMode()) {
-					this.pageProperties.set({
-						title: this.subtitle()!,
-						forceHide: true,
-						mode: 'vehicle-details',
-						vehicleId: this.vehicleId(),
-						pageMode: this.pageMode()!,
-						consumptionId: this.consumptionId(),
-					});
-				}
-			},
-			{ allowSignalWrites: true },
-		);
+		super('medium', 'large');
 
 		effect(() => {
 			this.convertConsumptionToData();
 		});
 
-		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.save());
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(
+				this.loadingData() || this.savingInProgress() || this.hasErrors(),
+			);
+		});
 
-		effect(
-			() => {
-				this.navBarProperties.disableSaveButton.set(this.loadingData() || this.savingInProgress() || this.hasErrors());
-			},
-			{ allowSignalWrites: true },
-		);
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.save());
 	}
 
 	protected updateConsumption(): void {

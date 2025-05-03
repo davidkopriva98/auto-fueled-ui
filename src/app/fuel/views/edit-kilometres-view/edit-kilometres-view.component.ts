@@ -1,9 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
-import { GenericEdit } from '../helpers/generic-edit';
+import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
+import { GenericEdit } from '../../helpers/generic-edit';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
-import { fadeSlideInOut } from '../../animations/animations';
+import { fadeSlideInOut } from '../../../animations/animations';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -11,15 +11,15 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-kilometres',
-	templateUrl: './edit-kilometres.component.html',
-	styleUrls: ['./edit-kilometres.component.scss'],
+	templateUrl: './edit-kilometres-view.component.html',
+	styleUrls: ['./edit-kilometres-view.component.scss'],
 	animations: [fadeSlideInOut],
 	imports: [
 		MtxLoaderModule,
@@ -38,7 +38,7 @@ import { AfTitleComponent } from '../../shared/components/af-title/af-title.comp
 	],
 	host: { class: 'selected-vehicle-page' },
 })
-export class EditKilometresComponent extends GenericEdit {
+export class EditKilometresViewComponent extends GenericEdit {
 	readonly showAdvancedSettings = signal(false);
 	private calculateConsumption = inject(CalculateConsumptionService);
 

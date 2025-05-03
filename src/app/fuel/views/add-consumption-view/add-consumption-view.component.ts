@@ -13,52 +13,52 @@ import {
 	WritableSignal,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ConsumptionAndStopForm } from '../../entities/consumption-and-stop-form';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { Consumption } from '../../entities/consumption';
+import { ConsumptionAndStopForm } from '../../../entities/consumption-and-stop-form';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { Consumption } from '../../../entities/consumption';
 import { format, isSameHour } from 'date-fns';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Location, NgIf } from '@angular/common';
-import { StopRestApiService } from '../../services/stop-rest-api.service';
-import { Stop } from '../../entities/stop';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
+import { Stop } from '../../../entities/stop';
 import { roundTo } from 'round-to';
-import { PetrolStation } from '../../entities/petrol-station';
-import { Country } from '../../entities/country';
-import { UserService } from '../../services/user.service';
-import { CreateConsumption } from '../../entities/create-consumption';
-import { CalculateConsumptionService } from '../../services/calculate-consumption.service';
-import { fadeSlideInOut, slideVertical } from '../../animations/animations';
+import { PetrolStation } from '../../../entities/petrol-station';
+import { Country } from '../../../entities/country';
+import { UserService } from '../../../services/user.service';
+import { CreateConsumption } from '../../../entities/create-consumption';
+import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
+import { fadeSlideInOut, slideVertical } from '../../../animations/animations';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { TextFieldModule } from '@angular/cdk/text-field';
-import { InputDrivingModeComponent } from '../components/input-driving-mode/input-driving-mode.component';
-import { InputLocationComponent } from '../components/input-location/input-location.component';
-import { InputLitresComponent } from '../components/input-litres/input-litres.component';
+import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
+import { InputLocationComponent } from '../../components/input-location/input-location.component';
+import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
-import { ConsumptionAndStopEntity } from '../entities/consumption-and-stop-entity';
+import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BaseComponent } from '../../helpers/base-component';
-import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
-import { TripDescriptionsHelper } from '../../trips/helpers/trip-descriptions.helper';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { BaseComponent } from '../../../helpers/base-component';
+import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
+import { TripDescriptionsHelper } from '../../../trips/helpers/trip-descriptions.helper';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
-import { Gap } from '../../shared/types/gap.type';
-import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { Gap } from '../../../shared/types/gap.type';
+import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-add-consumption',
-	templateUrl: './add-consumption.component.html',
-	styleUrls: ['./add-consumption.component.scss'],
+	templateUrl: './add-consumption-view.component.html',
+	styleUrls: ['./add-consumption-view.component.scss'],
 	animations: [slideVertical, fadeSlideInOut],
 	imports: [
 		NgIf,
@@ -84,7 +84,7 @@ import { AfNavbarService } from '../../shared/services/af-navbar.service';
 	],
 	host: { class: 'selected-vehicle-page' },
 })
-export class AddConsumptionComponent extends BaseComponent {
+export class AddConsumptionViewComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	form = viewChild<ElementRef<HTMLFormElement>>('form');

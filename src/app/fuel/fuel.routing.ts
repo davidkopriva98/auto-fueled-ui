@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
 import { AllConsumptionsViewComponent } from './views/all-consumptions-view/all-consumptions-view.component';
 import { ConsumptionDetailsViewComponent } from './views/consumption-details-view/consumption-details-view.component';
-import { AddConsumptionComponent } from './add-consumption/add-consumption.component';
+import { AddConsumptionViewComponent } from './views/add-consumption-view/add-consumption-view.component';
 import { AddVehicleStopComponent } from './manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component';
 import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component';
-import { EditDrivingDataComponent } from './edit-driving-data/edit-driving-data.component';
-import { EditKilometresComponent } from './edit-kilometres/edit-kilometres.component';
+import { EditDrivingDataViewComponent } from './views/edit-driving-data-view/edit-driving-data-view.component';
+import { EditKilometresViewComponent } from './views/edit-kilometres-view/edit-kilometres-view.component';
 import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stations.resolver';
 import { severityResolver } from '../severity/resolvers/severity.resolver';
 import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
@@ -52,7 +52,7 @@ export const fuelRoutesV2: Routes = [
 export const createFuelRoutes: Routes = [
 	{
 		path: 'fuel/full',
-		component: AddConsumptionComponent,
+		component: AddConsumptionViewComponent,
 		title: 'Dodajanje porabe - Autofueled',
 		data: {
 			cache: false,
@@ -75,7 +75,7 @@ export const createFuelRoutes: Routes = [
 export const editFuelRoutes: Routes = [
 	{
 		path: 'fuel/:consumptionId/distance',
-		component: EditKilometresComponent,
+		component: EditKilometresViewComponent,
 		title: 'Urejanje kilometrov',
 		resolve: {
 			consumption: consumptionResolver,
@@ -87,7 +87,7 @@ export const editFuelRoutes: Routes = [
 	},
 	{
 		path: 'fuel/:consumptionId/driving',
-		component: EditDrivingDataComponent,
+		component: EditDrivingDataViewComponent,
 		title: 'Urejanje lokacije in načina vožnje',
 		resolve: {
 			consumption: consumptionResolver,

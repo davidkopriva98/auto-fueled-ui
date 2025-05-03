@@ -4,7 +4,7 @@ import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { DecimalPipe, NgIf, UpperCasePipe } from '@angular/common';
+import { DecimalPipe, UpperCasePipe } from '@angular/common';
 import { DeviceSizeService } from '../../../services/device-size.service';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
@@ -14,7 +14,6 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 	templateUrl: './stop-inset.component.html',
 	styleUrls: ['./stop-inset.component.scss'],
 	imports: [
-		NgIf,
 		MatIconModule,
 		MatDividerModule,
 		MatFormFieldModule,
@@ -29,7 +28,7 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 		'[style.padding]': 'padding()',
 		'[class.stop-inset__details]': 'detailView()',
 		'[class.stop-inset__quick]': '!detailView()',
-		'[class.stop-inset__no-image]': '!stop().petrolStationDto || !stop().petrolStationDto.image',
+		'[class.stop-inset__no-image]': '!stop().petrolStationDto || !stop().petrolStationDto!.image',
 	},
 })
 export class StopInsetComponent {

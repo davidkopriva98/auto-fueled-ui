@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EditKilometresComponent } from './edit-kilometres.component';
+import { EditKilometresViewComponent } from './edit-kilometres-view.component';
 
 describe('EditKilometresComponent', () => {
-	let component: EditKilometresComponent;
-	let fixture: ComponentFixture<EditKilometresComponent>;
+	let component: EditKilometresViewComponent;
+	let fixture: ComponentFixture<EditKilometresViewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [EditKilometresComponent],
+			imports: [EditKilometresViewComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(EditKilometresComponent);
+		fixture = TestBed.createComponent(EditKilometresViewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
