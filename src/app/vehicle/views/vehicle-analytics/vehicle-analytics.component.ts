@@ -1,18 +1,7 @@
-import {
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	effect,
-	inject,
-	input,
-	Signal,
-	signal,
-	WritableSignal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { Vehicle } from '../../../entities/vehicle';
 import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
-import { RouterLink } from '@angular/router';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { DecimalPipe, Location } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -23,8 +12,9 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { BaseComponent } from '../../../helpers/base-component';
-import { PageMode } from '../../../helpers/page-mode.enum';
 import { SafeUrl } from '@angular/platform-browser';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 
 @Component({
 	selector: 'app-vehicle-analytics',
@@ -35,24 +25,27 @@ import { SafeUrl } from '@angular/platform-browser';
 		MtxLoaderModule,
 		MatIconModule,
 		MatDividerModule,
-		RouterLink,
 		MatCardModule,
 		DecimalPipe,
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatSidenavModule,
+		AfGridComponent,
+		AfLabelValueComponent,
 	],
+	host: { class: 'selected-vehicle-page' },
 })
 export class VehicleAnalyticsComponent extends BaseComponent {
-	vehicle: WritableSignal<Vehicle | undefined> = signal(undefined);
-	statistics: WritableSignal<ConsumptionStatistics | undefined> = signal(undefined);
-	loading: Signal<boolean> = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
-	imageUrl = computed<SafeUrl | undefined>(() => {
+	readonly vehicle = signal<Vehicle | undefined>(undefined);
+	readonly statistics = signal<ConsumptionStatistics | undefined>(undefined);
+	readonly loading = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
+	readonly imageUrl = computed<SafeUrl | undefined>(() => {
 		if (this.vehicle() && this.vehicle()!.image && this.vehicle()!.image != null) {
 			return this.vehicle()!.image;
 		}
 		return undefined;
 	});
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private vehicleApi = inject(VehicleRestApiService);
@@ -62,21 +55,11 @@ export class VehicleAnalyticsComponent extends BaseComponent {
 	constructor() {
 		super();
 
-		effect(
-			() => {
-				if (this.vehicleId() !== undefined) {
-					this.getVehicle();
-					this.pageProperties.set({
-						vehicleId: this.vehicleId(),
-						pageMode: PageMode.VEHICLE_DETAILS,
-						mode: 'vehicle-details',
-						forceHide: false,
-						title: this.title(),
-					});
-				}
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			if (this.vehicleId() !== undefined) {
+				this.getVehicle();
+			}
+		});
 	}
 
 	private getVehicle(): void {
