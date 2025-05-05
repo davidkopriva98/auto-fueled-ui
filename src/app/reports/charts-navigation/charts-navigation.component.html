@@ -1,4 +1,4 @@
-<div class="content-wrapper">
+<app-af-grid allowOverflow="false" applyMainGridArea gap="none" gridTemplateRows="1fr auto" padding="none">
 	<div class="chart-container">
 		<router-outlet />
 	</div>
@@ -15,9 +15,6 @@
 			routerLink="consumption">
 			{{ 'consumption' | chartType | uppercase }}
 		</a>
-		@if (deviceSize.isSmallScreen()) {
-			<div id="spacer"></div>
-		}
 		<a
 			(click)="activeLink = 'fuel-price'"
 			[active]="activeLink == 'fuel-price'"
@@ -28,4 +25,4 @@
 		</a>
 	</nav>
 	<mat-tab-nav-panel #tabPanel />
-</div>
+</app-af-grid>
