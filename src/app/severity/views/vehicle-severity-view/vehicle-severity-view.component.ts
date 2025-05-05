@@ -1,57 +1,60 @@
 import {
 	ChangeDetectionStrategy,
 	Component,
+	computed,
 	effect,
 	inject,
 	input,
 	numberAttribute,
 	signal,
-	WritableSignal,
 } from '@angular/core';
-import { Severity } from '../../entities/severity';
-import { SeverityRestApiService } from '../services/severity-rest-api.service';
+import { Severity } from '../../../entities/severity';
+import { SeverityRestApiService } from '../../services/severity-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { ColourSeverityDialogComponent } from '../components/colour-severity-dialog/colour-severity-dialog.component';
-
-import { NgOptimizedImage } from '@angular/common';
+import { ColourSeverityDialogComponent } from '../../dialogs/colour-severity-dialog/colour-severity-dialog.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { ColourCardComponent } from '../components/colour-card/colour-card.component';
-import { SkeletonColourCardComponent } from '../components/skeleton-colour-card/skeleton-colour-card.component';
-import { QuickCreateSeverityDialogComponent } from '../components/quick-create-severity-dialog/quick-create-severity-dialog.component';
+import { ColourCardComponent } from '../../components/colour-card/colour-card.component';
+import { QuickCreateSeverityDialogComponent } from '../../dialogs/quick-create-severity-dialog/quick-create-severity-dialog.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
-import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
-import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
+import { BaseComponent } from '../../../helpers/base-component';
+import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 
 @Component({
-	selector: 'app-vehicle-severity',
-	templateUrl: './vehicle-severity.component.html',
-	styleUrls: ['./vehicle-severity.component.scss'],
+	selector: 'app-vehicle-severity-view',
+	templateUrl: './vehicle-severity-view.component.html',
+	styleUrls: ['./vehicle-severity-view.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	imports: [
 		MtxLoaderModule,
 		ColourCardComponent,
-		SkeletonColourCardComponent,
-		NgOptimizedImage,
 		MatIconModule,
 		MatButtonModule,
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
+		AfGridComponent,
+		AfSkeletonGridCardsComponent,
+		AfNoDataComponent,
 	],
-	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
+	animations: [skeletonFadeOut],
+	host: { class: 'page-column' },
 })
-export class VehicleSeverityComponent extends BaseComponent {
-	loading: WritableSignal<boolean> = signal(true);
+export class VehicleSeverityViewComponent extends BaseComponent {
+	readonly loading = signal(true);
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
+
 	severities: Severity[] = [];
 	skeletonSeverities = new Array(20);
-
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	protected snackbar = inject(MatSnackBar);
 	protected severityApi = inject(SeverityRestApiService);
@@ -60,19 +63,10 @@ export class VehicleSeverityComponent extends BaseComponent {
 	constructor() {
 		super();
 
-		effect(
-			() => {
-				this.getAllSeverities();
-				this.pageProperties.set({
-					title: 'Barvna lestvica',
-					forceHide: false,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.SEVERITY,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			console.debug(`Vehicle id changed: ${this.vehicleId()}`);
+			this.getAllSeverities();
+		});
 	}
 
 	deleteColour(severityId: number): void {

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { VehicleSeverityComponent } from './vehicle-severity.component';
+import { VehicleSeverityViewComponent } from './vehicle-severity-view.component';
 
 describe('VehicleSeverityComponent', () => {
-	let component: VehicleSeverityComponent;
-	let fixture: ComponentFixture<VehicleSeverityComponent>;
+	let component: VehicleSeverityViewComponent;
+	let fixture: ComponentFixture<VehicleSeverityViewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [VehicleSeverityComponent],
+			imports: [VehicleSeverityViewComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(VehicleSeverityComponent);
+		fixture = TestBed.createComponent(VehicleSeverityViewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});

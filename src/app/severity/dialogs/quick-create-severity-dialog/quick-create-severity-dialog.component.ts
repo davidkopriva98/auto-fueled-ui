@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SeverityRestApiService } from '../../services/severity-rest-api.service';
@@ -30,11 +30,9 @@ export class QuickCreateSeverityDialogComponent {
 		orange: new FormControl(null, { nonNullable: true, validators: Validators.required }),
 	});
 
-	constructor(
-		@Inject(MAT_DIALOG_DATA) public data: { title: string; vehicleId: number },
-		private severityApi: SeverityRestApiService,
-		private dialogRef: MatDialogRef<QuickCreateSeverityDialogComponent>,
-	) {}
+	public data = inject<{ title: string; vehicleId: number }>(MAT_DIALOG_DATA);
+	private severityApi = inject(SeverityRestApiService);
+	private dialogRef = inject<MatDialogRef<QuickCreateSeverityDialogComponent>>(MatDialogRef);
 
 	saveColours(): void {
 		if (this.severityForm.valid) {

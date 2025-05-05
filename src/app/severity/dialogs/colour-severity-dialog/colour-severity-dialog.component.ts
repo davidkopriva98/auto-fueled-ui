@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SeverityForm } from '../../../entities/severity-form';
@@ -22,22 +22,18 @@ import { MatButtonModule } from '@angular/material/button';
 		MatButtonModule,
 	],
 })
-export class ColourSeverityDialogComponent implements OnInit {
+export class ColourSeverityDialogComponent {
 	severityForm = new FormGroup<SeverityForm>({
 		min: new FormControl(null),
 		max: new FormControl(null),
 		hex: new FormControl('', { nonNullable: true, validators: Validators.required }),
 	});
+	public data = inject<{ title: string; severity?: Severity; vehicleId: number }>(MAT_DIALOG_DATA);
+	private readonly oldColourSeverity?: Severity;
+	private severityApi = inject(SeverityRestApiService);
+	private dialogRef = inject<MatDialogRef<ColourSeverityDialogComponent>>(MatDialogRef);
 
-	private oldColourSeverity?: Severity;
-
-	constructor(
-		@Inject(MAT_DIALOG_DATA) public data: { title: string; severity?: Severity; vehicleId: number },
-		private severityApi: SeverityRestApiService,
-		private dialogRef: MatDialogRef<ColourSeverityDialogComponent>,
-	) {}
-
-	ngOnInit() {
+	constructor() {
 		if (this.data.severity) {
 			this.oldColourSeverity = this.data.severity;
 			this.severityForm.setValue({
