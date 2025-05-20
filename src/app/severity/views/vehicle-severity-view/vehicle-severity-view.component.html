@@ -52,6 +52,7 @@
 		<app-colour-card (onDelete)="deleteColour(severity.id!)" (onEdit)="editColour(severity)" [severity]="severity" />
 	} @empty {
 		<app-af-no-data
+			[unlimitedWidth]="!this.deviceSize.isHandset()"
 			imgHeight="450"
 			imgWidth="450"
 			title="Barvna lestvica je prazna."
