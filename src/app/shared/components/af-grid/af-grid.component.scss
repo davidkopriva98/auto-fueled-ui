@@ -6,7 +6,8 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 	flex: 1;
 
 	&--overflow {
-		overflow: auto;
+		overflow-y: auto;
+		overflow-x: hidden;
 	}
 
 	&--main-area {
