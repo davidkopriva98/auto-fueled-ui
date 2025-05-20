@@ -38,5 +38,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+
+		& > .af-skeleton-card {
+			flex: 1;
+		}
 	}
 }
