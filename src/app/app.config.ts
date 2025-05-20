@@ -19,9 +19,9 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { sl } from 'date-fns/locale';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { checkAuthStateV2 } from './helpers/check-auth-state.helper';
+import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -122,6 +122,7 @@ export const appConfig: ApplicationConfig = {
 				restoreFocus: false,
 				autoFocus: 'dialog',
 				closeOnNavigation: true,
+				/*minWidth: '600px',*/
 			},
 		},
 		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },
