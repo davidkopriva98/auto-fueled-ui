@@ -18,18 +18,22 @@
 		@for (vehicle of vehicles(); track vehicle.id) {
 			<app-vehicle-card (changedFavourite)="moveVehicle()" [vehicle]="vehicle" class="vehicle-card" />
 		} @empty {
-			<div class="image-with-text">
-				<img alt="No vehicle found" height="512" ngSrc="../../../../assets/car.png" priority width="512" />
-				<span>Nobeno vozilo še ni dodano.</span>
-				<span>Dodaj novo vozilo.</span>
-			</div>
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/car.png"
+				imgWidth="512"
+				subtitle="Dodaj novo vozilo"
+				title="Nobeno vozilo še ni dodano." />
 		}
 		@if (!isLoading() && displayError()) {
-			<div class="image-with-text">
-				<img alt="Crying robot" height="512" ngSrc="../../../../assets/not-found.png" priority width="512" />
-				<span>Napaka {{ displayError() }}.</span>
-				<span>Poskusite osvežiti stran čez nekaj trenutkov.</span>
-			</div>
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/not-found.png"
+				imgWidth="512"
+				subtitle="Poskusite osvežiti stran čez nekaj trenutkov"
+				title="Napaka {{ displayError() }}." />
 		}
 	</app-af-grid>
 </app-af-card>

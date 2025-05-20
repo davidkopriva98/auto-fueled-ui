@@ -20,7 +20,12 @@
 				(delete)="deleteCostType(costType.id!)"
 				(edit)="editCostType(costType)" />
 		} @empty {
-			<span>Nobena vrsta stroška še ni dodana.</span>
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/money-bag.png"
+				imgWidth="512"
+				title="Nobena vrsta stroška še ni dodana." />
 		}
 	</app-af-grid>
 </app-af-card>

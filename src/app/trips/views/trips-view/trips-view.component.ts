@@ -3,7 +3,6 @@ import { TripsRestApiService } from '../../services/trips-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Trip } from '../../entities/trip';
 import { Location, NgOptimizedImage } from '@angular/common';
-import { TripCardComponent } from '../../components/trip-card/trip-card.component';
 import { isChristmasTime } from '../../../helpers/christmas-time';
 import { MatFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -22,12 +21,13 @@ import { take } from 'rxjs';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { AfSkeletonCardComponent } from '../../../shared/components/skeletons/af-skeleton-card/af-skeleton-card.component';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { TripCardComponent } from '../../components/trip-card/trip-card.component';
 
 @Component({
 	selector: 'app-trips-view',
 	imports: [
 		NgOptimizedImage,
-		TripCardComponent,
 		MatFabButton,
 		MatIcon,
 		AfNavbarComponent,
@@ -38,6 +38,8 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 		MatChipListbox,
 		AfSkeletonGridCardsComponent,
 		AfSkeletonCardComponent,
+		AfNoDataComponent,
+		TripCardComponent,
 	],
 	templateUrl: './trips-view.component.html',
 	styleUrl: './trips-view.component.scss',

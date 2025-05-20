@@ -6,7 +6,6 @@ import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatDividerModule } from '@angular/material/divider';
-import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card.component';
 import { NgOptimizedImage } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -20,6 +19,8 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 import { Vehicle } from '../../../entities/vehicle';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card.component';
 
 @Component({
 	selector: 'app-vehicles-view',
@@ -31,7 +32,6 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 		MatSidenavModule,
 		MatMenuModule,
 		MatIconModule,
-		VehicleCardComponent,
 		MatDividerModule,
 		MtxLoaderModule,
 		NgOptimizedImage,
@@ -42,6 +42,8 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 		AfGridComponent,
 		AfCardComponent,
 		AfSkeletonGridCardsComponent,
+		AfNoDataComponent,
+		VehicleCardComponent,
 	],
 	host: { class: 'page-column' },
 })

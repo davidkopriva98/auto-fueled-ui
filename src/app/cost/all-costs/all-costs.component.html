@@ -19,30 +19,24 @@
 						[cost]="cost" />
 				} @empty {
 					@if (allCostsCount() === 0 || (this.onlyServices() && allCostsFilters.search.getValue() === '')) {
-						<div @items class="image-with-text">
-							<img alt="No cost found" height="512" ngSrc="assets/car-money.png" priority="" width="512" />
-							<h2>
-								@if (!onlyServices()) {
-									Noben strošek še ni bil dodan.
-								} @else {
-									Noben servis še ni bil dodan.
-								}
-							</h2>
-							<h3>
-								@if (!onlyServices()) {
-									Dodaj nov strošek.
-								} @else {
-									Dodaj nov servis.
-								}
-							</h3>
-						</div>
+						<app-af-no-data
+							@items
+							[unlimitedWidth]="!this.deviceSize.isHandset()"
+							imgHeight="512"
+							imgSrc="../../../../assets/car.png"
+							imgWidth="512"
+							subtitle="{{ !onlyServices() ? 'Dodaj nov strošek.' : 'Dodaj nov servis.' }}"
+							title="{{ !onlyServices() ? 'Noben strošek še ni bil dodan.' : 'Noben servis še ni bil dodan.' }}" />
 					} @else if (currentCostsCount() === 0) {
 						<div></div>
-						<div @items class="image-with-text">
-							<img alt="No cost found" height="512" ngSrc="assets/no-results.png" priority="" width="512" />
-							<h2>Iskanje po {{ allCostsCount() }} vnosih ni bilo uspešno.</h2>
-							<h3>Odstrani filtre ali poizkusi še enkrat.</h3>
-						</div>
+						<app-af-no-data
+							@items
+							[unlimitedWidth]="!this.deviceSize.isHandset()"
+							imgHeight="512"
+							imgSrc="../../../../assets/no-results.png"
+							imgWidth="512"
+							subtitle="Odstrani filtre ali poizkusi še enkrat"
+							title="Iskanje po {{ allCostsCount() }} vnosih ni bilo uspešno." />
 						<div></div>
 					}
 				}

@@ -18,6 +18,7 @@ import { EditCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type
 import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/create-cost-type-dialog/create-cost-type-dialog.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 
 @Component({
 	selector: 'app-cost-types-view',
@@ -29,6 +30,7 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 		AfCardComponent,
 		AfGridComponent,
 		AfSkeletonGridCardsComponent,
+		AfNoDataComponent,
 	],
 	templateUrl: './cost-types-view.component.html',
 	styleUrl: './cost-types-view.component.scss',

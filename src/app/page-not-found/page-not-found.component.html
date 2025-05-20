@@ -1,7 +1,8 @@
 <div class="error">
-	<div class="image-with-text">
-		<img alt="Not found" height="512" ngSrc="assets/not-found.png" priority width="512" />
-		<h2>Stran ni najdena.</h2>
-		<!--<button (click)="navigateBack()" mat-button>Nazaj</button>-->
-	</div>
+	<app-af-no-data
+		[unlimitedWidth]="!this.deviceSize.isHandset()"
+		imgHeight="512"
+		imgSrc="/assets/not-found.png"
+		imgWidth="512"
+		title="Stran ni najdena." />
 </div>

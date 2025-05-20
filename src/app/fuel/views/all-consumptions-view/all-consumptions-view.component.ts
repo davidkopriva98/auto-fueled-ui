@@ -28,7 +28,6 @@ import { CommunicatorService } from '../../services/communicator.service';
 import { ManageDefaultSortBottomSheetComponent } from '../../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatButtonModule } from '@angular/material/button';
-import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
@@ -43,6 +42,8 @@ import { PetrolStationLogosHolderService } from '../../../petrol-stations/servic
 import { load } from 'ol/Image';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 
 @Component({
 	selector: 'app-all-consumptions-view',
@@ -55,13 +56,14 @@ import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skel
 		MatMenuModule,
 		MatIconModule,
 		MatDividerModule,
-		ConsumptionCardComponent,
 		MatButtonModule,
 		MtxLoaderModule,
 		NgOptimizedImage,
 		MatBottomSheetModule,
 		AfGridComponent,
 		AfSkeletonSpecialGridCardsComponent,
+		AfNoDataComponent,
+		ConsumptionCardComponent,
 	],
 	host: { class: 'selected-vehicle-page' },
 })

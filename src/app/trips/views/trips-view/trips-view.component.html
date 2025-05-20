@@ -26,11 +26,13 @@
 		@for (trip of trips(); track trip.id) {
 			<app-trip-card (editClicked)="openEditDialog(trip)" [trip]="trip" (deleteClicked)="deleteTrip(trip)" />
 		} @empty {
-			<div class="image-with-text">
-				<img alt="No vehicle found" height="512" ngSrc="../../../../assets/car.png" priority width="512" />
-				<span>Nobena shranjena pot še ni dodana.</span>
-				<span>Dodaj novo.</span>
-			</div>
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/car.png"
+				imgWidth="512"
+				subtitle="Dodaj novo"
+				title="Nobena shranjena pot še ni dodana." />
 		}
 	</app-af-grid>
 </app-af-card>

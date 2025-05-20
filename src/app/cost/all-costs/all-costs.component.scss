@@ -16,10 +16,6 @@
 		align-content: flex-start;
 	}
 
-	div.image-with-text {
-		margin: auto 0;
-	}
-
 	@media screen and (min-width: 960px) {
 		.cost-card:nth-child(odd) {
 			margin-right: calc(50% - 18px);

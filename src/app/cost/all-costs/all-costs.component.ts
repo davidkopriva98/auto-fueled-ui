@@ -32,6 +32,7 @@ import { AllCostsFiltersService } from '../services/all-costs-filters.service';
 import { MatBadge } from '@angular/material/badge';
 import { BaseComponent } from '../../helpers/base-component';
 import { PageMode } from '../../helpers/page-mode.enum';
+import { AfNoDataComponent } from '../../shared/components/af-no-data/af-no-data.component';
 
 @Component({
 	selector: 'app-all-costs',
@@ -45,6 +46,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatMiniFabButton,
 		FormsModule,
 		MatBadge,
+		AfNoDataComponent,
 	],
 	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
 	templateUrl: './all-costs.component.html',

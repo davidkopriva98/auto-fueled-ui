@@ -3,12 +3,12 @@ import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { Stop } from '../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { OpenLayersMapComponent } from '../components/open-layers-map/open-layers-map.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../helpers/base-component';
 import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfNoDataComponent } from '../../shared/components/af-no-data/af-no-data.component';
 
 @Component({
 	selector: 'app-all-stops-map',
@@ -18,10 +18,10 @@ import { AfGridComponent } from '../../shared/components/af-grid/af-grid.compone
 	imports: [
 		MtxLoaderModule,
 		OpenLayersMapComponent,
-		NgOptimizedImage,
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		AfGridComponent,
+		AfNoDataComponent,
 	],
 	host: { class: 'selected-vehicle-page selected-vehicle-page--flex' },
 })
