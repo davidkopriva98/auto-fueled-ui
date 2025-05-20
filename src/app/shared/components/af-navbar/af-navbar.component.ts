@@ -1,7 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, ViewEncapsulation } from '@angular/core';
 import { DeviceSizeService } from '../../../services/device-size.service';
 import { MatIcon } from '@angular/material/icon';
-import { MatAnchor, MatIconAnchor, MatIconButton } from '@angular/material/button';
+import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { MatDialog } from '@angular/material/dialog';
@@ -9,10 +9,21 @@ import { CreateVehicleComponent } from '../../../vehicle/dialogs/create-edit-veh
 import { InfoRestApiService } from '../../../services/api/info-rest-api.service';
 import packageJson from '../../../../../package.json';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { AfNavbarService } from '../../services/af-navbar.service';
 
 @Component({
 	selector: 'app-af-navbar',
-	imports: [MatIcon, MatIconButton, MatAnchor, RouterLink, MatMenuTrigger, MatMenu, MatMenuItem, MatIconAnchor],
+	imports: [
+		MatIcon,
+		MatIconButton,
+		MatAnchor,
+		RouterLink,
+		MatMenuTrigger,
+		MatMenu,
+		MatMenuItem,
+		MatIconAnchor,
+		MatButton,
+	],
 	templateUrl: './af-navbar.component.html',
 	styleUrl: './af-navbar.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,10 +32,13 @@ import { rxResource } from '@angular/core/rxjs-interop';
 })
 export class AfNavbarComponent {
 	location = input<string>();
-	backToHome = input(false, { transform: (v) => booleanAttribute(v) });
-	shortLogo = input(false, { transform: (v) => booleanAttribute(v) });
+	backToHome = input(false, { transform: booleanAttribute });
+	backToPrev = input(false, { transform: booleanAttribute });
+	shortLogo = input(false, { transform: booleanAttribute });
+	saveButton = input(false, { transform: booleanAttribute });
 
 	protected deviceSizeService = inject(DeviceSizeService);
+	protected afNavbar = inject(AfNavbarService);
 	protected readonly frontVersion = packageJson.version;
 	private dialog = inject(MatDialog);
 	private infoApi = inject(InfoRestApiService);

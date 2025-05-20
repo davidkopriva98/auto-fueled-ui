@@ -2,6 +2,10 @@
 	<a mat-icon-button routerLink="/">
 		<mat-icon>west</mat-icon>
 	</a>
+} @else if (backToPrev()) {
+	<a mat-icon-button routerLink="..">
+		<mat-icon>west</mat-icon>
+	</a>
 }
 @if (!location()) {
 	<div id="logo">
@@ -25,10 +29,20 @@
 	<h3>{{ location() }}</h3>
 </div>
 <div class="spacer"></div>
-<a mat-button routerLink="/vehicle">Vozila</a>
-<button [matMenuTriggerFor]="menu" mat-icon-button type="button">
-	<mat-icon>settings</mat-icon>
-</button>
+@if (saveButton()) {
+	<button
+		[disabled]="afNavbar.disableSaveButton()"
+		(click)="afNavbar.saveButtonClicked.emit()"
+		mat-raised-button
+		class="primary">
+		Shrani
+	</button>
+} @else {
+	<a mat-button routerLink="/vehicle">Vozila</a>
+	<button [matMenuTriggerFor]="menu" mat-icon-button type="button">
+		<mat-icon>settings</mat-icon>
+	</button>
+}
 <mat-menu #menu="matMenu">
 	<a mat-menu-item routerLink="/petrol-station">Bencinske postaje</a>
 	<a mat-menu-item routerLink="/cost/type">Kategorije stroškov</a>
