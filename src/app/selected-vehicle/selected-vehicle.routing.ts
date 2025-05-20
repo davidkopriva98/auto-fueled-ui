@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { createFuelRoutes, editFuelRoutes, fuelRoutesV2 } from '../fuel/fuel.routing';
 import { AuthGuard } from '@auth0/auth0-angular';
+import { reportsChildRoutes } from '../reports/reports.routing';
 
 export const selectedVehicleChildRoutes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
@@ -19,6 +20,22 @@ export const selectedVehicleChildRoutes: Routes = [
 		path: 'map',
 		loadChildren: () => import('../map/map.routing').then((r) => r.mapRoutes),
 		canActivate: [AuthGuard],
+	},
+	{
+		path: 'chart',
+		loadComponent: () =>
+			import('../reports/charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
+		canActivate: [AuthGuard],
+		title: 'Grafi - Autofueled',
+		children: reportsChildRoutes,
+	},
+	{
+		path: 'severity',
+		canActivate: [AuthGuard],
+		loadComponent: () =>
+			import('../severity/views/vehicle-severity-view/vehicle-severity-view.component').then(
+				(m) => m.VehicleSeverityViewComponent,
+			),
 	},
 ];
 

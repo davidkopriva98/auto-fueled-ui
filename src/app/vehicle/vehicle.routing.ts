@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { VehiclesViewComponent } from './views/vehicles-view/vehicles-view.component';
-import { VehicleAnalyticsComponent } from './views/vehicle-analytics/vehicle-analytics.component';
 
 export const vehicleRoutes: Routes = [
 	{
@@ -20,11 +19,6 @@ export const vehicleRoutes: Routes = [
 	},
 	{
 		path: ':vehicleId/analytics',
-		component: VehicleAnalyticsComponent,
-		title: 'Statistika vozila - Autofueled',
-		data: {
-			cache: true,
-			title: 'Statistika vozila',
-		},
+		redirectTo: 'error',
 	},
 ];
