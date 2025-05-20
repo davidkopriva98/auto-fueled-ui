@@ -3,12 +3,16 @@
 
 @use '../mixins/mat-button.mixins' as mat-button;
 @use '../mixins/mat-card.mixins' as mat-card;
+@use '../mixins/mat-dialog.mixins' as mat-dialog;
 @use '../mixins/mat-icon.mixins' as mat-icon;
 @use '../mixins/scrollbar.mixins' as scrollbar;
 @use '../mixins/af-components.mixins' as af-components;
 @use '../mixins/af-typography.mixins' as af-typography;
 
 html {
+	background-color: var(--mat-sys-surface-container);
+	color: var(--mat-sys-on-surface-container);
+
 	@include mat.theme(
 		(
 			color: (
@@ -23,11 +27,9 @@ html {
 
 	@include mat-button.overrides();
 	@include mat-card.overrides();
+	@include mat-dialog.overrides();
 	@include mat-icon.fill();
 	@include scrollbar.change-scrollbar();
 	@include af-components.colours();
 	@include af-typography.apply-typography();
-
-	background-color: var(--mat-sys-surface-container);
-	color: var(--mat-sys-on-surface-container);
 }
