@@ -1,0 +1,26 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -max-size();
+}
+
+@mixin -max-size() {
+	.mat-mdc-dialog-panel {
+		@include mat.dialog-overrides(
+			(
+				container-max-width: '100vw',
+				container-min-width: '600px',
+			)
+		);
+
+		@media (max-width: 599.98px) {
+			@include mat.dialog-overrides(
+				(
+					container-min-width: '80vw',
+					container-small-max-width: '100vw',
+					container-shape: '0',
+				)
+			);
+		}
+	}
+}

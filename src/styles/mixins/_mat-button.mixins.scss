@@ -6,6 +6,18 @@
 	@include -tertiary-fab();
 	@include -primary-raised-button();
 	@include -primary-fab();
+	@include -black-button();
+}
+
+@mixin -black-button() {
+	button[mat-button].normal,
+	a[mat-button].normal {
+		@include mat.button-overrides(
+			(
+				label-text-color: var(--mat-sys-on-surface),
+			)
+		);
+	}
 }
 
 @mixin -primary-raised-button() {

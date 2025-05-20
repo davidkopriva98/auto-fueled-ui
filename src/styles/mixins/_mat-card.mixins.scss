@@ -11,7 +11,8 @@
 		&:hover {
 			@include mat.card-overrides(
 				(
-					elevated-container-color: var(--mat-sys-surface-dim),
+					elevated-container-color: color-mix(in srgb, var(--mat-sys-on-surface-variant) 18%, transparent)
+						/*var(--mat-sys-surface-dim)*/,
 				)
 			);
 		}
@@ -19,6 +20,14 @@
 }
 
 @mixin -different-colours() {
+	/*mat-card:not(.neutral) {
+		@include mat.card-overrides(
+			(
+				elevated-container-color: var(--mat-sys-surface-container-high),
+			)
+		);
+	}*/
+
 	mat-card.neutral {
 		@include mat.card-overrides(
 			(
