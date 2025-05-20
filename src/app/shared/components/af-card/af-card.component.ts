@@ -1,12 +1,5 @@
-import {
-	booleanAttribute,
-	ChangeDetectionStrategy,
-	Component,
-	computed,
-	input,
-	ViewEncapsulation,
-} from '@angular/core';
-import { AfCommonPropertiesDirective } from '../../directives/af-common-properties.directive';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { AfCardPropertiesDirective } from '../../directives/af-card-properties.directive';
 
 @Component({
 	selector: 'app-af-card',
@@ -26,15 +19,4 @@ import { AfCommonPropertiesDirective } from '../../directives/af-common-properti
 		'[style.box-shadow]': 'boxShadowProperty()',
 	},
 })
-export class AfCardComponent extends AfCommonPropertiesDirective {
-	readonly display = input.required<'grid' | 'flex'>();
-
-	readonly flexOne = input(false, { transform: (v) => booleanAttribute(v) });
-	readonly neutral = input(false, { transform: (v) => booleanAttribute(v) });
-	readonly overflow = input<string>();
-
-	readonly gapClass = computed(() => `af-card--gap-${this.gap()}`);
-	readonly paddingClass = computed(() => `af-card--padding-${this.padding()}`);
-	readonly marginClass = computed(() => `af-card--margin-${this.margin()}`);
-	readonly boxShadowProperty = computed(() => (this.level() ? `var(--mat-sys-level${this.level()})` : undefined));
-}
+export class AfCardComponent extends AfCardPropertiesDirective {}
