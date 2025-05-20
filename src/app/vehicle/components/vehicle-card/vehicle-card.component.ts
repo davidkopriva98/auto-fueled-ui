@@ -30,12 +30,9 @@ export class VehicleCardComponent {
 	protected readonly isChristmasTime = isChristmasTime;
 
 	constructor(private cookie: CookieManagerService) {
-		effect(
-			() => {
-				this.isFavourite.set(this.cookie.favouriteVehicles.has(this.vehicle().id!));
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			this.isFavourite.set(this.cookie.favouriteVehicles.has(this.vehicle().id!));
+		});
 	}
 
 	toggleFavourite(): void {
