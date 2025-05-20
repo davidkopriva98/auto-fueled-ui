@@ -5,6 +5,7 @@
 				<app-trip-card [trip]="trip" [showActionButtons]="false" />
 				<mat-form-field class="small-input no-error-no-hint limit-input-width">
 					<button
+						type="button"
 						mat-icon-button
 						[disabled]="input.valueAsNumber <= 0"
 						matPrefix
@@ -20,6 +21,7 @@
 						step="1"
 						(change)="addTrip(input.valueAsNumber, trip)" />
 					<button
+						type="button"
 						mat-icon-button
 						matSuffix
 						(click)="$event.stopImmediatePropagation(); input.stepUp(); addTrip(input.valueAsNumber, trip)">
