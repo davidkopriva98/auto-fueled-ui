@@ -1,7 +1,8 @@
 import { Directive, input } from '@angular/core';
+import { Gap } from '../types/gap.type';
 
 @Directive()
 export class AfMarginPaddingPropertiesDirective {
-	readonly padding = input<'none' | 'small' | 'medium' | 'large' | 'extra-large'>('large');
-	readonly margin = input<'none' | 'small' | 'medium' | 'large' | 'extra-large'>('none');
+	readonly padding = input<Gap>('large');
+	readonly margin = input<Gap>('none');
 }

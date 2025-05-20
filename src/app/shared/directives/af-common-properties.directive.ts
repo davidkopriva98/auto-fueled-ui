@@ -1,9 +1,9 @@
 import { Directive, input, numberAttribute } from '@angular/core';
+import { AfMarginPaddingPropertiesDirective } from './af-margin-padding-properties.directive';
+import { Gap } from '../types/gap.type';
 
 @Directive()
-export class AfCommonPropertiesDirective {
-	readonly gap = input<'none' | 'small' | 'medium' | 'large' | 'extra-large'>('medium');
-	readonly padding = input<'none' | 'small' | 'medium' | 'large' | 'extra-large'>('large');
-	readonly margin = input<'none' | 'small' | 'medium' | 'large' | 'extra-large'>('none');
+export class AfCommonPropertiesDirective extends AfMarginPaddingPropertiesDirective {
+	readonly gap = input<Gap>('medium');
 	readonly level = input(undefined, { transform: (v) => numberAttribute(v, undefined) });
 }
