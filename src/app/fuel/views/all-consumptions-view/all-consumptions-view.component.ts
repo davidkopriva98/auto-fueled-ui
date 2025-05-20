@@ -128,8 +128,9 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			return of(undefined);
 		},
 	});
+	private readonly firstLoading = signal(true);
 	readonly isLoading: Signal<boolean> = computed(
-		() => this.consumptionResource.isLoading() || this.danglingStopsResource.isLoading(),
+		() => (this.consumptionResource.isLoading() && this.firstLoading()) || this.danglingStopsResource.isLoading(),
 	);
 	private readonly consumptionCount = computed(() => this.consumptionResource.value()?.allCount ?? 0);
 	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
@@ -151,6 +152,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			if (this.allConsumptionService.consumptions.has(this.vehicleId())) {
 				this.skipFetch = true;
 				this.consumptions.set(this.allConsumptionService.consumptions.get(this.vehicleId())!);
+				this.firstLoading.set(false);
 			}
 			this.page.set(this.allConsumptionService.consumptionPagePosition.get(this.vehicleId()) ?? 0);
 			this.previousScrollPosition = this.allConsumptionService.consumptionScrollPosition.get(this.vehicleId());
@@ -185,6 +187,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 		effect(() => {
 			if (this.consumptionResource.hasValue() && this.consumptionResource.value()) {
 				untracked(() => {
+					this.firstLoading.set(false);
 					this.consumptions.set([...this.consumptions(), ...this.consumptionResource.value()!.consumptionBasicDtos]);
 				});
 			}
