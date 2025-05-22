@@ -1,8 +1,6 @@
-mat-card {
-	padding: 0.5rem 0.5rem 0.5rem 1rem;
-	flex: 1;
-	display: flex;
-	flex-direction: row;
+app-af-card {
+	--af-card-flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
+	cursor: pointer;
 }

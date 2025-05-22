@@ -1,21 +1,22 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
-import { MatCard } from '@angular/material/card';
 import { FileNamePipe } from '../../pipes/file-name.pipe';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { FilesRestApiService } from '../../files-rest-api.service';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { MatRipple } from '@angular/material/core';
 
 @Component({
 	selector: 'app-file-card',
-	imports: [MatCard, FileNamePipe, MatIconButton, MatIcon],
+	imports: [FileNamePipe, MatIconButton, MatIcon, AfCardComponent, MatRipple],
 	templateUrl: './file-card.component.html',
 	styleUrl: './file-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	providers: [FileNamePipe],
 })
 export class FileCardComponent {
-	fileName = input.required<string>();
-	deleted = output();
+	readonly fileName = input.required<string>();
+	readonly deleted = output();
 
 	private filesApi = inject(FilesRestApiService);
 	private fileNamePipe = inject(FileNamePipe);
