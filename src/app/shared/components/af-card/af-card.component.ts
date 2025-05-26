@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
 import { AfCardPropertiesDirective } from '../../directives/af-card-properties.directive';
+import { RouterLink, UrlTree } from '@angular/router';
 
 @Component({
 	selector: 'app-af-card',
-	imports: [],
+	imports: [RouterLink],
 	templateUrl: './af-card.component.html',
 	styleUrl: './af-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,4 +20,6 @@ import { AfCardPropertiesDirective } from '../../directives/af-card-properties.d
 		'[style.box-shadow]': 'boxShadowProperty()',
 	},
 })
-export class AfCardComponent extends AfCardPropertiesDirective {}
+export class AfCardComponent extends AfCardPropertiesDirective {
+	readonly link = input<any[] | string | UrlTree | null | undefined>();
+}
