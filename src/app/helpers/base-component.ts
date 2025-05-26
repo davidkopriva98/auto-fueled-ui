@@ -1,6 +1,5 @@
-import { computed, DestroyRef, Directive, inject, input, output, signal } from '@angular/core';
+import { computed, DestroyRef, Directive, inject, input } from '@angular/core';
 import { DeviceSizeService } from '../services/device-size.service';
-import { PageProperties } from '../entities/page-properties';
 import { v4 as uuidv4 } from 'uuid';
 import { Gap } from '../shared/types/gap.type';
 
@@ -8,8 +7,6 @@ import { Gap } from '../shared/types/gap.type';
 export class BaseComponent {
 	readonly title = input.required<string>();
 	uuid = uuidv4();
-	pageProperties = signal<PageProperties | undefined>(undefined);
-	pagePropertiesOutput = output<PageProperties>({ alias: 'pageProperties' });
 	readonly gridPadding;
 	protected destroy = inject(DestroyRef);
 	protected deviceSize = inject(DeviceSizeService);
