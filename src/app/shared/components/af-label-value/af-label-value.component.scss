@@ -16,6 +16,10 @@ a {
 	gap: inherit;
 }
 
+mat-icon {
+	flex-shrink: 0;
+}
+
 mat-icon.size-14 {
 	height: 14px;
 	width: 14px;
