@@ -13,7 +13,7 @@ import { consumptionResolver } from './resolvers/consumption.resolver';
 import { DirectionsMapComponent } from '../map/directions-map/directions-map.component';
 
 //TODO replace with loadComponent
-export const fuelRoutesV2: Routes = [
+export const fuelRoutes: Routes = [
 	{
 		path: 'fuel',
 		component: AllConsumptionsViewComponent,
@@ -109,7 +109,7 @@ export const editFuelRoutes: Routes = [
 	},
 ];
 
-export const fuelRoutes: Routes = [
+export const fuelRoutesOld: Routes = [
 	//TODO remove or fix
 	{
 		path: ':consumptionId/edit/driving/map',
