@@ -81,6 +81,7 @@ export const appConfig: ApplicationConfig = {
 				audience: 'https://dev-q80phasdefrqqaqh.eu.auth0.com/api/v2/',
 				scope: 'email',
 			},
+			useRefreshTokens: true,
 			httpInterceptor: {
 				allowedList: [
 					{
