@@ -19,6 +19,11 @@
 }
 
 @mixin -card-button() {
+	.card-button.only-icon {
+		span.mdc-button__label {
+			display: none;
+		}
+	}
 	.card-button {
 		.mat-icon {
 			margin: 0 !important;
@@ -40,6 +45,24 @@
 					filled-label-text-color: var(--mat-sys-on-surface),
 					filled-state-layer-color: var(--mat-sys-on-surface),
 					filled-hover-state-layer-opacity: 0.04,
+				)
+			);
+		}
+
+		&--left {
+			@include mat.button-overrides(
+				(
+					filled-container-shape: 16px 0 0 0,
+					filled-container-color: var(--mat-sys-surface-container-lowest),
+				)
+			);
+		}
+
+		&--right {
+			@include mat.button-overrides(
+				(
+					filled-container-shape: 0 16px 0 0,
+					filled-container-color: var(--mat-sys-surface-container-lowest),
 				)
 			);
 		}
