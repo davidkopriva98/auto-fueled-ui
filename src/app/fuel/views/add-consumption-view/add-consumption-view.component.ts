@@ -54,6 +54,7 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 import { Gap } from '../../../shared/types/gap.type';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -81,6 +82,7 @@ import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLabelValueComponent,
 	],
 	host: { class: 'selected-vehicle-page' },
 })

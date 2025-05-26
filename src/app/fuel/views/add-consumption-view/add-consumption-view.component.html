@@ -76,10 +76,9 @@
 					[spiritedDrivingControl]="consumptionStopForm.controls.spiritedDriving"
 					[stuckInQueuesControl]="consumptionStopForm.controls.stuckInQueues" />
 				<h4>Lokacija vožnje</h4>
-				<div id="driving-location-warn">
-					<mat-icon>info</mat-icon>
-					<span>Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!</span>
-				</div>
+				<app-af-label-value
+					iconName="info"
+					label="Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!" />
 				@if (
 					consumptionStopForm.value.cityDriving !== undefined ||
 					consumptionStopForm.value.ruralDriving !== undefined ||
