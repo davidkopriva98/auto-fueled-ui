@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 import { NavigationStart, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { Vehicle } from '../../entities/vehicle';
@@ -11,10 +11,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { BottomAllAppsButtonComponent } from '../../components/bottom-all-apps-button/bottom-all-apps-button.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-tyres-main-page',
@@ -31,7 +29,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		RouterOutlet,
 		MatSnackBarModule,
 		MatBottomSheetModule,
-		BottomAllAppsButtonComponent,
 	],
 })
 export class TyresMainPageComponent extends BaseComponent {
@@ -61,7 +58,7 @@ export class TyresMainPageComponent extends BaseComponent {
 				}
 			});
 
-		effect(
+		/*effect(
 			() => {
 				this.getVehicle();
 				this.pageProperties.set({
@@ -73,7 +70,7 @@ export class TyresMainPageComponent extends BaseComponent {
 				});
 			},
 			{ allowSignalWrites: true },
-		);
+		);*/
 
 		this.active = this.router.url.includes('changes') ? View.CHANGES : View.TYRES;
 	}
