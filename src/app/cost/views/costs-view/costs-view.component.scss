@@ -1,32 +1,16 @@
-@use '../../style/all-list';
-@import '../../../styles/mixins';
-@import '../../../styles/wrappers';
-
-.main-view {
-	@include list-wrapper();
-	padding-bottom: 2rem;
-}
-
-.list__costs {
-	flex: 1;
-	@include limit-width(2rem);
-	position: relative;
-
-	&.has-costs {
-		align-content: flex-start;
+@media screen and (min-width: 960px) {
+	app-cost-card:nth-child(odd) {
+		width: calc(50% + 15px);
+		justify-content: flex-end;
 	}
-
-	@media screen and (min-width: 960px) {
-		.cost-card:nth-child(odd) {
-			margin-right: calc(50% - 18px);
-		}
-		.cost-card:nth-child(odd):not(:first-child) {
-			margin-top: -45px;
-		}
-		.cost-card:nth-child(even) {
-			margin-left: calc(50% - 12px);
-			margin-top: -45px;
-		}
+	app-cost-card:nth-child(odd):not(:first-child) {
+		margin-top: -45px;
+	}
+	app-cost-card:nth-child(even) {
+		width: calc(50% + 15px);
+		margin-left: auto;
+		margin-top: -45px;
+		justify-content: flex-start;
 	}
 }
 

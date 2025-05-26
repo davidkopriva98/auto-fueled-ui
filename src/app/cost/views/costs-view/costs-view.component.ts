@@ -1,4 +1,5 @@
 import {
+	afterRenderEffect,
 	ChangeDetectionStrategy,
 	Component,
 	effect,
@@ -8,108 +9,106 @@ import {
 	numberAttribute,
 	signal,
 	viewChild,
-	WritableSignal,
 } from '@angular/core';
-import { MtxLoader } from '@ng-matero/extensions/loader';
-import { NgOptimizedImage } from '@angular/common';
-import { SkeletonVehicleCardComponent } from '../../components/skeleton-vehicle-card/skeleton-vehicle-card.component';
-import { CostRestApiService } from '../services/cost-rest-api.service';
-import { Cost } from '../entities/cost';
-import { isChristmasTime } from '../../helpers/christmas-time';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
+import { CostRestApiService } from '../../services/cost-rest-api.service';
+import { Cost } from '../../entities/cost';
+import { isChristmasTime } from '../../../helpers/christmas-time';
 import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { ITEMS_ANIMATION, LIST_ANIMATION, PREVENT_ANIMATION } from '../../animations/list-items.animation';
 import { Router } from '@angular/router';
-import { CostCardComponent } from '../components/cost-card/cost-card.component';
+import { CostCardComponent } from '../../components/cost-card/cost-card.component';
 import { debounceTime, fromEvent, skip } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AllCostsResponse } from '../entities/all-costs-response';
+import { AllCostsResponse } from '../../entities/all-costs-response';
 import { FormsModule } from '@angular/forms';
-import { slideInVertical, slideOutVertical } from '../../animations/animations';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { BottomCostSearchFilterTypeComponent } from '../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
-import { AllCostsFiltersService } from '../services/all-costs-filters.service';
-import { MatBadge } from '@angular/material/badge';
-import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
-import { AfNoDataComponent } from '../../shared/components/af-no-data/af-no-data.component';
+import { BottomCostSearchFilterTypeComponent } from '../../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
+import { AllCostsFiltersService } from '../../services/all-costs-filters.service';
+import { BaseComponent } from '../../../helpers/base-component';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 
 @Component({
-	selector: 'app-all-costs',
+	selector: 'app-costs-view',
 	imports: [
-		MtxLoader,
 		NgOptimizedImage,
-		SkeletonVehicleCardComponent,
 		MatFabButton,
 		MatIcon,
 		CostCardComponent,
-		MatMiniFabButton,
 		FormsModule,
-		MatBadge,
 		AfNoDataComponent,
+		AfSkeletonSpecialGridCardsComponent,
+		AfGridComponent,
+		MatMiniFabButton,
+		NgTemplateOutlet,
 	],
-	animations: [LIST_ANIMATION(100), ITEMS_ANIMATION, slideInVertical, slideOutVertical, PREVENT_ANIMATION],
-	templateUrl: './all-costs.component.html',
-	styleUrl: './all-costs.component.scss',
+	animations: [skeletonFadeOut, skeletonFadeIn],
+	templateUrl: './costs-view.component.html',
+	styleUrl: './costs-view.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { class: 'selected-vehicle-page' },
 })
-export class AllCostsComponent extends BaseComponent {
-	protected costs: WritableSignal<Cost[]> = signal([]);
+export class CostsViewComponent extends BaseComponent {
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v) });
+
+	readonly costs = signal<Cost[]>([]);
+
+	protected costGrid = viewChild(AfGridComponent, { read: ElementRef });
+
 	protected allCostsCount = signal(0);
 	protected currentCostsCount = signal(0);
-	protected loading = signal(true);
+	protected isLoading = signal(true);
 	protected clearSearchFilter = signal(false);
-	protected vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	protected onlyServices = input<boolean>(false);
 
-	protected skeletonCosts = new Array(20);
 	protected readonly isChristmasTime = isChristmasTime;
 	protected allCostsFilters = inject(AllCostsFiltersService);
 	protected internalScrollPosition: number = 0;
 	private costApi = inject(CostRestApiService);
 	private router = inject(Router);
 	private bottomSheet = inject(MatBottomSheet);
-	private scrollList = viewChild<ElementRef<HTMLElement>>('scrollList');
-	private pageSize = 15;
+	private pageSize = 20;
 	private page = 0;
 
 	constructor() {
-		super();
+		super('medium', 'large');
 
 		effect(() => {
 			console.debug('Vehicle id loaded', this.vehicleId());
 			this.fetchCosts();
 		});
 
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: false,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					pageMode: this.onlyServices() ? PageMode.ALL_SERVICES : PageMode.ALL_COST,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
+		afterRenderEffect(() => {
+			if (this.costGrid()) {
+				fromEvent(this.costGrid()!.nativeElement, 'scroll')
+					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
+					.subscribe(() => {
+						const scrollPosition = this.costGrid()!.nativeElement.scrollTop;
+						const scrollWindow =
+							this.costGrid()!.nativeElement.scrollHeight - this.costGrid()!.nativeElement.offsetHeight;
+						this.internalScrollPosition = this.costGrid()!.nativeElement.scrollTop;
 
-		effect(() => {
-			if (this.scrollList() != undefined) {
-				this.listenForScroll();
+						//Load new page if possible when 65% is scrolled
+						if (scrollPosition * 1.25 >= scrollWindow && (this.page + 1) * this.pageSize < this.allCostsCount()) {
+							this.fetchNewPage();
+						}
+					});
 			}
 		});
 
 		this.allCostsFilters.filterByType.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
 			this.clearSearchFilter.set(false);
-			this.loading.set(true);
+			this.isLoading.set(true);
 			this.page = 0;
 			this.costs.set([]);
 			this.fetchCosts();
 		});
 		this.allCostsFilters.search.pipe(takeUntilDestroyed(), skip(1)).subscribe(() => {
 			if (!this.clearSearchFilter()) {
-				this.loading.set(true);
+				this.isLoading.set(true);
 				this.page = 0;
 				this.costs.set([]);
 				this.fetchCosts();
@@ -125,7 +124,7 @@ export class AllCostsComponent extends BaseComponent {
 	}
 
 	protected createNew(): void {
-		void this.router.navigate(['vehicle', this.vehicleId(), this.onlyServices() ? 'service' : 'cost', 'add']);
+		void this.router.navigate(['vehicle', this.vehicleId(), 'add', this.onlyServices() ? 'service' : 'cost']);
 	}
 
 	protected openFilterSheet(): void {
@@ -178,24 +177,8 @@ export class AllCostsComponent extends BaseComponent {
 						this.allCostsCount.set(response.allCount);
 						this.currentCostsCount.set(response.currentCount);
 					}
-					this.loading.set(false);
+					this.isLoading.set(false);
 				},
-			});
-	}
-
-	private listenForScroll() {
-		fromEvent(this.scrollList()!.nativeElement, 'scroll')
-			.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
-			.subscribe(() => {
-				const scrollPosition = this.scrollList()!.nativeElement.scrollTop;
-				const scrollWindow =
-					this.scrollList()!.nativeElement.scrollHeight - this.scrollList()!.nativeElement.offsetHeight;
-				this.internalScrollPosition = this.scrollList()!.nativeElement.scrollTop;
-
-				//Load new page if possible when 65% is scrolled
-				if (scrollPosition * 1.25 >= scrollWindow && (this.page + 1) * this.pageSize < this.allCostsCount()) {
-					this.fetchNewPage();
-				}
 			});
 	}
 }
