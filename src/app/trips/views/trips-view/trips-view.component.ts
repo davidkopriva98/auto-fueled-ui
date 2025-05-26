@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } 
 import { TripsRestApiService } from '../../services/trips-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Trip } from '../../entities/trip';
-import { Location, NgOptimizedImage } from '@angular/common';
+import { Location, NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { isChristmasTime } from '../../../helpers/christmas-time';
-import { MatFabButton } from '@angular/material/button';
+import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { BaseComponent } from '../../../helpers/base-component';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -40,6 +40,8 @@ import { TripCardComponent } from '../../components/trip-card/trip-card.componen
 		AfSkeletonCardComponent,
 		AfNoDataComponent,
 		TripCardComponent,
+		MatMiniFabButton,
+		NgTemplateOutlet,
 	],
 	templateUrl: './trips-view.component.html',
 	styleUrl: './trips-view.component.scss',

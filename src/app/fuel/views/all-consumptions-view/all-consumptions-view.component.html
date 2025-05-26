@@ -29,10 +29,19 @@
 			title="Nobeno tankanje goriva še ni dodano." />
 	}
 </app-af-grid>
-<button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
+@if (deviceSize.isHandset()) {
+	<button (click)="openBottomSheet()" class="fixed-br primary" mat-mini-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+} @else {
+	<button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+}
+<ng-template #addButton>
 	@if (isChristmasTime()) {
 		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}
-</button>
+</ng-template>

@@ -21,6 +21,12 @@
 		}
 	</app-af-grid>
 </app-af-card>
-<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
-	<mat-icon>add</mat-icon>
-</button>
+@if (deviceSize.isHandset()) {
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+} @else {
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+}

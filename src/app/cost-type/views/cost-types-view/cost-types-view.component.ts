@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { CostType } from '../../entities/cost-type';
-import { MatFabButton } from '@angular/material/button';
+import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { CostTypeRowComponent } from '../../components/cost-type-row/cost-type-row.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -31,6 +31,7 @@ import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-d
 		AfGridComponent,
 		AfSkeletonGridCardsComponent,
 		AfNoDataComponent,
+		MatMiniFabButton,
 	],
 	templateUrl: './cost-types-view.component.html',
 	styleUrl: './cost-types-view.component.scss',

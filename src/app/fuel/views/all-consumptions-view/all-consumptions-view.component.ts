@@ -31,7 +31,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { isChristmasTime } from '../../../helpers/christmas-time';
 import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -39,7 +39,6 @@ import { BaseComponent } from '../../../helpers/base-component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { Consumption } from '../../../entities/consumption';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
-import { load } from 'ol/Image';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
@@ -64,6 +63,7 @@ import { ConsumptionCardComponent } from '../../components/consumption-card/cons
 		AfSkeletonSpecialGridCardsComponent,
 		AfNoDataComponent,
 		ConsumptionCardComponent,
+		NgTemplateOutlet,
 	],
 	host: { class: 'selected-vehicle-page' },
 })
@@ -77,7 +77,6 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	protected internalScrollPosition: number = 0;
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
-	protected readonly load = load;
 	private readonly pageSize = signal(15);
 	private readonly page = signal(0);
 	private consumptionRestApi = inject(ConsumptionRestApiService);
