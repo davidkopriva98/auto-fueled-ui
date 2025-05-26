@@ -24,15 +24,12 @@ export class InputDrivingModeComponent {
 	private firstLoad = false;
 
 	constructor() {
-		effect(
-			() => {
-				if (!this.firstLoad) {
-					this.selectedModes.set(this.selectedDrivingModes().slice());
-					this.firstLoad = true;
-				}
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			if (!this.firstLoad) {
+				this.selectedModes.set(this.selectedDrivingModes().slice());
+				this.firstLoad = true;
+			}
+		});
 	}
 
 	drivingModeChanged(event: MatButtonToggleChange): void {

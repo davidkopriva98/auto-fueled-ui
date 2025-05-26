@@ -8,14 +8,16 @@ import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { ManageCostComponent } from '../manage-cost.component';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
-import { PageMode } from '../../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-cost',
@@ -33,7 +35,6 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		CdkTextareaAutosize,
 		MatSelect,
 		MatOption,
-		LabelManageComponent,
 		MatMiniFabButton,
 		CostItemCardComponent,
 		MatSuffix,
@@ -45,6 +46,10 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		KeyValuePipe,
 		TranslateServiceItemTypePipe,
 		MatIconButton,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -58,19 +63,6 @@ export class EditCostComponent extends ManageCostComponent {
 	constructor() {
 		super();
 		this.loading.set(true);
-
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: true,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.CREATE_EDIT_COST,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
 
 		effect(() => {
 			console.debug(`CostId updated to ${this.costId()}`);
@@ -131,6 +123,7 @@ export class EditCostComponent extends ManageCostComponent {
 					});
 					setTimeout(() => (this.ignoreSelectionChange = false), 1000);
 				}
+				this.loading.set(false);
 			},
 			error: (err) => {
 				console.error('Failed to fetch cost', err);
