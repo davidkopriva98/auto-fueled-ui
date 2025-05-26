@@ -1,11 +1,15 @@
 import { Routes } from '@angular/router';
-import { createFuelRoutes, editFuelRoutes, fuelRoutesV2 } from '../fuel/fuel.routing';
+import { createFuelRoutes, editFuelRoutes, fuelRoutes } from '../fuel/fuel.routing';
 import { AuthGuard } from '@auth0/auth0-angular';
 import { reportsChildRoutes } from '../reports/reports.routing';
+import { costRoutes, createCostRoute, editCostRoute } from '../cost/cost.routing';
+import { createServiceRoute, editServiceRoute, serviceRoutes } from '../service/service.routing';
 
 export const selectedVehicleChildRoutes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
-	...fuelRoutesV2,
+	...fuelRoutes,
+	...costRoutes,
+	...serviceRoutes,
 	{
 		path: 'analytics',
 		loadComponent: () =>
@@ -39,5 +43,5 @@ export const selectedVehicleChildRoutes: Routes = [
 	},
 ];
 
-export const createToVehicleRoutes: Routes = [...createFuelRoutes];
-export const editToVehicleRoutes: Routes = [...editFuelRoutes];
+export const createToVehicleRoutes: Routes = [...createFuelRoutes, createCostRoute, createServiceRoute];
+export const editToVehicleRoutes: Routes = [...editFuelRoutes, editCostRoute, editServiceRoute];
