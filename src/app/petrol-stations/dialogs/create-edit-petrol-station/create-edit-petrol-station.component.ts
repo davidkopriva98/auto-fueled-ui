@@ -17,8 +17,8 @@ import { PetrolStation } from '../../../entities/petrol-station';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { UserService } from '../../../services/user.service';
-import { NavBarPropertiesService } from '../../../services/nav-bar-properties.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-create-edit-petrol-station',
@@ -56,14 +56,14 @@ export class CreateEditPetrolStationComponent {
 	protected dialogRef = inject<MatDialogRef<CreateEditPetrolStationComponent>>(MatDialogRef);
 	protected petrolStationApi = inject(PetrolStationRestApiService);
 	protected user = inject(UserService);
-	private navBarProperties = inject(NavBarPropertiesService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
 		this.petrolStationForm.controls.newImage.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.petrolStationForm.controls.replaceImage.enable();
 			this.petrolStationForm.controls.replaceImage.setValue(true);
 		});
-		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.savePetrolStation());
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.savePetrolStation());
 	}
 
 	savePetrolStation(): void {}
