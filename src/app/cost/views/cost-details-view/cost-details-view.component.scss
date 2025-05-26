@@ -1,4 +1,18 @@
-@use '../../../styles/mixins';
+.fake-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#map {
+	min-height: 50vh;
+	max-height: 50vh;
+}
+
+/*
+
+
+@use '../../../../styles/mixins';
 
 :host {
 	display: flex;
@@ -121,3 +135,4 @@ div.files {
 		gap: 1rem;
 	}
 }
+*/

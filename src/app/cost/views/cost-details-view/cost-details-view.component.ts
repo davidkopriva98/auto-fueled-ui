@@ -9,54 +9,62 @@ import {
 	Signal,
 	signal,
 } from '@angular/core';
-import { MtxLoader } from '@ng-matero/extensions/loader';
-import { CostRestApiService } from '../services/cost-rest-api.service';
-import { Cost } from '../entities/cost';
-import { Location, NgOptimizedImage, TitleCasePipe } from '@angular/common';
-import { DateFnsPipe } from '../../pipes/date-fns.pipe';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
+import { CostRestApiService } from '../../services/cost-rest-api.service';
+import { Cost } from '../../entities/cost';
+import { Location, TitleCasePipe } from '@angular/common';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { MatIcon } from '@angular/material/icon';
-import { CostImageService } from '../services/cost-image.service';
-import { CostItemCardComponent } from '../components/cost-item-card/cost-item-card.component';
-import { OpenLayersMapComponent } from '../../map/components/open-layers-map/open-layers-map.component';
-import { LatLong } from '../../map/entities/lat-lon';
-import { collapse, expand } from '../../animations/animations';
-import { FileName } from '../../files/entities/file-name';
-import { FileCardComponent } from '../../files/components/file-card/file-card.component';
-import { FilesRestApiService } from '../../files/files-rest-api.service';
+import { CostImageService } from '../../services/cost-image.service';
+import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
+import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
+import { LatLong } from '../../../map/entities/lat-lon';
+import { collapse, expand } from '../../../animations/animations';
+import { FileName } from '../../../files/entities/file-name';
+import { FileCardComponent } from '../../../files/components/file-card/file-card.component';
+import { FilesRestApiService } from '../../../files/files-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { FileNamePipe } from '../../files/pipes/file-name.pipe';
+import { FileNamePipe } from '../../../files/pipes/file-name.pipe';
 import { MatDialog } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ConfirmDialogComponent } from '../../dialogs/confirm-dialog/confirm-dialog.component';
-import { UploadFileBottomSheetComponent } from '../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
+import { ConfirmDialogComponent } from '../../../dialogs/confirm-dialog/confirm-dialog.component';
+import { UploadFileBottomSheetComponent } from '../../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { CostServiceItemCardComponent } from '../components/cost-service-item-card/cost-service-item-card.component';
-import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
+import { CostServiceItemCardComponent } from '../../components/cost-service-item-card/cost-service-item-card.component';
+import { BaseComponent } from '../../../helpers/base-component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatAnchor, MatIconAnchor, MatIconButton } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
-	selector: 'app-cost-details',
+	selector: 'app-cost-details-view',
 	imports: [
-		MtxLoader,
 		DateFnsPipe,
-		LabelManageComponent,
 		MatIcon,
-		NgOptimizedImage,
 		TitleCasePipe,
 		CostItemCardComponent,
 		OpenLayersMapComponent,
 		FileCardComponent,
 		CostServiceItemCardComponent,
+		AfGridComponent,
+		MatAnchor,
+		RouterLink,
+		MatIconButton,
+		AfCardComponent,
+		AfLabelValueComponent,
+		AfTitleComponent,
+		MatIconAnchor,
 	],
-	templateUrl: './cost-details.component.html',
-	styleUrl: './cost-details.component.scss',
+	templateUrl: './cost-details-view.component.html',
+	styleUrl: './cost-details-view.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [collapse, expand],
 	providers: [FileNamePipe],
+	host: { class: 'selected-vehicle-page' },
 })
-export class CostDetailsComponent extends BaseComponent {
+export class CostDetailsViewComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	costId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	subTitle = input.required<string>();
@@ -93,7 +101,6 @@ export class CostDetailsComponent extends BaseComponent {
 		}
 	});
 	protected showMap = signal(false);
-	protected isSmall = computed(() => this.deviceSize.isSmallScreen());
 	private costApi = inject(CostRestApiService);
 	private location = inject(Location);
 	private filesApi = inject(FilesRestApiService);
@@ -101,27 +108,11 @@ export class CostDetailsComponent extends BaseComponent {
 	private snackbar = inject(MatSnackBar);
 	private dialog = inject(MatDialog);
 	private bottomSheet = inject(MatBottomSheet);
-	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
-		super();
+		super('medium', 'large');
 
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: true,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					costId: this.displayingService() ? undefined : this.costId(),
-					serviceId: this.displayingService() ? this.costId() : undefined,
-					pageMode: this.displayingService() ? PageMode.SERVICE_DETAILS : PageMode.COST_DETAILS,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
-
-		this.navBarProperties.chooseFile.pipe(takeUntilDestroyed()).subscribe(() => this.openAddFile());
+		//this.navBarProperties.chooseFile.pipe(takeUntilDestroyed()).subscribe(() => this.openAddFile());
 
 		effect(() => {
 			this.getCostItem();
