@@ -1,36 +1,38 @@
+.vehicle {
+	height: 250px;
+
+	#name {
+		font-family: var(--mat-sys-title-large-font), serif;
+		line-height: var(--mat-sys-title-large-line-height);
+		font-size: var(--mat-sys-title-large-size);
+		letter-spacing: var(--mat-sys-title-large-tracking);
+		font-weight: var(--mat-sys-title-large-weight);
+	}
+}
+
+:host {
+	position: relative;
+}
+
 img {
 	max-width: 100%;
 	max-height: 100%;
 	align-self: center;
 }
 
-mat-card-header {
-	padding-bottom: 8px;
-	padding-top: 8px;
-}
-
-mat-card-title {
-	height: 100%;
-	display: flex;
-	align-items: center;
-}
-
 #favourite-button {
 	margin: 0 0 0 auto;
-	position: relative;
+	position: absolute;
+	z-index: 2;
+	bottom: var(--af-gap-medium);
+	right: var(--af-gap-medium);
 }
 
 #santa-hat {
 	position: absolute;
-	top: 4px;
-	left: 18px;
-}
-
-mat-card {
-	height: 250px;
-	justify-content: flex-end;
-	cursor: pointer;
-	position: relative;
+	top: 2px;
+	left: 16px;
+	z-index: 3;
 }
 
 .image-wrapper {
@@ -38,12 +40,4 @@ mat-card {
 	overflow: hidden;
 	display: flex;
 	justify-content: center;
-}
-
-a {
-	position: absolute;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
 }

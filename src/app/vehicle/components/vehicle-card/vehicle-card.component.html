@@ -1,19 +1,14 @@
-<mat-card class="hover" matRipple>
+<app-af-card class="vehicle" display="flex" link="{{ vehicle().id }}" matRipple padding="medium">
 	@if (imageUrl()) {
 		<div class="image-wrapper">
-			<img [src]="imageUrl()" alt="Car picture." mat-card-image />
+			<img [src]="imageUrl()" alt="Car picture." />
 		</div>
 	}
-	<mat-card-header>
-		<mat-card-title>
-			<span>{{ vehicle().make }} {{ vehicle().model }}</span>
-		</mat-card-title>
-		<button (click)="$event.stopPropagation(); toggleFavourite()" id="favourite-button" mat-icon-button type="button">
-			<mat-icon [class.fill]="isFavourite()">star</mat-icon>
-			@if (isChristmasTime()) {
-				<img alt="Santa hat" id="santa-hat" ngSrc="assets/icons/santa-hat.png" height="24" width="24" />
-			}
-		</button>
-	</mat-card-header>
-	<a routerLink="{{ vehicle().id }}"></a>
-</mat-card>
+	<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>
+</app-af-card>
+<button (click)="toggleFavourite()" id="favourite-button" mat-icon-button type="button">
+	<mat-icon [class.fill]="isFavourite()">star</mat-icon>
+	@if (isChristmasTime()) {
+		<img alt="Santa hat" id="santa-hat" ngSrc="assets/icons/santa-hat.png" height="24" width="24" />
+	}
+</button>

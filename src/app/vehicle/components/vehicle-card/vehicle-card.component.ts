@@ -5,17 +5,16 @@ import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { NgOptimizedImage } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { MatRippleModule } from '@angular/material/core';
-import { MatCardModule } from '@angular/material/card';
 import { isChristmasTime } from '../../../helpers/christmas-time';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 
 @Component({
 	selector: 'app-vehicle-card',
 	templateUrl: './vehicle-card.component.html',
 	styleUrls: ['./vehicle-card.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MatCardModule, MatRippleModule, RouterLink, MatButtonModule, MatIconModule, NgOptimizedImage],
+	imports: [MatRippleModule, MatButtonModule, MatIconModule, NgOptimizedImage, AfCardComponent],
 })
 export class VehicleCardComponent {
 	vehicle = input.required<Vehicle>();
