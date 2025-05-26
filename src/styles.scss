@@ -145,6 +145,11 @@ input[type='number'] {
 	user-select: none;
 }
 
+a,
+button {
+	flex-shrink: 0;
+}
+
 /*.key-value {
 	display: flex;
 	align-items: baseline;
