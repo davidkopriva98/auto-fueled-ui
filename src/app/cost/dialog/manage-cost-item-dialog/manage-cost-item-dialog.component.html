@@ -1,6 +1,6 @@
-<div mat-dialog-title>Pozicija stroška</div>
+<div class="af-dialog-header" mat-dialog-title>Pozicija stroška</div>
 <div mat-dialog-content>
-	<form [formGroup]="costItemForm">
+	<form (ngSubmit)="onSave()" [formGroup]="costItemForm" id="form">
 		<mat-form-field>
 			<mat-label>Ime</mat-label>
 			<input #name formControlName="name" matInput placeholder="Vinjeta A1" required />
@@ -35,7 +35,7 @@
 		</mat-form-field>
 	</form>
 </div>
-<div mat-dialog-actions>
-	<button (click)="onCancel()" mat-button>Prekliči</button>
-	<button (click)="onSave()" color="accent" mat-raised-button>{{ confirmButton | uppercase }}</button>
+<div class="af-dialog-actions" mat-dialog-actions>
+	<button (click)="onCancel()" mat-button type="button">Prekliči</button>
+	<button class="primary" form="form" mat-raised-button type="submit">{{ confirmButton }}</button>
 </div>

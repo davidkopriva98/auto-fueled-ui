@@ -1,47 +1,39 @@
-@if (circlePosition() !== undefined) {
-	<div
-		[class.card-circle__left]="circlePosition() === 'left'"
-		[class.card-circle__right]="circlePosition() === 'right'"
-		class="card-circle"></div>
-}
-<mat-card [class.no-circle]="circlePosition() === undefined" [routerLink]="['..', cost().id]" class="custom-mat-card">
-	<div class="cost-data">
-		<div id="date">
-			<mat-icon>today</mat-icon>
-			<div>{{ cost().date | dateFns: 'd. MMM, yyyy' }}</div>
-		</div>
-		<div [class.refund]="cost().refundAmount" id="price">
-			@if (cost().sumPrice) {
-				{{ cost().sumPrice }} <span class="unit">€</span>
-			} @else if (cost().sumPrice === 0) {
-				Zastonj
-			} @else {
-				Brez cene
-			}
-		</div>
-		<div>
-			<span id="name">{{ cost().name }}</span>
-		</div>
-		@if (!displayAsService()) {
-			<div id="type">
-				<img
-					[ngSrc]="costImage.getCostImage(cost().costType)"
-					alt="Cost type icon"
-					height="512"
-					priority=""
-					width="512" />
-				<span>{{ cost().costType.name | titlecase }}</span>
-			</div>
-		}
-		@if (cost().location) {
-			<div>
-				<span>{{ cost().location }}</span>
-			</div>
-		}
-		@if (cost().odo) {
-			<div>
-				<span>{{ cost().odo }} km</span>
-			</div>
-		}
+<app-af-card-with-dot [dot]="circlePosition()" [odd]="odd()" [padding]="padding()" class="cost-card" display="grid">
+	<a [routerLink]="[cost().id]" id="link"></a>
+	<div id="date">
+		<mat-icon>today</mat-icon>
+		<div>{{ cost().date | dateFns: 'd. MMM, yyyy' }}</div>
 	</div>
-</mat-card>
+
+	@if (cost().sumPrice) {
+		<app-af-label-value
+			[class.refund]="cost().refundAmount"
+			id="price"
+			class="bold"
+			gap="half-ch"
+			[value]="cost().sumPrice"
+			unit="€" />
+	} @else if (cost().sumPrice === 0) {
+		<app-af-label-value class="bold" value="Zastonj" id="price" />
+	} @else {
+		<app-af-label-value class="bold" value="Brez cene" id="price" />
+	}
+	<span id="name">{{ cost().name }}</span>
+	@if (!displayAsService()) {
+		<div id="type">
+			<img
+				[ngSrc]="costImage.getCostImage(cost().costType)"
+				alt="Cost type icon"
+				height="512"
+				priority=""
+				width="512" />
+			<span>{{ cost().costType.name | titlecase }}</span>
+		</div>
+	}
+	@if (cost().location) {
+		<span>{{ cost().location }}</span>
+	}
+	@if (cost().odo) {
+		<app-af-label-value id="odo" [value]="cost().odo" gap="half-ch" unit="km" />
+	}
+</app-af-card-with-dot>

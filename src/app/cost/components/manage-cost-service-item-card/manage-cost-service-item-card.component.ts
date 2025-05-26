@@ -86,16 +86,13 @@ export class ManageCostServiceItemCardComponent {
 				});
 		});
 
-		effect(
-			() => {
-				console.debug(`Type changed ${this.type()}`);
-				if (!this.typeChecked) {
-					this.predefinedType.set(this.convertToCommonServiceItemType(this.type()) != undefined);
-					this.typeChecked = true;
-				}
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			console.debug(`Type changed ${this.type()}`);
+			if (!this.typeChecked) {
+				this.predefinedType.set(this.convertToCommonServiceItemType(this.type()) != undefined);
+				this.typeChecked = true;
+			}
+		});
 
 		/*effect(() => {
 			if (this.costServiceItem().type !== '' || this.costServiceItem().name !== '') {

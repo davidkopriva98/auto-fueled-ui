@@ -1,143 +1,151 @@
-<div class="form-wrapper">
-	<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
-		<app-label-manage [title]="strings().paragraph1" />
-		<mat-form-field>
-			<mat-label>{{ strings().nameLabel }}</mat-label>
-			<input #name [placeholder]="strings().namePlaceholder" formControlName="name" matInput required />
-			<mat-error *ngIf="costForm.controls.name.invalid">Ime je obvezno.</mat-error>
-			<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
-		</mat-form-field>
-		<app-label-manage [title]="strings().paragraph2" />
-		<app-input-date [datetimeFormControl]="costForm.controls.date" />
-		@if (onlyServices()) {
-			<app-label-manage [title]="strings().paragraph3" />
-			<div class="service-items">
-				<mat-chip-listbox multiple>
-					@for (commonServiceItem of CommonServiceItemEnum | keyvalue; track commonServiceItem) {
-						<mat-chip-option
-							[selected]="selectedServiceItemNames.isSelected(commonServiceItem.key)"
-							(click)="selectedServiceItemNames.toggle(commonServiceItem.key)">
-							{{ commonServiceItem.key | translateServiceItemType }}
-						</mat-chip-option>
-					}
-					<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo</mat-chip-option>
-				</mat-chip-listbox>
-				@for (item of serviceItems; track item) {
-					<app-manage-cost-service-item-card
-						[sendCostServiceItem]="getAllServiceItems"
-						(costService)="updateServiceItems($event)"
-						(delete)="deleteCostServiceItem($index)"
-						[existingCostServiceItem]="item.id ? item : undefined"
-						[type]="item.type" />
-				}
-			</div>
-		}
-		<app-label-manage [title]="strings().paragraph4" />
-		<div class="half">
-			<mat-form-field>
-				<mat-label>Tip stroška</mat-label>
-				<mat-select formControlName="costType" required>
-					@for (type of costTypes(); track type.id) {
-						<mat-option [value]="type">{{ type.name | titlecase }}</mat-option>
-					}
-				</mat-select>
-				<mat-error *ngIf="costForm.controls.costType.invalid">Tip je obvezen.</mat-error>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Cena</mat-label>
-				<input formControlName="sumPrice" matInput type="number" />
-				<span matSuffix>€&nbsp;</span>
-				<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
-			</mat-form-field>
-		</div>
-		<app-label-manage (toggled)="showDetailInputs.set($event)" [showToggle]="true" title="Ostale podrobnosti" />
-		@if (showDetailInputs()) {
-			<div class="details" @expand @collapse>
-				<div class="half">
-					<mat-form-field>
-						<mat-label>Lokacija</mat-label>
-						<input #location formControlName="location" matInput placeholder="Petrol" />
-						<mat-hint [align]="'end'">{{ location.value.length }} / 255</mat-hint>
-					</mat-form-field>
-					<mat-form-field>
-						<mat-label>Kilometri</mat-label>
-						<input #location formControlName="odo" matInput type="number" />
-						<span matSuffix>km&nbsp;</span>
-					</mat-form-field>
-				</div>
-				<div class="half locations">
-					<mat-form-field>
-						<mat-label>Dolžina</mat-label>
-						<input formControlName="latitude" matInput type="number" />
-						<mat-icon matIconPrefix>share_location</mat-icon>
-					</mat-form-field>
-					<div id="lon">
-						<mat-form-field>
-							<mat-label>Širina</mat-label>
-							<input formControlName="longitude" matInput type="number" />
-						</mat-form-field>
-						<button (click)="openMapDialog()" mat-icon-button type="button">
-							<mat-icon>map</mat-icon>
-						</button>
-					</div>
-				</div>
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@if (loading()) {
+		<mat-spinner mode="indeterminate" />
+	} @else {
+		<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title [title]="strings().paragraph1" />
 				<mat-form-field>
-					<mat-label>Opis</mat-label>
-					<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
-					<textarea
-						#autosize="cdkTextareaAutosize"
-						#input
-						cdkAutosizeMaxRows="10"
-						cdkAutosizeMinRows="2"
-						cdkTextareaAutosize
-						formControlName="description"
-						matInput
-						maxlength="255"></textarea>
+					<mat-label>{{ strings().nameLabel }}</mat-label>
+					<input #name [placeholder]="strings().namePlaceholder" formControlName="name" matInput required />
+					<mat-error *ngIf="costForm.controls.name.invalid">Ime je obvezno.</mat-error>
+					<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
 				</mat-form-field>
-			</div>
-		}
-		@if (!onlyServices()) {
-			<app-label-manage (toggled)="showRefundInputs.set($event)" [showToggle]="true" title="Vračilo kupnine" />
-		}
-		@if (showRefundInputs()) {
-			<div class="details" @expand @collapse>
-				<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
+			</app-af-card>
+
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title [title]="strings().paragraph2" />
+				<app-input-date [datetimeFormControl]="costForm.controls.date" />
+			</app-af-card>
+
+			@if (onlyServices()) {
+				<app-af-card display="flex" [padding]="innerCardPadding()">
+					<app-af-title [title]="strings().paragraph3" />
+					<div class="service-items">
+						<mat-chip-listbox multiple>
+							@for (commonServiceItem of CommonServiceItemEnum | keyvalue; track commonServiceItem) {
+								<mat-chip-option
+									[selected]="selectedServiceItemNames.isSelected(commonServiceItem.key)"
+									(click)="selectedServiceItemNames.toggle(commonServiceItem.key)">
+									{{ commonServiceItem.key | translateServiceItemType }}
+								</mat-chip-option>
+							}
+							<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo</mat-chip-option>
+						</mat-chip-listbox>
+						@for (item of serviceItems; track item) {
+							<app-manage-cost-service-item-card
+								[sendCostServiceItem]="getAllServiceItems"
+								(costService)="updateServiceItems($event)"
+								(delete)="deleteCostServiceItem($index)"
+								[existingCostServiceItem]="item.id ? item : undefined"
+								[type]="item.type" />
+						}
+					</div>
+				</app-af-card>
+			}
+
+			<app-af-card display="grid" id="costTypeAndPrice" [padding]="innerCardPadding()">
+				<app-af-title class="full-width" [title]="strings().paragraph4" />
+				<mat-form-field>
+					<mat-label>Tip stroška</mat-label>
+					<mat-select formControlName="costType" required>
+						@for (type of costTypes(); track type.id) {
+							<mat-option [value]="type">{{ type.name | titlecase }}</mat-option>
+						}
+					</mat-select>
+					<mat-error *ngIf="costForm.controls.costType.invalid">Tip je obvezen.</mat-error>
+				</mat-form-field>
 				<mat-form-field>
 					<mat-label>Cena</mat-label>
-					<input formControlName="refundAmount" matInput type="number" />
+					<input formControlName="sumPrice" matInput type="number" />
 					<span matSuffix>€&nbsp;</span>
+					<mat-hint>Samodejno izračuna iz postavk.</mat-hint>
 				</mat-form-field>
-			</div>
-		}
-		<div class="cost-items-wrapper">
-			<div class="header">
-				<app-label-manage title="Postavke"></app-label-manage>
-				<button (click)="addCostItem()" mat-mini-fab type="button">
-					<mat-icon>add</mat-icon>
-				</button>
-			</div>
-			<div @costList class="cost-items">
-				@if (costItems().length > 0) {
-					<div class="tbl-header" @fadeOutCollapse @fadeInExpand>
-						<span>Ime</span>
-						<span>Cena na kos</span>
-						<span>Skupaj cena</span>
-						<span id="last"></span>
+			</app-af-card>
+
+			<app-af-card display="flex" id="otherInfo" [padding]="innerCardPadding()">
+				<app-af-title showToggle (toggledChange)="showDetailInputs.set($event)" title="Ostale podrobnosti" />
+				@if (showDetailInputs()) {
+					<div class="details" @expand @collapse>
+						<mat-form-field>
+							<mat-label>Lokacija</mat-label>
+							<input #location formControlName="location" matInput placeholder="Petrol" />
+							<mat-hint [align]="'end'">{{ location.value.length }} / 255</mat-hint>
+						</mat-form-field>
+						<mat-form-field>
+							<mat-label>Kilometri</mat-label>
+							<input #location formControlName="odo" matInput type="number" />
+							<span matSuffix>km&nbsp;</span>
+						</mat-form-field>
+						<mat-form-field>
+							<mat-label>Dolžina</mat-label>
+							<input formControlName="latitude" matInput type="number" />
+							<mat-icon matIconPrefix>share_location</mat-icon>
+						</mat-form-field>
+						<div id="lon">
+							<mat-form-field>
+								<mat-label>Širina</mat-label>
+								<input formControlName="longitude" matInput type="number" />
+							</mat-form-field>
+							<button (click)="openMapDialog()" mat-icon-button type="button">
+								<mat-icon>map</mat-icon>
+							</button>
+						</div>
+						<mat-form-field class="full-width">
+							<mat-label>Opis</mat-label>
+							<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+							<textarea
+								#autosize="cdkTextareaAutosize"
+								#input
+								cdkAutosizeMaxRows="10"
+								cdkAutosizeMinRows="2"
+								cdkTextareaAutosize
+								formControlName="description"
+								matInput
+								maxlength="255"></textarea>
+						</mat-form-field>
 					</div>
 				}
-				@for (cost of costItems(); track cost) {
-					<app-cost-item-card
-						@items
-						(edit)="editCostItem(cost, $index)"
-						(delete)="deleteCostItem($index)"
-						[costItem]="cost" />
-				} @empty {
-					<span>Nobena postavka ni dodana</span>
-				}
-			</div>
-		</div>
-	</form>
-</div>
-<button class="fixed-br" color="accent" form="costForm" mat-fab type="submit">
-	<mat-icon>save</mat-icon>
-</button>
+			</app-af-card>
+
+			@if (!onlyServices()) {
+				<app-af-card display="flex" id="refund" [padding]="innerCardPadding()">
+					<app-af-title showToggle (toggledChange)="showRefundInputs.set($event)" title="Vračilo kupnine" />
+					@if (showRefundInputs()) {
+						<div class="details" @expand @collapse>
+							<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
+							<mat-form-field>
+								<mat-label>Cena</mat-label>
+								<input formControlName="refundAmount" matInput type="number" />
+								<span matSuffix>€&nbsp;</span>
+							</mat-form-field>
+						</div>
+					}
+				</app-af-card>
+			}
+
+			<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-title showAdd (addClicked)="addCostItem()" title="Postavke" />
+				<app-af-grid padding="none" gridTemplateColumns="1fr">
+					@for (cost of costItems(); track cost) {
+						<app-cost-item-card
+							(edit)="editCostItem(cost, $index)"
+							(delete)="deleteCostItem($index)"
+							[costItem]="cost" />
+					} @empty {
+						<span>Nobena postavka ni dodana</span>
+					}
+				</app-af-grid>
+			</app-af-card>
+		</form>
+		@if (deviceSize.isHandset()) {
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		} @else {
+			<button class="fixed-br primary" form="form" mat-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		}
+	}
+</app-af-grid>

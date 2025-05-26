@@ -22,7 +22,6 @@ import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { CostItem } from '../entities/cost-item';
 import { MatDialog } from '@angular/material/dialog';
 import { AddCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/add-cost-item-dialog/add-cost-item-dialog.component';
@@ -45,8 +44,13 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
 import { BaseComponent } from '../../helpers/base-component';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 import { SelectLocationFromMapComponent } from '../../map/dialogs/select-location-from-map/select-location-from-map.component';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { Gap } from '../../shared/types/gap.type';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -64,7 +68,6 @@ import { SelectLocationFromMapComponent } from '../../map/dialogs/select-locatio
 		CdkTextareaAutosize,
 		MatSelect,
 		MatOption,
-		LabelManageComponent,
 		MatMiniFabButton,
 		CostItemCardComponent,
 		MatSuffix,
@@ -76,9 +79,14 @@ import { SelectLocationFromMapComponent } from '../../map/dialogs/select-locatio
 		KeyValuePipe,
 		TranslateServiceItemTypePipe,
 		MatIconButton,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
+	host: { class: 'selected-vehicle-page' },
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [fadeInExpand(300), fadeOutCollapse(300), ITEMS_ANIMATION, costListAnimation(), expand, collapse],
 })
@@ -87,6 +95,7 @@ export class ManageCostComponent extends BaseComponent {
 	showDetailInputs = signal(false);
 	showRefundInputs = signal(false);
 	costItems = signal<CostItem[]>([]);
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected vehicleId = input.required({
 		transform: (v) => numberAttribute(v, -1),
 	});
@@ -113,7 +122,6 @@ export class ManageCostComponent extends BaseComponent {
 		}
 	});
 	protected loading = signal(false);
-
 	protected location = inject(Location);
 	protected costApi = inject(CostRestApiService);
 	protected user = inject(UserService);
@@ -128,17 +136,21 @@ export class ManageCostComponent extends BaseComponent {
 		}
 	});
 	protected ignoreSelectionChange = false;
-
 	protected selectedServiceItemNames = new SelectionModel<string>(true);
 	protected serviceItems: CostServiceItem[] = [];
 	protected updatedServiceItems: CostServiceItem[] = [];
 	protected readonly CommonServiceItemEnum = CommonServiceItemEnum;
 	protected getAllServiceItems = new EventEmitter();
 	private dialog = inject(MatDialog);
-	private navBarProperties = inject(NavBarPropertiesService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
-		super();
+		super('medium', 'large');
+
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(this.loading());
+		});
+
 		this.costForm = new FormGroup<CostForm>({
 			costType: new FormControl(null, { nonNullable: true, validators: Validators.required }),
 			date: new FormControl(new Date(), { nonNullable: true, validators: [Validators.required] }),
@@ -162,14 +174,7 @@ export class ManageCostComponent extends BaseComponent {
 			}
 		});
 
-		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveCost());
-
-		effect(
-			() => {
-				this.navBarProperties.disableSaveButton.set(this.loading());
-			},
-			{ allowSignalWrites: true },
-		);
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveCost());
 
 		this.selectedServiceItemNames.changed.pipe(takeUntilDestroyed()).subscribe((change) => {
 			if (!this.ignoreSelectionChange) {

@@ -1,18 +1,5 @@
-mat-card {
-	padding: 1rem;
-	flex: 1;
-	order: 1;
-	cursor: revert !important;
-
-	&.no-circle {
-		max-width: unset;
-	}
-}
-
-div.cost-item-data {
-	display: grid;
-	gap: 1rem;
-	align-items: center;
+app-af-card {
+	--af-card-align-items: center;
 
 	@media screen and (max-width: 599.98px) {
 		grid-template-columns: 1fr 1fr 1fr;
@@ -51,8 +38,4 @@ div.cost-item-data {
 		flex-direction: row;
 		gap: 1rem;
 	}
-}
-
-:host {
-	display: flex;
 }

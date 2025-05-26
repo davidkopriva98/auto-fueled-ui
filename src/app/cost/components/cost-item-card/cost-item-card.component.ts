@@ -1,19 +1,19 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CostItem } from '../../entities/cost-item';
-import { MatCard } from '@angular/material/card';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 
 @Component({
 	selector: 'app-cost-item-card',
-	imports: [MatCard, MatIconButton, MatIcon],
+	imports: [MatIconButton, MatIcon, AfCardComponent],
 	templateUrl: './cost-item-card.component.html',
 	styleUrl: './cost-item-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostItemCardComponent {
-	costItem = input.required<CostItem>();
-	detailsView = input(false);
-	edit = output();
-	delete = output();
+	readonly costItem = input.required<CostItem>();
+	readonly detailsView = input(false);
+	readonly edit = output();
+	readonly delete = output();
 }
