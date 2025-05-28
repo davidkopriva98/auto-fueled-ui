@@ -14,7 +14,7 @@
 	a[mat-button].normal {
 		@include mat.button-overrides(
 			(
-				label-text-color: var(--mat-sys-on-surface),
+				text-label-text-color: var(--mat-sys-on-surface),
 			)
 		);
 	}
