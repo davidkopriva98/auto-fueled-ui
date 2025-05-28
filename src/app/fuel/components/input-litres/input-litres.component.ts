@@ -16,13 +16,16 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DeviceSizeService } from '../../../services/device-size.service';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { Gap } from '../../../shared/types/gap.type';
 
 @Component({
 	selector: 'app-input-litres',
 	templateUrl: './input-litres.component.html',
 	styleUrls: ['./input-litres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, MatButtonModule],
+	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, MatButtonModule, AfGridComponent],
 })
 export class InputLitresComponent {
 	readonly showConsumption = input(false, { transform: booleanAttribute });
@@ -31,14 +34,18 @@ export class InputLitresComponent {
 	readonly totalCostFormControl = input.required<FormControl<number | null>>();
 	readonly consumptionFormControl = input<FormControl<number | null>>();
 	readonly tripFormControl = input<FormControl<number | null>>();
-	readonly disableOnlinePrice = input(true);
+	readonly hideFindPetrolStationButton = input(true, { transform: booleanAttribute });
+	readonly disablePetrolStationFind = input(true, { transform: booleanAttribute });
 	readonly latitude = input<number>();
 	readonly longitude = input<number>();
 	readonly vehicleId = input.required<number>();
 
 	readonly calculateConsumption = output();
 	readonly selectedPetrolStation = output<string>();
-
+	protected deviceSize = inject(DeviceSizeService);
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
+	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
+	readonly gridRowGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'none' : 'small'));
 	private snackBar = inject(MatSnackBar);
 	private fuelPricesApi = inject(NearestFuelPricesRestApiService);
 	private bottomSheet = inject(MatBottomSheet);
@@ -86,13 +93,17 @@ export class InputLitresComponent {
 	}
 
 	tryFuelPriceFetch(): void {
-		if (!this.disableOnlinePrice() && this.latitude() && this.longitude() /*&& this.litresFormControl?.value*/) {
+		if (
+			!this.hideFindPetrolStationButton() &&
+			this.latitude() &&
+			this.longitude() /*&& this.litresFormControl?.value*/
+		) {
 			this.fetchPricePerLitre();
 		}
 	}
 
 	private fetchPricePerLitre(): void {
-		if (this.latitude() && this.longitude() && !this.disableOnlinePrice() && this.fuelType()) {
+		if (this.latitude() && this.longitude() && !this.hideFindPetrolStationButton() && this.fuelType()) {
 			this.fuelPricesApi.getNearestFuelPrice(this.latitude()!, this.longitude()!).subscribe({
 				next: (response) => {
 					if (response != null) {
