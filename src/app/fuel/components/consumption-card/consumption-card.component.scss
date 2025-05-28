@@ -26,13 +26,6 @@ a#link {
 
 #datetime {
 	grid-area: datetime;
-	display: grid;
-	grid-template-rows: repeat(2, 1fr);
-	grid-template-columns: auto 1fr;
-	column-gap: var(--af-gap-large);
-	grid-template-areas:
-		'icon date'
-		'icon time';
 	margin-right: auto;
 
 	#date {
@@ -70,9 +63,6 @@ a#link {
 
 #stops {
 	grid-area: stops;
-	display: grid;
-	padding: 0;
-	grid-row-gap: var(--af-gap-small);
 }
 
 #data {

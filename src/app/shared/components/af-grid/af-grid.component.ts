@@ -22,7 +22,7 @@ import { AlignItems } from '../../types/align-items.type';
 		'[class.af-grid--main-area]': 'applyMainGridArea()',
 		'[class]': '[gapClass(), gapColumnClass(), gapRowClass(), paddingClass()]',
 		'[style]':
-			'{"align-items": alignItems(), "grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows(), "padding-top": topPadding()}',
+			'{"align-items": alignItems(), "grid-template-areas": gridTemplateAreas(), "grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows(), "padding-top": topPadding()}',
 	},
 })
 export class AfGridComponent extends AfCommonGridPropertiesDirective {

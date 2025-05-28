@@ -1,9 +1,6 @@
 <app-af-card-with-dot [dot]="circlePosition()" [odd]="odd()" [padding]="padding()" class="cost-card" display="grid">
 	<a [routerLink]="[cost().id]" id="link"></a>
-	<div id="date">
-		<mat-icon>today</mat-icon>
-		<div>{{ cost().date | dateFns: 'd. MMM, yyyy' }}</div>
-	</div>
+	<app-af-label-value gap="half-ch" iconName="today" label="{{ cost().date | dateFns: 'd. MMM, yyyy' }}" />
 
 	@if (cost().sumPrice) {
 		<app-af-label-value

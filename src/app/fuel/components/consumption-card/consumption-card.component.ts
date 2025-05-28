@@ -15,6 +15,7 @@ import { roundTo } from 'round-to';
 import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 
 @Component({
 	selector: 'app-consumption-card',
@@ -33,6 +34,7 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 		NgOptimizedImage,
 		AfCardWithDotComponent,
 		AfLabelValueComponent,
+		AfGridComponent,
 	],
 })
 export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective {
