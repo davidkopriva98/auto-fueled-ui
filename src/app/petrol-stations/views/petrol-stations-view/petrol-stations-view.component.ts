@@ -13,11 +13,12 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { MatDialog } from '@angular/material/dialog';
 import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';
 import { take } from 'rxjs';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-petrol-stations-view',
@@ -54,7 +55,7 @@ export class PetrolStationsViewComponent extends BaseComponent {
 		return [];
 	});
 	readonly isLoading = this.petrolStationsResource.isLoading;
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 
 	constructor() {
 		super();
@@ -70,8 +71,8 @@ export class PetrolStationsViewComponent extends BaseComponent {
 	}
 
 	protected openCreateDialog() {
-		this.dialog
-			.open(CreatePetrolStationComponent, { maxWidth: '80vw' })
+		this.afDialog
+			.openDialog(CreatePetrolStationComponent, undefined, DesiredDialogWidth.EIGHTY)
 			.afterClosed()
 			.pipe(take(1))
 			.subscribe((result) => {

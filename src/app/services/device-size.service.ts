@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { map } from 'rxjs';
@@ -9,7 +9,6 @@ import { shareReplay } from 'rxjs/operators';
 })
 export class DeviceSizeService {
 	private breakpointObserver = inject(BreakpointObserver);
-
 	readonly isHandset = toSignal(
 		this.breakpointObserver.observe(Breakpoints.Handset).pipe(
 			takeUntilDestroyed(),
@@ -17,6 +16,7 @@ export class DeviceSizeService {
 			shareReplay(),
 		),
 	);
+	readonly dialogMaxWidth = computed(() => (this.isHandset() ? '100vw' : '80vw'));
 	readonly isTablet = toSignal(
 		this.breakpointObserver.observe(Breakpoints.Tablet).pipe(
 			takeUntilDestroyed(),

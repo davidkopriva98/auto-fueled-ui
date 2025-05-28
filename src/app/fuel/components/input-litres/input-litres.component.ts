@@ -8,7 +8,6 @@ import { SelectFuelPriceBottomSheetComponent } from '../select-fuel-price-bottom
 import { HttpErrorResponse } from '@angular/common/http';
 import { NearestFuelPricesRestApiService } from '../../../services/nearest-fuel-prices-rest-api.service';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,6 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 
 @Component({
 	selector: 'app-input-litres',
@@ -42,7 +42,7 @@ export class InputLitresComponent {
 	private snackBar = inject(MatSnackBar);
 	private fuelPricesApi = inject(NearestFuelPricesRestApiService);
 	private bottomSheet = inject(MatBottomSheet);
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private vehicleApi = inject(VehicleRestApiService);
 	private readonly vehicleResponse = rxResource({
 		request: () => this.vehicleId(),
@@ -137,7 +137,7 @@ export class InputLitresComponent {
 			this.selectedPetrolStation.emit(fuelPrices[0].name);
 			this.showCorrectFuelPrice(fuelPrices[0]);
 		} else if (fuelPrices.length > 1) {
-			const dialogRef = this.dialog.open(SelectFuelStationDialogComponent, {
+			const dialogRef = this.afDialog.openDialog(SelectFuelStationDialogComponent, {
 				data: { nearestStations: fuelPrices },
 			});
 

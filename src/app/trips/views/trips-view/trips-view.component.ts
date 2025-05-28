@@ -12,7 +12,6 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { MatDialog } from '@angular/material/dialog';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { FormsModule } from '@angular/forms';
 import { CreateTripComponent } from '../../dialogs/create-edit-trip/create-trip/create-trip.component';
@@ -23,6 +22,8 @@ import { AfSkeletonCardComponent } from '../../../shared/components/skeletons/af
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { TripCardComponent } from '../../components/trip-card/trip-card.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-trips-view',
@@ -50,7 +51,7 @@ import { TripCardComponent } from '../../components/trip-card/trip-card.componen
 	animations: [skeletonFadeOut],
 })
 export class TripsViewComponent extends BaseComponent {
-	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
 	readonly chipPadding = computed(() =>
 		this.deviceSize.isHandset()
 			? 'var(--af-gap-small) var(--af-gap-small) 0'
@@ -61,7 +62,7 @@ export class TripsViewComponent extends BaseComponent {
 	private tripsApiService = inject(TripsRestApiService);
 	private location = inject(Location);
 	private snackBar = inject(MatSnackBar);
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private readonly tripsResource = rxResource({
 		request: () => this.selectedLocationFilter() ?? '',
 		loader: (params) => this.tripsApiService.getAllTrips(params.request),
@@ -117,8 +118,8 @@ export class TripsViewComponent extends BaseComponent {
 	}
 
 	openCreateDialog() {
-		this.dialog
-			.open(CreateTripComponent, { maxWidth: '80vw', data: { allowTemporary: false } })
+		this.afDialog
+			.openDialog(CreateTripComponent, { data: { allowTemporary: false } }, DesiredDialogWidth.EIGHTY)
 			.afterClosed()
 			.pipe(take(1))
 			.subscribe((value) => {
@@ -129,8 +130,8 @@ export class TripsViewComponent extends BaseComponent {
 	}
 
 	openEditDialog(trip: Trip) {
-		this.dialog
-			.open(EditTripComponent, { maxWidth: '80vw', data: { allowTemporary: false, trip: trip } })
+		this.afDialog
+			.openDialog(EditTripComponent, { data: { allowTemporary: false, trip: trip } }, DesiredDialogWidth.EIGHTY)
 			.afterClosed()
 			.pipe(take(1))
 			.subscribe((value) => {

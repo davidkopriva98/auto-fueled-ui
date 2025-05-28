@@ -24,7 +24,6 @@ import { FileCardComponent } from '../../../files/components/file-card/file-card
 import { FilesRestApiService } from '../../../files/files-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { FileNamePipe } from '../../../files/pipes/file-name.pipe';
-import { MatDialog } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ConfirmDialogComponent } from '../../../dialogs/confirm-dialog/confirm-dialog.component';
 import { UploadFileBottomSheetComponent } from '../../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
@@ -37,6 +36,7 @@ import { RouterLink } from '@angular/router';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 
 @Component({
 	selector: 'app-cost-details-view',
@@ -106,13 +106,11 @@ export class CostDetailsViewComponent extends BaseComponent {
 	private filesApi = inject(FilesRestApiService);
 	private fileNamePipe = inject(FileNamePipe);
 	private snackbar = inject(MatSnackBar);
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private bottomSheet = inject(MatBottomSheet);
 
 	constructor() {
 		super('medium', 'large');
-
-		//this.navBarProperties.chooseFile.pipe(takeUntilDestroyed()).subscribe(() => this.openAddFile());
 
 		effect(() => {
 			this.getCostItem();
@@ -132,13 +130,11 @@ export class CostDetailsViewComponent extends BaseComponent {
 	}
 
 	protected confirmDeleteFile(fileName: string): void {
-		const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+		const dialogRef = this.afDialog.openDialog(ConfirmDialogComponent, {
 			data: {
 				title: 'Izbriši datoteko',
 				description: `Ali res želiš izbrisati datoteko ${this.fileNamePipe.transform(fileName)}?`,
 			},
-			maxWidth: '95vw',
-			disableClose: true,
 		});
 		dialogRef
 			.afterClosed()

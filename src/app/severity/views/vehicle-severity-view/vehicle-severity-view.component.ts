@@ -12,7 +12,7 @@ import { Severity } from '../../../entities/severity';
 import { SeverityRestApiService } from '../../services/severity-rest-api.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { ColourSeverityDialogComponent } from '../../dialogs/colour-severity-dialog/colour-severity-dialog.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ColourCardComponent } from '../../components/colour-card/colour-card.component';
@@ -26,6 +26,7 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 
 @Component({
 	selector: 'app-vehicle-severity-view',
@@ -58,7 +59,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 
 	protected snackbar = inject(MatSnackBar);
 	protected severityApi = inject(SeverityRestApiService);
-	protected dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 
 	constructor() {
 		super();
@@ -83,8 +84,8 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	}
 
 	addNewColour(): void {
-		this.dialog
-			.open(ColourSeverityDialogComponent, {
+		this.afDialog
+			.openDialog(ColourSeverityDialogComponent, {
 				data: { title: 'Dodaj novo barvo', vehicleId: this.vehicleId()! },
 			})
 			.afterClosed()
@@ -97,8 +98,8 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	}
 
 	editColour(severity: Severity): void {
-		this.dialog
-			.open(ColourSeverityDialogComponent, {
+		this.afDialog
+			.openDialog(ColourSeverityDialogComponent, {
 				data: { title: 'Uredi barvo', vehicleId: this.vehicleId()!, severity: severity },
 			})
 			.afterClosed()
@@ -111,8 +112,8 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	}
 
 	magicSeverity(): void {
-		this.dialog
-			.open(QuickCreateSeverityDialogComponent, {
+		this.afDialog
+			.openDialog(QuickCreateSeverityDialogComponent, {
 				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId()! },
 				width: smallerDialogWidth,
 				minWidth: smallerDialogMinWidth,

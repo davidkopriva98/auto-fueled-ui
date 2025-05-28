@@ -3,7 +3,6 @@ import { CostType } from '../../entities/cost-type';
 import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { CostTypeRowComponent } from '../../components/cost-type-row/cost-type-row.component';
-import { MatDialog } from '@angular/material/dialog';
 import { CostTypeRestApiService } from '../../services/cost-type-rest-api.service';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
 import { BaseComponent } from '../../../helpers/base-component';
@@ -19,6 +18,7 @@ import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-ty
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 
 @Component({
 	selector: 'app-cost-types-view',
@@ -41,7 +41,7 @@ import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-d
 })
 export class CostTypesViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(4, 1fr)'));
-	private matDialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private snackbar = inject(MatSnackBar);
 	private location = inject(Location);
 	private costTypeApi = inject(CostTypeRestApiService);
@@ -79,8 +79,8 @@ export class CostTypesViewComponent extends BaseComponent {
 	}
 
 	protected editCostType(costType: CostType): void {
-		this.matDialog
-			.open(EditCostTypeDialogComponent, {
+		this.afDialog
+			.openDialog(EditCostTypeDialogComponent, {
 				data: costType,
 				minWidth: smallerDialogMinWidth,
 				width: smallerDialogWidth,
@@ -94,8 +94,8 @@ export class CostTypesViewComponent extends BaseComponent {
 	}
 
 	protected addCostType(): void {
-		this.matDialog
-			.open(CreateCostTypeDialogComponent, {
+		this.afDialog
+			.openDialog(CreateCostTypeDialogComponent, {
 				minWidth: smallerDialogMinWidth,
 				width: smallerDialogWidth,
 			})

@@ -5,10 +5,11 @@ import { MatLineModule } from '@angular/material/core';
 import { DecimalPipe } from '@angular/common';
 import { MatListModule } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
-import { MatDialog } from '@angular/material/dialog';
 import { ConnectTripDialogComponent } from '../../../trips/dialogs/connect-trip-dialog/connect-trip-dialog.component';
 import { CreateTripComponent } from '../../../trips/dialogs/create-edit-trip/create-trip/create-trip.component';
 import { take } from 'rxjs';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-add-stop-consumption-bottom-sheet',
@@ -22,14 +23,16 @@ export class AddStopConsumptionBottomSheetComponent {
 	public data = inject<{ id: number; danglingStopsLitres: number }>(MAT_BOTTOM_SHEET_DATA);
 	showAdvancedTripOptions = signal(false);
 
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 
 	openConnectTripDialog(): void {
-		const dialogRef = this.dialog.open(ConnectTripDialogComponent, {
-			maxWidth: '95vw',
-			maxHeight: '95vh',
-			data: { vehicleId: this.data.id },
-		});
+		const dialogRef = this.afDialog.openDialog(
+			ConnectTripDialogComponent,
+			{
+				data: { vehicleId: this.data.id },
+			},
+			DesiredDialogWidth.NINETY_FIVE,
+		);
 		dialogRef
 			.afterOpened()
 			.pipe(take(1))
@@ -37,8 +40,12 @@ export class AddStopConsumptionBottomSheetComponent {
 	}
 
 	openCreateNewTripDialog(): void {
-		this.dialog
-			.open(CreateTripComponent, { maxWidth: '80vw', data: { allowTemporary: true, vehicleId: this.data.id } })
+		this.afDialog
+			.openDialog(
+				CreateTripComponent,
+				{ data: { allowTemporary: true, vehicleId: this.data.id } },
+				DesiredDialogWidth.EIGHTY,
+			)
 			.afterOpened()
 			.pipe(take(1))
 			.subscribe(() => {

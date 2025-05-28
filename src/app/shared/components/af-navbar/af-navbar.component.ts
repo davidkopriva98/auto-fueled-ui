@@ -4,12 +4,13 @@ import { MatIcon } from '@angular/material/icon';
 import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
-import { MatDialog } from '@angular/material/dialog';
 import { CreateVehicleComponent } from '../../../vehicle/dialogs/create-edit-vehicle/create-vehicle/create-vehicle.component';
 import { InfoRestApiService } from '../../../services/api/info-rest-api.service';
 import packageJson from '../../../../../package.json';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { AfNavbarService } from '../../services/af-navbar.service';
+import { AfDialogService } from '../../services/af-dialog.service';
+import { DesiredDialogWidth } from '../../enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-af-navbar',
@@ -40,14 +41,13 @@ export class AfNavbarComponent {
 	protected deviceSizeService = inject(DeviceSizeService);
 	protected afNavbar = inject(AfNavbarService);
 	protected readonly frontVersion = packageJson.version;
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private infoApi = inject(InfoRestApiService);
 	protected readonly backVersion = rxResource({
 		loader: () => this.infoApi.getInfo(),
 	});
 
 	openCreateNewVehicleDialog(): void {
-		//TODO change max width based on device
-		this.dialog.open(CreateVehicleComponent, { maxWidth: '80vw' });
+		this.afDialog.openDialog(CreateVehicleComponent, undefined, DesiredDialogWidth.EIGHTY);
 	}
 }

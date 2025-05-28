@@ -123,7 +123,7 @@ export const appConfig: ApplicationConfig = {
 				restoreFocus: false,
 				autoFocus: 'dialog',
 				closeOnNavigation: true,
-				/*minWidth: '600px',*/
+				panelClass: 'af-dialog-panel',
 			},
 		},
 		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },

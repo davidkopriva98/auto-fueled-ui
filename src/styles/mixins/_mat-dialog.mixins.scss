@@ -1,11 +1,12 @@
 @use '@angular/material' as mat;
 
 @mixin overrides() {
-	@include -max-size();
+	@include -generic-properties();
+	@include -max-sizes();
 }
 
-@mixin -max-size() {
-	.mat-mdc-dialog-panel {
+@mixin -generic-properties() {
+	.af-dialog-panel {
 		@include mat.dialog-overrides(
 			(
 				container-max-width: '100vw',
@@ -18,7 +19,69 @@
 				(
 					container-min-width: '80vw',
 					container-small-max-width: '100vw',
+				)
+			);
+		}
+	}
+}
+
+@mixin -max-sizes() {
+	@media (max-width: 599.98px) {
+		.af-dialog-panel--100,
+		.af-dialog-panel--95,
+		.af-dialog-panel--80 {
+			height: 100%;
+			@include mat.dialog-overrides(
+				(
+					container-max-width: '100vw',
+					container-min-width: '100vw',
 					container-shape: '0',
+				)
+			);
+
+			.mat-mdc-dialog-content {
+				max-height: unset;
+			}
+		}
+
+		.af-dialog-panel--map {
+			width: 100vw;
+			height: 100vh;
+			@include mat.dialog-overrides(
+				(
+					container-shape: '0',
+				)
+			);
+		}
+	}
+
+	@media (min-width: 600px) {
+		.af-dialog-panel--100 {
+			@include mat.dialog-overrides(
+				(
+					container-max-width: '100vw',
+				)
+			);
+		}
+
+		.af-dialog-panel--95 {
+			max-height: 95vh;
+			@include mat.dialog-overrides(
+				(
+					container-max-width: '95vw',
+				)
+			);
+		}
+
+		.af-dialog-panel--map {
+			height: 95vh;
+			width: 95vw;
+		}
+
+		.af-dialog-panel--80 {
+			@include mat.dialog-overrides(
+				(
+					container-max-width: '80vw',
 				)
 			);
 		}

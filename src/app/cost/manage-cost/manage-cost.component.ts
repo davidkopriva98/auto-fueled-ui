@@ -23,7 +23,6 @@ import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
 import { CostItem } from '../entities/cost-item';
-import { MatDialog } from '@angular/material/dialog';
 import { AddCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/add-cost-item-dialog/add-cost-item-dialog.component';
 import { CostItemCardComponent } from '../components/cost-item-card/cost-item-card.component';
 import { collapse, expand, fadeInExpand, fadeOutCollapse } from '../../animations/animations';
@@ -51,6 +50,8 @@ import { AfCardComponent } from '../../shared/components/af-card/af-card.compone
 import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
 import { Gap } from '../../shared/types/gap.type';
 import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { AfDialogService } from '../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -141,7 +142,7 @@ export class ManageCostComponent extends BaseComponent {
 	protected updatedServiceItems: CostServiceItem[] = [];
 	protected readonly CommonServiceItemEnum = CommonServiceItemEnum;
 	protected getAllServiceItems = new EventEmitter();
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
@@ -187,8 +188,8 @@ export class ManageCostComponent extends BaseComponent {
 	}
 
 	openMapDialog(): void {
-		this.dialog
-			.open(SelectLocationFromMapComponent, { width: 'var(--map-dialog-width)', height: 'var(--map-dialog-height)' })
+		this.afDialog
+			.openDialog(SelectLocationFromMapComponent, undefined, DesiredDialogWidth.MAP)
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
 			.subscribe((result) => {
@@ -221,8 +222,8 @@ export class ManageCostComponent extends BaseComponent {
 	}
 
 	protected addCostItem(): void {
-		this.dialog
-			.open(AddCostItemDialogComponent, { width: smallerDialogWidth, minWidth: smallerDialogMinWidth })
+		this.afDialog
+			.openDialog(AddCostItemDialogComponent, { width: smallerDialogWidth, minWidth: smallerDialogMinWidth })
 			.afterClosed()
 			.subscribe((value: CostItem | undefined) => {
 				if (value != undefined) {
@@ -233,8 +234,12 @@ export class ManageCostComponent extends BaseComponent {
 	}
 
 	protected editCostItem(costItem: CostItem, index: number): void {
-		this.dialog
-			.open(EditCostItemDialogComponent, { data: costItem, width: smallerDialogWidth, minWidth: smallerDialogMinWidth })
+		this.afDialog
+			.openDialog(EditCostItemDialogComponent, {
+				data: costItem,
+				width: smallerDialogWidth,
+				minWidth: smallerDialogMinWidth,
+			})
 			.afterClosed()
 			.subscribe((value: CostItem | undefined) => {
 				if (value != undefined) {

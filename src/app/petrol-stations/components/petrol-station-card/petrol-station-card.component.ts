@@ -3,8 +3,9 @@ import { PetrolStation } from '../../../entities/petrol-station';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatDialog } from '@angular/material/dialog';
 import { EditPetrolStationComponent } from '../../dialogs/create-edit-petrol-station/edit-petrol-station/edit-petrol-station.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-petrol-station-card',
@@ -16,9 +17,9 @@ import { EditPetrolStationComponent } from '../../dialogs/create-edit-petrol-sta
 export class PetrolStationCardComponent {
 	readonly petrolStation = input.required<PetrolStation>();
 
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 
 	protected openEditDialog() {
-		this.dialog.open(EditPetrolStationComponent, { maxWidth: '80vw', data: this.petrolStation() });
+		this.afDialog.openDialog(EditPetrolStationComponent, { data: this.petrolStation() }, DesiredDialogWidth.EIGHTY);
 	}
 }
