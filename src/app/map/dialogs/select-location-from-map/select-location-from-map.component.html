@@ -3,7 +3,7 @@
 		@defer (on immediate) {
 			<app-open-layers-map-select (selectedLatLon)="selectedLocation.set($event)" />
 		} @loading {
-			<mtx-loader />
+			<mat-spinner />
 		}
 	</div>
 </mat-dialog-content>

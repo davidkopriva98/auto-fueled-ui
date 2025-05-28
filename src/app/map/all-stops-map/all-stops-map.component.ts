@@ -9,6 +9,7 @@ import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../helpers/base-component';
 import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../shared/components/af-no-data/af-no-data.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-all-stops-map',
@@ -22,6 +23,7 @@ import { AfNoDataComponent } from '../../shared/components/af-no-data/af-no-data
 		MatBottomSheetModule,
 		AfGridComponent,
 		AfNoDataComponent,
+		MatProgressSpinner,
 	],
 	host: { class: 'selected-vehicle-page selected-vehicle-page--flex' },
 })

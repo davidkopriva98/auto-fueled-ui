@@ -3,7 +3,7 @@
 </div>
 <div mat-dialog-content>
 	@if (loading()) {
-		<mtx-loader />
+		<mat-spinner />
 	} @else {
 		<div class="data">
 			@for (stop of stops; track stop.id) {

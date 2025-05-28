@@ -13,6 +13,7 @@ import { SelectTripsComponent } from '../../components/select-trips/select-trips
 import { Trip } from '../../entities/trip';
 import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-connect-trip-dialog',
@@ -24,6 +25,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 		MtxLoader,
 		SelectTripsComponent,
 		MatDialogClose,
+		MatProgressSpinner,
 	],
 	templateUrl: './connect-trip-dialog.component.html',
 	styleUrl: './connect-trip-dialog.component.scss',

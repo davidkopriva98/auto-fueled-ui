@@ -15,6 +15,7 @@ import {
 	MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatButton } from '@angular/material/button';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-select-stop-to-edit-dialog',
@@ -32,6 +33,7 @@ import { MatButton } from '@angular/material/button';
 		MatButton,
 		MatDialogActions,
 		MatDialogClose,
+		MatProgressSpinner,
 	],
 })
 export class SelectStopToEditDialogComponent {

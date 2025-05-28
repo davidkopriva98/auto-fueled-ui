@@ -9,13 +9,22 @@ import { MatButtonModule } from '@angular/material/button';
 import { TyreCardComponent } from '../components/tyre-card/tyre-card.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-all-tyres',
 	templateUrl: './all-tyres.component.html',
 	styleUrls: ['./all-tyres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MtxLoaderModule, TyreCardComponent, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
+	imports: [
+		MtxLoaderModule,
+		TyreCardComponent,
+		MatButtonModule,
+		RouterLink,
+		MatIconModule,
+		NgOptimizedImage,
+		MatProgressSpinner,
+	],
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class AllTyresComponent implements OnInit {

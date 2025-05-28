@@ -28,6 +28,7 @@ import { NominatimGeocode } from '../entities/NominatimGeocode';
 import { RouteSelectComponent } from '../components/route-select/route-select.component';
 import { PartRouteTypeSelectComponent } from '../components/part-route-type-select/part-route-type-select.component';
 import { BaseComponent } from '../../helpers/base-component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-directions-map',
@@ -44,6 +45,7 @@ import { BaseComponent } from '../../helpers/base-component';
 		GeocodeSelectComponent,
 		RouteSelectComponent,
 		PartRouteTypeSelectComponent,
+		MatProgressSpinner,
 	],
 	templateUrl: './directions-map.component.html',
 	styleUrl: './directions-map.component.scss',

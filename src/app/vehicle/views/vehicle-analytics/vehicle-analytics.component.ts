@@ -15,6 +15,7 @@ import { BaseComponent } from '../../../helpers/base-component';
 import { SafeUrl } from '@angular/platform-browser';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-vehicle-analytics',
@@ -32,6 +33,7 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 		MatSidenavModule,
 		AfGridComponent,
 		AfLabelValueComponent,
+		MatProgressSpinner,
 	],
 	host: { class: 'selected-vehicle-page' },
 })

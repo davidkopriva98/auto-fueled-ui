@@ -1,6 +1,6 @@
 <app-af-grid applyMainGridArea>
 	@if (loading()) {
-		<mtx-loader />
+		<mat-spinner />
 	} @else {
 		<app-open-layers-map [points]="stops" />
 		@if (displayError) {
