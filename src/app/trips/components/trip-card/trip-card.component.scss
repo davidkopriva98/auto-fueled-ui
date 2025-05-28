@@ -1,21 +1,14 @@
-mat-card {
-	padding: 1rem;
-	flex-direction: row;
+app-af-card {
+	--af-grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	align-items: center;
+	justify-items: center;
 }
 
 div.actions {
 	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-}
-
-div.main {
-	flex: 1;
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-	gap: 1rem;
-	align-items: center;
-	justify-items: center;
+	flex-direction: row;
+	gap: var(--af-gap-medium);
+	justify-self: flex-end;
 }
 
 img {
@@ -26,11 +19,14 @@ img {
 .driven {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--af-gap-small);
 }
 
 span#name {
 	grid-column: span 2;
+}
+div.actions {
+	grid-column: 2/3;
 }
 
 section#startFinish {
