@@ -1,0 +1,10 @@
+<app-trip-card [trip]="trip()" neutral showActionButtons="false" />
+<div class="vertical-buttons">
+	<button (click)="tripUsed.set(tripUsed() + 1)" mat-icon-button type="button">
+		<mat-icon>add</mat-icon>
+	</button>
+	{{ tripUsed() }}
+	<button (click)="tripUsed.set(tripUsed() - 1)" [disabled]="tripUsed() <= 0" mat-icon-button type="button">
+		<mat-icon>remove</mat-icon>
+	</button>
+</div>
