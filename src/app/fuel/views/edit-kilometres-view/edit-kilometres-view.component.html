@@ -43,11 +43,7 @@
 				<app-af-title (toggledChange)="showAdvancedSettings.set($event)" showToggle title="Napredne nastavitve" />
 				@if (showAdvancedSettings()) {
 					<div @fadeSlideInOut id="advanced">
-						<mat-slide-toggle
-							(change)="firstFuelToggled()"
-							class="spaced-label"
-							color="accent"
-							formControlName="firstFuel">
+						<mat-slide-toggle (change)="firstFuelToggled()" class="spaced-label" formControlName="firstFuel">
 							Prvo polno tankanje
 						</mat-slide-toggle>
 					</div>

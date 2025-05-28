@@ -61,7 +61,7 @@
 			type="button">
 			<mat-icon>cancel</mat-icon>
 		</button>
-		<mat-spinner *ngIf="loadingCountry" [diameter]="24" color="primary" matSuffix></mat-spinner>
+		<mat-spinner *ngIf="loadingCountry" [diameter]="24" matSuffix></mat-spinner>
 		<mat-autocomplete #auto1="matAutocomplete" [displayWith]="displayCountry" autoActiveFirstOption>
 			<mat-option *ngFor="let country of filteredCountriesOfficial | async" [value]="country">
 				{{ country.country }}
