@@ -19,9 +19,9 @@ import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { sl } from 'date-fns/locale';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { provideAnimations } from '@angular/platform-browser/animations';
-import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { checkAuthStateV2 } from './helpers/check-auth-state.helper';
+import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -81,6 +81,7 @@ export const appConfig: ApplicationConfig = {
 				audience: 'https://dev-q80phasdefrqqaqh.eu.auth0.com/api/v2/',
 				scope: 'email',
 			},
+			useRefreshTokens: true,
 			httpInterceptor: {
 				allowedList: [
 					{
@@ -122,6 +123,7 @@ export const appConfig: ApplicationConfig = {
 				restoreFocus: false,
 				autoFocus: 'dialog',
 				closeOnNavigation: true,
+				panelClass: 'af-dialog-panel',
 			},
 		},
 		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },

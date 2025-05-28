@@ -1,0 +1,36 @@
+.af-card-with-dot {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	flex: 1;
+
+	&--odd {
+		justify-content: flex-start;
+	}
+}
+
+.af-card-dot {
+	z-index: 1;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background-color: var(--mat-sys-surface-container-low);
+
+	&--left {
+		order: 0;
+		margin-right: 8px;
+	}
+
+	&--right {
+		order: 2;
+		margin-left: 8px;
+	}
+}
+
+.af-card-next-to-dot {
+	max-width: unset;
+	&:not(.no-dot) {
+		max-width: 594px;
+		order: 1;
+	}
+}

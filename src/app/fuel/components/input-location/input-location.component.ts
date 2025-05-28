@@ -1,4 +1,15 @@
-import { Component, DestroyRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import {
+	Component,
+	computed,
+	DestroyRef,
+	effect,
+	EventEmitter,
+	inject,
+	input,
+	Input,
+	OnInit,
+	Output,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { PetrolStation } from '../../../entities/petrol-station';
@@ -18,8 +29,13 @@ import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialogRef } from '@angular/material/dialog';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
+import { DeviceSizeService } from '../../../services/device-size.service';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { Gap } from '../../../shared/types/gap.type';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 
 @Component({
 	selector: 'app-input-location',
@@ -37,6 +53,7 @@ import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-loca
 		MatOptionModule,
 		MatProgressSpinnerModule,
 		AsyncPipe,
+		AfGridComponent,
 	],
 })
 export class InputLocationComponent implements OnInit {
@@ -45,7 +62,8 @@ export class InputLocationComponent implements OnInit {
 	@Input() locationFormControl?: FormControl<string | null>;
 	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
 	@Input() countryCodeFormControl?: FormControl<Country | null>;
-	@Input() selectedPetrolStation?: EventEmitter<string>;
+	//@Input() selectedPetrolStation?: EventEmitter<string>;
+	readonly petrolStationNameFromPrice = input<string>();
 	@Input() autoGetLocation: boolean = true;
 	@Output() gpsDisabled = new EventEmitter<boolean>();
 	petrolStations: PetrolStation[] = [];
@@ -55,12 +73,16 @@ export class InputLocationComponent implements OnInit {
 	loadingCountry = false;
 	@Input({ required: true }) vehicleId!: number;
 	protected isGpsDisabled = false;
-
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
+	private deviceSize = inject(DeviceSizeService);
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
+	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
+	readonly gridRowGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'none' : 'small'));
+	private mapDialogRef: MatDialogRef<SelectLocationFromMapComponent> | undefined;
 
 	constructor() {
 		countries.registerLocale(countryDataSl);
@@ -68,14 +90,26 @@ export class InputLocationComponent implements OnInit {
 		for (const [key, value] of Object.entries(countries.getNames('sl'))) {
 			this.countriesOfficial.push({ countryCode: key, country: value });
 		}
+
+		effect(() => {
+			if (this.petrolStationNameFromPrice()) {
+				const correctStation = this.petrolStations.find((petrolStation) =>
+					this.petrolStationNameFromPrice()!.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
+				);
+				if (correctStation) {
+					this.petrolStationFormControl?.setValue(correctStation);
+				}
+			}
+		});
 	}
 
 	openMapDialog(): void {
-		this.dialog
-			.open(SelectLocationFromMapComponent, { width: 'var(--map-dialog-width)', height: 'var(--map-dialog-height)' })
+		this.mapDialogRef = this.afDialog.openDialog(SelectLocationFromMapComponent, undefined, DesiredDialogWidth.MAP);
+		this.mapDialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
 			.subscribe((result) => {
+				this.mapDialogRef = undefined;
 				if (result !== undefined) {
 					this.latitudeFormControl!.setValue(+result[1]);
 					this.longitudeFormControl!.setValue(+result[0]);
@@ -85,17 +119,6 @@ export class InputLocationComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.selectedPetrolStation?.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
-			if (value !== undefined) {
-				const correctStation = this.petrolStations.find((petrolStation) =>
-					value.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
-				);
-				if (correctStation) {
-					this.petrolStationFormControl?.setValue(correctStation);
-				}
-			}
-		});
-
 		this.petrolStationApi.getAllPetrolStations(false).subscribe({
 			next: (response) => {
 				this.petrolStations = response;

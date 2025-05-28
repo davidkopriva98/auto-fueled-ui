@@ -11,5 +11,5 @@ import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CostServiceItemCardComponent {
-	costServiceItem = input.required<CostServiceItem>();
+	readonly costServiceItem = input.required<CostServiceItem>();
 }

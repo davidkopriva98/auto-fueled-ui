@@ -10,13 +10,22 @@ import { TyreChangeCardComponent } from '../components/tyre-change-card/tyre-cha
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 import { MatDialog } from '@angular/material/dialog';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-all-changes',
 	templateUrl: './all-changes.component.html',
 	styleUrls: ['./all-changes.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MtxLoaderModule, TyreChangeCardComponent, MatButtonModule, RouterLink, MatIconModule, NgOptimizedImage],
+	imports: [
+		MtxLoaderModule,
+		TyreChangeCardComponent,
+		MatButtonModule,
+		RouterLink,
+		MatIconModule,
+		NgOptimizedImage,
+		MatProgressSpinner,
+	],
 	animations: [ITEMS_ANIMATION, LIST_ANIMATION()],
 })
 export class AllChangesComponent implements OnInit {
@@ -28,6 +37,8 @@ export class AllChangesComponent implements OnInit {
 	protected snackbar = inject(MatSnackBar);
 	protected tyreChangeApi = inject(TyreChangeRestApiService);
 	protected location = inject(Location);
+
+	//TODO private afDialog = inject(AfDialogService);
 	protected dialog = inject(MatDialog);
 
 	constructor() {}

@@ -1,0 +1,91 @@
+@media screen and (min-width: 960px) {
+	app-consumption-card:nth-child(odd) {
+		width: calc(50% + 15px);
+		justify-content: flex-end;
+	}
+	app-consumption-card:nth-child(odd):not(:first-child) {
+		margin-top: -80px;
+	}
+	app-consumption-card:nth-child(even) {
+		width: calc(50% + 15px);
+		margin-left: auto;
+		margin-top: -80px;
+		justify-content: flex-start;
+	}
+}
+
+/*
+@use '../../style/all-list';
+@import '../../../styles/mixins';
+@import '../../../styles/wrappers';
+
+.main-view {
+	@include list-wrapper();
+	padding-bottom: 2rem;
+}
+
+.list__fuel-consumption {
+	@include limit-width(2rem);
+	position: relative;
+
+	@media screen and (min-width: 960px) {
+		app-consumption-card.consumption-card:nth-child(odd) {
+			margin-right: calc(50% - 18px);
+		}
+		app-consumption-card.consumption-card:nth-child(odd):not(:first-child) {
+			margin-top: -80px;
+		}
+		app-consumption-card.consumption-card:nth-child(even) {
+			margin-left: calc(50% - 12px);
+			margin-top: -80px;
+		}
+
+		!* Skeletons *!
+		app-skeleton-vehicle-card.consumption-card:nth-child(odd) {
+			margin-right: calc(55% - 18px);
+		}
+		app-skeleton-vehicle-card.consumption-card:nth-child(odd):not(:first-child) {
+			margin-top: -80px;
+		}
+		app-skeleton-vehicle-card.consumption-card:nth-child(even) {
+			margin-left: calc(55% - 12px);
+			margin-top: -80px;
+		}
+	}
+}
+
+.centre-divider {
+	position: absolute;
+	left: calc(50% + 2px);
+	top: 3rem;
+	height: calc(100% - 6rem);
+	width: 2px;
+	background-color: rgba(0, 0, 0, 0.12);
+	z-index: -1;
+}
+
+:host {
+	overflow: hidden;
+}
+
+#vehicle-stats-w-button {
+	position: absolute;
+	z-index: 2;
+	width: 100vw;
+
+	display: flex;
+	flex-direction: column;
+
+	#details-emerge {
+		align-self: center;
+		top: -20px;
+	}
+}
+
+.actions {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
+}
+*/

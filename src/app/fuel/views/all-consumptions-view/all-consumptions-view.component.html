@@ -1,0 +1,47 @@
+@if (isLoading()) {
+	<app-af-skeleton-special-grid-cards
+		[padding]="gridPadding()"
+		@skeletonFadeOut
+		applyMainGridArea
+		numOfLines="4"
+		gridTemplateColumns="1fr"
+		skeletonHeight="auto" />
+}
+<app-af-grid #consumptionGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@for (fuel of consumptions(); track fuel.id) {
+		<app-consumption-card
+			[odd]="$odd"
+			[padding]="gridPadding()"
+			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
+			[consumption]="fuel"
+			[petrolStations]="petrolStations()"
+			[prevConsumption]="getConsumptionByIndex($index)"
+			[severity]="severities()"
+			[sortDescending]="sortDescending()"
+			class="consumption-card" />
+	} @empty {
+		<app-af-no-data
+			[unlimitedWidth]="!this.deviceSize.isHandset()"
+			imgHeight="512"
+			imgSrc="../../../../assets/gas-station.png"
+			imgWidth="512"
+			subtitle="Dodaj novo tankanje"
+			title="Nobeno tankanje goriva še ni dodano." />
+	}
+</app-af-grid>
+@if (deviceSize.isHandset()) {
+	<button (click)="openBottomSheet()" class="fixed-br primary" mat-mini-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+} @else {
+	<button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+}
+<ng-template #addButton>
+	@if (isChristmasTime()) {
+		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</ng-template>

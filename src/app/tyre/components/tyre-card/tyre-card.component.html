@@ -31,7 +31,7 @@
 			<a [routerLink]="['..', 'edit', tyre.id]" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</a>
-			<button [disabled]="true" color="warn" mat-icon-button>
+			<button [disabled]="true" mat-icon-button>
 				<mat-icon>delete</mat-icon>
 			</button>
 			<button (click)="retireTyre()" [disabled]="tyre.onVehicle" mat-icon-button>

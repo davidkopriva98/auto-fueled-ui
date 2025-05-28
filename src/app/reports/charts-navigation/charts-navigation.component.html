@@ -1,12 +1,8 @@
-<div class="content-wrapper">
+<app-af-grid allowOverflow="false" applyMainGridArea gap="none" gridTemplateRows="1fr auto" padding="none">
 	<div class="chart-container">
 		<router-outlet />
 	</div>
-	<nav
-		[class.middle-space]="deviceSize.isSmallScreen()"
-		[tabPanel]="tabPanel"
-		class="inverted-indicator middle-space"
-		mat-tab-nav-bar>
+	<nav [tabPanel]="tabPanel" class="inverted-indicator middle-space" mat-tab-nav-bar>
 		<a
 			(click)="activeLink = 'consumption'"
 			[active]="activeLink == 'consumption'"
@@ -15,9 +11,6 @@
 			routerLink="consumption">
 			{{ 'consumption' | chartType | uppercase }}
 		</a>
-		@if (deviceSize.isSmallScreen()) {
-			<div id="spacer"></div>
-		}
 		<a
 			(click)="activeLink = 'fuel-price'"
 			[active]="activeLink == 'fuel-price'"
@@ -28,4 +21,4 @@
 		</a>
 	</nav>
 	<mat-tab-nav-panel #tabPanel />
-</div>
+</app-af-grid>

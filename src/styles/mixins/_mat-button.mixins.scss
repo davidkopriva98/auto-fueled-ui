@@ -1,0 +1,81 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -icon-raised-button();
+	@include -tertiary-raised-button();
+	@include -tertiary-fab();
+	@include -primary-raised-button();
+	@include -primary-fab();
+	@include -black-button();
+}
+
+@mixin -black-button() {
+	button[mat-button].normal,
+	a[mat-button].normal {
+		@include mat.button-overrides(
+			(
+				text-label-text-color: var(--mat-sys-on-surface),
+			)
+		);
+	}
+}
+
+@mixin -primary-raised-button() {
+	button[mat-raised-button].primary {
+		@include mat.button-overrides(
+			(
+				protected-container-color: var(--mat-sys-primary),
+				protected-label-text-color: var(--mat-sys-on-primary),
+			)
+		);
+	}
+}
+@mixin -primary-fab() {
+	button[mat-fab].primary,
+	button[mat-mini-fab].primary {
+		@include mat.fab-overrides(
+			(
+				container-color: var(--mat-sys-primary),
+				small-container-color: var(--mat-sys-primary),
+				foreground-color: var(--mat-sys-on-primary),
+				small-foreground-color: var(--mat-sys-on-primary),
+			)
+		);
+	}
+}
+
+@mixin -tertiary-raised-button() {
+	button[mat-raised-button].tertiary {
+		@include mat.button-overrides(
+			(
+				protected-container-color: var(--mat-sys-tertiary-container),
+				protected-label-text-color: var(--mat-sys-on-tertiary-container),
+			)
+		);
+	}
+}
+@mixin -tertiary-fab() {
+	button[mat-fab].tertiary,
+	button[mat-mini-fab].tertiary {
+		@include mat.fab-overrides(
+			(
+				container-color: var(--mat-sys-tertiary-container),
+				small-container-color: var(--mat-sys-tertiary-container),
+			)
+		);
+	}
+}
+
+@mixin -icon-raised-button() {
+	button[mat-icon-button].raised-like,
+	a[mat-icon-button].raised-like {
+		background-color: var(--mdc-protected-button-container-color, var(--mat-sys-surface));
+		transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+		box-shadow: var(--mdc-protected-button-container-elevation-shadow, var(--mat-sys-level1));
+		@include mat.icon-button-overrides(
+			(
+				icon-color: var(--mdc-protected-button-label-text-color, var(--mat-sys-primary)),
+			)
+		);
+	}
+}

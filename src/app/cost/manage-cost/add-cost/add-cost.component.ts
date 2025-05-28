@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ManageCostComponent } from '../manage-cost.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
@@ -9,12 +9,14 @@ import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
-import { PageMode } from '../../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-add-cost',
@@ -32,7 +34,6 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		CdkTextareaAutosize,
 		MatSelect,
 		MatOption,
-		LabelManageComponent,
 		MatMiniFabButton,
 		CostItemCardComponent,
 		MatSuffix,
@@ -44,6 +45,10 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 		KeyValuePipe,
 		TranslateServiceItemTypePipe,
 		MatIconButton,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -52,19 +57,6 @@ import { PageMode } from '../../../helpers/page-mode.enum';
 export class AddCostComponent extends ManageCostComponent {
 	constructor() {
 		super();
-
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: true,
-					mode: 'vehicle-details',
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.CREATE_EDIT_COST,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
 	}
 
 	protected override saveCost() {

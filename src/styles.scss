@@ -1,26 +1,82 @@
-@use 'styles/overrides/scrollbar.override';
-@use 'styles/overrides/nav-tabs.override';
-@use 'styles/overrides/mat-icon.override';
-@use 'styles/overrides/bottom-sheet.override';
-@use 'styles/overrides/mat-form-field.override';
-@use 'styles/overrides/mat-tabs.override';
-@use 'styles/dimensions';
-@use 'styles/keyframes';
 @use 'node_modules/ol/ol.css';
+
+@use 'styles/af-properties' as af-properties;
+
+@include af-properties.af();
+
+//NEW
 
 html,
 body {
-	height: 100%;
-	background-color: #fafafa;
-}
-body {
+	height: 100vh;
 	margin: 0;
-	font-family: Roboto, 'Helvetica Neue', sans-serif;
 }
 
-router-outlet + * {
+.no-margin {
+	margin: 0;
+}
+
+.spacer {
 	flex: 1;
 }
+
+.af-dialog {
+	width: 100%;
+}
+
+.page-column {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	flex: 1;
+}
+
+.selected-vehicle-page {
+	display: grid;
+	grid-template-areas: 'main';
+	overflow: hidden;
+	background: inherit;
+
+	&--flex {
+		flex: 1;
+	}
+}
+
+.image-with-text {
+	display: flex;
+	flex: 1;
+	grid-column: 1/100;
+	position: relative;
+	overflow: hidden;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	margin: auto;
+
+	img {
+		max-width: 30vw;
+		max-height: 30vw;
+	}
+}
+
+span.headline {
+	font-size: var(--mat-sys-headline-medium-size);
+}
+
+.bold {
+	font-weight: bold;
+}
+
+//OLD
+
+/*body {
+	margin: 0;
+	font-family: Roboto, 'Helvetica Neue', sans-serif;
+}*/
+
+/*router-outlet + * {
+	flex: 1;
+}*/
 
 .tab-indicator-top .mdc-tab-indicator {
 	height: 5%;
@@ -45,7 +101,7 @@ mat-button-toggle-group[aria-disabled='true'] {
 }
 
 //mat-card hover
-.custom-mat-card {
+/*.custom-mat-card {
 	user-select: none;
 	cursor: pointer;
 	position: relative;
@@ -62,7 +118,7 @@ mat-button-toggle-group[aria-disabled='true'] {
 	&__no-pointer {
 		cursor: default;
 	}
-}
+}*/
 
 // hide input arrows
 input::-webkit-outer-spin-button,
@@ -81,7 +137,12 @@ input[type='number'] {
 	user-select: none;
 }
 
-.key-value {
+a,
+button {
+	flex-shrink: 0;
+}
+
+/*.key-value {
 	display: flex;
 	align-items: baseline;
 }
@@ -113,22 +174,6 @@ app-nav-bar + form {
 
 	@media (min-width: 600px) {
 		margin-top: 60px;
-	}
-}
-
-.image-with-text {
-	display: flex;
-	flex: 1;
-	position: relative;
-	overflow: hidden;
-	background-color: #fafafa;
-	align-items: center;
-	justify-content: center;
-	flex-direction: column;
-
-	img {
-		max-width: 30vw;
-		max-height: 30vw;
 	}
 }
 
@@ -187,16 +232,25 @@ app-nav-bar + form {
 
 .mat-drawer-container {
 	flex: 1;
+}*/
+
+div.fixed-br {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-gap-small);
+	align-items: center;
 }
 
+div.fixed-br,
 button.fixed-br,
 a.fixed-br {
 	position: fixed;
-	bottom: 1rem;
-	right: 1rem;
+	bottom: var(--af-gap-large);
+	right: var(--af-gap-extra-large);
+	z-index: 3;
 }
 
-div.search-sort {
+/*div.search-sort {
 	position: fixed;
 	bottom: calc(1.5rem + 56px);
 	right: calc(1rem + 8px);
@@ -220,7 +274,7 @@ div.search-sort {
 	padding: 0.5rem;
 	max-width: 35px;
 	max-height: 35px;
-}
+}*/
 
 .pointer {
 	cursor: pointer;
@@ -236,26 +290,4 @@ div.search-sort {
 .ol-attribution {
 	top: 0;
 	bottom: unset !important;
-}
-
-.card-circle {
-	z-index: 1;
-	width: 30px;
-	height: 30px;
-	border-radius: 50%;
-	background-color: #fff;
-	box-shadow:
-		0 2px 1px -1px #0003,
-		0 1px 1px #00000024,
-		0 1px 3px #0000001f;
-
-	&__left {
-		order: 0;
-		margin-right: 8px;
-	}
-
-	&__right {
-		order: 2;
-		margin-left: 8px;
-	}
 }

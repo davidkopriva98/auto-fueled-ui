@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -6,7 +6,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { RouterLink, RouterOutlet } from '@angular/router';
 import { MatTabsModule } from '@angular/material/tabs';
 import { Chart } from 'chart.js';
 import zoomPlugin from 'chartjs-plugin-zoom';
@@ -14,7 +13,8 @@ import gradient from 'chartjs-plugin-gradient';
 import { ChartTypePipe } from '../pipes/chart-type.pipe';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
 	selector: 'app-charts-navigation',
@@ -27,34 +27,23 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatMenuModule,
 		MatSidenavModule,
 		MtxLoaderModule,
-		RouterLink,
 		MatTabsModule,
-		RouterOutlet,
 		ChartTypePipe,
 		MatBottomSheetModule,
+		AfGridComponent,
+		RouterOutlet,
+		RouterLink,
 	],
 	templateUrl: './charts-navigation.component.html',
 	styleUrls: ['./charts-navigation.component.scss'],
+	host: { class: 'selected-vehicle-page selected-vehicle-page--flex' },
 })
 export class ChartsNavigationComponent extends BaseComponent {
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	activeLink = 'consumption';
 
 	constructor() {
 		super();
 		Chart.register([zoomPlugin, gradient]);
-
-		effect(
-			() => {
-				this.pageProperties.set({
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.CHARTS,
-					mode: 'vehicle-details',
-					forceHide: false,
-					title: this.title(),
-				});
-			},
-			{ allowSignalWrites: true },
-		);
 	}
 }

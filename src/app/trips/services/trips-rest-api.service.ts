@@ -10,8 +10,16 @@ import { environment } from '../../../environments/environment';
 export class TripsRestApiService {
 	private http = inject(HttpClient);
 
-	getAllTrips(): Observable<HttpResponse<Trip[]>> {
-		return this.http.get<Trip[]>(`${environment.apiUrl}/trip`, { observe: 'response' });
+	getAllTrips(location?: string): Observable<HttpResponse<Trip[]>> {
+		let params = new HttpParams();
+		if (location && location.length > 0) {
+			params = params.append('location', location);
+		}
+		return this.http.get<Trip[]>(`${environment.apiUrl}/trip`, { observe: 'response', params: params });
+	}
+
+	getAllTripLocations(): Observable<string[]> {
+		return this.http.get<string[]>(`${environment.apiUrl}/trip/locations`);
 	}
 
 	getTrip(id: number): Observable<HttpResponse<Trip>> {

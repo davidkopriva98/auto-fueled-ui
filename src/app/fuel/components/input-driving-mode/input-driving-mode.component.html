@@ -1,5 +1,7 @@
 <div id="driving-data">
-	<h4>Način vožnje</h4>
+	@if (showTitle()) {
+		<h4>Način vožnje</h4>
+	}
 	<mat-button-toggle-group
 		(change)="drivingModeChanged($event)"
 		[disabled]="isFirstFuel()"

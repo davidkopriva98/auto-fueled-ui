@@ -1,0 +1,54 @@
+<app-af-navbar backToHome location="Shranjene poti" shortLogo />
+<app-af-card [margin]="cardMargin()" [padding]="gridPadding()" display="grid" flexOne neutral overflow="hidden">
+	@if (isLoading()) {
+		<app-af-skeleton-card numOfLines="2" [style.height]="'100px'" />
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			applyMainGridArea
+			numOfLines="2"
+			[gridTemplateColumns]="gridColumns()"
+			[padding]="gridPadding()"
+			skeletonHeight="112" />
+	}
+	<mat-chip-listbox [(ngModel)]="selectedLocationFilter" [style.padding]="chipPadding()">
+		@for (location of tripLocations(); track location) {
+			<mat-chip-option [selected]="selectedLocationFilter() === location" [value]="location">
+				{{ location }}
+			</mat-chip-option>
+		}
+	</mat-chip-listbox>
+	<app-af-grid
+		[gridTemplateColumns]="gridColumns()"
+		[padding]="gridPadding()"
+		applyMainGridArea
+		gridAutoRows="min-content"
+		topPadding="0">
+		@for (trip of trips(); track trip.id) {
+			<app-trip-card (editClicked)="openEditDialog(trip)" [trip]="trip" (deleteClicked)="deleteTrip(trip)" />
+		} @empty {
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/car.png"
+				imgWidth="512"
+				subtitle="Dodaj novo"
+				title="Nobena shranjena pot še ni dodana." />
+		}
+	</app-af-grid>
+</app-af-card>
+@if (deviceSize.isHandset()) {
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+} @else {
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+}
+<ng-template #addButton>
+	@if (isChristmasTime()) {
+		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</ng-template>

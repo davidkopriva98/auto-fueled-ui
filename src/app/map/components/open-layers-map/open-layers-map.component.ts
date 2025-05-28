@@ -14,6 +14,7 @@ import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { Router } from '@angular/router';
 import { GenericMap } from '../generic-map';
 import { LatLong } from '../../entities/lat-lon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-open-layers-map',
@@ -21,6 +22,7 @@ import { LatLong } from '../../entities/lat-lon';
 	styleUrls: ['./open-layers-map.component.scss'],
 	providers: [DateFnsPipe],
 	standalone: true,
+	imports: [MatProgressSpinner],
 })
 export class OpenLayersMapComponent extends GenericMap {
 	points = input<(LatLong | Stop)[]>([]);

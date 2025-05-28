@@ -1,0 +1,47 @@
+<div class="af-dialog-header" mat-dialog-title>
+	<span>
+		@if (edit()) {
+			Uredi vozilo
+		} @else {
+			Ustvari vozilo
+		}
+	</span>
+</div>
+<div mat-dialog-content>
+	<form (ngSubmit)="saveVehicle()" [formGroup]="vehicleForm" id="form">
+		<mat-form-field>
+			<mat-label>Znamka</mat-label>
+			<input formControlName="make" matInput placeholder="Maserati" />
+			@if (vehicleForm.controls.make.invalid) {
+				<mat-error>Znamka je obvezna.</mat-error>
+			}
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Model</mat-label>
+			<input formControlName="model" matInput placeholder="3200GT" />
+			@if (vehicleForm.controls.model.invalid) {
+				<mat-error>Model je obvezen.</mat-error>
+			}
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label>Vrsta goriva</mat-label>
+			<mat-select formControlName="fuelType">
+				@for (fuel of fuels; track $index) {
+					<mat-option [value]="fuel.code">
+						{{ fuel.name }}
+					</mat-option>
+				}
+			</mat-select>
+		</mat-form-field>
+		@if (edit()) {
+			<div>
+				<mat-slide-toggle formControlName="replaceImage">Shrani novo sliko</mat-slide-toggle>
+			</div>
+		}
+		<app-image-upload [imageFormControl]="vehicleForm.controls.newImage" [imagePreview]="image" />
+	</form>
+</div>
+<div class="af-dialog-actions" mat-dialog-actions>
+	<button mat-button mat-dialog-close="false" type="button">Prekliči</button>
+	<button class="primary" form="form" mat-raised-button type="submit">Shrani</button>
+</div>

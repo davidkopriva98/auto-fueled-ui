@@ -1,0 +1,37 @@
+<mat-card [class.neutral]="neutralCard()">
+	<img [ngSrc]="image()" alt="City image" class="button-img" height="256" width="256" />
+	<span>
+		@switch (drivingLocation()) {
+			@case (DrivingLocation.CITY) {
+				Mestna vožnja
+			}
+			@case (DrivingLocation.RURAL) {
+				Zunajmestna vožnja
+			}
+			@case (DrivingLocation.MOTORWAY) {
+				Avtocestna vožnja
+			}
+		}
+	</span>
+	<mat-form-field>
+		<input
+			#input="ngModel"
+			[(ngModel)]="locationDistance"
+			[disabled]="disabledInput()"
+			[max]="maxDistance()"
+			autocomplete="off"
+			class="right-align"
+			matInput
+			min="0"
+			type="number" />
+		<span matTextSuffix>&nbsp;km</span>
+		@if (input.hasError('max')) {
+			<mat-error>Prevelika razdalja (max. {{ maxDistance() }})</mat-error>
+		} @else if (input.hasError('min')) {
+			<mat-error>Razdalja mora biti večja od 0</mat-error>
+		}
+	</mat-form-field>
+	<button (click)="autoFixClicked.emit()" mat-icon-button type="button">
+		<mat-icon>auto_fix_normal</mat-icon>
+	</button>
+</mat-card>

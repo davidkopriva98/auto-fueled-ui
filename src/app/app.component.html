@@ -1,29 +1,5 @@
-<app-nav-bar />
-<mat-sidenav-container [hasBackdrop]="deviceSize.isMediumScreen()" autosize class="apply-margin">
-	<mat-sidenav
-		#drawer
-		[autoFocus]="false"
-		[class.medium-size]="deviceSize.isMediumScreen()"
-		[mode]="deviceSize.isMediumScreen() ? 'over' : 'side'"
-		[opened]="
-			(openedSidenav() || (!deviceSize.isSmallScreen() && !deviceSize.isMediumScreen())) &&
-			!navigationButtonsProperties.forceHide()
-		"
-		class="main-drawer">
-		<app-all-apps
-			[mode]="navigationButtonsProperties.navigationButtonsMode()"
-			[vehicleId]="navigationButtonsProperties.vehicleId()" />
-	</mat-sidenav>
-	<mat-sidenav-content>
-		<div class="content-wrapper">
-			<router-outlet
-				(activate)="onActivate($event)"
-				(attach)="onAttach($event)"
-				(deactivate)="onDeactivate($event)"
-				(detach)="onDetach($event)" />
-		</div>
-		<app-bottom-all-apps-button
-			[currentPage]="navigationButtonsProperties.navigationButtonsMode()"
-			[vehicleId]="navigationButtonsProperties.vehicleId()" />
-	</mat-sidenav-content>
-</mat-sidenav-container>
+<router-outlet />
+<!--(activate)="onActivate($event)"
+	(attach)="onAttach($event)"
+	(deactivate)="onDeactivate($event)"
+	(detach)="onDetach($event)" /> -->

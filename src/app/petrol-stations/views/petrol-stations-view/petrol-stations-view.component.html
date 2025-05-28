@@ -1,0 +1,32 @@
+<app-af-navbar backToHome location="Bencinske postaje" shortLogo />
+<app-af-card [margin]="cardMargin()" display="grid" flexOne neutral overflow="hidden" padding="none">
+	@if (isLoading()) {
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			applyMainGridArea
+			numOfLines="2"
+			[gridTemplateColumns]="gridColumns()"
+			[padding]="gridPadding()"
+			skeletonHeight="112" />
+	}
+	<app-af-grid
+		[gridTemplateColumns]="gridColumns()"
+		[padding]="gridPadding()"
+		applyMainGridArea
+		gridAutoRows="min-content">
+		@for (petrolStation of petrolStations(); track petrolStation.id) {
+			<app-petrol-station-card [petrolStation]="petrolStation" />
+		} @empty {
+			<span>Nobena bencinska postaja ne obstaja.</span>
+		}
+	</app-af-grid>
+</app-af-card>
+@if (deviceSize.isHandset()) {
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+} @else {
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
+		<mat-icon>add</mat-icon>
+	</button>
+}

@@ -1,19 +1,17 @@
-<mat-card class="custom-mat-card">
-	<div class="cost-item-data">
-		<span id="name">{{ costItem().name }}</span>
-		<span id="quantity">{{ costItem().quantity }} &nbsp; x &nbsp;{{ costItem().price }}€</span>
-		<span>{{ costItem().sumPrice }}€</span>
-		@if (detailsView()) {
-			<span id="description">{{ costItem().description }}</span>
-		} @else {
-			<div id="actions">
-				<button mat-icon-button type="button" (click)="edit.emit()">
-					<mat-icon>edit</mat-icon>
-				</button>
-				<button mat-icon-button type="button" (click)="delete.emit()">
-					<mat-icon color="warn">delete</mat-icon>
-				</button>
-			</div>
-		}
-	</div>
-</mat-card>
+<app-af-card display="grid" neutral>
+	<span id="name">{{ costItem().name }}</span>
+	<span id="quantity">{{ costItem().quantity }} &nbsp; x &nbsp;{{ costItem().price }}€</span>
+	<span>{{ costItem().sumPrice }}€</span>
+	@if (detailsView()) {
+		<span id="description">{{ costItem().description }}</span>
+	} @else {
+		<div id="actions">
+			<button mat-icon-button type="button" (click)="edit.emit()">
+				<mat-icon>edit</mat-icon>
+			</button>
+			<button mat-icon-button type="button" (click)="delete.emit()">
+				<mat-icon>delete</mat-icon>
+			</button>
+		</div>
+	}
+</app-af-card>

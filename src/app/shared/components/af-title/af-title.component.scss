@@ -1,0 +1,12 @@
+.af-title {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	margin: var(--af-gap-extra-small) 0;
+
+	h3 {
+		margin: 0;
+	}
+}

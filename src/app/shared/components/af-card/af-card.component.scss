@@ -1,0 +1,65 @@
+$sizes: 'none', 'small', 'medium', 'large', 'extra-large';
+
+.af-card {
+	display: block;
+	background-color: var(--mat-sys-surface-container-low);
+	border-radius: var(--mat-sys-corner-medium);
+	position: relative;
+
+	&--grid {
+		display: grid;
+		grid-template-areas: var(--af-card-grid-template-areas, 'main');
+		grid-template-rows: var(--af-card-grid-template-rows);
+		grid-template-columns: var(--af-card-grid-template-columns);
+		align-items: var(--af-card-align-items);
+	}
+
+	&--flex {
+		display: flex;
+		flex-direction: var(--af-card-flex-direction, column);
+	}
+
+	&--flex-one {
+		flex: 1;
+	}
+
+	&--neutral {
+		background-color: var(--mat-sys-surface-container-lowest);
+	}
+
+	@each $size in $sizes {
+		&--gap-#{$size} {
+			gap: var(--af-gap-#{$size});
+		}
+
+		&--padding-#{$size} {
+			padding: var(--af-gap-#{$size});
+		}
+
+		&--margin-#{$size} {
+			margin: var(--af-gap-#{$size});
+		}
+
+		&.child-padding-#{$size} {
+			& > *:first-child {
+				padding: var(--af-gap-#{$size}) var(--af-gap-#{$size}) 0;
+			}
+
+			& > *:not(:first-child):not(:last-child) {
+				padding: 0 var(--af-gap-#{$size});
+			}
+
+			& > *:last-child {
+				padding: 0 var(--af-gap-#{$size}) var(--af-gap-#{$size});
+			}
+		}
+	}
+
+	& > a {
+		position: absolute;
+		top: 0;
+		right: 0;
+		left: 0;
+		bottom: 0;
+	}
+}

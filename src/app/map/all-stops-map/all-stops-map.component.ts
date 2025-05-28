@@ -3,25 +3,35 @@ import { StopRestApiService } from '../../services/stop-rest-api.service';
 import { Stop } from '../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { NgOptimizedImage } from '@angular/common';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { OpenLayersMapComponent } from '../components/open-layers-map/open-layers-map.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfNoDataComponent } from '../../shared/components/af-no-data/af-no-data.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-all-stops-map',
 	templateUrl: './all-stops-map.component.html',
 	styleUrls: ['./all-stops-map.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MtxLoaderModule, OpenLayersMapComponent, NgOptimizedImage, MatSnackBarModule, MatBottomSheetModule],
+	imports: [
+		MtxLoaderModule,
+		OpenLayersMapComponent,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		AfGridComponent,
+		AfNoDataComponent,
+		MatProgressSpinner,
+	],
+	host: { class: 'selected-vehicle-page selected-vehicle-page--flex' },
 })
 export class AllStopsMapComponent extends BaseComponent {
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	stops: Stop[] = [];
-	loading = signal(true);
+	readonly loading = signal(true);
 	displayError?: number;
 
 	private stopApi = inject(StopRestApiService);
@@ -29,19 +39,9 @@ export class AllStopsMapComponent extends BaseComponent {
 
 	constructor() {
 		super();
-		effect(
-			() => {
-				this.getAllStops(this.vehicleId());
-				this.pageProperties.set({
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.MAP_OF_STOPS,
-					mode: 'vehicle-details',
-					forceHide: false,
-					title: this.title(),
-				});
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			this.getAllStops(this.vehicleId());
+		});
 	}
 
 	private getAllStops(id: number): void {

@@ -1,0 +1,25 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<mat-dialog-content>
+	<form (submit)="saveColours()" [formGroup]="severityForm" id="form">
+		<mat-form-field>
+			<mat-label id="veryGreen">Zgornja vrednost za zelo zeleno</mat-label>
+			<input formControlName="veryGreen" matInput type="number" />
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label id="green">Zgornja vrednost za zeleno</mat-label>
+			<input formControlName="green" matInput type="number" />
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label id="yellow">Zgornja vrednost za rumeno</mat-label>
+			<input formControlName="yellow" matInput type="number" />
+		</mat-form-field>
+		<mat-form-field>
+			<mat-label id="orange">Zgornja vrednost za oranžno</mat-label>
+			<input formControlName="orange" matInput type="number" />
+		</mat-form-field>
+	</form>
+</mat-dialog-content>
+<mat-dialog-actions>
+	<button mat-button mat-dialog-close="undefined" type="button">Prekliči</button>
+	<button class="primary" form="form" mat-raised-button type="submit">Shrani</button>
+</mat-dialog-actions>

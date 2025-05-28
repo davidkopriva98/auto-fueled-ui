@@ -1,0 +1,9 @@
+div#driving-locations {
+	display: flex;
+	flex-direction: column;
+	gap: var(--af-gap-small);
+
+	h4 {
+		margin: 0;
+	}
+}

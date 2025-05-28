@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
+import { Component, inject, input, numberAttribute, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreForm } from '../entities/tyre-form';
 import { TyreType } from '../helpers/tyre-type';
@@ -20,9 +20,6 @@ import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { BaseComponent } from '../../helpers/base-component';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { PageMode } from '../../helpers/page-mode.enum';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 
 @Component({
 	selector: 'app-manage-tyre',
@@ -69,21 +66,20 @@ export class ManageTyreComponent extends BaseComponent {
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
 	private user = inject(UserService);
-	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
 		super();
 
-		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyre());
+		/*this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyre());
 
 		effect(
 			() => {
 				this.navBarProperties.disableSaveButton.set(this.loading());
 			},
 			{ allowSignalWrites: true },
-		);
+		);*/
 
-		effect(
+		/*effect(
 			() => {
 				if (this.subtitle() && this.vehicleId()) {
 					this.pageProperties.set({
@@ -96,7 +92,7 @@ export class ManageTyreComponent extends BaseComponent {
 				}
 			},
 			{ allowSignalWrites: true },
-		);
+		);*/
 	}
 
 	saveTyre(): void {}

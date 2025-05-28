@@ -1,0 +1,10 @@
+@mixin apply-typography() {
+	body {
+		font-family: var(--af-font-family), serif;
+		font-size: var(--af-font-size-normal);
+	}
+
+	.unit {
+		font-size: var(--af-font-size-small);
+	}
+}

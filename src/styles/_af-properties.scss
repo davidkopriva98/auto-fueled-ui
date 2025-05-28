@@ -1,0 +1,18 @@
+@mixin af() {
+	body {
+		@include -af-variables();
+	}
+}
+
+@mixin -af-variables() {
+	--af-gap-half-ch: 0.5ch;
+	--af-gap-extra-small: 6px;
+	--af-gap-small: 8px;
+	--af-gap-medium: 12px;
+	--af-gap-large: 18px;
+	--af-gap-extra-large: 24px;
+
+	--af-font-family: var(--mat-sys-label-large-font, Rubik, Helvetica, Arial, sans-serif);
+	--af-font-size-normal: var(--mat-sys-label-large-size, 14px);
+	--af-font-size-small: var(--mat-sys-label-small-size, 10px);
+}

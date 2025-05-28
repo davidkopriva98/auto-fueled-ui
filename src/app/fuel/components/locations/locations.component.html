@@ -1,22 +1,30 @@
 <div id="locations">
-	<div *ngIf="city">
-		<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
-		<span> {{ Math.round((city * 100) / trip) }}% </span>
-		<span>{{ city }}km</span>
-	</div>
-	<div *ngIf="rural">
-		<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
-		<span> {{ Math.round((rural * 100) / trip) }}% </span>
-		<span>{{ rural }}km</span>
-	</div>
-	<div *ngIf="motorway">
-		<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
-		<span> {{ Math.round((motorway * 100) / trip) }}% </span>
-		<span>{{ motorway }}km</span>
-	</div>
-	<div *ngIf="unknown">
-		<img alt="Lost road image" class="button-img" height="512" ngSrc="assets/icons/road-lost.png" width="512" />
-		<span> {{ Math.round((unknown * 100) / trip) }}% </span>
-		<span>{{ unknown }}km</span>
-	</div>
+	@if (city()) {
+		<div>
+			<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
+			<span> {{ Math.round((city()! * 100) / trip()) }}% </span>
+			<span>{{ city() }}km</span>
+		</div>
+	}
+	@if (rural()) {
+		<div>
+			<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
+			<span> {{ Math.round((rural()! * 100) / trip()) }}% </span>
+			<span>{{ rural() }}km</span>
+		</div>
+	}
+	@if (motorway()) {
+		<div>
+			<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
+			<span> {{ Math.round((motorway()! * 100) / trip()) }}% </span>
+			<span>{{ motorway() }}km</span>
+		</div>
+	}
+	@if (unknown()) {
+		<div>
+			<img alt="Lost road image" class="button-img" height="512" ngSrc="assets/icons/road-lost.png" width="512" />
+			<span> {{ Math.round((unknown()! * 100) / trip()) }}% </span>
+			<span>{{ unknown() }}km</span>
+		</div>
+	}
 </div>

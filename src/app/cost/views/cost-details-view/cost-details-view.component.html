@@ -1,0 +1,133 @@
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@defer (when cost()) {
+		<div class="fake-header">
+			<a class="normal" mat-button routerLink="..">
+				<mat-icon>west</mat-icon>
+				Nazaj
+			</a>
+			<app-af-title [title]="cost()!.name" />
+			<a mat-icon-button routerLink="../../edit/cost/{{ cost()!.id }}">
+				<mat-icon>edit</mat-icon>
+			</a>
+			<button (click)="openAddFile()" mat-icon-button>
+				<mat-icon>attachment</mat-icon>
+			</button>
+		</div>
+		<app-af-card display="flex" padding="medium">
+			<app-af-title [title]="strings().paragraph1" />
+			<app-af-grid gridTemplateColumns="repeat(2, 1fr)" gridAutoRows="1fr" padding="none">
+				<app-af-label-value iconName="today" value="{{ cost()!.date | dateFns: 'd. MMM, yyyy' }}" />
+				<app-af-label-value iconName="schedule" value="{{ cost()!.date | dateFns: 'HH:mm' }}" />
+			</app-af-grid>
+		</app-af-card>
+		<app-af-card display="flex" padding="medium">
+			<app-af-title [title]="strings().paragraph2" />
+			<app-af-grid gridTemplateColumns="repeat(2, 1fr)" gridAutoRows="1fr" padding="none">
+				@if (cost()?.sumPrice) {
+					<app-af-label-value
+						iconName="payments"
+						label="Skupaj cena:"
+						[value]="cost()!.sumPrice"
+						unit="€"
+						gap="half-ch" />
+				}
+				<!-- TODO add image back
+				 <img
+							class="icon"
+							alt="Cost type icon"
+							height="512"
+							[ngSrc]="costImage.getCostImage(cost()!.costType)"
+							priority=""
+							width="512" />
+				 -->
+				<app-af-label-value label="Vrsta stroška:" value="{{ cost()!.costType!.name | titlecase }}" gap="half-ch" />
+				@if (cost()?.odo) {
+					<app-af-label-value iconName="route" label="Stanje števca:" [value]="cost()!.odo" unit="km" gap="half-ch" />
+				}
+				@if (cost()?.location) {
+					<app-af-label-value iconName="where_to_vote" label="Lokacija:" [value]="cost()!.location" gap="half-ch" />
+				}
+				@if (cost()?.latitude && cost()?.longitude) {
+					@if (deviceSize.isHandset()) {
+						<app-af-label-value iconName="share_location" label="Dolžina:" [value]="cost()!.latitude" gap="half-ch" />
+						<app-af-label-value iconName="share_location" label="Širina:" [value]="cost()!.longitude" gap="half-ch" />
+					} @else {
+						<app-af-label-value
+							iconName="share_location"
+							label="Dolžina in širina:"
+							value="{{ cost()!.latitude }}, {{ cost()!.longitude }}"
+							gap="half-ch" />
+					}
+				}
+				@if (cost()?.refundAmount) {
+					<app-af-label-value
+						iconName="money"
+						label="Vračilo denarja:"
+						[value]="cost()!.refundAmount"
+						gap="half-ch"
+						unit="€" />
+				}
+				@if (cost()?.refundDate) {
+					<app-af-label-value
+						iconName="today"
+						label="Vračilo denarja dne:"
+						value="{{ cost()!.refundDate! | dateFns: 'd. MMM, yyyy HH:mm' }}"
+						gap="half-ch" />
+				}
+				@if (cost()?.description) {
+					<span>{{ cost()?.description }}</span>
+				}
+			</app-af-grid>
+		</app-af-card>
+
+		@if (costFiles().length > 0) {
+			<app-af-card display="flex" padding="medium">
+				<app-af-title title="Datoteke" />
+				<app-af-grid gridTemplateColumns="1fr" gridAutoRows="1fr" padding="none">
+					@for (file of costFiles(); track $index) {
+						<app-file-card (deleted)="confirmDeleteFile(file.name)" [fileName]="file.name" />
+					}
+				</app-af-grid>
+			</app-af-card>
+		}
+
+		@if ((cost()?.costServiceItems ?? []).length > 0) {
+			<app-af-card display="flex" padding="medium">
+				<app-af-title [title]="strings().paragraph3" />
+				<app-af-grid gridTemplateColumns="1fr" gridAutoRows="1fr" padding="none">
+					@for (costService of cost()?.costServiceItems; track costService.id) {
+						<app-cost-service-item-card [costServiceItem]="costService" />
+					}
+				</app-af-grid>
+			</app-af-card>
+		}
+
+		@if ((cost()?.costItems ?? []).length > 0) {
+			<app-af-card display="flex" padding="medium">
+				<app-af-title [title]="strings().paragraph4" />
+				<app-af-grid gridTemplateColumns="1fr" gridAutoRows="1fr" padding="none">
+					@for (costItem of cost()?.costItems; track costItem.id) {
+						<app-cost-item-card [detailsView]="true" [costItem]="costItem" />
+					}
+				</app-af-grid>
+			</app-af-card>
+		}
+
+		<app-af-card display="flex" padding="medium">
+			<span>
+				Zadnjič spremenil {{ cost()!.modifiedBy }}, dne {{ cost()!.modifiedAt! | dateFns: 'd.M.yy HH:mm' }}.
+			</span>
+			<span> Ustvaril {{ cost()!.createdBy }}, dne {{ cost()!.createdAt! | dateFns: 'd.M.yy HH:mm' }}. </span>
+		</app-af-card>
+		@defer (when cost()?.latitude && cost()?.longitude) {
+			<app-af-card display="flex" padding="medium">
+				<app-af-title (toggledChange)="showMap.set($event)" showToggle title="Zemljevid" />
+				@if (showMap()) {
+					<div @fadeSlideInOut class="no-overflow" id="map">
+						<app-open-layers-map [points]="[mapPoint()!]" [disableClick]="true"></app-open-layers-map>
+					</div>
+				}
+			</app-af-card>
+		}
+	}
+</app-af-grid>

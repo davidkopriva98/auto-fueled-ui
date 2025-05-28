@@ -1,53 +1,31 @@
 :host {
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
 }
 
-mat-card {
-	padding: 1rem;
-	flex: 1;
-	max-width: 594px;
-	order: 1;
-
-	&.no-circle {
-		max-width: unset;
-	}
+a#link {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 }
 
 #banner {
-	padding-bottom: 0.5rem;
+	padding-bottom: var(--af-gap-small);
 }
 
-.consumption-data {
-	display: grid;
-	grid-auto-rows: auto;
-	grid-template-columns: 0.5fr 0.5fr 0.5fr;
-	grid-template-areas:
-		'datetime datetime km'
-		'divider1 divider1 divider1'
-		'stops stops stops'
-		'divider2 divider2 divider2'
-		'consumption data data';
-	row-gap: 1rem;
+.consumption-card {
+	--af-card-grid-template-rows: auto;
+	--af-card-grid-template-columns: 0.5fr 0.5fr 0.5fr;
+	--af-card-grid-template-areas: 'datetime datetime km' 'stops stops stops' 'consumption data data';
 
-	&.__first-consumption {
-		grid-template-areas:
-			'datetime datetime km'
-			'divider1 divider1 divider1'
-			'stops stops stops';
+	&--first-consumption {
+		--af-card-grid-template-areas: 'datetime datetime km' 'stops stops stops';
 	}
 }
 
 #datetime {
 	grid-area: datetime;
-	display: grid;
-	grid-template-rows: repeat(2, 1fr);
-	grid-template-columns: auto 1fr;
-	column-gap: 1rem;
-	grid-template-areas:
-		'icon date'
-		'icon time';
 	margin-right: auto;
 
 	#date {
@@ -64,46 +42,27 @@ mat-card {
 		grid-area: icon;
 		align-self: center;
 		justify-self: center;
-		padding-left: 0.5rem;
+		padding-left: var(--af-gap-small);
 	}
 }
 
 #km {
 	grid-area: km;
 	justify-self: end;
-	margin-right: 0.5rem;
+	margin-right: var(--af-gap-small);
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: flex-end;
-
-	#odo {
-		font-weight: 500;
-	}
 }
 
 #consumption {
 	grid-area: consumption;
-	display: flex;
-	align-items: center;
 	font-size: larger;
 }
 
 #stops {
 	grid-area: stops;
-	display: grid;
-	padding: 0;
-	grid-row-gap: 0.5rem;
-}
-
-mat-divider {
-	&#divider1 {
-		grid-area: divider1;
-	}
-
-	&#divider2 {
-		grid-area: divider2;
-	}
 }
 
 #data {
@@ -114,7 +73,7 @@ mat-divider {
 	grid-auto-flow: column;
 	overflow-y: hidden;
 	overflow-x: auto;
-	column-gap: 0.5rem;
+	column-gap: var(--af-gap-small);
 	direction: rtl;
 
 	img {
@@ -137,10 +96,4 @@ mat-divider {
 			font-weight: bold;
 		}
 	}
-}
-
-button#details-popover-button {
-	position: absolute;
-	right: 1rem;
-	bottom: 6px;
 }

@@ -1,4 +1,5 @@
 import {
+	booleanAttribute,
 	ChangeDetectionStrategy,
 	Component,
 	computed,
@@ -17,13 +18,14 @@ import { MatSliderModule } from '@angular/material/slider';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NgOptimizedImage } from '@angular/common';
 import { MatInput } from '@angular/material/input';
-import { MatCard } from '@angular/material/card';
 import { debounceTime, Subject } from 'rxjs';
 import { fadeSlideInOut } from '../../../animations/animations';
-import { MatDialog } from '@angular/material/dialog';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SelectTripDialogComponent } from '../../../trips/dialogs/select-trip-dialog/select-trip-dialog.component';
 import { Trip } from '../../../trips/entities/trip';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -41,19 +43,20 @@ import { Trip } from '../../../trips/entities/trip';
 		MatFormFieldModule,
 		NgOptimizedImage,
 		MatInput,
-		MatCard,
+		AfCardComponent,
 	],
 })
 export class InputDrivingLocationComponent {
-	tripDistance = input.required<number | undefined>();
-	cityFormControl = input.required<FormControl<number | null>>();
-	ruralFormControl = input.required<FormControl<number | null>>();
-	motorwayFormControl = input.required<FormControl<number | null>>();
-	showSavedRoutesButton = input(false);
-	vehicleId = input<number>();
+	readonly neutral = input(false, { transform: booleanAttribute });
+	readonly tripDistance = input.required<number | undefined>();
+	readonly cityFormControl = input.required<FormControl<number | null>>();
+	readonly ruralFormControl = input.required<FormControl<number | null>>();
+	readonly motorwayFormControl = input.required<FormControl<number | null>>();
+	readonly showSavedRoutesButton = input(false, { transform: booleanAttribute });
+	readonly vehicleId = input<number>();
 
-	hasErrors = output<boolean>();
-	addToDescription = output<string>();
+	readonly hasErrors = output<boolean>();
+	readonly addToDescription = output<string>();
 
 	cityKilometres = signal<number | undefined>(undefined);
 	ruralKilometres = signal<number | undefined>(undefined);
@@ -73,7 +76,7 @@ export class InputDrivingLocationComponent {
 			(this.motorwayKilometres() !== undefined && this.motorwayKilometres()! < 0),
 	);
 
-	private dialog = inject(MatDialog);
+	private afDialog = inject(AfDialogService);
 	private destroy = inject(DestroyRef);
 	private init = true;
 
@@ -146,10 +149,13 @@ export class InputDrivingLocationComponent {
 	}
 
 	openSavedRoutes(): void {
-		const dialogRef = this.dialog.open(SelectTripDialogComponent, {
-			maxWidth: '80vw',
-			data: { vehicleId: this.vehicleId() },
-		});
+		const dialogRef = this.afDialog.openDialog(
+			SelectTripDialogComponent,
+			{
+				data: { vehicleId: this.vehicleId() },
+			},
+			DesiredDialogWidth.EIGHTY,
+		);
 
 		dialogRef
 			.afterClosed()

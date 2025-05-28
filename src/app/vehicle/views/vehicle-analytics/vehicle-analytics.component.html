@@ -1,0 +1,38 @@
+@if (loading()) {
+	<mat-spinner />
+} @else {
+	<app-af-grid applyMainGridArea [gridTemplateColumns]="gridColumns()">
+		@if (imageUrl()) {
+			<img [src]="imageUrl()" alt="Image of the vehicle" />
+		}
+		<div id="data">
+			<app-af-label-value
+				label="Povprečna poraba goriva:"
+				iconName="water_drop"
+				value="{{ (statistics()!.average | number: '1.2-2') ?? '??' }}"
+				unit="l/100km" />
+			<app-af-label-value
+				label="Mediana:"
+				iconName="vertical_align_center:"
+				value="{{ (statistics()!.median | number: '1.2-2') ?? '??' }}"
+				unit="l/100km" />
+			<app-af-label-value
+				[link]="['..', 'fuel', statistics()!.maxId]"
+				label="Najvišja poraba goriva:"
+				iconName="circle"
+				fillIcon
+				value="{{ (statistics()!.max | number: '1.2-2') ?? '??' }}"
+				unit="l/100km" />
+			<app-af-label-value
+				label="Najnižja poraba goriva:"
+				[link]="['..', 'fuel', statistics()!.minId]"
+				iconName="circle"
+				value="{{ (statistics()!.min | number: '1.2-2') ?? '??' }}"
+				unit="l/100km" />
+			<app-af-label-value
+				label="Število tankanj:"
+				iconName="local_gas_station"
+				value="{{ statistics()!.numOfStops ?? '??' }}" />
+		</div>
+	</app-af-grid>
+}

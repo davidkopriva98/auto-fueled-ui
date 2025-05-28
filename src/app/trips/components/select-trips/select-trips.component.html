@@ -1,32 +1,7 @@
 <div class="trips-content">
 	@if (!loading()) {
 		@for (trip of trips(); track trip.id) {
-			<div class="select-route">
-				<app-trip-card [trip]="trip" [showActionButtons]="false" />
-				<mat-form-field class="small-input no-error-no-hint limit-input-width">
-					<button
-						mat-icon-button
-						[disabled]="input.valueAsNumber <= 0"
-						matPrefix
-						(click)="$event.stopImmediatePropagation(); input.stepDown(); addTrip(input.valueAsNumber, trip)">
-						<mat-icon>remove</mat-icon>
-					</button>
-					<input
-						#input
-						[valueAsNumber]="0"
-						matInput
-						type="number"
-						min="0"
-						step="1"
-						(change)="addTrip(input.valueAsNumber, trip)" />
-					<button
-						mat-icon-button
-						matSuffix
-						(click)="$event.stopImmediatePropagation(); input.stepUp(); addTrip(input.valueAsNumber, trip)">
-						<mat-icon>add</mat-icon>
-					</button>
-				</mat-form-field>
-			</div>
+			<app-select-trip-card-holder [trip]="trip" (tripUsedChange)="updateTrip(trip, $event)" />
 		} @empty {
 			<p>Ni shranjenih poti.</p>
 		}

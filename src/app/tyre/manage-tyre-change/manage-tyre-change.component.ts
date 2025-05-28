@@ -24,8 +24,6 @@ import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-na
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 import { BaseComponent } from '../../helpers/base-component';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
-import { PageMode } from '../../helpers/page-mode.enum';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -82,12 +80,11 @@ export class ManageTyreChangeComponent extends BaseComponent {
 	protected location = inject(Location);
 	protected user = inject(UserService);
 	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
-	private navBarProperties = inject(NavBarPropertiesService);
 
 	constructor() {
 		super();
 
-		effect(
+		/*effect(
 			() => {
 				this.navBarProperties.disableSaveButton.set(this.loading());
 			},
@@ -109,7 +106,7 @@ export class ManageTyreChangeComponent extends BaseComponent {
 				}
 			},
 			{ allowSignalWrites: true },
-		);
+		);*/
 
 		effect(() => {
 			if (this.vehicleId() == undefined) {

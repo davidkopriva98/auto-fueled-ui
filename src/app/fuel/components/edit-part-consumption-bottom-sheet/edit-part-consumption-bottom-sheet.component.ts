@@ -7,6 +7,7 @@ import { Location } from '@angular/common';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog.component';
+import { SelectStopToEditDialogComponent } from '../../dialog/select-stop-to-edit-dialog/select-stop-to-edit-dialog.component';
 
 @Component({
 	selector: 'app-edit-part-consumption-bottom-sheet',
@@ -25,6 +26,15 @@ export class EditPartConsumptionBottomSheetComponent {
 
 	closeSheet(): void {
 		this.bottomSheetRef.dismiss();
+	}
+
+	selectStopToEdit(): void {
+		this.closeSheet();
+		this.dialog.open(SelectStopToEditDialogComponent, {
+			maxHeight: '80vh',
+			data: { vehicleId: this.data.vehicleId, consumptionId: this.data.consumptionId },
+			closeOnNavigation: true,
+		});
 	}
 
 	deleteConsumption(): void {

@@ -1,7 +1,7 @@
 <div mat-dialog-title>Izberi poti</div>
 <div id="content" mat-dialog-content>
 	@if (loading()) {
-		<mtx-loader [hasBackdrop]="false" />
+		<mat-spinner />
 	}
 	<app-select-trips
 		(closeDialog)="dialog.close(undefined)"
@@ -10,12 +10,13 @@
 		[(loading)]="loading" />
 </div>
 <div mat-dialog-actions>
-	<button [matDialogClose]="undefined" mat-button>Prekliči</button>
+	<button [matDialogClose]="undefined" mat-button type="button">Prekliči</button>
 	<button
 		(click)="useSelectedTrips()"
 		[disabled]="selectedTrips.size < 1 || loading()"
-		color="accent"
-		mat-raised-button>
+		class="primary"
+		mat-raised-button
+		type="button">
 		Uporabi
 	</button>
 </div>

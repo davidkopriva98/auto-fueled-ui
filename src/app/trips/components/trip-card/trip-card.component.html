@@ -1,39 +1,37 @@
-<mat-card class="custom-mat-card custom-mat-card__no-pointer">
-	<div class="main">
-		<span id="name">Opis: {{ trip().name }}</span>
-		<section id="startFinish">
-			<mat-icon>line_start_circle</mat-icon>
-			<span>{{ trip().start }}</span>
-			<mat-icon>line_end_arrow_notch</mat-icon>
-			<span>{{ trip().finish }}</span>
-			<mat-icon>line_end_circle</mat-icon>
-		</section>
-		@if (trip().comingBack) {
-			<mat-icon id="comingBack" mtxTooltip="Pot označena kot vračanje na začetek">amend</mat-icon>
-		}
-		<span>Razdalja: {{ tripSum() }}km</span>
-		@if (trip().cityDriving) {
-			<div class="driven">
-				<img alt="City image" ngSrc="assets/icons/city.png" height="256" width="256" />
-				<span>{{ trip().cityDriving }}km</span>
-			</div>
-		}
-		@if (trip().ruralDriving) {
-			<div class="driven">
-				<img alt="Rural image" ngSrc="assets/icons/hills.png" height="256" width="256" />
-				<span>{{ trip().ruralDriving }}km</span>
-			</div>
-		}
-		@if (trip().motorwayDriving) {
-			<div class="driven">
-				<img alt="Motorway image" ngSrc="assets/icons/motorway.png" height="256" width="256" />
-				<span>{{ trip().motorwayDriving }}km</span>
-			</div>
-		}
-	</div>
+<app-af-card [neutral]="neutral()" display="grid">
+	<span id="name">Opis: {{ trip().name }}</span>
+	<section id="startFinish">
+		<mat-icon>line_start_circle</mat-icon>
+		<span>{{ trip().start }}</span>
+		<mat-icon>line_end_arrow_notch</mat-icon>
+		<span>{{ trip().finish }}</span>
+		<mat-icon>line_end_circle</mat-icon>
+	</section>
+	@if (trip().comingBack) {
+		<mat-icon id="comingBack" mtxTooltip="Pot označena kot vračanje na začetek">amend</mat-icon>
+	}
+	<span>Razdalja: {{ tripSum() }}km</span>
+	@if (trip().cityDriving) {
+		<div class="driven">
+			<img alt="City image" ngSrc="assets/icons/city.png" height="256" width="256" />
+			<span>{{ trip().cityDriving }}km</span>
+		</div>
+	}
+	@if (trip().ruralDriving) {
+		<div class="driven">
+			<img alt="Rural image" ngSrc="assets/icons/hills.png" height="256" width="256" />
+			<span>{{ trip().ruralDriving }}km</span>
+		</div>
+	}
+	@if (trip().motorwayDriving) {
+		<div class="driven">
+			<img alt="Motorway image" ngSrc="assets/icons/motorway.png" height="256" width="256" />
+			<span>{{ trip().motorwayDriving }}km</span>
+		</div>
+	}
 	@if (showActionButtons()) {
 		<div class="actions">
-			<button [routerLink]="[trip().id, 'edit']" mat-icon-button>
+			<button (click)="editClicked.emit()" mat-icon-button>
 				<mat-icon>edit</mat-icon>
 			</button>
 			<button (click)="deleteClicked.emit()" mat-icon-button>
@@ -41,4 +39,4 @@
 			</button>
 		</div>
 	}
-</mat-card>
+</app-af-card>

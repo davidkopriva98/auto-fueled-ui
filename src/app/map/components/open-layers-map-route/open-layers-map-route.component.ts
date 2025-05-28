@@ -26,10 +26,11 @@ import CircleStyle from 'ol/style/Circle';
 import { getCircleColour } from '../../helpers/circle-colour';
 import { createEmpty, extend } from 'ol/extent';
 import { GenericMap } from '../generic-map';
+import {MatProgressSpinner} from "@angular/material/progress-spinner";
 
 @Component({
 	selector: 'app-open-layers-map-route',
-	imports: [],
+	imports: [MatProgressSpinner],
 	templateUrl: './open-layers-map-route.component.html',
 	styleUrl: './open-layers-map-route.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

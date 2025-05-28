@@ -1,0 +1,11 @@
+<h3>{{ title() }}</h3>
+@if (showToggle()) {
+	<button type="button" mat-icon-button (click)="toggled.set(!toggled())">
+		<mat-icon [@rotate]="toggled()">expand_circle_down</mat-icon>
+	</button>
+}
+@if (showAdd()) {
+	<button type="button" mat-icon-button (click)="addClicked.emit()">
+		<mat-icon>add</mat-icon>
+	</button>
+}

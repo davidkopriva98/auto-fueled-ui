@@ -5,10 +5,11 @@ import { Point } from 'ol/geom';
 import { toStringXY } from 'ol/coordinate';
 import { GenericMap } from '../generic-map';
 import { NgOptimizedImage } from '@angular/common';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-open-layers-map-select',
-	imports: [NgOptimizedImage],
+	imports: [NgOptimizedImage, MatProgressSpinner],
 	templateUrl: './open-layers-map-select.component.html',
 	styleUrl: './open-layers-map-select.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

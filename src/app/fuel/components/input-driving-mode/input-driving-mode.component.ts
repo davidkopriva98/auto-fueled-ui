@@ -1,4 +1,4 @@
-import { Component, effect, input, signal } from '@angular/core';
+import { booleanAttribute, Component, effect, input, signal } from '@angular/core';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { FormControl } from '@angular/forms';
 
@@ -17,21 +17,19 @@ export class InputDrivingModeComponent {
 	stuckInQueuesControl = input<FormControl>();
 	spiritedDrivingControl = input<FormControl>();
 	roofBoxControl = input<FormControl>();
+	showTitle = input(true, { transform: booleanAttribute });
 
 	protected selectedModes = signal<string[]>([]);
 
 	private firstLoad = false;
 
 	constructor() {
-		effect(
-			() => {
-				if (!this.firstLoad) {
-					this.selectedModes.set(this.selectedDrivingModes().slice());
-					this.firstLoad = true;
-				}
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			if (!this.firstLoad) {
+				this.selectedModes.set(this.selectedDrivingModes().slice());
+				this.firstLoad = true;
+			}
+		});
 	}
 
 	drivingModeChanged(event: MatButtonToggleChange): void {

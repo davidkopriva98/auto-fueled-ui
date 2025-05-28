@@ -1,32 +1,40 @@
-<div id="litres">
+<app-af-grid
+	[gridColumnGap]="gridColumnGap()"
+	[gridRowGap]="gridRowGap()"
+	[gridTemplateColumns]="gridColumns()"
+	padding="none">
 	<mat-form-field>
 		<mat-label>Litri goriva</mat-label>
 		<input
 			(change)="calculatePrices('l'); calculateConsumption.emit()"
-			[formControl]="litresFormControl!"
+			[formControl]="litresFormControl()"
 			matInput
 			type="number" />
 		<mat-icon matIconPrefix>local_gas_station</mat-icon>
 		<span matSuffix>&nbsp; l &nbsp;</span>
-		<mat-error *ngIf="litresFormControl?.invalid"> Litri so obvezni.</mat-error>
+		@if (litresFormControl().invalid) {
+			<mat-error> Litri so obvezni.</mat-error>
+		}
 	</mat-form-field>
-	<div id="button-wrapper">
-		<button
-			(click)="tryFuelPriceFetch()"
-			[disabled]="disableOnlinePrice"
-			color="accent"
-			mat-raised-button
-			type="button">
-			<mat-icon>travel_explore</mat-icon>
-			NAJDI ČRPALKO IN CENO
-		</button>
-	</div>
-	<div id="prices">
+	@if (!hideFindPetrolStationButton()) {
+		<div id="button-wrapper">
+			<button
+				(click)="tryFuelPriceFetch()"
+				[disabled]="disablePetrolStationFind()"
+				class="tertiary"
+				mat-raised-button
+				type="button">
+				<mat-icon>travel_explore</mat-icon>
+				NAJDI ČRPALKO IN CENO
+			</button>
+		</div>
+	}
+	<app-af-grid [gridColumnGap]="gridColumnGap()" gap="none" gridTemplateColumns="repeat(2, 1fr)" padding="none">
 		<mat-form-field>
 			<mat-label>Cena litra goriva</mat-label>
 			<input
 				(change)="calculatePrices('ppl'); calculateConsumption.emit()"
-				[formControl]="pricePerLitreFormControl!"
+				[formControl]="pricePerLitreFormControl()"
 				matInput
 				type="number" />
 			<mat-icon matIconPrefix>payments</mat-icon>
@@ -36,17 +44,19 @@
 			<mat-label>Skupna cena</mat-label>
 			<input
 				(change)="calculatePrices('p'); calculateConsumption.emit()"
-				[formControl]="totalCostFormControl!"
+				[formControl]="totalCostFormControl()"
 				matInput
 				type="number" />
 			<mat-icon matIconPrefix>point_of_sale</mat-icon>
 			<mat-icon matIconSuffix>euro_symbol</mat-icon>
 		</mat-form-field>
-	</div>
-	<mat-form-field *ngIf="showConsumption">
-		<mat-label>Poraba goriva</mat-label>
-		<input [formControl]="consumptionFormControl!" matInput type="number" />
-		<mat-icon matIconPrefix>water_drop</mat-icon>
-		<span matSuffix>&nbsp; l/100km &nbsp;</span>
-	</mat-form-field>
-</div>
+	</app-af-grid>
+	@if (showConsumption()) {
+		<mat-form-field>
+			<mat-label>Poraba goriva</mat-label>
+			<input [formControl]="consumptionFormControl()!" matInput type="number" />
+			<mat-icon matIconPrefix>water_drop</mat-icon>
+			<span matSuffix>&nbsp; l/100km &nbsp;</span>
+		</mat-form-field>
+	}
+</app-af-grid>

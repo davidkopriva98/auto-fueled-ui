@@ -1,16 +1,6 @@
-import {
-	ChangeDetectionStrategy,
-	ChangeDetectorRef,
-	Component,
-	EventEmitter,
-	Input,
-	OnDestroy,
-	OnInit,
-	Output,
-} from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { roundTo } from 'round-to';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { Subscription } from 'rxjs';
 import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
 import { SelectFuelStationDialogComponent } from '../select-fuel-station-dialog/select-fuel-station-dialog.component';
 import { FuelPrice } from '../../../entities/fuel-price';
@@ -18,70 +8,64 @@ import { SelectFuelPriceBottomSheetComponent } from '../select-fuel-price-bottom
 import { HttpErrorResponse } from '@angular/common/http';
 import { NearestFuelPricesRestApiService } from '../../../services/nearest-fuel-prices-rest-api.service';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
-import { Vehicle } from '../../../entities/vehicle';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { DeviceSizeService } from '../../../services/device-size.service';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { Gap } from '../../../shared/types/gap.type';
 
 @Component({
 	selector: 'app-input-litres',
 	templateUrl: './input-litres.component.html',
 	styleUrls: ['./input-litres.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, NgIf, MatButtonModule],
+	imports: [MatFormFieldModule, MatInputModule, ReactiveFormsModule, MatIconModule, MatButtonModule, AfGridComponent],
 })
-export class InputLitresComponent implements OnInit, OnDestroy {
-	@Input() showConsumption = true;
-	@Input() litresFormControl?: FormControl<number | null>;
-	@Input() pricePerLitreFormControl?: FormControl<number | null>;
-	@Input() totalCostFormControl?: FormControl<number | null>;
-	@Input() consumptionFormControl?: FormControl<number | null>;
-	@Input() tripFormControl?: FormControl<number | null>;
-	@Input() triggerErrors?: EventEmitter<unknown>;
-	@Input() disableOnlinePrice = true;
-	@Input() latitude?: number;
-	@Input() longitude?: number;
-	@Input() vehicleId?: number;
-	@Output() calculateConsumption = new EventEmitter<undefined>();
-	@Output() selectedPetrolStation = new EventEmitter<string>();
+export class InputLitresComponent {
+	readonly showConsumption = input(false, { transform: booleanAttribute });
+	readonly litresFormControl = input.required<FormControl<number | null>>();
+	readonly pricePerLitreFormControl = input.required<FormControl<number | null>>();
+	readonly totalCostFormControl = input.required<FormControl<number | null>>();
+	readonly consumptionFormControl = input<FormControl<number | null>>();
+	readonly tripFormControl = input<FormControl<number | null>>();
+	readonly hideFindPetrolStationButton = input(true, { transform: booleanAttribute });
+	readonly disablePetrolStationFind = input(true, { transform: booleanAttribute });
+	readonly latitude = input<number>();
+	readonly longitude = input<number>();
+	readonly vehicleId = input.required<number>();
 
-	private vehicle?: Vehicle;
-	private eventSubscription?: Subscription;
-
-	constructor(
-		private cd: ChangeDetectorRef,
-		private fuelPricesApi: NearestFuelPricesRestApiService,
-		private bottomSheet: MatBottomSheet,
-		private dialog: MatDialog,
-		public snackBar: MatSnackBar,
-		private vehicleApi: VehicleRestApiService,
-	) {}
-
-	ngOnDestroy(): void {
-		if (this.eventSubscription) {
-			this.eventSubscription.unsubscribe();
-			this.eventSubscription = undefined;
+	readonly calculateConsumption = output();
+	readonly selectedPetrolStation = output<string>();
+	protected deviceSize = inject(DeviceSizeService);
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
+	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
+	readonly gridRowGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'none' : 'small'));
+	private snackBar = inject(MatSnackBar);
+	private fuelPricesApi = inject(NearestFuelPricesRestApiService);
+	private bottomSheet = inject(MatBottomSheet);
+	private afDialog = inject(AfDialogService);
+	private vehicleApi = inject(VehicleRestApiService);
+	private readonly vehicleResponse = rxResource({
+		request: () => this.vehicleId(),
+		loader: (params) => this.vehicleApi.getVehicle(params.request),
+	});
+	private readonly fuelType = computed(() => {
+		if (this.vehicleResponse.hasValue() && this.vehicleResponse.value()) {
+			return this.vehicleResponse.value()!.fuelType;
 		}
-	}
-
-	ngOnInit(): void {
-		if (this.triggerErrors !== undefined) {
-			this.eventSubscription = this.triggerErrors.subscribe(() => {
-				this.cd.detectChanges();
-			});
-		}
-		this.getVehicle();
-	}
+		return undefined;
+	});
 
 	calculatePrices(changed: 'ppl' | 'l' | 'p'): void {
-		const litre = this.litresFormControl?.value;
-		const ppl = this.pricePerLitreFormControl?.value;
-		const totalPrice = this.totalCostFormControl?.value;
+		const litre = this.litresFormControl().value;
+		const ppl = this.pricePerLitreFormControl().value;
+		const totalPrice = this.totalCostFormControl().value;
 
 		switch (changed) {
 			case 'ppl':
@@ -109,14 +93,18 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 	}
 
 	tryFuelPriceFetch(): void {
-		if (!this.disableOnlinePrice && this.latitude && this.longitude /*&& this.litresFormControl?.value*/) {
+		if (
+			!this.hideFindPetrolStationButton() &&
+			this.latitude() &&
+			this.longitude() /*&& this.litresFormControl?.value*/
+		) {
 			this.fetchPricePerLitre();
 		}
 	}
 
 	private fetchPricePerLitre(): void {
-		if (this.latitude && this.longitude && !this.disableOnlinePrice && this.vehicle && this.vehicle.fuelType) {
-			this.fuelPricesApi.getNearestFuelPrice(this.latitude, this.longitude).subscribe({
+		if (this.latitude() && this.longitude() && !this.hideFindPetrolStationButton() && this.fuelType()) {
+			this.fuelPricesApi.getNearestFuelPrice(this.latitude()!, this.longitude()!).subscribe({
 				next: (response) => {
 					if (response != null) {
 						this.selectFuelPrice(response);
@@ -135,33 +123,22 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 		}
 	}
 
-	private getVehicle(): void {
-		this.vehicleApi.getVehicle(this.vehicleId!).subscribe({
-			next: (vehicleResponse) => {
-				this.vehicle = vehicleResponse;
-			},
-			error: (err) => {
-				console.error(`Error while getting vehicle ${this.vehicleId}.`, err);
-			},
-		});
-	}
-
 	private calculatePrice(litre: number, ppl: number): void {
-		this.totalCostFormControl?.setValue(roundTo(litre * ppl, 2));
+		this.totalCostFormControl().setValue(roundTo(litre * ppl, 2));
 	}
 
 	private calculateLitres(totalPrice: number, ppl: number): void {
-		this.litresFormControl?.setValue(roundTo(totalPrice / ppl, 2));
+		this.litresFormControl().setValue(roundTo(totalPrice / ppl, 2));
 	}
 
 	private calculatePricePerLitre(litre: number, totalPrice: number): void {
-		this.pricePerLitreFormControl?.setValue(roundTo(totalPrice / litre, 3));
+		this.pricePerLitreFormControl().setValue(roundTo(totalPrice / litre, 3));
 	}
 
 	private selectFuelPrice(fuelPrices: NearestFuelPrices[]): void {
 		for (const fuelStation of fuelPrices) {
-			if (fuelStation.name.toLowerCase().includes('fe trading')) {
-				fuelStation.name = 'FE Trading - AVANTI';
+			if (fuelStation.name.toUpperCase().includes('MOL PAY&GO')) {
+				fuelStation.name = fuelStation.name.replace('MOL PAY&GO', 'INA');
 			}
 		}
 
@@ -171,10 +148,8 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 			this.selectedPetrolStation.emit(fuelPrices[0].name);
 			this.showCorrectFuelPrice(fuelPrices[0]);
 		} else if (fuelPrices.length > 1) {
-			const dialogRef = this.dialog.open(SelectFuelStationDialogComponent, {
+			const dialogRef = this.afDialog.openDialog(SelectFuelStationDialogComponent, {
 				data: { nearestStations: fuelPrices },
-				maxWidth: '95vw',
-				disableClose: true,
 			});
 
 			dialogRef.afterClosed().subscribe((result: NearestFuelPrices) => {
@@ -188,9 +163,9 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 
 	private showCorrectFuelPrice(prices: NearestFuelPrices): void {
 		const fuelPriceList: FuelPrice[] = [];
-		if (this.vehicle!.fuelType === 'petrol') {
+		if (this.fuelType() === 'petrol') {
 			fuelPriceList.push(...this.getPetrolFuelPrices(prices));
-		} else if (this.vehicle!.fuelType === 'diesel') {
+		} else if (this.fuelType() === 'diesel') {
 			fuelPriceList.push(...this.getDieselFuelPrices(prices));
 		} else {
 			fuelPriceList.push(...this.getPetrolFuelPrices(prices));
@@ -198,11 +173,14 @@ export class InputLitresComponent implements OnInit, OnDestroy {
 			fuelPriceList.push(...this.getLpgFuelPrices(prices));
 		}
 		this.bottomSheet
-			.open(SelectFuelPriceBottomSheetComponent, { data: { prices: fuelPriceList }, disableClose: true })
+			.open(SelectFuelPriceBottomSheetComponent, {
+				data: { prices: fuelPriceList },
+				disableClose: true,
+			})
 			.afterDismissed()
 			.subscribe((response) => {
 				if (response != undefined) {
-					this.pricePerLitreFormControl?.setValue(response);
+					this.pricePerLitreFormControl().setValue(response);
 					this.calculatePrices('ppl');
 					this.calculateConsumption.emit();
 				}

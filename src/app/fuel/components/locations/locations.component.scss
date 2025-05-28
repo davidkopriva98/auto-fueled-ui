@@ -14,3 +14,9 @@ div#locations {
 		align-items: center;
 	}
 }
+
+img {
+	padding: var(--af-gap-small);
+	max-width: 35px;
+	max-height: 35px;
+}

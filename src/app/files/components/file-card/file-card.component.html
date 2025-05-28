@@ -1,6 +1,6 @@
-<mat-card (click)="download()" class="custom-mat-card">
+<app-af-card (click)="download()" display="flex" matRipple neutral padding="medium">
 	<span>{{ fileName() | fileName }}</span>
 	<button (click)="$event.stopImmediatePropagation(); deleted.emit()" mat-icon-button>
 		<mat-icon>delete</mat-icon>
 	</button>
-</mat-card>
+</app-af-card>

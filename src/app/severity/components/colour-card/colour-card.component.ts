@@ -13,7 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
 	imports: [DecimalPipe, MatCardModule, MatIconModule, MatButtonModule],
 })
 export class ColourCardComponent {
-	severity = input.required<Severity>();
-	onEdit = output();
-	onDelete = output();
+	readonly severity = input.required<Severity>();
+	readonly onEdit = output();
+	readonly onDelete = output();
 }

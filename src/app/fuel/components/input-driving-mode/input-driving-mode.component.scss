@@ -24,3 +24,13 @@
 		bottom: 0;
 	}
 }
+
+img {
+	padding: var(--af-gap-small);
+	max-width: 35px;
+	max-height: 35px;
+}
+
+h4 {
+	margin: 0 0 var(--af-gap-small);
+}

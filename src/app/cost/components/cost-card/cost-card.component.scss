@@ -1,43 +1,28 @@
 :host {
 	display: flex;
-	align-items: center;
-	justify-content: space-between;
 }
 
-mat-card {
-	padding: 1rem;
-	flex: 1;
-	max-width: 594px;
-	order: 1;
-
-	&.no-circle {
-		max-width: unset;
-	}
+.cost-card {
+	--af-card-grid-template-rows: auto;
+	--af-card-grid-template-columns: repeat(2, 1fr);
 }
 
-div.cost-data {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
-	grid-auto-rows: auto;
-	gap: 1rem;
-
-	& > div:nth-child(even) {
-		justify-self: flex-end;
-	}
+a#link {
+	position: absolute;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 }
 
-#date {
-	gap: 0.5rem;
-	display: flex;
-	align-items: center;
+.refund {
+	text-decoration: line-through;
 }
 
-div#price {
-	font-weight: 500;
-
-	&.refund {
-		text-decoration: line-through;
-	}
+#price,
+#odo,
+#type {
+	justify-self: flex-end;
 }
 
 span#name {

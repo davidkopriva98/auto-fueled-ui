@@ -1,4 +1,14 @@
-import { Component, effect, EventEmitter, inject, input, numberAttribute, signal, WritableSignal } from '@angular/core';
+import {
+	Component,
+	computed,
+	effect,
+	inject,
+	input,
+	numberAttribute,
+	signal,
+	untracked,
+	WritableSignal,
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
@@ -12,16 +22,18 @@ import { MatButtonModule } from '@angular/material/button';
 import { InputLocationComponent } from '../components/input-location/input-location.component';
 import { InputLitresComponent } from '../components/input-litres/input-litres.component';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { Location } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { StopRestApiService } from '../../services/stop-rest-api.service';
-import { NavBarPropertiesService } from '../../services/nav-bar-properties.service';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { Gap } from '../../shared/types/gap.type';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -29,7 +41,6 @@ import { PageMode } from '../../helpers/page-mode.enum';
 	styleUrls: ['./manage-vehicle-stop.component.scss'],
 	imports: [
 		ReactiveFormsModule,
-		LabelManageComponent,
 		InputDateComponent,
 		InputLitresComponent,
 		InputLocationComponent,
@@ -38,12 +49,15 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
-		MtxLoaderModule,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 	providers: [],
+	host: { class: 'selected-vehicle-page' },
 })
 export class ManageVehicleStopComponent extends BaseComponent {
-	//vehicleId = input.required({transform: v => numberAttribute(v)});
 	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	loadingData = signal(false);
@@ -64,50 +78,33 @@ export class ManageVehicleStopComponent extends BaseComponent {
 		countryCode: new FormControl<Country | null>(null),
 	});
 
-	petrolStationFromPrice = new EventEmitter<string>();
+	readonly petrolStationNameFromPrice = signal<string | undefined>(undefined);
 
 	disableOnlinePrice = false;
-	triggerErrors = new EventEmitter<unknown>();
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected snackBar = inject(MatSnackBar);
 	protected location = inject(Location);
 	protected stopApi = inject(StopRestApiService);
 	protected stop?: Stop;
 	private user = inject(UserService);
-	private navBarProperties = inject(NavBarPropertiesService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
-		super();
-		this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveStop());
+		super('medium', 'large');
 
-		effect(
-			() => {
-				this.navBarProperties.disableSaveButton.set(this.loadingData());
-			},
-			{ allowSignalWrites: true },
-		);
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(this.savingInProgress() || this.loadingData());
+		});
 
-		effect(
-			() => {
-				if (this.subtitle() && this.vehicleId()) {
-					this.pageProperties.set({
-						title: this.subtitle()!,
-						forceHide: true,
-						mode: 'all-vehicles',
-						vehicleId: this.vehicleId(),
-						pageMode: PageMode.CREATE_EDIT_VEHICLE_STOP,
-					});
-				}
-			},
-			{ allowSignalWrites: true },
-		);
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveStop());
 
-		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
-		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
-		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed(this.destroy)).subscribe((value) => {
+		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
 	}

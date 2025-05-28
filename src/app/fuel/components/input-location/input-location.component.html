@@ -1,10 +1,14 @@
-<div id="location">
+<app-af-grid
+	[gridColumnGap]="gridColumnGap()"
+	[gridRowGap]="gridRowGap()"
+	[gridTemplateColumns]="gridColumns()"
+	padding="none">
 	<mat-form-field>
 		<mat-label>Dolžina</mat-label>
 		<input (change)="coordinatesChange()" [formControl]="latitudeFormControl!" matInput type="number" />
 		<mat-icon matIconPrefix>share_location</mat-icon>
 	</mat-form-field>
-	<div id="lon">
+	<app-af-grid [gridColumnGap]="gridColumnGap()" alignItems="baseline" gridTemplateColumns="1fr auto" padding="none">
 		<mat-form-field>
 			<mat-label>Širina</mat-label>
 			<input (change)="coordinatesChange()" [formControl]="longitudeFormControl!" matInput type="number" />
@@ -12,60 +16,69 @@
 		<button (click)="openMapDialog()" mat-icon-button type="button">
 			<mat-icon>map</mat-icon>
 		</button>
-	</div>
-	<div id="details">
+	</app-af-grid>
+
+	<app-af-grid [gridColumnGap]="gridColumnGap()" alignItems="baseline" gridTemplateColumns="1fr auto" padding="none">
 		<mat-form-field>
 			<mat-label>Lokacija</mat-label>
 			<input [formControl]="locationFormControl!" matInput />
 			<mat-icon matIconPrefix>where_to_vote</mat-icon>
 		</mat-form-field>
 		<button (click)="getLocation()" [disabled]="isGpsDisabled" mat-icon-button type="button">
-			<ng-container *ngIf="isGpsDisabled; else enableGet">
+			@if (isGpsDisabled) {
 				<mat-icon>gps_not_fixed</mat-icon>
-			</ng-container>
-			<ng-template #enableGet>
+			} @else {
 				<mat-icon>gps_fixed</mat-icon>
-			</ng-template>
+			}
 		</button>
-	</div>
+	</app-af-grid>
 	<mat-form-field>
 		<mat-label>Bencinska postaja</mat-label>
 		<input [formControl]="petrolStationFormControl!" [matAutocomplete]="auto" matInput type="text" />
-		<img
-			*ngIf="petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value?.image"
-			[src]="petrolStationFormControl!.value!.image"
-			alt="Petrol station logo"
-			id="petrol-station-logo"
-			matIconPrefix />
-		<button
-			(click)="petrolStationFormControl!.setValue(null); $event.stopPropagation()"
-			mat-icon-button
-			matSuffix
-			type="button">
-			<mat-icon>cancel</mat-icon>
-		</button>
+		@if (petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value?.image) {
+			<img
+				[src]="petrolStationFormControl!.value!.image"
+				alt="Petrol station logo"
+				id="petrol-station-logo"
+				matIconPrefix />
+		}
+		@if (petrolStationFormControl!.value) {
+			<button
+				(click)="petrolStationFormControl!.setValue(null); $event.stopPropagation()"
+				mat-icon-button
+				matSuffix
+				type="button">
+				<mat-icon>cancel</mat-icon>
+			</button>
+		}
 		<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPetrolStationBrand" autoActiveFirstOption>
-			<mat-option *ngFor="let petrolStation of filteredPetrolStations | async" [value]="petrolStation">
-				{{ petrolStation.brand }}
-			</mat-option>
+			@for (petrolStation of filteredPetrolStations | async; track petrolStation.id) {
+				<mat-option [value]="petrolStation">
+					{{ petrolStation.brand }}
+				</mat-option>
+			}
 		</mat-autocomplete>
 	</mat-form-field>
 	<mat-form-field>
 		<mat-label>Država</mat-label>
 		<input [formControl]="countryCodeFormControl!" [matAutocomplete]="auto1" matInput type="text" />
-		<button
-			(click)="countryCodeFormControl!.setValue(null); $event.stopPropagation()"
-			*ngIf="!loadingCountry"
-			mat-icon-button
-			matSuffix
-			type="button">
-			<mat-icon>cancel</mat-icon>
-		</button>
-		<mat-spinner *ngIf="loadingCountry" [diameter]="24" color="primary" matSuffix></mat-spinner>
+		@if (!loadingCountry) {
+			<button
+				(click)="countryCodeFormControl!.setValue(null); $event.stopPropagation()"
+				mat-icon-button
+				matSuffix
+				type="button">
+				<mat-icon>cancel</mat-icon>
+			</button>
+		} @else {
+			<mat-spinner [diameter]="24" matSuffix />
+		}
 		<mat-autocomplete #auto1="matAutocomplete" [displayWith]="displayCountry" autoActiveFirstOption>
-			<mat-option *ngFor="let country of filteredCountriesOfficial | async" [value]="country">
-				{{ country.country }}
-			</mat-option>
+			@for (country of filteredCountriesOfficial | async; track $index) {
+				<mat-option [value]="country">
+					{{ country.country }}
+				</mat-option>
+			}
 		</mat-autocomplete>
 	</mat-form-field>
-</div>
+</app-af-grid>

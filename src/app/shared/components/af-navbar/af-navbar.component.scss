@@ -1,0 +1,37 @@
+.af-navbar {
+	display: flex;
+	flex-direction: row;
+	gap: var(--af-gap-large);
+	padding: var(--af-gap-small) var(--af-gap-large);
+	align-items: center;
+
+	span.no-colour {
+		color: initial;
+	}
+
+	&--mobile {
+		padding: var(--af-gap-extra-small) var(--af-gap-medium);
+
+		div#logo > span {
+			font-size: var(--mat-sys-headline-small-size) !important;
+		}
+	}
+
+	div#logo {
+		display: flex;
+
+		span {
+			font-family: 'Nova Round', Roboto, 'Helvetica Neue', sans-serif;
+			user-select: none;
+			font-size: var(--mat-sys-headline-medium-size);
+		}
+	}
+
+	h3 {
+		margin: 0;
+	}
+
+	& > *[mat-icon-button] {
+		color: inherit;
+	}
+}

@@ -1,26 +1,22 @@
 import { ChangeDetectionStrategy, Component, inject, model, output } from '@angular/core';
-import { MatFormField } from '@angular/material/form-field';
-import { MatIcon } from '@angular/material/icon';
-import { MatIconButton } from '@angular/material/button';
-import { MatInput } from '@angular/material/input';
-import { TripCardComponent } from '../trip-card/trip-card.component';
 import { Trip } from '../../entities/trip';
 import { TripsRestApiService } from '../../services/trips-rest-api.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { SelectTripCardHolderComponent } from '../select-trip-card-holder/select-trip-card-holder.component';
 
 @Component({
 	selector: 'app-select-trips',
-	imports: [MatFormField, MatIcon, MatIconButton, MatInput, TripCardComponent],
+	imports: [SelectTripCardHolderComponent],
 	templateUrl: './select-trips.component.html',
 	styleUrl: './select-trips.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SelectTripsComponent {
-	trips = model<Trip[]>([]);
-	loading = model<boolean>(true);
+	readonly trips = model<Trip[]>([]);
+	readonly loading = model<boolean>(true);
 
-	numberChange = output<{ trip: Trip; number: number }>();
-	closeDialog = output();
+	readonly numberChange = output<{ trip: Trip; number: number }>();
+	readonly closeDialog = output();
 	private tripApi = inject(TripsRestApiService);
 	private snackBar = inject(MatSnackBar);
 
@@ -28,8 +24,8 @@ export class SelectTripsComponent {
 		this.getAllTrips();
 	}
 
-	addTrip(num: number, trip: Trip): void {
-		this.numberChange.emit({ number: num, trip: trip });
+	updateTrip(trip: Trip, $event: number) {
+		this.numberChange.emit({ trip: trip, number: $event });
 	}
 
 	private getAllTrips(): void {

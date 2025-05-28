@@ -16,7 +16,8 @@ export function checkAuthState(authService: AuthService) {
 export async function checkAuthStateV2(authService: AuthService) {
 	const state = await firstValueFrom(authService.isAuthenticated$);
 	if (!state) {
-		authService.loginWithRedirect();
+		// Without this, on f5, page is redirected to '/'
+		authService.loginWithRedirect({ appState: { target: window.location.hash.replace('#', '') } });
 		return Promise.reject(false);
 	} else {
 		return Promise.resolve(true);

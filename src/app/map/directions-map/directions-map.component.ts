@@ -1,7 +1,6 @@
 import {
 	ChangeDetectionStrategy,
 	Component,
-	effect,
 	EventEmitter,
 	inject,
 	input,
@@ -29,7 +28,7 @@ import { NominatimGeocode } from '../entities/NominatimGeocode';
 import { RouteSelectComponent } from '../components/route-select/route-select.component';
 import { PartRouteTypeSelectComponent } from '../components/part-route-type-select/part-route-type-select.component';
 import { BaseComponent } from '../../helpers/base-component';
-import { PageMode } from '../../helpers/page-mode.enum';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-directions-map',
@@ -46,6 +45,7 @@ import { PageMode } from '../../helpers/page-mode.enum';
 		GeocodeSelectComponent,
 		RouteSelectComponent,
 		PartRouteTypeSelectComponent,
+		MatProgressSpinner,
 	],
 	templateUrl: './directions-map.component.html',
 	styleUrl: './directions-map.component.scss',
@@ -75,19 +75,6 @@ export class DirectionsMapComponent extends BaseComponent {
 
 	constructor() {
 		super();
-
-		effect(
-			() => {
-				this.pageProperties.set({
-					title: this.title(),
-					forceHide: true,
-					mode: 'all-vehicles',
-					vehicleId: this.vehicleId(),
-					pageMode: PageMode.DIRECTION_MAP,
-				});
-			},
-			{ allowSignalWrites: true },
-		);
 	}
 
 	protected nextStep(): void {

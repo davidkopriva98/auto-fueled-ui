@@ -7,22 +7,23 @@ import {
 	MatDialogRef,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-import { MtxLoader } from '@ng-matero/extensions/loader';
+
 import { MatButton } from '@angular/material/button';
 import { SelectTripsComponent } from '../../components/select-trips/select-trips.component';
 import { TripDescriptionsHelper } from '../../helpers/trip-descriptions.helper';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
 	selector: 'app-select-trip-dialog',
 	imports: [
-		MatDialogTitle,
-		MatDialogContent,
-		MtxLoader,
-		MatDialogActions,
-		MatButton,
-		MatDialogClose,
-		SelectTripsComponent,
-	],
+    MatDialogTitle,
+    MatDialogContent,
+    MatDialogActions,
+    MatButton,
+    MatDialogClose,
+    SelectTripsComponent,
+    MatProgressSpinner
+],
 	templateUrl: './select-trip-dialog.component.html',
 	styleUrl: './select-trip-dialog.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

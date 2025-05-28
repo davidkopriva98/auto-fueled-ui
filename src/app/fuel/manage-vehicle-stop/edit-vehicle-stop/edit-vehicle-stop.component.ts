@@ -13,15 +13,17 @@ import { MatButtonModule } from '@angular/material/button';
 import { InputLocationComponent } from '../../components/input-location/input-location.component';
 import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
 import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-vehicle-stop',
@@ -29,7 +31,6 @@ import countryDataEn from 'i18n-iso-countries/langs/en.json';
 	styleUrls: ['../manage-vehicle-stop.component.scss'],
 	imports: [
 		ReactiveFormsModule,
-		LabelManageComponent,
 		InputDateComponent,
 		InputLitresComponent,
 		InputLocationComponent,
@@ -38,12 +39,15 @@ import countryDataEn from 'i18n-iso-countries/langs/en.json';
 		MatSnackBarModule,
 		MatBottomSheetModule,
 		MatDialogModule,
-		MtxLoaderModule,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent {
-	stopId = input.required({ transform: (v) => numberAttribute(v) });
-	consumptionId = input.required({ transform: (v) => numberAttribute(v) });
+	readonly stopId = input.required({ transform: (v) => numberAttribute(v) });
+	readonly consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 	protected consumptionApi = inject(ConsumptionRestApiService);
 	protected calculateConsumption = inject(CalculateConsumptionService);
 	private originalStop?: Stop;
@@ -91,7 +95,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent {
 					});
 			}
 		} else {
-			this.triggerErrors.emit();
+			this.stopForm.markAllAsTouched();
 			this.snackBar.open('Manjkajo nekateri podatki.', 'OK');
 		}
 	}

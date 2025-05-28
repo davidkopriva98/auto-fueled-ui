@@ -1,0 +1,25 @@
+@if (link()) {
+	<a [routerLink]="link()">
+		<ng-template [ngTemplateOutlet]="stuff" />
+		<mat-icon class="size-14">open_in_new</mat-icon>
+	</a>
+} @else {
+	<ng-template [ngTemplateOutlet]="stuff" />
+}
+
+<ng-template #stuff>
+	@if (iconName()) {
+		<mat-icon [style.color]="colourIcon()" [class.fill]="fillIcon()">{{ iconName() }}</mat-icon>
+	}
+	<div id="text">
+		@if (label()) {
+			<span>{{ label() }}</span>
+		}
+		@if (value()) {
+			<span>{{ value() }}</span>
+		}
+		@if (unit()) {
+			<span class="unit">{{ unit() }}</span>
+		}
+	</div>
+</ng-template>

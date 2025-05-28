@@ -1,0 +1,39 @@
+<app-af-navbar />
+<app-af-card [margin]="cardMargin()" display="grid" flexOne neutral overflow="hidden" padding="none">
+	@if (isLoading()) {
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			[gridTemplateColumns]="gridColumns()"
+			applyMainGridArea
+			skeletonHeight="250"
+			squareLine
+			numOfBigLines="1"
+			[padding]="gridPadding()" />
+	}
+	<app-af-grid
+		[gridTemplateColumns]="gridColumns()"
+		[padding]="gridPadding()"
+		applyMainGridArea
+		gridAutoRows="min-content">
+		@for (vehicle of vehicles(); track vehicle.id) {
+			<app-vehicle-card (changedFavourite)="moveVehicle()" [vehicle]="vehicle" class="vehicle-card" />
+		} @empty {
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/car.png"
+				imgWidth="512"
+				subtitle="Dodaj novo vozilo"
+				title="Nobeno vozilo še ni dodano." />
+		}
+		@if (!isLoading() && displayError()) {
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/not-found.png"
+				imgWidth="512"
+				subtitle="Poskusite osvežiti stran čez nekaj trenutkov"
+				title="Napaka {{ displayError() }}." />
+		}
+	</app-af-grid>
+</app-af-card>
