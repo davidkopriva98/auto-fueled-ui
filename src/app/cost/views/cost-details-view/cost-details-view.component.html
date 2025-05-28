@@ -40,7 +40,7 @@
 							priority=""
 							width="512" />
 				 -->
-				<app-af-label-value label="Vrsta stroška:" value="{{ cost()!.costType?.name | titlecase }}" gap="half-ch" />
+				<app-af-label-value label="Vrsta stroška:" value="{{ cost()!.costType!.name | titlecase }}" gap="half-ch" />
 				@if (cost()?.odo) {
 					<app-af-label-value iconName="route" label="Stanje števca:" [value]="cost()!.odo" unit="km" gap="half-ch" />
 				}
