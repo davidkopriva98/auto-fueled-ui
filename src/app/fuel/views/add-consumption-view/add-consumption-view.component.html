@@ -39,7 +39,8 @@
 					(calculateConsumption)="calculateConsumption()"
 					(selectedPetrolStation)="petrolStationFromPrice.set($event)"
 					[consumptionFormControl]="consumptionFormControl"
-					[disableOnlinePrice]="disableOnlinePrice"
+					[hideFindPetrolStationButton]="disableOnlinePrice"
+					[disablePetrolStationFind]="disableFindPetrolStationButton()"
 					[latitude]="consumptionStopForm.value.lat ?? undefined"
 					[litresFormControl]="consumptionStopForm.controls.litres"
 					[longitude]="consumptionStopForm.value.lon ?? undefined"
@@ -67,41 +68,43 @@
 					[vehicleId]="vehicleId()" />
 			</app-af-card>
 			<app-af-card display="flex" [padding]="innerCardPadding()">
-				<app-af-title title="Podatki o vožnji" />
-				<app-input-driving-mode
-					[ecoDrivingControl]="consumptionStopForm.controls.ecoDriving"
-					[isFirstFuel]="consumptionStopForm.value.firstFuel!"
-					[normalDrivingControl]="consumptionStopForm.controls.normalDriving"
-					[roofBoxControl]="consumptionStopForm.controls.roofBox"
-					[spiritedDrivingControl]="consumptionStopForm.controls.spiritedDriving"
-					[stuckInQueuesControl]="consumptionStopForm.controls.stuckInQueues" />
-				<h4>Lokacija vožnje</h4>
-				<app-af-label-value
-					iconName="info"
-					label="Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!" />
-				@if (
-					consumptionStopForm.value.cityDriving !== undefined ||
-					consumptionStopForm.value.ruralDriving !== undefined ||
-					consumptionStopForm.value.motorwayDriving !== undefined
-				) {
-					Podatki iz shranjenih poti:
-					<ul>
-						<li>Mestna vožnja: {{ consumptionStopForm.value.cityDriving ?? 0 }}km</li>
-						<li>Primestna vožnja: {{ consumptionStopForm.value.ruralDriving ?? 0 }}km</li>
-						<li>Avtocesta: {{ consumptionStopForm.value.motorwayDriving ?? 0 }}km</li>
-					</ul>
+				<app-af-title title="Podatki o vožnji" showToggle (toggledChange)="showDrivingDetails.set($event)" />
+				@if (showDrivingDetails()) {
+					<app-input-driving-mode
+						[ecoDrivingControl]="consumptionStopForm.controls.ecoDriving"
+						[isFirstFuel]="consumptionStopForm.value.firstFuel!"
+						[normalDrivingControl]="consumptionStopForm.controls.normalDriving"
+						[roofBoxControl]="consumptionStopForm.controls.roofBox"
+						[spiritedDrivingControl]="consumptionStopForm.controls.spiritedDriving"
+						[stuckInQueuesControl]="consumptionStopForm.controls.stuckInQueues" />
+					<h4>Lokacija vožnje</h4>
+					<app-af-label-value
+						iconName="info"
+						label="Podatke o lokaciji vožnje je možno nastaviti šele ko je poraba shranjena!" />
+					@if (
+						consumptionStopForm.value.cityDriving !== undefined ||
+						consumptionStopForm.value.ruralDriving !== undefined ||
+						consumptionStopForm.value.motorwayDriving !== undefined
+					) {
+						Podatki iz shranjenih poti:
+						<ul>
+							<li>Mestna vožnja: {{ consumptionStopForm.value.cityDriving ?? 0 }}km</li>
+							<li>Primestna vožnja: {{ consumptionStopForm.value.ruralDriving ?? 0 }}km</li>
+							<li>Avtocesta: {{ consumptionStopForm.value.motorwayDriving ?? 0 }}km</li>
+						</ul>
+					}
+					<mat-form-field>
+						<mat-label>Opis</mat-label>
+						<textarea
+							#autosize="cdkTextareaAutosize"
+							#input
+							cdkAutosizeMaxRows="10"
+							cdkAutosizeMinRows="2"
+							cdkTextareaAutosize
+							formControlName="description"
+							matInput></textarea>
+					</mat-form-field>
 				}
-				<mat-form-field>
-					<mat-label>Opis</mat-label>
-					<textarea
-						#autosize="cdkTextareaAutosize"
-						#input
-						cdkAutosizeMaxRows="10"
-						cdkAutosizeMinRows="2"
-						cdkTextareaAutosize
-						formControlName="description"
-						matInput></textarea>
-				</mat-form-field>
 			</app-af-card>
 
 			<app-af-card display="flex" [padding]="innerCardPadding()">

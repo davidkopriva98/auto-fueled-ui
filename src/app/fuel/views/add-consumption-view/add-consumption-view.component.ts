@@ -6,11 +6,9 @@ import {
 	inject,
 	input,
 	numberAttribute,
-	Signal,
 	signal,
 	untracked,
 	viewChild,
-	WritableSignal,
 } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ConsumptionAndStopForm } from '../../../entities/consumption-and-stop-form';
@@ -87,18 +85,19 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 	host: { class: 'selected-vehicle-page' },
 })
 export class AddConsumptionViewComponent extends BaseComponent {
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
-	form = viewChild<ElementRef<HTMLFormElement>>('form');
+	readonly form = viewChild<ElementRef<HTMLFormElement>>('form');
 
 	enterTripKilometres = false;
 	readonly showAdvancedSettings = signal(false);
+	readonly showDrivingDetails = signal(false);
 
-	loadingTrips: WritableSignal<boolean> = signal(true);
-	loadingDangling: WritableSignal<boolean> = signal(true);
-	loadingLatest: WritableSignal<boolean> = signal(true);
-	savingInProgress: WritableSignal<boolean> = signal(false);
-	loading: Signal<boolean> = computed(
+	readonly loadingTrips = signal(true);
+	readonly loadingDangling = signal(true);
+	readonly loadingLatest = signal(true);
+	readonly savingInProgress = signal(false);
+	readonly loading = computed(
 		() => this.loadingLatest() || this.loadingDangling() || this.loadingLatest() || this.savingInProgress(),
 	);
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
@@ -128,7 +127,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	consumptionFormControl = new FormControl<number | null>({ value: null, disabled: true });
 	firstFuelling = false;
 	previousFuel?: Consumption;
-	petrolStationFromPrice = signal<string | undefined>(undefined);
+	readonly petrolStationFromPrice = signal<string | undefined>(undefined);
 	disableOnlinePrice = false;
 	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected danglingStops: Stop[] = [];
@@ -144,6 +143,16 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	private calcConsumptionService = inject(CalculateConsumptionService);
 	private vehicleApi = inject(VehicleRestApiService);
 	private afNavbar = inject(AfNavbarService);
+	private readonly currentLatitude = signal<number | undefined>(undefined);
+	private readonly currentLongitude = signal<number | undefined>(undefined);
+	private usedLatitude?: number;
+	private usedLongitude?: number;
+	readonly disableFindPetrolStationButton = computed(() => {
+		if (this.petrolStationFromPrice() !== undefined) {
+			return this.currentLatitude() === this.usedLatitude && this.currentLongitude() === this.usedLongitude;
+		}
+		return false;
+	});
 
 	constructor() {
 		super('medium', 'large');
@@ -163,6 +172,20 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		this.consumptionStopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value!, new Date());
 		});
+
+		effect(() => {
+			if (this.petrolStationFromPrice() !== undefined) {
+				this.usedLongitude = this.consumptionStopForm.controls.lon.value ?? undefined;
+				this.usedLatitude = this.consumptionStopForm.controls.lat.value ?? undefined;
+			}
+		});
+
+		this.consumptionStopForm.controls.lat.valueChanges
+			.pipe(takeUntilDestroyed())
+			.subscribe((val) => this.currentLatitude.set(val ?? undefined));
+		this.consumptionStopForm.controls.lon.valueChanges
+			.pipe(takeUntilDestroyed())
+			.subscribe((val) => this.currentLongitude.set(val ?? undefined));
 	}
 
 	saveConsumption(): void {

@@ -11,7 +11,7 @@
 				<app-af-title title="Litri" />
 				<app-input-litres
 					(selectedPetrolStation)="petrolStationNameFromPrice.set($event)"
-					[disableOnlinePrice]="disableOnlinePrice"
+					[hideFindPetrolStationButton]="disableOnlinePrice"
 					[latitude]="stopForm.value.lat ?? undefined"
 					[litresFormControl]="stopForm.controls.litres"
 					[longitude]="stopForm.value.lon ?? undefined"
