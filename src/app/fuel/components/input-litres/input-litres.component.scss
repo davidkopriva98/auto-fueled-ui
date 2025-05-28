@@ -1,5 +1,8 @@
 #litres {
 	display: grid;
+	grid-template-rows: auto;
+	row-gap: 0.5rem;
+	column-gap: 1rem;
 
 	@media screen and (max-width: 599.98px) {
 		grid-template-columns: 1fr;
@@ -7,10 +10,6 @@
 	@media screen and (min-width: 600px) {
 		grid-template-columns: 1fr 1fr;
 	}
-
-	grid-template-rows: auto;
-	row-gap: 0.5rem;
-	column-gap: 1rem;
 
 	p {
 		align-self: center;
