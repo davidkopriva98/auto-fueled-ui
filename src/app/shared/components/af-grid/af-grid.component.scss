@@ -19,6 +19,14 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 			gap: var(--af-gap-#{$size});
 		}
 
+		&--row-gap-#{$size} {
+			row-gap: var(--af-gap-#{$size}) !important;
+		}
+
+		&--column-gap-#{$size} {
+			column-gap: var(--af-gap-#{$size}) !important;
+		}
+
 		&--padding-#{$size} {
 			padding: var(--af-gap-#{$size});
 		}
