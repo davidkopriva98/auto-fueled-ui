@@ -9,7 +9,7 @@
 			</app-af-card>
 			<app-af-card display="flex" [padding]="innerCardPadding()">
 				<app-af-title title="Kilometri" />
-				<div id="odo">
+				<app-af-grid padding="none" alignItems="baseline" gridTemplateColumns="1fr auto" gap="medium">
 					@if (enterTripKilometres) {
 						<mat-form-field>
 							<mat-label>Trip kilometri</mat-label>
@@ -31,7 +31,7 @@
 					<button (click)="switchKilometreMode()" mat-icon-button type="button">
 						<mat-icon>change_circle</mat-icon>
 					</button>
-				</div>
+				</app-af-grid>
 			</app-af-card>
 			<app-af-card display="flex" [padding]="innerCardPadding()">
 				<app-af-title title="Litri" />

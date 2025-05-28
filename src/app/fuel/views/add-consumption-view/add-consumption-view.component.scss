@@ -3,13 +3,6 @@ form {
 	display: inherit;
 }
 
-#odo {
-	display: grid;
-	grid-template-columns: 1fr auto;
-	gap: var(--af-gap-medium);
-	align-items: baseline;
-}
-
 mat-spinner {
 	justify-self: center;
 }

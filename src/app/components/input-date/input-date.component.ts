@@ -1,22 +1,28 @@
-import { Component, DestroyRef, effect, inject, input } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { getDate, getHours, getMinutes, getMonth, getYear, set } from 'date-fns';
 import { MatInputModule } from '@angular/material/input';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Gap } from '../../shared/types/gap.type';
+import { DeviceSizeService } from '../../services/device-size.service';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
 
 @Component({
 	selector: 'app-input-date',
 	templateUrl: './input-date.component.html',
 	styleUrls: ['./input-date.component.scss'],
-	imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule],
+	imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule, AfGridComponent],
 })
 export class InputDateComponent {
-	datetimeFormControl = input.required<FormControl<Date | null>>();
-	disableTime = input<boolean>(false);
-	disableDate = input<boolean>(false);
-	setAsCurrent = input<boolean>(true);
+	readonly datetimeFormControl = input.required<FormControl<Date | null>>();
+	readonly disableTime = input<boolean>(false);
+	readonly disableDate = input<boolean>(false);
+	readonly setAsCurrent = input<boolean>(true);
+
+	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
+	protected deviceSize = inject(DeviceSizeService);
 
 	dateFormControl: FormControl<Date | null> = new FormControl<Date>(new Date(), { nonNullable: true });
 	timeFormControl: FormControl<Date | null> = new FormControl<Date>(new Date(), { nonNullable: true });

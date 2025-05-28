@@ -1,4 +1,15 @@
-import { Component, DestroyRef, effect, EventEmitter, inject, input, Input, OnInit, Output } from '@angular/core';
+import {
+	Component,
+	computed,
+	DestroyRef,
+	effect,
+	EventEmitter,
+	inject,
+	input,
+	Input,
+	OnInit,
+	Output,
+} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { PetrolStation } from '../../../entities/petrol-station';
@@ -23,6 +34,8 @@ import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-loca
 import { DeviceSizeService } from '../../../services/device-size.service';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { Gap } from '../../../shared/types/gap.type';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 
 @Component({
 	selector: 'app-input-location',
@@ -40,6 +53,7 @@ import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 		MatOptionModule,
 		MatProgressSpinnerModule,
 		AsyncPipe,
+		AfGridComponent,
 	],
 })
 export class InputLocationComponent implements OnInit {
@@ -59,13 +73,15 @@ export class InputLocationComponent implements OnInit {
 	loadingCountry = false;
 	@Input({ required: true }) vehicleId!: number;
 	protected isGpsDisabled = false;
-
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
 	private afDialog = inject(AfDialogService);
 	private deviceSize = inject(DeviceSizeService);
+	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
+	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
+	readonly gridRowGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'none' : 'small'));
 	private mapDialogRef: MatDialogRef<SelectLocationFromMapComponent> | undefined;
 
 	constructor() {

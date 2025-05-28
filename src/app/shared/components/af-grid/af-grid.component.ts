@@ -7,6 +7,7 @@ import {
 	ViewEncapsulation,
 } from '@angular/core';
 import { AfCommonGridPropertiesDirective } from '../../directives/af-common-grid-properties.directive';
+import { AlignItems } from '../../types/align-items.type';
 
 @Component({
 	selector: 'app-af-grid',
@@ -21,10 +22,11 @@ import { AfCommonGridPropertiesDirective } from '../../directives/af-common-grid
 		'[class.af-grid--main-area]': 'applyMainGridArea()',
 		'[class]': '[gapClass(), gapColumnClass(), gapRowClass(), paddingClass()]',
 		'[style]':
-			'{"grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows(), "padding-top": topPadding()}',
+			'{"align-items": alignItems(), "grid-template-columns": gridTemplateColumns(), "grid-template-rows": gridTemplateRows(), "grid-auto-rows": gridAutoRows(), "padding-top": topPadding()}',
 	},
 })
 export class AfGridComponent extends AfCommonGridPropertiesDirective {
+	readonly alignItems = input<AlignItems>();
 	readonly allowOverflow = input(true, { transform: (v) => booleanAttribute(v) });
 	readonly topPadding = input<string>();
 	readonly gapClass = computed(() => `af-grid--gap-${this.gap()}`);

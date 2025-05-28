@@ -1,4 +1,4 @@
-<div id="time">
+<app-af-grid [gridColumnGap]="gridColumnGap()" gridTemplateColumns="repeat(2, 1fr)" padding="none">
 	<mat-form-field (click)="datePicker.open()">
 		<mat-label>Datum</mat-label>
 		<mtx-datetimepicker
@@ -29,4 +29,4 @@
 		<input [formControl]="timeFormControl" [mtxDatetimepicker]="timePicker" matInput required />
 		<mtx-datetimepicker-toggle [for]="timePicker" matSuffix></mtx-datetimepicker-toggle>
 	</mat-form-field>
-</div>
+</app-af-grid>
