@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
-import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
-import { SelectedVehicleViewComponent } from './selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component';
+
+
 import {
 	createToVehicleRoutes,
 	editToVehicleRoutes,
 	selectedVehicleChildRoutes,
 } from './selected-vehicle/selected-vehicle.routing';
-import { CreateEditToVehicleViewComponent } from './selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component';
+
 import { AuthGuard } from '@auth0/auth0-angular';
 
 export const routes: Routes = [
@@ -19,19 +19,19 @@ export const routes: Routes = [
 	{
 		path: 'vehicle/:vehicleId',
 		canActivateChild: [AuthGuard],
-		component: SelectedVehicleViewComponent,
+		loadComponent: () => import('./selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component').then(m => m.SelectedVehicleViewComponent),
 		children: selectedVehicleChildRoutes,
 	},
 	{
 		path: 'vehicle/:vehicleId/add',
 		canActivateChild: [AuthGuard],
-		component: CreateEditToVehicleViewComponent,
+		loadComponent: () => import('./selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(m => m.CreateEditToVehicleViewComponent),
 		children: createToVehicleRoutes,
 	},
 	{
 		path: 'vehicle/:vehicleId/edit',
 		canActivateChild: [AuthGuard],
-		component: CreateEditToVehicleViewComponent,
+		loadComponent: () => import('./selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(m => m.CreateEditToVehicleViewComponent),
 		children: editToVehicleRoutes,
 	},
 	{
@@ -54,6 +54,6 @@ export const routes: Routes = [
 		loadChildren: () => import('./trips/trips.routing').then((r) => r.tripRoutes),
 		canActivate: [AuthGuard],
 	},
-	{ path: 'error', component: PageNotFoundComponent, title: 'Autofueled' },
+	{ path: 'error', loadComponent: () => import('./page-not-found/page-not-found.component').then(m => m.PageNotFoundComponent), title: 'Autofueled' },
 	{ path: '**', redirectTo: 'error' },
 ];

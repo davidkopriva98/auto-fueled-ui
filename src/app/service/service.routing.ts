@@ -1,14 +1,14 @@
 import { Route, Routes } from '@angular/router';
-import { CostsViewComponent } from '../cost/views/costs-view/costs-view.component';
+
 import { AddCostComponent } from '../cost/manage-cost/add-cost/add-cost.component';
 import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
-import { CostDetailsViewComponent } from '../cost/views/cost-details-view/cost-details-view.component';
+
 import { EditCostComponent } from '../cost/manage-cost/edit-cost/edit-cost.component';
 
 export const serviceRoutes: Routes = [
 	{
 		path: 'service',
-		component: CostsViewComponent,
+		loadComponent: () => import('../cost/views/costs-view/costs-view.component').then(m => m.CostsViewComponent),
 		title: 'Servisi - Autofueled',
 		data: {
 			onlyServices: true,
@@ -19,7 +19,7 @@ export const serviceRoutes: Routes = [
 	},
 	{
 		path: 'service/:costId',
-		component: CostDetailsViewComponent,
+		loadComponent: () => import('../cost/views/cost-details-view/cost-details-view.component').then(m => m.CostDetailsViewComponent),
 		data: { title: 'Podrobnosti servisa', displayingService: true },
 		title: 'Podrobnosti servisa - Autofueled',
 	},

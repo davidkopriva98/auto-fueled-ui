@@ -1,22 +1,17 @@
 import { Routes } from '@angular/router';
-import { AllConsumptionsViewComponent } from './views/all-consumptions-view/all-consumptions-view.component';
-import { ConsumptionDetailsViewComponent } from './views/consumption-details-view/consumption-details-view.component';
-import { AddConsumptionViewComponent } from './views/add-consumption-view/add-consumption-view.component';
-import { AddVehicleStopComponent } from './manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component';
-import { EditVehicleStopComponent } from './manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component';
-import { EditDrivingDataViewComponent } from './views/edit-driving-data-view/edit-driving-data-view.component';
-import { EditKilometresViewComponent } from './views/edit-kilometres-view/edit-kilometres-view.component';
+
 import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stations.resolver';
 import { severityResolver } from '../severity/resolvers/severity.resolver';
 import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
 import { consumptionResolver } from './resolvers/consumption.resolver';
-import { DirectionsMapComponent } from '../map/directions-map/directions-map.component';
 
-//TODO replace with loadComponent
 export const fuelRoutes: Routes = [
 	{
 		path: 'fuel',
-		component: AllConsumptionsViewComponent,
+		loadComponent: () =>
+			import('./views/all-consumptions-view/all-consumptions-view.component').then(
+				(m) => m.AllConsumptionsViewComponent,
+			),
 		title: 'Poraba goriva - Autofueled',
 		resolve: {
 			petrolStations: petrolStationsResolver,
@@ -30,7 +25,10 @@ export const fuelRoutes: Routes = [
 	},
 	{
 		path: 'fuel/:consumptionId',
-		component: ConsumptionDetailsViewComponent,
+		loadComponent: () =>
+			import('./views/consumption-details-view/consumption-details-view.component').then(
+				(m) => m.ConsumptionDetailsViewComponent,
+			),
 		title: 'Podrobnosti porabe - Autofueled',
 		resolve: {
 			consumption: consumptionResolver,
@@ -52,7 +50,8 @@ export const fuelRoutes: Routes = [
 export const createFuelRoutes: Routes = [
 	{
 		path: 'fuel/full',
-		component: AddConsumptionViewComponent,
+		loadComponent: () =>
+			import('./views/add-consumption-view/add-consumption-view.component').then((m) => m.AddConsumptionViewComponent),
 		title: 'Dodajanje porabe - Autofueled',
 		data: {
 			cache: false,
@@ -62,7 +61,10 @@ export const createFuelRoutes: Routes = [
 	},
 	{
 		path: 'fuel/partial',
-		component: AddVehicleStopComponent,
+		loadComponent: () =>
+			import('./manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component').then(
+				(m) => m.AddVehicleStopComponent,
+			),
 		title: 'Dodajanje tankanja - Autofueled',
 		data: {
 			cache: false,
@@ -75,7 +77,8 @@ export const createFuelRoutes: Routes = [
 export const editFuelRoutes: Routes = [
 	{
 		path: 'fuel/:consumptionId/distance',
-		component: EditKilometresViewComponent,
+		loadComponent: () =>
+			import('./views/edit-kilometres-view/edit-kilometres-view.component').then((m) => m.EditKilometresViewComponent),
 		title: 'Urejanje kilometrov',
 		resolve: {
 			consumption: consumptionResolver,
@@ -87,7 +90,10 @@ export const editFuelRoutes: Routes = [
 	},
 	{
 		path: 'fuel/:consumptionId/driving',
-		component: EditDrivingDataViewComponent,
+		loadComponent: () =>
+			import('./views/edit-driving-data-view/edit-driving-data-view.component').then(
+				(m) => m.EditDrivingDataViewComponent,
+			),
 		title: 'Urejanje lokacije in načina vožnje',
 		resolve: {
 			consumption: consumptionResolver,
@@ -99,7 +105,10 @@ export const editFuelRoutes: Routes = [
 	},
 	{
 		path: 'fuel/:consumptionId/stop/:stopId',
-		component: EditVehicleStopComponent,
+		loadComponent: () =>
+			import('./manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component').then(
+				(m) => m.EditVehicleStopComponent,
+			),
 		title: 'Uredi tankanje - Autofueled',
 		data: {
 			cache: true,
@@ -113,7 +122,7 @@ export const fuelRoutesOld: Routes = [
 	//TODO remove or fix
 	{
 		path: ':consumptionId/edit/driving/map',
-		component: DirectionsMapComponent,
+		loadComponent: () => import('../map/directions-map/directions-map.component').then((m) => m.DirectionsMapComponent),
 		title: 'Urejanje lokacije vožnje',
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
