@@ -8,7 +8,7 @@ import {
 	MatDialogRef,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-import { MtxLoader } from '@ng-matero/extensions/loader';
+
 import { SelectTripsComponent } from '../../components/select-trips/select-trips.component';
 import { Trip } from '../../entities/trip';
 import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
@@ -18,15 +18,14 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 @Component({
 	selector: 'app-connect-trip-dialog',
 	imports: [
-		MatButton,
-		MatDialogActions,
-		MatDialogTitle,
-		MatDialogContent,
-		MtxLoader,
-		SelectTripsComponent,
-		MatDialogClose,
-		MatProgressSpinner,
-	],
+    MatButton,
+    MatDialogActions,
+    MatDialogTitle,
+    MatDialogContent,
+    SelectTripsComponent,
+    MatDialogClose,
+    MatProgressSpinner
+],
 	templateUrl: './connect-trip-dialog.component.html',
 	styleUrl: './connect-trip-dialog.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

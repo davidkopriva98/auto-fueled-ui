@@ -1,6 +1,6 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { Trip } from '../../entities/trip';
-import { MatCard } from '@angular/material/card';
+
 import { NgOptimizedImage } from '@angular/common';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -9,7 +9,7 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 
 @Component({
 	selector: 'app-trip-card',
-	imports: [MatCard, NgOptimizedImage, MatIconButton, MatIcon, MtxTooltip, AfCardComponent],
+	imports: [NgOptimizedImage, MatIconButton, MatIcon, MtxTooltip, AfCardComponent],
 	templateUrl: './trip-card.component.html',
 	styleUrl: './trip-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

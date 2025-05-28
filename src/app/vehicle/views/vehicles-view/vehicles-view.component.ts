@@ -6,7 +6,7 @@ import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatDividerModule } from '@angular/material/divider';
-import { NgOptimizedImage } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -29,22 +29,21 @@ import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [skeletonFadeOut],
 	imports: [
-		MatSidenavModule,
-		MatMenuModule,
-		MatIconModule,
-		MatDividerModule,
-		MtxLoaderModule,
-		NgOptimizedImage,
-		MatButtonModule,
-		MatSnackBarModule,
-		MatBottomSheetModule,
-		AfNavbarComponent,
-		AfGridComponent,
-		AfCardComponent,
-		AfSkeletonGridCardsComponent,
-		AfNoDataComponent,
-		VehicleCardComponent,
-	],
+    MatSidenavModule,
+    MatMenuModule,
+    MatIconModule,
+    MatDividerModule,
+    MtxLoaderModule,
+    MatButtonModule,
+    MatSnackBarModule,
+    MatBottomSheetModule,
+    AfNavbarComponent,
+    AfGridComponent,
+    AfCardComponent,
+    AfSkeletonGridCardsComponent,
+    AfNoDataComponent,
+    VehicleCardComponent
+],
 	host: { class: 'page-column' },
 })
 export class VehiclesViewComponent extends BaseComponent {
