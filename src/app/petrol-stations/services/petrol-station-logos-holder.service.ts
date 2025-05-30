@@ -15,6 +15,10 @@ export class PetrolStationLogosHolderService {
 		return this._petrolStationLogos.size;
 	}
 
+	getAll(): Map<number, StoredFile | undefined> {
+		return new Map(this._petrolStationLogos);
+	}
+
 	reset(): void {
 		this._petrolStationLogos.clear();
 	}
