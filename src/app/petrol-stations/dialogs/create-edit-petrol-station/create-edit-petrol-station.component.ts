@@ -19,6 +19,7 @@ import { PetrolStationRestApiService } from '../../../services/petrol-station-re
 import { UserService } from '../../../services/user.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
+import { StoredFile } from '../../../entities/stored-file';
 
 @Component({
 	selector: 'app-create-edit-petrol-station',
@@ -42,7 +43,7 @@ import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 	host: { class: 'af-dialog' },
 })
 export class CreateEditPetrolStationComponent {
-	image?: string | ArrayBuffer;
+	oldImage?: StoredFile;
 	edit = signal(false);
 
 	petrolStationForm = new FormGroup<PetrolStationForm>({

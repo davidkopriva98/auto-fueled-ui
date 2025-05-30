@@ -42,11 +42,9 @@ export class EditPetrolStationComponent extends CreateEditPetrolStationComponent
 		super();
 		this.edit.set(true);
 
-		console.log(this.originalPetrolStation);
-
 		if (this.originalPetrolStation) {
 			this.petrolStationForm.controls.brand.setValue(this.originalPetrolStation.brand!);
-			this.image = this.originalPetrolStation.image;
+			this.oldImage = this.originalPetrolStation.image;
 		} else {
 			this.dialogRef.close(false);
 		}

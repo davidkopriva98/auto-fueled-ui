@@ -7,7 +7,7 @@ import { CostTypeRestApiService } from '../../services/cost-type-rest-api.servic
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
 import { BaseComponent } from '../../../helpers/base-component';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
+import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { HttpErrorResponse } from '@angular/common/http';

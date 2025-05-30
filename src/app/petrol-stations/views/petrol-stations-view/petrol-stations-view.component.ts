@@ -10,7 +10,7 @@ import { PetrolStationCardComponent } from '../../components/petrol-station-card
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../../helpers/base-component';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
+import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';

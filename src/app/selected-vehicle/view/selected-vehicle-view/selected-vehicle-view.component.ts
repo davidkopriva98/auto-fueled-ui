@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
 import { AfCardButtonsComponent } from '../../../shared/components/af-card-buttons/af-card-buttons.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
-import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
+import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { RouterOutlet } from '@angular/router';
 import { SelectedVehiclePropertiesDirective } from '../../directives/selected-vehicle-properties.directive';
 
@@ -13,4 +13,6 @@ import { SelectedVehiclePropertiesDirective } from '../../directives/selected-ve
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	host: { class: 'page-column' },
 })
-export class SelectedVehicleViewComponent extends SelectedVehiclePropertiesDirective {}
+export class SelectedVehicleViewComponent extends SelectedVehiclePropertiesDirective {
+	readonly vehicleId = input.required({ transform: numberAttribute });
+}

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
-import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
+import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { RouterOutlet } from '@angular/router';
 import { SelectedVehiclePropertiesDirective } from '../../directives/selected-vehicle-properties.directive';
 

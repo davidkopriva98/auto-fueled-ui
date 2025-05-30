@@ -37,7 +37,8 @@ import { DIALOG_DATA } from '@angular/cdk/dialog';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditVehicleComponent extends CreateEditVehicleComponent {
-	oldVehicle = inject<Vehicle>(DIALOG_DATA);
+	vehicleId = inject<number>(DIALOG_DATA);
+	oldVehicle?: Vehicle;
 	private snackBar = inject(MatSnackBar);
 	private vehicleApi = inject(VehicleRestApiService);
 
@@ -45,11 +46,18 @@ export class EditVehicleComponent extends CreateEditVehicleComponent {
 		super();
 		this.edit.set(true);
 
-		if (this.oldVehicle) {
-			this.vehicleForm.controls.make.setValue(this.oldVehicle.make);
-			this.vehicleForm.controls.model.setValue(this.oldVehicle.model);
-			this.vehicleForm.controls.fuelType.setValue(this.oldVehicle.fuelType ?? null);
-			this.image = this.oldVehicle.image;
+		if (this.vehicleId) {
+			this.vehicleApi.getVehicle(this.vehicleId, true).subscribe((vehicle) => {
+				this.oldVehicle = vehicle;
+				if (this.oldVehicle) {
+					this.vehicleForm.controls.make.setValue(this.oldVehicle.make);
+					this.vehicleForm.controls.model.setValue(this.oldVehicle.model);
+					this.vehicleForm.controls.fuelType.setValue(this.oldVehicle.fuelType ?? null);
+					this.oldImage = this.oldVehicle.image;
+				} else {
+					this.dialogRef.close(false);
+				}
+			});
 		} else {
 			this.dialogRef.close(false);
 		}
@@ -58,7 +66,7 @@ export class EditVehicleComponent extends CreateEditVehicleComponent {
 	override saveVehicle() {
 		if (this.vehicleForm.valid) {
 			super.createVehicleEntity();
-			this.newVehicle!.id = this.oldVehicle.id;
+			this.newVehicle!.id = this.oldVehicle!.id;
 			this.newVehicle!.createdBy = this.oldVehicle!.createdBy;
 			this.vehicleApi.updateVehicle(this.newVehicle!).subscribe({
 				next: () => {

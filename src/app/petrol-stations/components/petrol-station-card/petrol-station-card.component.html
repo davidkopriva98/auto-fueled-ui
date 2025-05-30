@@ -1,18 +1,22 @@
-<mat-card>
-	<mat-card-header>
-		<mat-card-title-group>
-			@if (petrolStation().image) {
-				<img [src]="petrolStation().image" alt="Brand picture." mat-card-sm-image />
-			}
-			<mat-card-title>{{ petrolStation().brand }}</mat-card-title>
-			<mat-card-subtitle>
-				<button (click)="openEditDialog()" mat-icon-button>
-					<mat-icon>edit</mat-icon>
-				</button>
-				<button disabled="" mat-icon-button>
-					<mat-icon>delete</mat-icon>
-				</button>
-			</mat-card-subtitle>
-		</mat-card-title-group>
-	</mat-card-header>
-</mat-card>
+<app-af-card display="grid" id="petrol-station-card">
+	<span>{{ petrolStation().brand }}</span>
+	<div id="buttons">
+		<button (click)="openEditDialog()" mat-icon-button>
+			<mat-icon>edit</mat-icon>
+		</button>
+		<button disabled mat-icon-button>
+			<mat-icon>delete</mat-icon>
+		</button>
+	</div>
+	@if (petrolStation().image) {
+		<div id="img-wrapper">
+			<img
+				[ngSrc]="petrolStation().image!.url"
+				alt="Brand picture."
+				placeholder
+				sizes="10wv,20wv,30wv,40wv,50vw"
+				[height]="imgHeight()"
+				[width]="imgWidth()" />
+		</div>
+	}
+</app-af-card>

@@ -21,7 +21,7 @@
 				<mat-slide-toggle formControlName="replaceImage">Shrani novo sliko</mat-slide-toggle>
 			</div>
 		}
-		<app-image-upload [imageFormControl]="petrolStationForm.controls.newImage" [imagePreview]="image" />
+		<app-image-upload [imageFormControl]="petrolStationForm.controls.newImage" [oldImage]="oldImage" />
 	</form>
 </div>
 <div class="af-dialog-actions" mat-dialog-actions>
