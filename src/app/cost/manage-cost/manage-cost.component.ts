@@ -87,7 +87,7 @@ import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
-	host: { class: 'selected-vehicle-page' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [fadeInExpand(300), fadeOutCollapse(300), ITEMS_ANIMATION, costListAnimation(), expand, collapse],
 })

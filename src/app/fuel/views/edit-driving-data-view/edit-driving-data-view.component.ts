@@ -40,7 +40,7 @@ import { AfTitleComponent } from '../../../shared/components/af-title/af-title.c
 		AfCardComponent,
 		AfTitleComponent,
 	],
-	host: { class: 'selected-vehicle-page' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
 })
 export class EditDrivingDataViewComponent extends GenericEdit {
 	selectedDrivingModes: string[] = [];
