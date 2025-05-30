@@ -1,14 +1,4 @@
-import {
-	Component,
-	computed,
-	effect,
-	inject,
-	input,
-	numberAttribute,
-	signal,
-	untracked,
-	WritableSignal,
-} from '@angular/core';
+import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { StopForm } from '../../entities/stop-form';
 import { PetrolStation } from '../../entities/petrol-station';
@@ -55,14 +45,15 @@ import { AfNavbarService } from '../../shared/services/af-navbar.service';
 		AfTitleComponent,
 	],
 	providers: [],
-	host: { class: 'selected-vehicle-page' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
 })
 export class ManageVehicleStopComponent extends BaseComponent {
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
-	loadingData = signal(false);
-	savingInProgress = signal(false);
-	subtitle: WritableSignal<string | undefined> = signal(undefined);
+	readonly loadingData = signal(false);
+	readonly savingInProgress = signal(false);
+	readonly loading = computed(() => this.loadingData() || this.savingInProgress());
+	readonly subtitle = signal<string | undefined>(undefined);
 
 	autoGetLocation = true;
 

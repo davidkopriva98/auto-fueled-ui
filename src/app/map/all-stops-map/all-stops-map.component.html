@@ -1,6 +1,6 @@
 <app-af-grid applyMainGridArea>
 	@if (loading()) {
-		<mat-spinner />
+		<mat-spinner class="centre-spinner" />
 	} @else {
 		<app-open-layers-map [points]="stops" />
 		@if (displayError) {

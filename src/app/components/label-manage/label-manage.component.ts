@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { NgIf } from '@angular/common';
 import { MatDividerModule } from '@angular/material/divider';
 
+//TODO remove this
 @Component({
 	selector: 'app-label-manage',
 	templateUrl: './label-manage.component.html',

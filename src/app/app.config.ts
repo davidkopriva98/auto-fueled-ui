@@ -13,7 +13,7 @@ import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { AuthHttpInterceptor, AuthService, provideAuth0 } from '@auth0/auth0-angular';
-import { NgOptimizedImage } from '@angular/common';
+import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { sl } from 'date-fns/locale';
@@ -22,6 +22,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { checkAuthStateV2 } from './helpers/check-auth-state.helper';
 import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
+import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -124,6 +125,24 @@ export const appConfig: ApplicationConfig = {
 				autoFocus: 'dialog',
 				closeOnNavigation: true,
 				panelClass: 'af-dialog-panel',
+			},
+		},
+		{ provide: IMAGE_CONFIG, useValue: { placeholderResolution: 50 } },
+		{
+			provide: IMAGE_LOADER,
+			useValue: (config: ImageLoaderConfig) => {
+				if (config.loaderParams?.['assets']) {
+					return config.src;
+				} else {
+					let url = environment.cdnUrl;
+					if (config.width) {
+						url += `w_${config.width}/`;
+					} else {
+						url += `q_100/`;
+					}
+					url += `${environment.filesUrl}${config.src}`;
+					return url;
+				}
 			},
 		},
 		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },

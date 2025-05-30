@@ -13,7 +13,7 @@ import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { BaseComponent } from '../../../helpers/base-component';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { AfNavbarComponent } from '../../../shared/components/af-navbar/af-navbar.component';
+import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { Vehicle } from '../../../entities/vehicle';
@@ -29,21 +29,21 @@ import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [skeletonFadeOut],
 	imports: [
-    MatSidenavModule,
-    MatMenuModule,
-    MatIconModule,
-    MatDividerModule,
-    MtxLoaderModule,
-    MatButtonModule,
-    MatSnackBarModule,
-    MatBottomSheetModule,
-    AfNavbarComponent,
-    AfGridComponent,
-    AfCardComponent,
-    AfSkeletonGridCardsComponent,
-    AfNoDataComponent,
-    VehicleCardComponent
-],
+		MatSidenavModule,
+		MatMenuModule,
+		MatIconModule,
+		MatDividerModule,
+		MtxLoaderModule,
+		MatButtonModule,
+		MatSnackBarModule,
+		MatBottomSheetModule,
+		AfNavbarComponent,
+		AfGridComponent,
+		AfCardComponent,
+		AfSkeletonGridCardsComponent,
+		AfNoDataComponent,
+		VehicleCardComponent,
+	],
 	host: { class: 'page-column' },
 })
 export class VehiclesViewComponent extends BaseComponent {

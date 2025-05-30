@@ -9,19 +9,49 @@
 		hideMultipleSelectionIndicator="true"
 		multiple>
 		<mat-button-toggle aria-label="Eco driving" value="eco">
-			<img alt="Eco image" class="button-img" src="assets/icons/eco.png" />
+			<img
+				[loaderParams]="{ assets: true }"
+				alt="Eco image"
+				class="button-img"
+				height="256"
+				ngSrc="assets/icons/eco.png"
+				width="256" />
 		</mat-button-toggle>
 		<mat-button-toggle aria-label="Normal driving" value="normal">
-			<img alt="Car speed image" class="button-img" src="assets/icons/slow.png" />
+			<img
+				[loaderParams]="{ assets: true }"
+				alt="Car speed image"
+				class="button-img"
+				height="512"
+				ngSrc="assets/icons/slow.png"
+				width="512" />
 		</mat-button-toggle>
 		<mat-button-toggle aria-label="Stuck in queues" value="queue">
-			<img alt="Traffic jam image" class="button-img" src="assets/icons/fleet.png" />
+			<img
+				[loaderParams]="{ assets: true }"
+				alt="Traffic jam image"
+				class="button-img"
+				height="256"
+				ngSrc="assets/icons/fleet.png"
+				width="256" />
 		</mat-button-toggle>
 		<mat-button-toggle aria-label="Spirited driving" value="spirited">
-			<img alt="Spinning wheel image" class="button-img" src="assets/icons/tyre.png" />
+			<img
+				[loaderParams]="{ assets: true }"
+				alt="Spinning wheel image"
+				class="button-img"
+				height="256"
+				ngSrc="assets/icons/tyre.png"
+				width="256" />
 		</mat-button-toggle>
 		<mat-button-toggle aria-label="Roof box" value="roofBox">
-			<img alt="Roof box image" class="button-img" src="assets/icons/roofbox-2.png" />
+			<img
+				[loaderParams]="{ assets: true }"
+				alt="Roof box image"
+				class="button-img"
+				height="512"
+				ngSrc="assets/icons/roofbox-2.png"
+				width="512" />
 		</mat-button-toggle>
 	</mat-button-toggle-group>
 	@if (disable()) {

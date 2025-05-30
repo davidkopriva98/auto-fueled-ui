@@ -6,7 +6,13 @@
 </div>
 <div id="locations">
 	<app-af-card [neutral]="neutral()" class="driving-location" display="grid" gap="small" padding="medium">
-		<img alt="City image" class="button-img" height="256" ngSrc="assets/icons/city.png" width="256" />
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="City image"
+			class="button-img"
+			height="256"
+			ngSrc="assets/icons/city.png"
+			width="256" />
 		<span>Mestna vožnja</span>
 		<mat-form-field class="no-error-no-hint">
 			<input
@@ -26,7 +32,13 @@
 		</button>
 	</app-af-card>
 	<app-af-card [neutral]="neutral()" class="driving-location" display="grid" gap="small" padding="medium">
-		<img alt="Rural image" class="button-img" height="256" ngSrc="assets/icons/hills.png" width="256" />
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Rural image"
+			class="button-img"
+			height="256"
+			ngSrc="assets/icons/hills.png"
+			width="256" />
 		<span>Zunajmestna vožnja</span>
 		<mat-form-field class="no-error-no-hint">
 			<input
@@ -46,7 +58,13 @@
 		</button>
 	</app-af-card>
 	<app-af-card [neutral]="neutral()" class="driving-location" display="grid" gap="small" padding="medium">
-		<img alt="Motorway image" class="button-img" height="256" ngSrc="assets/icons/motorway.png" width="256" />
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Motorway image"
+			class="button-img"
+			height="256"
+			ngSrc="assets/icons/motorway.png"
+			width="256" />
 		<span>Avtocestna vožnja</span>
 		<mat-form-field class="no-error-no-hint">
 			<input

@@ -17,10 +17,10 @@ export class GenericEdit extends BaseComponent {
 	readonly consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 	readonly consumption = input.required<Consumption>();
-
 	readonly loadingData = signal(true);
 	readonly savingInProgress = signal(false);
 	readonly hasErrors = signal(false);
+	readonly loading = computed(() => this.loadingData() || this.savingInProgress() || this.hasErrors());
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),

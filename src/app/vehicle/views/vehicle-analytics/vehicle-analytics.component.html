@@ -1,9 +1,16 @@
 @if (loading()) {
-	<mat-spinner />
+	<mat-spinner class="centre-spinner" />
 } @else {
 	<app-af-grid applyMainGridArea [gridTemplateColumns]="gridColumns()">
-		@if (imageUrl()) {
-			<img [src]="imageUrl()" alt="Image of the vehicle" />
+		@if (vehicle() && vehicle()!.image) {
+			<img
+				[ngSrc]="vehicle()!.image!.url"
+				[height]="imgHeight()"
+				[width]="imgWidth()"
+				placeholder
+				sizes="40vw,60vw,80vw,100vw"
+				priority
+				alt="Image of the vehicle" />
 		}
 		<div id="data">
 			<app-af-label-value

@@ -1,17 +1,23 @@
-import { Component, Input } from '@angular/core';
+import { Component, computed, input, Input, signal } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { DragAndDropDirective } from '../../directives/drag-and-drop.directive';
+import { StoredFile } from 'src/app/entities/stored-file';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-image-upload',
 	templateUrl: './image-upload.component.html',
 	styleUrls: ['./image-upload.component.scss'],
-	imports: [DragAndDropDirective, MatButtonModule],
+	imports: [DragAndDropDirective, MatButtonModule, NgOptimizedImage],
 })
 export class ImageUploadComponent {
 	@Input() imageFormControl?: FormControl<string | ArrayBuffer | undefined>;
-	@Input() imagePreview?: string | ArrayBuffer;
+	readonly oldImage = input<StoredFile>();
+	readonly removeOldImage = signal(false);
+	readonly oldImgWidth = computed(() => this.oldImage()?.tags?.width);
+	readonly oldImgHeight = computed(() => this.oldImage()?.tags?.height);
+	readonly newImage = signal<string | ArrayBuffer | undefined>(undefined);
 
 	getImage(event: Event): void {
 		const element = event.currentTarget as HTMLInputElement;
@@ -20,21 +26,29 @@ export class ImageUploadComponent {
 
 	validateImage(files?: FileList): void {
 		if (files) {
+			const file = files[0];
+
+			if (!file.type.startsWith('image/')) {
+				console.error('Only image files are allowed.');
+				this.newImage.set(undefined);
+				return;
+			}
+
 			const reader = new FileReader();
-			reader.onload = () => {
-				this.showImage(reader.result ?? undefined);
-				this.imageFormControl?.setValue(this.imagePreview);
+			reader.onload = (e) => {
+				this.newImage.set(e.target?.result || undefined);
+
+				const img = new Image();
+				img.src = this.newImage() as string;
+				this.imageFormControl?.setValue(img.src);
 			};
-			reader.readAsDataURL(files?.item(0)!);
+			reader.readAsDataURL(file);
 		}
 	}
 
 	removeImage(): void {
 		this.imageFormControl?.setValue(undefined);
-		this.imagePreview = undefined;
-	}
-
-	private showImage(base64?: string | ArrayBuffer): void {
-		this.imagePreview = base64;
+		this.newImage.set(undefined);
+		this.removeOldImage.set(true);
 	}
 }

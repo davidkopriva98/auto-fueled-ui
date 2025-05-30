@@ -1,15 +1,23 @@
 <div (fileDropped)="validateImage($event)" appDragAndDrop class="drag-and-drop">
-	@if (!imageFormControl?.value && !imagePreview) {
+	@if (!imageFormControl?.value && (!oldImage() || removeOldImage())) {
 		<button (click)="imageUpload.click()" class="primary" type="button" mat-raised-button>Izberite sliko</button>
 		<span>ali spustite sliko tukaj</span>
 	}
-	@if (imageFormControl?.value || imagePreview) {
+	@if (imageFormControl?.value || (oldImage() && !removeOldImage())) {
 		<button (click)="removeImage()" type="button" mat-button>Odstrani sliko</button>
 	}
-	<!--<ng-container *ngIf="imageFormControl?.value">-->
-	@if (imagePreview !== undefined) {
-		<img [src]="imagePreview" alt="Predogled naložene slike." />
+	@if (newImage() !== undefined) {
+		<div class="img-wrapper"><img [src]="newImage()" alt="Dropped Image" /></div>
+	} @else if (oldImage() !== undefined && !removeOldImage()) {
+		<div class="img-wrapper">
+			<img
+				alt="Predogled starega loga."
+				[ngSrc]="oldImage()!.url"
+				[height]="oldImgHeight()"
+				[width]="oldImgWidth()"
+				priority
+				sizes="30vw,40vw,50vw,60vw" />
+		</div>
 	}
-	<!--</ng-container>-->
 	<input #imageUpload (change)="getImage($event)" accept="image/*" id="image-upload" type="file" />
 </div>

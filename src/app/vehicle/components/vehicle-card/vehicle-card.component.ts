@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
 import { Vehicle } from '../../../entities/vehicle';
-import { SafeUrl } from '@angular/platform-browser';
 import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,15 +16,11 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 	imports: [MatRippleModule, MatButtonModule, MatIconModule, NgOptimizedImage, AfCardComponent],
 })
 export class VehicleCardComponent {
-	vehicle = input.required<Vehicle>();
-	imageUrl = computed<SafeUrl | undefined>(() => {
-		if (this.vehicle().image && this.vehicle().image != null) {
-			return this.vehicle().image;
-		}
-		return undefined;
-	});
-	isFavourite = signal(false);
-	changedFavourite = output<Vehicle>();
+	readonly vehicle = input.required<Vehicle>();
+	readonly imgWidth = computed(() => this.vehicle().image?.tags?.width);
+	readonly imgHeight = computed(() => this.vehicle().image?.tags?.height);
+	readonly isFavourite = signal(false);
+	readonly changedFavourite = output<Vehicle>();
 	protected readonly isChristmasTime = isChristmasTime;
 
 	constructor(private cookie: CookieManagerService) {

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
 	selector: 'app-alert',
@@ -7,5 +7,5 @@ import { Component, Input } from '@angular/core';
 	standalone: true,
 })
 export class AlertComponent {
-	@Input() text?: string;
+	readonly text = input.required<string>();
 }

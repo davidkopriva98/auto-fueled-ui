@@ -9,6 +9,7 @@ import {
 	Input,
 	OnInit,
 	Output,
+	signal,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
@@ -22,7 +23,7 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatOptionModule } from '@angular/material/core';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { AsyncPipe, NgFor, NgIf } from '@angular/common';
+import { AsyncPipe, NgOptimizedImage } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -47,13 +48,12 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 		ReactiveFormsModule,
 		MatIconModule,
 		MatButtonModule,
-		NgIf,
 		MatAutocompleteModule,
-		NgFor,
 		MatOptionModule,
 		MatProgressSpinnerModule,
 		AsyncPipe,
 		AfGridComponent,
+		NgOptimizedImage,
 	],
 })
 export class InputLocationComponent implements OnInit {
@@ -72,6 +72,8 @@ export class InputLocationComponent implements OnInit {
 	filteredCountriesOfficial?: Observable<Country[]>;
 	loadingCountry = false;
 	@Input({ required: true }) vehicleId!: number;
+	readonly imgWidth = signal('0');
+	readonly imgHeight = signal('0');
 	protected isGpsDisabled = false;
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
@@ -99,6 +101,13 @@ export class InputLocationComponent implements OnInit {
 				if (correctStation) {
 					this.petrolStationFormControl?.setValue(correctStation);
 				}
+			}
+		});
+
+		this.petrolStationFormControl?.valueChanges.pipe(takeUntilDestroyed()).subscribe((value) => {
+			if (value && value.image) {
+				this.imgHeight.set(value!.image!.tags!.height);
+				this.imgHeight.set(value!.image!.tags!.width);
 			}
 		});
 	}

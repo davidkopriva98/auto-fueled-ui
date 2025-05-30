@@ -1,7 +1,7 @@
 <app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	<h2 class="no-margin">Urejanje kilometrov</h2>
-	@if (loadingData() || savingInProgress()) {
-		<mat-spinner mode="indeterminate" />
+	@if (loading()) {
+		<mat-spinner class="centre-spinner" />
 	} @else {
 		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form">
 			<app-af-card display="flex" [padding]="innerCardPadding()">

@@ -1,6 +1,6 @@
 <app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
-	@if (loadingData() || savingInProgress()) {
-		<mat-spinner mode="indeterminate" />
+	@if (loading()) {
+		<mat-spinner class="centre-spinner" />
 	} @else {
 		<form (submit)="saveStop()" [formGroup]="stopForm" id="form">
 			<app-af-card display="flex" [padding]="innerCardPadding()">

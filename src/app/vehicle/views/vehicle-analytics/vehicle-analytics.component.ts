@@ -3,7 +3,7 @@ import { ConsumptionRestApiService } from '../../../services/consumption-rest-ap
 import { Vehicle } from '../../../entities/vehicle';
 import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
 import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
-import { DecimalPipe, Location } from '@angular/common';
+import { DecimalPipe, Location, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -12,7 +12,6 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { BaseComponent } from '../../../helpers/base-component';
-import { SafeUrl } from '@angular/platform-browser';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
@@ -34,19 +33,16 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 		AfGridComponent,
 		AfLabelValueComponent,
 		MatProgressSpinner,
+		NgOptimizedImage,
 	],
-	host: { class: 'selected-vehicle-page' },
+	host: { class: 'selected-vehicle-page selected-vehicle-page--flex' },
 })
 export class VehicleAnalyticsComponent extends BaseComponent {
 	readonly vehicle = signal<Vehicle | undefined>(undefined);
 	readonly statistics = signal<ConsumptionStatistics | undefined>(undefined);
 	readonly loading = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
-	readonly imageUrl = computed<SafeUrl | undefined>(() => {
-		if (this.vehicle() && this.vehicle()!.image && this.vehicle()!.image != null) {
-			return this.vehicle()!.image;
-		}
-		return undefined;
-	});
+	readonly imgWidth = computed(() => this.vehicle()?.image?.tags?.width);
+	readonly imgHeight = computed(() => this.vehicle()?.image?.tags?.height);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
 	private consumptionApi = inject(ConsumptionRestApiService);

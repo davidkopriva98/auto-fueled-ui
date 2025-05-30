@@ -35,9 +35,11 @@
 	<mat-form-field>
 		<mat-label>Bencinska postaja</mat-label>
 		<input [formControl]="petrolStationFormControl!" [matAutocomplete]="auto" matInput type="text" />
-		@if (petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value?.image) {
+		@if (petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value!.image) {
 			<img
-				[src]="petrolStationFormControl!.value!.image"
+				[ngSrc]="petrolStationFormControl!.value!.image!.url"
+				[height]="imgHeight()"
+				[width]="imgWidth()"
 				alt="Petrol station logo"
 				id="petrol-station-logo"
 				matIconPrefix />

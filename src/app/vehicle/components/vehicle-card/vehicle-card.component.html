@@ -1,7 +1,14 @@
 <app-af-card class="vehicle" display="flex" link="{{ vehicle().id }}" matRipple padding="medium">
-	@if (imageUrl()) {
+	@if (vehicle().image) {
 		<div class="image-wrapper">
-			<img [src]="imageUrl()" alt="Car picture." />
+			<img
+				priority
+				[ngSrc]="vehicle().image!.url"
+				[height]="imgHeight()"
+				[width]="imgWidth()"
+				alt="Car picture."
+				sizes="30vw,40vw,50vw,80vw,90vw,100vw"
+				placeholder />
 		</div>
 	}
 	<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>

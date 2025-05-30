@@ -40,4 +40,11 @@ input {
 img {
 	max-height: 100%;
 	max-width: 100%;
+	width: auto;
+	height: auto;
+}
+
+.img-wrapper {
+	display: flex;
+	overflow: hidden;
 }

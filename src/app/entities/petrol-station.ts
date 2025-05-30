@@ -1,7 +1,9 @@
+import { StoredFile } from './stored-file';
+
 export interface PetrolStation {
 	id?: number;
 	brand?: string;
-	image?: string | ArrayBuffer;
+	image?: StoredFile;
 	newImage?: string | ArrayBuffer;
 	replaceImage?: boolean;
 	createdBy?: string;

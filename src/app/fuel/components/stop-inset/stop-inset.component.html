@@ -5,9 +5,14 @@
 		value="{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}"
 		gap="half-ch" />
 }
-@if (stationLogo()) {
+@if (stop().petrolStationDto && stop().petrolStationDto!.image) {
 	<div id="logo">
-		<img [src]="stationLogo()" alt="Petrol station logo" />
+		<img
+			[ngSrc]="stop().petrolStationDto!.image!.url"
+			[height]="imgHeight()"
+			[width]="imgWidth()"
+			sizes="10vw,20vw,30vw,40vw"
+			alt="Petrol station logo" />
 	</div>
 }
 <app-af-label-value

@@ -82,7 +82,7 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 		AfTitleComponent,
 		AfLabelValueComponent,
 	],
-	host: { class: 'selected-vehicle-page' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
 })
 export class AddConsumptionViewComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
