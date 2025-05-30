@@ -11,6 +11,14 @@ export class PetrolStationLogosHolderService {
 		return this._petrolStationLogos.get(petrolStation);
 	}
 
+	getCount(): number {
+		return this._petrolStationLogos.size;
+	}
+
+	reset(): void {
+		this._petrolStationLogos.clear();
+	}
+
 	addPetrolStationLogo(petrolStation: number, logo: StoredFile | undefined): void {
 		this._petrolStationLogos.set(petrolStation, logo);
 	}

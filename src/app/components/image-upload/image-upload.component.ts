@@ -14,11 +14,10 @@ import { NgOptimizedImage } from '@angular/common';
 export class ImageUploadComponent {
 	@Input() imageFormControl?: FormControl<string | ArrayBuffer | undefined>;
 	readonly oldImage = input<StoredFile>();
+	readonly removeOldImage = signal(false);
 	readonly oldImgWidth = computed(() => this.oldImage()?.tags?.width);
 	readonly oldImgHeight = computed(() => this.oldImage()?.tags?.height);
 	readonly newImage = signal<string | ArrayBuffer | undefined>(undefined);
-	readonly newImgWidth = signal(0);
-	readonly newImgHeight = signal(0);
 
 	getImage(event: Event): void {
 		const element = event.currentTarget as HTMLInputElement;
@@ -32,8 +31,6 @@ export class ImageUploadComponent {
 			if (!file.type.startsWith('image/')) {
 				console.error('Only image files are allowed.');
 				this.newImage.set(undefined);
-				this.newImgWidth.set(0);
-				this.newImgHeight.set(0);
 				return;
 			}
 
@@ -42,10 +39,6 @@ export class ImageUploadComponent {
 				this.newImage.set(e.target?.result || undefined);
 
 				const img = new Image();
-				img.onload = () => {
-					this.newImgWidth.set(img.width);
-					this.newImgHeight.set(img.height);
-				};
 				img.src = this.newImage() as string;
 				this.imageFormControl?.setValue(img.src);
 			};
@@ -56,5 +49,6 @@ export class ImageUploadComponent {
 	removeImage(): void {
 		this.imageFormControl?.setValue(undefined);
 		this.newImage.set(undefined);
+		this.removeOldImage.set(true);
 	}
 }

@@ -15,7 +15,7 @@
 		applyMainGridArea
 		gridAutoRows="min-content">
 		@for (petrolStation of petrolStations(); track petrolStation.id) {
-			<app-petrol-station-card [petrolStation]="petrolStation" />
+			<app-petrol-station-card (reload)="reload()" [petrolStation]="petrolStation" />
 		} @empty {
 			<span>Nobena bencinska postaja ne obstaja.</span>
 		}

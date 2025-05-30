@@ -19,6 +19,7 @@ import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeleto
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { PetrolStationLogosHolderService } from '../../services/petrol-station-logos-holder.service';
 
 @Component({
 	selector: 'app-petrol-stations-view',
@@ -56,9 +57,18 @@ export class PetrolStationsViewComponent extends BaseComponent {
 	});
 	readonly isLoading = this.petrolStationsResource.isLoading;
 	private afDialog = inject(AfDialogService);
+	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 
 	constructor() {
 		super();
+
+		effect(() => {
+			if (this.petrolStations().length > 0) {
+				this.petrolStations().forEach((petrolStation) => {
+					this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
+				});
+			}
+		});
 
 		effect(() => {
 			if (this.petrolStationsResource.error()) {
@@ -70,6 +80,11 @@ export class PetrolStationsViewComponent extends BaseComponent {
 		});
 	}
 
+	reload(): void {
+		this.petrolStationLogosHolder.reset();
+		this.petrolStationsResource.reload();
+	}
+
 	protected openCreateDialog() {
 		this.afDialog
 			.openDialog(CreatePetrolStationComponent, undefined, DesiredDialogWidth.EIGHTY)
@@ -77,7 +92,7 @@ export class PetrolStationsViewComponent extends BaseComponent {
 			.pipe(take(1))
 			.subscribe((result) => {
 				if (result) {
-					this.petrolStationsResource.reload();
+					this.reload();
 				}
 			});
 	}

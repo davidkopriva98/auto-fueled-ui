@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -8,6 +8,7 @@ import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 import { NgOptimizedImage } from '@angular/common';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { take } from 'rxjs';
 
 @Component({
 	selector: 'app-petrol-station-card',
@@ -21,9 +22,15 @@ export class PetrolStationCardComponent {
 	readonly imgWidth = computed(() => this.petrolStation().image?.tags?.width);
 	readonly imgHeight = computed(() => this.petrolStation().image?.tags?.height);
 
+	readonly reload = output();
+
 	private afDialog = inject(AfDialogService);
 
 	protected openEditDialog() {
-		this.afDialog.openDialog(EditPetrolStationComponent, { data: this.petrolStation() }, DesiredDialogWidth.EIGHTY);
+		this.afDialog
+			.openDialog(EditPetrolStationComponent, { data: this.petrolStation() }, DesiredDialogWidth.EIGHTY)
+			.afterClosed()
+			.pipe(take(1))
+			.subscribe(() => this.reload.emit());
 	}
 }
