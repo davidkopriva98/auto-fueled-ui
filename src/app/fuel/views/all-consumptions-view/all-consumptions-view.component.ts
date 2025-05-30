@@ -25,7 +25,6 @@ import { DefaultSortService } from '../../../services/default-sort.service';
 import { AllConsumptionService } from '../../../services/all-consumption.service';
 import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { CommunicatorService } from '../../services/communicator.service';
-import { ManageDefaultSortBottomSheetComponent } from '../../../components/manage-default-sort-bottom-sheet/manage-default-sort-bottom-sheet.component';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -38,11 +37,11 @@ import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BaseComponent } from '../../../helpers/base-component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { Consumption } from '../../../entities/consumption';
-import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
+import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 
 @Component({
 	selector: 'app-all-consumptions-view',
@@ -227,10 +226,6 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 
 	getConsumptionByIndex(index: number): number | undefined {
 		return this.consumptions()[index + 1]?.consumption;
-	}
-
-	openSortBottomSheet(): void {
-		this.bottomSheet.open(ManageDefaultSortBottomSheetComponent);
 	}
 
 	openBottomSheet(): void {
