@@ -1,7 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { Consumption } from '../../../entities/consumption';
 import { Severity } from '../../../entities/severity';
-import { PetrolStation } from '../../../entities/petrol-station';
 import { ConsumptionIconColour } from '../../helpers/consumption-icon-colour';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { StopInsetComponent } from '../stop-inset/stop-inset.component';
@@ -16,32 +15,33 @@ import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/a
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { StoredFile } from '../../../entities/stored-file';
 
 @Component({
 	selector: 'app-consumption-card',
 	templateUrl: './consumption-card.component.html',
 	styleUrls: ['./consumption-card.component.scss'],
 	imports: [
-    MatCardModule,
-    RouterLink,
-    AlertComponent,
-    MatIconModule,
-    MatDividerModule,
-    StopInsetComponent,
-    DecimalPipe,
-    DateFnsPipe,
-    NgOptimizedImage,
-    AfCardWithDotComponent,
-    AfLabelValueComponent,
-    AfGridComponent
-],
+		MatCardModule,
+		RouterLink,
+		AlertComponent,
+		MatIconModule,
+		MatDividerModule,
+		StopInsetComponent,
+		DecimalPipe,
+		DateFnsPipe,
+		NgOptimizedImage,
+		AfCardWithDotComponent,
+		AfLabelValueComponent,
+		AfGridComponent,
+	],
 })
 export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective {
 	readonly consumptionInput = input.required<Consumption>({ alias: 'consumption' });
 	readonly prevConsumption = input<number | undefined>(undefined);
 	readonly sortDescending = input(true);
 	readonly severity = input<Severity[] | undefined>(undefined);
-	readonly petrolStations = input<PetrolStation[] | undefined>(undefined);
+	readonly petrolStations = input<Map<number, StoredFile | undefined>>(new Map());
 	readonly circlePosition = input<'left' | 'right' | undefined>(undefined);
 
 	readonly paddingStyle = computed(() => `var(--af-gap-${this.padding()}`);
@@ -57,11 +57,8 @@ export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective
 			}
 		});
 		stops.forEach((stop) => {
-			if (stop.petrolStationDto) {
-				const petrolStation = this.petrolStations()?.find((pS) => pS.id === stop.petrolStationDto?.id);
-				if (petrolStation) {
-					stop.petrolStationDto!.image = petrolStation.image;
-				}
+			if (stop.petrolStationDto && this.petrolStations().has(stop.petrolStationDto!.id!)) {
+				stop.petrolStationDto!.image = this.petrolStations().get(stop.petrolStationDto!.id!);
 			}
 		});
 		consumption.stopDtos = stops;
