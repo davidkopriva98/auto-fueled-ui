@@ -1,11 +1,12 @@
 import { Severity } from './severity';
 import { Metadata } from './metadata';
+import { StoredFile } from './stored-file';
 
 export interface Vehicle extends Metadata {
 	id?: number;
 	make: string;
 	model: string;
-	image?: string | ArrayBuffer;
+	image?: StoredFile;
 	newImage?: string | ArrayBuffer;
 	replaceImage?: boolean;
 	fuelType?: string;
