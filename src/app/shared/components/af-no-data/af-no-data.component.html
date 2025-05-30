@@ -1,3 +1,9 @@
-<img [height]="imgHeight()" [ngSrc]="imgSrc()" [width]="imgWidth()" alt="No data" priority />
+<img
+	[height]="imgHeight()"
+	[loaderParams]="{ assets: true }"
+	[ngSrc]="imgSrc()"
+	[width]="imgWidth()"
+	alt="No data"
+	priority />
 <h3>{{ title() }}</h3>
 <span>{{ subtitle() }}</span>
