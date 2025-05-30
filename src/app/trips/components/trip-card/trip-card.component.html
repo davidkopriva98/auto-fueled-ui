@@ -13,19 +13,29 @@
 	<span>Razdalja: {{ tripSum() }}km</span>
 	@if (trip().cityDriving) {
 		<div class="driven">
-			<img alt="City image" ngSrc="assets/icons/city.png" height="256" width="256" />
+			<img alt="City image" [loaderParams]="{ assets: true }" ngSrc="assets/icons/city.png" height="256" width="256" />
 			<span>{{ trip().cityDriving }}km</span>
 		</div>
 	}
 	@if (trip().ruralDriving) {
 		<div class="driven">
-			<img alt="Rural image" ngSrc="assets/icons/hills.png" height="256" width="256" />
+			<img
+				alt="Rural image"
+				[loaderParams]="{ assets: true }"
+				ngSrc="assets/icons/hills.png"
+				height="256"
+				width="256" />
 			<span>{{ trip().ruralDriving }}km</span>
 		</div>
 	}
 	@if (trip().motorwayDriving) {
 		<div class="driven">
-			<img alt="Motorway image" ngSrc="assets/icons/motorway.png" height="256" width="256" />
+			<img
+				alt="Motorway image"
+				[loaderParams]="{ assets: true }"
+				ngSrc="assets/icons/motorway.png"
+				height="256"
+				width="256" />
 			<span>{{ trip().motorwayDriving }}km</span>
 		</div>
 	}

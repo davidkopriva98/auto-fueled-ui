@@ -4,10 +4,10 @@ import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { DecimalPipe, UpperCasePipe } from '@angular/common';
+import { DecimalPipe, NgOptimizedImage, UpperCasePipe } from '@angular/common';
 import { DeviceSizeService } from '../../../services/device-size.service';
-import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 
 @Component({
 	selector: 'app-stop-inset',
@@ -21,6 +21,7 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 		DecimalPipe,
 		DateFnsPipe,
 		AfLabelValueComponent,
+		NgOptimizedImage,
 	],
 	encapsulation: ViewEncapsulation.None,
 	host: {
@@ -34,6 +35,8 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 export class StopInsetComponent {
 	readonly stop = input.required<Stop>();
 	readonly detailView = input(false, { transform: booleanAttribute });
+	readonly imgWidth = computed(() => this.stop().petrolStationDto?.image?.tags?.width);
+	readonly imgHeight = computed(() => this.stop().petrolStationDto?.image?.tags?.height);
 	private deviceSize = inject(DeviceSizeService);
 	readonly padding = computed(() => {
 		if (this.deviceSize.isHandset()) {

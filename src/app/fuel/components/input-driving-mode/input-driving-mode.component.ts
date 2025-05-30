@@ -1,12 +1,13 @@
 import { booleanAttribute, Component, effect, input, signal } from '@angular/core';
 import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 import { FormControl } from '@angular/forms';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-input-driving-mode',
 	templateUrl: './input-driving-mode.component.html',
 	styleUrls: ['./input-driving-mode.component.scss'],
-	imports: [MatButtonToggleModule],
+	imports: [MatButtonToggleModule, NgOptimizedImage],
 })
 export class InputDrivingModeComponent {
 	disable = input(false);

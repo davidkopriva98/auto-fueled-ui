@@ -1,5 +1,11 @@
 <mat-card [class.neutral]="neutralCard()">
-	<img [ngSrc]="image()" alt="City image" class="button-img" height="256" width="256" />
+	<img
+		[loaderParams]="{ assets: true }"
+		[ngSrc]="image()"
+		alt="City image"
+		class="button-img"
+		height="256"
+		width="256" />
 	<span>
 		@switch (drivingLocation()) {
 			@case (DrivingLocation.CITY) {

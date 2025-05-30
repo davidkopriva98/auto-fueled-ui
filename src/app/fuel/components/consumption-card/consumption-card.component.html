@@ -48,41 +48,71 @@
 			unit="l/100km" />
 
 		<div id="data">
-			<img *ngIf="consumption().roofBox" alt="Roof box" ngSrc="assets/icons/roofbox-2.png" height="512" width="512" />
-			<img *ngIf="consumption().ecoDriving" alt="Eco image" ngSrc="assets/icons/eco.png" height="256" width="256" />
-			<img
-				*ngIf="consumption().normalDriving"
-				alt="Normal image"
-				ngSrc="assets/icons/slow.png"
-				height="512"
-				width="512" />
-			<img
-				*ngIf="consumption().stuckInQueues"
-				alt="Traffic jam image"
-				ngSrc="assets/icons/fleet.png"
-				height="256"
-				width="256" />
-			<img
-				*ngIf="consumption().spiritedDriving"
-				alt="Racing image"
-				ngSrc="assets/icons/tyre.png"
-				height="256"
-				width="256" />
+			@if (consumption().roofBox) {
+				<img
+					alt="Roof box"
+					[loaderParams]="{ assets: true }"
+					ngSrc="assets/icons/roofbox-2.png"
+					height="512"
+					width="512" />
+			}
+			@if (consumption().ecoDriving) {
+				<img alt="Eco image" [loaderParams]="{ assets: true }" ngSrc="assets/icons/eco.png" height="256" width="256" />
+			}
+			@if (consumption().normalDriving) {
+				<img
+					alt="Normal image"
+					[loaderParams]="{ assets: true }"
+					ngSrc="assets/icons/slow.png"
+					height="512"
+					width="512" />
+			}
+			@if (consumption().stuckInQueues) {
+				<img
+					alt="Traffic jam image"
+					[loaderParams]="{ assets: true }"
+					ngSrc="assets/icons/fleet.png"
+					height="256"
+					width="256" />
+			}
+			@if (consumption().spiritedDriving) {
+				<img
+					alt="Racing image"
+					[loaderParams]="{ assets: true }"
+					ngSrc="assets/icons/tyre.png"
+					height="256"
+					width="256" />
+			}
 			@if (cityPercent()) {
 				<div class="driven-percent">
-					<img alt="City image" ngSrc="assets/icons/city.png" height="256" width="256" />
+					<img
+						alt="City image"
+						[loaderParams]="{ assets: true }"
+						ngSrc="assets/icons/city.png"
+						height="256"
+						width="256" />
 					<span>{{ cityPercent() }}%</span>
 				</div>
 			}
 			@if (ruralPercent()) {
 				<div class="driven-percent">
-					<img alt="Rural image" ngSrc="assets/icons/hills.png" height="256" width="256" />
+					<img
+						alt="Rural image"
+						[loaderParams]="{ assets: true }"
+						ngSrc="assets/icons/hills.png"
+						height="256"
+						width="256" />
 					<span>{{ ruralPercent() }}%</span>
 				</div>
 			}
 			@if (motorwayPercent()) {
 				<div class="driven-percent">
-					<img alt="Motorway image" ngSrc="assets/icons/motorway.png" height="256" width="256" />
+					<img
+						alt="Motorway image"
+						[loaderParams]="{ assets: true }"
+						ngSrc="assets/icons/motorway.png"
+						height="256"
+						width="256" />
 					<span>{{ motorwayPercent() }}%</span>
 				</div>
 			}

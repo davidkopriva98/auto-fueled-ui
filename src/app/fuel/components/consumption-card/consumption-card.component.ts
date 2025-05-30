@@ -8,7 +8,7 @@ import { StopInsetComponent } from '../stop-inset/stop-inset.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { AlertComponent } from '../../../components/alert/alert.component';
-import { DecimalPipe, NgIf, NgOptimizedImage } from '@angular/common';
+import { DecimalPipe, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { roundTo } from 'round-to';
@@ -22,20 +22,19 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 	templateUrl: './consumption-card.component.html',
 	styleUrls: ['./consumption-card.component.scss'],
 	imports: [
-		MatCardModule,
-		RouterLink,
-		NgIf,
-		AlertComponent,
-		MatIconModule,
-		MatDividerModule,
-		StopInsetComponent,
-		DecimalPipe,
-		DateFnsPipe,
-		NgOptimizedImage,
-		AfCardWithDotComponent,
-		AfLabelValueComponent,
-		AfGridComponent,
-	],
+    MatCardModule,
+    RouterLink,
+    AlertComponent,
+    MatIconModule,
+    MatDividerModule,
+    StopInsetComponent,
+    DecimalPipe,
+    DateFnsPipe,
+    NgOptimizedImage,
+    AfCardWithDotComponent,
+    AfLabelValueComponent,
+    AfGridComponent
+],
 })
 export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective {
 	readonly consumptionInput = input.required<Consumption>({ alias: 'consumption' });
