@@ -14,7 +14,7 @@
 			[padding]="gridPadding()"
 			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
 			[consumption]="fuel"
-			[petrolStations]="petrolStations()"
+			[petrolStations]="petrolStationLogosHolder.getAll()"
 			[prevConsumption]="getConsumptionByIndex($index)"
 			[severity]="severities()"
 			[sortDescending]="sortDescending()"

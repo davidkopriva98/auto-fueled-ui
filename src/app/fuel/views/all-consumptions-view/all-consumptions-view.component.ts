@@ -76,6 +76,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	protected internalScrollPosition: number = 0;
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
+	protected petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 	private readonly pageSize = signal(15);
 	private readonly page = signal(0);
 	private consumptionRestApi = inject(ConsumptionRestApiService);
@@ -131,7 +132,6 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 		() => (this.consumptionResource.isLoading() && this.firstLoading()) || this.danglingStopsResource.isLoading(),
 	);
 	private readonly consumptionCount = computed(() => this.consumptionResource.value()?.allCount ?? 0);
-	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 
 	constructor() {
 		super('medium', 'large');
