@@ -42,6 +42,11 @@ import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skel
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
+import { TripsOverlayComponent } from '../../../trips/overlays/trips-overlay/trips-overlay.component';
+import { httpResource } from '@angular/common/http';
+import { Stop } from '../../../entities/stop';
+import { DanglingStopsOverlayComponent } from '../../overlays/dangling-stops-overlay/dangling-stops-overlay.component';
 
 @Component({
 	selector: 'app-all-consumptions-view',
@@ -63,11 +68,15 @@ import { PetrolStationLogosHolderService } from '../../../petrol-stations/servic
 		AfNoDataComponent,
 		ConsumptionCardComponent,
 		NgTemplateOutlet,
+		CdkConnectedOverlay,
+		CdkOverlayOrigin,
+		TripsOverlayComponent,
+		DanglingStopsOverlayComponent,
 	],
 	host: { class: 'selected-vehicle-page' },
 })
 export class AllConsumptionsViewComponent extends BaseComponent implements OnDestroy {
-	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v) });
+	readonly vehicleId = input.required({ transform: numberAttribute });
 	readonly petrolStations = input<PetrolStation[]>([]);
 	readonly severities = input<Severity[]>([]);
 	readonly vehicle = input.required<Vehicle>();
@@ -77,6 +86,8 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
 	protected petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
+	protected areTripsOpen = false;
+	protected areDanglingOpen = false;
 	private readonly pageSize = signal(15);
 	private readonly page = signal(0);
 	private consumptionRestApi = inject(ConsumptionRestApiService);
@@ -88,20 +99,17 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	private previousScrollPosition?: number;
 	private firstLoad = true;
 	private skipFetch = false;
-	private readonly danglingStopsResource = rxResource({
-		request: () => this.vehicleId(),
-		loader: (params) => this.stopRestApi.getDanglingStop(params.request),
-	});
-	private readonly addedLitres = computed(() => {
-		if (this.danglingStopsResource.hasValue() && this.danglingStopsResource.value()) {
-			const allLitres = this.danglingStopsResource.value()!.map((stop) => stop.litres);
-			let sumLitres = 0;
-			if (allLitres.length > 0) {
-				sumLitres = allLitres.reduce((sum, currentValue) => sum + currentValue);
-			}
-			return sumLitres;
+
+	private readonly danglingStopsResource = httpResource<Stop[]>(
+		() => this.stopRestApi.danglingStopsUrl(this.vehicleId()),
+		{ defaultValue: [] },
+	);
+
+	protected readonly danglingStops = computed(() => {
+		if (this.danglingStopsResource.hasValue()) {
+			return this.danglingStopsResource.value();
 		}
-		return 0;
+		return [];
 	});
 	private readonly pageRendered = signal(false);
 	private readonly requestParams = computed(() => {
@@ -140,6 +148,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			this.petrolStations().forEach((petrolStation) => {
 				this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
 			});
+			untracked(() => this.petrolStationLogosHolder.allPetrolStations).set(this.petrolStations());
 		});
 
 		effect(() => {
@@ -230,8 +239,9 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 
 	openBottomSheet(): void {
 		this.bottomSheet.open(AddStopConsumptionBottomSheetComponent, {
-			data: { id: this.vehicleId(), danglingStopsLitres: this.addedLitres() },
+			data: { id: this.vehicleId() },
 			restoreFocus: false,
+			autoFocus: 'dialog',
 		});
 	}
 

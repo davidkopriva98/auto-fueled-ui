@@ -3,6 +3,7 @@
 @mixin colours() {
 	@include -navbar();
 	@include -card-button();
+	@include -popover();
 }
 
 @mixin -navbar() {
@@ -66,5 +67,14 @@
 				)
 			);
 		}
+	}
+}
+
+@mixin -popover() {
+	.af-popover {
+		background-color: var(--mat-sys-surface-container);
+		border-radius: var(--mat-sys-corner-extra-small);
+		box-shadow: var(--mat-sys-level1);
+		margin: var(--af-gap-small);
 	}
 }

@@ -1,5 +1,5 @@
-<div class="list-wrapper">
-	<h3>Shranjene vožnje:</h3>
+<app-af-grid gridAutoRows="auto" gridTemplateColumns="1fr">
+	<h3 class="no-margin">Shranjene vožnje:</h3>
 	@if (!loading()) {
 		@for (trip of trips(); track trip.id) {
 			<app-basic-trip-card [trip]="trip" (deleteClicked)="deleteTrip(trip)" [vehicleId]="vehicleId()" />
@@ -7,6 +7,6 @@
 			<span>Ni shranjenih voženj.</span>
 		}
 	} @else {
-		<mtx-loader />
+		<mat-spinner />
 	}
-</div>
+</app-af-grid>

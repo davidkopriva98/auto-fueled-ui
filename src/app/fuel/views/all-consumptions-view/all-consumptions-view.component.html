@@ -29,15 +29,62 @@
 			title="Nobeno tankanje goriva še ni dodano." />
 	}
 </app-af-grid>
-@if (deviceSize.isHandset()) {
-	<button (click)="openBottomSheet()" class="fixed-br primary" mat-mini-fab>
-		<ng-template [ngTemplateOutlet]="addButton" />
+<div class="fixed-br">
+	@if (danglingStops().length > 0) {
+		<button
+			#danglingTrigger="cdkOverlayOrigin"
+			(click)="areDanglingOpen = !areDanglingOpen"
+			cdkOverlayOrigin
+			class="tertiary"
+			mat-mini-fab
+			type="button">
+			<mat-icon>help</mat-icon>
+		</button>
+
+		<ng-template
+			(backdropClick)="areDanglingOpen = false"
+			(detach)="areDanglingOpen = false"
+			[cdkConnectedOverlayOpen]="areDanglingOpen"
+			[cdkConnectedOverlayOrigin]="danglingTrigger"
+			cdkConnectedOverlay
+			cdkConnectedOverlayHasBackdrop
+			cdkConnectedOverlayHeight="calc(80vh - 122px)"
+			cdkConnectedOverlayPanelClass="af-popover">
+			<app-dangling-stops-overlay [vehicleId]="vehicleId()" [danglingStops]="danglingStops()" />
+		</ng-template>
+	}
+	<button
+		#tripsTrigger="cdkOverlayOrigin"
+		(click)="areTripsOpen = !areTripsOpen"
+		cdkOverlayOrigin
+		class="tertiary"
+		mat-mini-fab
+		type="button">
+		<mat-icon>swap_driving_apps</mat-icon>
 	</button>
-} @else {
-	<button (click)="openBottomSheet()" class="fixed-br primary" mat-fab>
-		<ng-template [ngTemplateOutlet]="addButton" />
-	</button>
-}
+	<ng-template
+		(backdropClick)="areTripsOpen = false"
+		(detach)="areTripsOpen = false"
+		[cdkConnectedOverlayOpen]="areTripsOpen"
+		[cdkConnectedOverlayOrigin]="tripsTrigger"
+		cdkConnectedOverlay
+		cdkConnectedOverlayHasBackdrop
+		cdkConnectedOverlayHeight="calc(80vh - 122px)"
+		cdkConnectedOverlayPanelClass="af-popover">
+		@if (areTripsOpen) {
+			<app-trips-overlay [vehicleId]="vehicleId()" />
+		}
+	</ng-template>
+	@if (deviceSize.isHandset()) {
+		<button (click)="openBottomSheet()" class="primary" mat-mini-fab>
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</button>
+	} @else {
+		<button (click)="openBottomSheet()" class="primary" mat-fab>
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</button>
+	}
+</div>
 <ng-template #addButton>
 	@if (isChristmasTime()) {
 		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />

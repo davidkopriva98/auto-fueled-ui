@@ -34,19 +34,20 @@
 	</app-af-grid>
 	<mat-form-field>
 		<mat-label>Bencinska postaja</mat-label>
-		<input [formControl]="petrolStationFormControl!" [matAutocomplete]="auto" matInput type="text" />
-		@if (petrolStationFormControl && petrolStationFormControl.value && petrolStationFormControl.value!.image) {
+		<input [formControl]="petrolStationFormControl()" [matAutocomplete]="auto" matInput type="text" />
+		@if (petrolStationFormControl().value && petrolStationFormControl().value!.image && imgHeight() !== '0') {
 			<img
-				[ngSrc]="petrolStationFormControl!.value!.image!.url"
+				[ngSrc]="petrolStationFormControl().value!.image!.url"
 				[height]="imgHeight()"
 				[width]="imgWidth()"
+				sizes="5vw,10vw,15vw"
 				alt="Petrol station logo"
 				id="petrol-station-logo"
 				matIconPrefix />
 		}
-		@if (petrolStationFormControl!.value) {
+		@if (petrolStationFormControl().value) {
 			<button
-				(click)="petrolStationFormControl!.setValue(null); $event.stopPropagation()"
+				(click)="petrolStationFormControl().setValue(null); $event.stopPropagation()"
 				mat-icon-button
 				matSuffix
 				type="button">

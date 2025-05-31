@@ -173,6 +173,7 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 	openConsumptionEditBottomSheet(): void {
 		this.bottomSheet.open(EditPartConsumptionBottomSheetComponent, {
 			data: { consumptionId: this.consumptionId(), vehicleId: this.vehicleId() },
+			autoFocus: 'dialog',
 		});
 	}
 }

@@ -10,6 +10,7 @@ import {
 	OnInit,
 	Output,
 	signal,
+	untracked,
 } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
@@ -37,6 +38,7 @@ import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 import { Gap } from '../../../shared/types/gap.type';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 
 @Component({
 	selector: 'app-input-location',
@@ -60,7 +62,7 @@ export class InputLocationComponent implements OnInit {
 	@Input() latitudeFormControl?: FormControl<number | null>;
 	@Input() longitudeFormControl?: FormControl<number | null>;
 	@Input() locationFormControl?: FormControl<string | null>;
-	@Input() petrolStationFormControl?: FormControl<PetrolStation | null>;
+	readonly petrolStationFormControl = input.required<FormControl<PetrolStation | null>>();
 	@Input() countryCodeFormControl?: FormControl<Country | null>;
 	//@Input() selectedPetrolStation?: EventEmitter<string>;
 	readonly petrolStationNameFromPrice = input<string>();
@@ -85,6 +87,7 @@ export class InputLocationComponent implements OnInit {
 	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
 	readonly gridRowGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'none' : 'small'));
 	private mapDialogRef: MatDialogRef<SelectLocationFromMapComponent> | undefined;
+	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 
 	constructor() {
 		countries.registerLocale(countryDataSl);
@@ -99,15 +102,36 @@ export class InputLocationComponent implements OnInit {
 					this.petrolStationNameFromPrice()!.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
 				);
 				if (correctStation) {
-					this.petrolStationFormControl?.setValue(correctStation);
+					this.petrolStationFormControl().setValue(correctStation);
 				}
 			}
 		});
 
-		this.petrolStationFormControl?.valueChanges.pipe(takeUntilDestroyed()).subscribe((value) => {
-			if (value && value.image) {
-				this.imgHeight.set(value!.image!.tags!.height);
-				this.imgHeight.set(value!.image!.tags!.width);
+		effect(() => {
+			this.petrolStationFormControl()
+				.valueChanges.pipe(takeUntilDestroyed(this.destroy))
+				.subscribe((value) => {
+					if (value && value.image) {
+						this.imgHeight.set(value!.image!.tags!.height);
+						this.imgWidth.set(value!.image!.tags!.width);
+					}
+				});
+
+			this.filteredPetrolStations = this.petrolStationFormControl().valueChanges.pipe(
+				takeUntilDestroyed(this.destroy),
+				startWith(''),
+				map((value) => {
+					const name = value?.toString();
+					return name ? this.petrolStationAutocompleteFilter(name as string) : this.petrolStations.slice();
+				}),
+			);
+		});
+
+		effect(() => {
+			if (this.petrolStationLogosHolder.allPetrolStations().length === 0) {
+				untracked(() => this.getPetrolStations());
+			} else {
+				this.petrolStations = this.petrolStationLogosHolder.allPetrolStations();
 			}
 		});
 	}
@@ -128,19 +152,6 @@ export class InputLocationComponent implements OnInit {
 	}
 
 	ngOnInit(): void {
-		this.petrolStationApi.getAllPetrolStations(false).subscribe({
-			next: (response) => {
-				this.petrolStations = response;
-
-				this.filteredPetrolStations = this.petrolStationFormControl?.valueChanges.pipe(
-					startWith(''),
-					map((value) => {
-						const name = value?.toString();
-						return name ? this.petrolStationAutocompleteFilter(name as string) : this.petrolStations.slice();
-					}),
-				);
-			},
-		});
 		this.filteredCountriesOfficial = this.countryCodeFormControl?.valueChanges.pipe(
 			startWith(''),
 			map((value) => {
@@ -215,6 +226,14 @@ export class InputLocationComponent implements OnInit {
 		if (this.latitudeFormControl!.value && this.longitudeFormControl!.value) {
 			this.getCountryFromLocation(this.latitudeFormControl!.value, this.longitudeFormControl!.value);
 		}
+	}
+
+	private getPetrolStations(): void {
+		this.petrolStationApi.getAllPetrolStations(false).subscribe({
+			next: (response) => {
+				this.petrolStationLogosHolder.allPetrolStations.set(response);
+			},
+		});
 	}
 
 	private petrolStationAutocompleteFilter(value?: string): PetrolStation[] {
