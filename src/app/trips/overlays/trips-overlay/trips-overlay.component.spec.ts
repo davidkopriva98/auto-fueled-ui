@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TripsPopoverComponent } from './trips-popover.component';
+import { TripsOverlayComponent } from './trips-overlay.component';
 
 describe('TripsPopoverComponent', () => {
-	let component: TripsPopoverComponent;
-	let fixture: ComponentFixture<TripsPopoverComponent>;
+	let component: TripsOverlayComponent;
+	let fixture: ComponentFixture<TripsOverlayComponent>;
 
 	beforeEach(() => {
 		TestBed.configureTestingModule({
-			imports: [TripsPopoverComponent],
+			imports: [TripsOverlayComponent],
 		});
-		fixture = TestBed.createComponent(TripsPopoverComponent);
+		fixture = TestBed.createComponent(TripsOverlayComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
