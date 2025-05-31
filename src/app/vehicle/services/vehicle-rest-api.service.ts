@@ -35,6 +35,8 @@ export class VehicleRestApiService {
 		return this.http.get<Trip[]>(`${environment.apiUrl}/vehicle/${id}/trips`, { observe: 'response' });
 	}
 
+	vehicleTripsUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/trips`;
+
 	saveVehicleTrips(vehicleId: number, ids: number[]): Observable<HttpResponse<number>> {
 		return this.http.post<number>(`${environment.apiUrl}/vehicle/${vehicleId}/trips`, ids, { observe: 'response' });
 	}
