@@ -1,0 +1,10 @@
+<div>
+	<app-af-grid gridAutoRows="auto" gridTemplateColumns="1fr">
+		<h3 class="no-margin">Ne polna tankanja:</h3>
+		@for (stop of danglingStops(); track stop.id) {
+			<app-stop-inset [stop]="stop" detailView />
+		} @empty {
+			<span>Ni ne polnih tankanj.</span>
+		}
+	</app-af-grid>
+</div>
