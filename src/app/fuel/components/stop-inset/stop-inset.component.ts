@@ -35,8 +35,6 @@ import { PetrolStationLogosHolderService } from '../../../petrol-stations/servic
 export class StopInsetComponent {
 	readonly stop = input.required<Stop>();
 	readonly detailView = input(false, { transform: booleanAttribute });
-	readonly imgWidth = computed(() => this.stop().petrolStationDto?.image?.tags?.width);
-	readonly imgHeight = computed(() => this.stop().petrolStationDto?.image?.tags?.height);
 	private deviceSize = inject(DeviceSizeService);
 	readonly padding = computed(() => {
 		if (this.deviceSize.isHandset()) {
@@ -54,4 +52,6 @@ export class StopInsetComponent {
 		}
 		return undefined;
 	});
+	readonly imgWidth = computed(() => this.stationLogo()?.tags?.width);
+	readonly imgHeight = computed(() => this.stationLogo()?.tags?.height);
 }

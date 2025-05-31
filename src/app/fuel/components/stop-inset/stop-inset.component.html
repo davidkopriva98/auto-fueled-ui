@@ -5,10 +5,10 @@
 		value="{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}"
 		gap="half-ch" />
 }
-@if (stop().petrolStationDto && stop().petrolStationDto!.image) {
+@if (stationLogo()) {
 	<div id="logo">
 		<img
-			[ngSrc]="stop().petrolStationDto!.image!.url"
+			[ngSrc]="stationLogo()!.url"
 			[height]="imgHeight()"
 			[width]="imgWidth()"
 			sizes="10vw,20vw,30vw,40vw"
