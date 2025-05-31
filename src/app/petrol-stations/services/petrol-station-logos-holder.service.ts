@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { StoredFile } from '../../entities/stored-file';
+import { PetrolStation } from '../../entities/petrol-station';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class PetrolStationLogosHolderService {
+	allPetrolStations = signal<PetrolStation[]>([]);
 	private _petrolStationLogos = new Map<number, StoredFile | undefined>();
 
 	getPetrolStationLogo(petrolStation: number): StoredFile | undefined {

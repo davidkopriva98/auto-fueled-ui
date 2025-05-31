@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Location } from '@angular/common';
@@ -67,6 +67,7 @@ export class PetrolStationsViewComponent extends BaseComponent {
 				this.petrolStations().forEach((petrolStation) => {
 					this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
 				});
+				untracked(() => this.petrolStationLogosHolder.allPetrolStations).set(this.petrolStations());
 			}
 		});
 

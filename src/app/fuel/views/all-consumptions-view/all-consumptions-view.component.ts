@@ -140,6 +140,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			this.petrolStations().forEach((petrolStation) => {
 				this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
 			});
+			untracked(() => this.petrolStationLogosHolder.allPetrolStations).set(this.petrolStations());
 		});
 
 		effect(() => {
