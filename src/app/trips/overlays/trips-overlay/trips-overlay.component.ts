@@ -30,7 +30,9 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 export class TripsOverlayComponent {
 	readonly vehicleId = input.required({ transform: numberAttribute });
 	private vehicleApi = inject(VehicleRestApiService);
-	private readonly tripsResource = httpResource<Trip[]>(() => this.vehicleApi.vehicleTripsUrl(this.vehicleId()));
+	private readonly tripsResource = httpResource<Trip[]>(() => this.vehicleApi.vehicleTripsUrl(this.vehicleId()), {
+		defaultValue: [],
+	});
 	readonly trips = computed(() => {
 		if (this.tripsResource.hasValue()) {
 			return this.tripsResource.value();

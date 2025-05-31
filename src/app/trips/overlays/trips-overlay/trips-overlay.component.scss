@@ -1,4 +1,5 @@
 :host {
-	display: flex;
+	display: grid;
+	justify-content: flex-start;
 	overflow: hidden;
 }
