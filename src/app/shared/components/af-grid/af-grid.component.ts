@@ -27,7 +27,7 @@ import { AlignItems } from '../../types/align-items.type';
 })
 export class AfGridComponent extends AfCommonGridPropertiesDirective {
 	readonly alignItems = input<AlignItems>();
-	readonly allowOverflow = input(true, { transform: (v) => booleanAttribute(v) });
+	readonly allowOverflow = input(true, { transform: booleanAttribute });
 	readonly topPadding = input<string>();
 	readonly gapClass = computed(() => `af-grid--gap-${this.gap()}`);
 	readonly gapColumnClass = computed(() => {
