@@ -53,6 +53,7 @@ import { AfTitleComponent } from '../../../shared/components/af-title/af-title.c
 import { Gap } from '../../../shared/types/gap.type';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AllConsumptionService } from '../../../services/all-consumption.service';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -132,9 +133,9 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
+	protected sumDanglingLitres = 0;
 	private consumption?: CreateConsumption;
 	private stop?: Stop;
-	private sumDanglingLitres = 0;
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private location = inject(Location);
@@ -142,6 +143,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	private user = inject(UserService);
 	private calcConsumptionService = inject(CalculateConsumptionService);
 	private vehicleApi = inject(VehicleRestApiService);
+	private allConsumptionService = inject(AllConsumptionService);
 	private afNavbar = inject(AfNavbarService);
 	private readonly currentLatitude = signal<number | undefined>(undefined);
 	private readonly currentLongitude = signal<number | undefined>(undefined);
@@ -202,6 +204,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId(), newConsumptionEntity).subscribe({
 				next: (response) => {
+					this.allConsumptionService.consumptions.delete(this.vehicleId());
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {

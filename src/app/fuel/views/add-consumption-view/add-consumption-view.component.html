@@ -50,10 +50,12 @@
 					[tripFormControl]="consumptionStopForm.controls.trip"
 					[vehicleId]="vehicleId()" />
 				@if (danglingStops.length > 0) {
-					<div class="sum">
-						<p>Skupaj litrov od prejšnjih tankanj:</p>
-						<span>{{ sumLitres }} l</span>
-					</div>
+					<app-af-label-value
+						iconName="warning"
+						label="Skupaj litrov od prejšnjih tankanj:"
+						value="{{ sumDanglingLitres }}"
+						unit="l"
+						gap="half-ch" />
 				}
 			</app-af-card>
 			<app-af-card display="flex" [padding]="innerCardPadding()">

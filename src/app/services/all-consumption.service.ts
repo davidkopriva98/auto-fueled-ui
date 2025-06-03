@@ -9,4 +9,11 @@ export class AllConsumptionService {
 	consumptionPagePosition = new Map<number, number>();
 	consumptions = new Map<number, Consumption[]>();
 	consumptionsCount = new Map<number, number>();
+
+	resetForVehicle(vehicleId: number) {
+		this.consumptionsCount.delete(vehicleId);
+		this.consumptionPagePosition.delete(vehicleId);
+		this.consumptions.delete(vehicleId);
+		this.consumptionScrollPosition.delete(vehicleId);
+	}
 }

@@ -11,6 +11,7 @@ import { BaseComponent } from '../../helpers/base-component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Gap } from '../../shared/types/gap.type';
 import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { AllConsumptionService } from '../../services/all-consumption.service';
 
 @Directive()
 export class GenericEdit extends BaseComponent {
@@ -39,14 +40,13 @@ export class GenericEdit extends BaseComponent {
 		firstFuel: new FormControl(false, { nonNullable: true }),
 	});
 	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
-	//protected readonly subtitle = signal<string | undefined>(undefined);
-	//protected readonly pageMode = signal<PageMode | undefined>(undefined);
 	protected snackbar = inject(MatSnackBar);
 	protected convertTypes = inject(ConvertTypesService);
 	private location = inject(Location);
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private user = inject(UserService);
 	private afNavbar = inject(AfNavbarService);
+	private allConsumptionService = inject(AllConsumptionService);
 
 	constructor() {
 		super('medium', 'large');
@@ -73,7 +73,8 @@ export class GenericEdit extends BaseComponent {
 		this.consumptionApi.updateConsumption(this.vehicleId(), updatedConsumption).subscribe({
 			next: () => {
 				this.snackbar.open('Uspešno posodobljeno!', 'OK');
-				this.location.back();
+				this.allConsumptionService.resetForVehicle(this.vehicleId());
+				setTimeout(() => this.location.back());
 			},
 			error: (err) => {
 				this.snackbar.open(`Napaka med posodobljanjem porabe (${err.status})`, 'OK');
