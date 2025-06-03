@@ -8,18 +8,19 @@ import { EditCostComponent } from '../cost/manage-cost/edit-cost/edit-cost.compo
 export const serviceRoutes: Routes = [
 	{
 		path: 'service',
-		loadComponent: () => import('../cost/views/costs-view/costs-view.component').then(m => m.CostsViewComponent),
+		loadComponent: () => import('../cost/views/costs-view/costs-view.component').then((m) => m.CostsViewComponent),
 		title: 'Servisi - Autofueled',
 		data: {
 			onlyServices: true,
 			title: 'Servisi',
-			cache: true,
+			cache: false,
 			resetCache: ['Dodajanje servisa - Autofueled', 'Urejanje servisa - Autofueled'],
 		},
 	},
 	{
 		path: 'service/:costId',
-		loadComponent: () => import('../cost/views/cost-details-view/cost-details-view.component').then(m => m.CostDetailsViewComponent),
+		loadComponent: () =>
+			import('../cost/views/cost-details-view/cost-details-view.component').then((m) => m.CostDetailsViewComponent),
 		data: { title: 'Podrobnosti servisa', displayingService: true },
 		title: 'Podrobnosti servisa - Autofueled',
 	},
@@ -33,7 +34,7 @@ export const createServiceRoute: Route = {
 		title: 'Dodaj nov servis',
 		onlyServices: true,
 		resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'],
-		cache: true,
+		cache: false,
 	},
 	resolve: { costTypesResponse: costTypesResolver },
 };
@@ -46,7 +47,7 @@ export const editServiceRoute: Route = {
 		title: 'Uredi servis',
 		onlyServices: true,
 		resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'],
-		cache: true,
+		cache: false,
 	},
 	resolve: { costTypesResponse: costTypesResolver },
 };
