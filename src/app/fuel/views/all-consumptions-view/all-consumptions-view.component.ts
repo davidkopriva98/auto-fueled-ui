@@ -157,15 +157,18 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 
 		afterRenderEffect(() => {
 			if (this.allConsumptionService.consumptions.has(this.vehicleId())) {
+				console.debug('Consumption is preloaded');
 				this.skipFetch = true;
 				this.consumptions.set(this.allConsumptionService.consumptions.get(this.vehicleId())!);
 				this.firstLoading.set(false);
 			}
+			console.debug(
+				'Consumption page is preloaded',
+				this.allConsumptionService.consumptionPagePosition.get(this.vehicleId()) ?? -1,
+			);
 			this.page.set(this.allConsumptionService.consumptionPagePosition.get(this.vehicleId()) ?? 0);
 			this.previousScrollPosition = this.allConsumptionService.consumptionScrollPosition.get(this.vehicleId());
-			this.allConsumptionService.consumptionScrollPosition.delete(this.vehicleId());
-			this.allConsumptionService.consumptionPagePosition.delete(this.vehicleId());
-			this.allConsumptionService.consumptions.delete(this.vehicleId());
+			this.allConsumptionService.resetForVehicle(this.vehicleId());
 
 			if (this.consumptionGrid()) {
 				fromEvent(this.consumptionGrid()!.nativeElement, 'scroll')

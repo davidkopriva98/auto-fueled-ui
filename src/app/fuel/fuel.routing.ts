@@ -111,7 +111,7 @@ export const editFuelRoutes: Routes = [
 			),
 		title: 'Uredi tankanje - Autofueled',
 		data: {
-			cache: true,
+			cache: false,
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
 			title: 'Uredi tankanje',
 		},

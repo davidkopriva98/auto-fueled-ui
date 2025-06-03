@@ -1,9 +1,11 @@
 import { ApplicationConfig, importProvidersFrom, inject, LOCALE_ID, provideAppInitializer } from '@angular/core';
 import {
+	PreloadAllModules,
 	provideRouter,
 	RouteReuseStrategy,
 	withComponentInputBinding,
 	withHashLocation,
+	withPreloading,
 	withRouterConfig,
 } from '@angular/router';
 import { routes } from './app.routing';
@@ -29,6 +31,7 @@ export const appConfig: ApplicationConfig = {
 		provideRouter(
 			routes,
 			withHashLocation(),
+			withPreloading(PreloadAllModules),
 			withRouterConfig({ paramsInheritanceStrategy: 'always' }),
 			withComponentInputBinding(),
 		),

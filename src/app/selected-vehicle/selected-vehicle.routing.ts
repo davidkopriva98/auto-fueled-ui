@@ -16,7 +16,7 @@ export const selectedVehicleChildRoutes: Routes = [
 			import('../vehicle/views/vehicle-analytics/vehicle-analytics.component').then((c) => c.VehicleAnalyticsComponent),
 		title: 'Statistika vozila - Autofueled',
 		data: {
-			cache: true,
+			cache: false,
 			title: 'Statistika vozila',
 		},
 	},

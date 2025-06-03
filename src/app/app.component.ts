@@ -17,6 +17,7 @@ import { MatIconRegistry } from '@angular/material/icon';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { DeviceSizeService } from './services/device-size.service';
+import { TimeoutService } from './services/timeout.service';
 
 @Component({
 	selector: 'app-root',
@@ -33,6 +34,7 @@ export class AppComponent implements OnInit {
 	private router = inject(Router);
 	private navigationStatus = inject(NavigationStatusService);
 	private iconRegistry = inject(MatIconRegistry);
+	private timeoutService = inject(TimeoutService);
 
 	constructor() {
 		this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
@@ -53,6 +55,8 @@ export class AppComponent implements OnInit {
 				this.userService.email = value.email;
 			}
 		});
+
+		this.timeoutService.startTimer();
 	}
 
 	ngOnInit(): void {
