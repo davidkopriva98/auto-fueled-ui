@@ -75,15 +75,15 @@
 			<app-trips-overlay [vehicleId]="vehicleId()" />
 		}
 	</ng-template>
-	@if (deviceSize.isHandset()) {
+	<!--	@if (deviceSize.isHandset()) {
 		<button (click)="openBottomSheet()" class="primary" mat-mini-fab>
 			<ng-template [ngTemplateOutlet]="addButton" />
 		</button>
-	} @else {
-		<button (click)="openBottomSheet()" class="primary" mat-fab>
-			<ng-template [ngTemplateOutlet]="addButton" />
-		</button>
-	}
+	} @else {-->
+	<button (click)="openBottomSheet()" class="primary" mat-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</button>
+	<!--}-->
 </div>
 <ng-template #addButton>
 	@if (isChristmasTime()) {
