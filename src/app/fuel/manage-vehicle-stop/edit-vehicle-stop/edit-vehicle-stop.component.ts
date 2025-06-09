@@ -69,6 +69,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent {
 	}
 
 	override saveStop(): void {
+		super.saveStop();
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
 			const consumption: CreateConsumption = this.updateConsumptionEntity();

@@ -24,6 +24,7 @@ import { AfCardComponent } from '../../shared/components/af-card/af-card.compone
 import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
 import { Gap } from '../../shared/types/gap.type';
 import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { AllConsumptionService } from '../../services/all-consumption.service';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',
@@ -79,6 +80,7 @@ export class ManageVehicleStopComponent extends BaseComponent {
 	protected stop?: Stop;
 	private user = inject(UserService);
 	private afNavbar = inject(AfNavbarService);
+	private allConsumptionService = inject(AllConsumptionService);
 
 	constructor() {
 		super('medium', 'large');
@@ -100,7 +102,9 @@ export class ManageVehicleStopComponent extends BaseComponent {
 		});
 	}
 
-	saveStop(): void {}
+	saveStop(): void {
+		this.allConsumptionService.resetForVehicle(this.vehicleId());
+	}
 
 	protected prepareStopEntity(): void {
 		let petrolStation: PetrolStation | undefined;

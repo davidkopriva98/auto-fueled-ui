@@ -42,6 +42,7 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 	}
 
 	override saveStop(): void {
+		super.saveStop();
 		if (this.stopForm.valid) {
 			this.prepareStopEntity();
 			if (this.stop) {
