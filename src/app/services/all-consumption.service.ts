@@ -10,8 +10,10 @@ export class AllConsumptionService {
 	consumptions = new Map<number, Consumption[]>();
 	consumptionsCount = new Map<number, number>();
 
-	resetForVehicle(vehicleId: number) {
-		this.consumptionsCount.delete(vehicleId);
+	resetForVehicle(vehicleId: number, skipCount = false) {
+		if (!skipCount) {
+			this.consumptionsCount.delete(vehicleId);
+		}
 		this.consumptionPagePosition.delete(vehicleId);
 		this.consumptions.delete(vehicleId);
 		this.consumptionScrollPosition.delete(vehicleId);

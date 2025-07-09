@@ -168,8 +168,9 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			);
 			this.page.set(this.allConsumptionService.consumptionPagePosition.get(this.vehicleId()) ?? 0);
 			this.previousScrollPosition = this.allConsumptionService.consumptionScrollPosition.get(this.vehicleId());
-			this.allConsumptionService.resetForVehicle(this.vehicleId());
+			this.allConsumptionService.resetForVehicle(this.vehicleId(), true);
 
+			console.debug(this.consumptionGrid());
 			if (this.consumptionGrid()) {
 				fromEvent(this.consumptionGrid()!.nativeElement, 'scroll')
 					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
@@ -199,6 +200,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 				untracked(() => {
 					this.firstLoading.set(false);
 					this.consumptions.set([...this.consumptions(), ...this.consumptionResource.value()!.consumptionBasicDtos]);
+					this.allConsumptionService.resetForVehicle(this.vehicleId());
 				});
 			}
 		});
