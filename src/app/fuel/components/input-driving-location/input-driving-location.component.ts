@@ -154,7 +154,7 @@ export class InputDrivingLocationComponent {
 			{
 				data: { vehicleId: this.vehicleId() },
 			},
-			DesiredDialogWidth.EIGHTY,
+			DesiredDialogWidth.NINETY_FIVE,
 		);
 
 		dialogRef
