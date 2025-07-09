@@ -122,7 +122,8 @@ export const fuelRoutesOld: Routes = [
 	//TODO remove or fix
 	{
 		path: ':consumptionId/edit/driving/map',
-		loadComponent: () => import('../map/directions-map/directions-map.component').then((m) => m.DirectionsMapComponent),
+		loadComponent: () =>
+			import('../map/views/directions-map/directions-map.component').then((m) => m.DirectionsMapComponent),
 		title: 'Urejanje lokacije vožnje',
 		data: {
 			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
