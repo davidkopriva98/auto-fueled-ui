@@ -1,4 +1,4 @@
-<app-af-navbar [selectedVehicleId]="vehicleId()" />
+<app-af-navbar vehiclesButton="false" backToHome [shortLogo]="deviceSize.isHandset()" [selectedVehicleId]="vehicleId()" />
 <div [style.padding]="'var(--af-gap-' + verticalPadding() + ') var(--af-gap-' + horizontalPadding() + ')'" id="wrapper">
 	<app-af-card-buttons />
 	<app-af-card display="flex" flexOne gap="none" neutral overflow="hidden" padding="none">

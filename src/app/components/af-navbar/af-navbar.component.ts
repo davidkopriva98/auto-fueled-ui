@@ -33,12 +33,13 @@ import { EditVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/
 	host: { class: 'af-navbar', '[class.af-navbar--mobile]': 'deviceSizeService.isHandset()' },
 })
 export class AfNavbarComponent {
-	selectedVehicleId = input<number>();
-	location = input<string>();
-	backToHome = input(false, { transform: booleanAttribute });
-	backToPrev = input(false, { transform: booleanAttribute });
-	shortLogo = input(false, { transform: booleanAttribute });
-	saveButton = input(false, { transform: booleanAttribute });
+	readonly selectedVehicleId = input<number>();
+	readonly location = input<string>();
+	readonly backToHome = input(false, { transform: booleanAttribute });
+	readonly backToPrev = input(false, { transform: booleanAttribute });
+	readonly shortLogo = input(false, { transform: booleanAttribute });
+	readonly saveButton = input(false, { transform: booleanAttribute });
+	readonly vehiclesButton = input(true, { transform: booleanAttribute });
 
 	protected deviceSizeService = inject(DeviceSizeService);
 	protected afNavbar = inject(AfNavbarService);
