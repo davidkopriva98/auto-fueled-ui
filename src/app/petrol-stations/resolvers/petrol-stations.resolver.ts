@@ -6,6 +6,8 @@ import { PetrolStationLogosHolderService } from '../services/petrol-station-logo
 
 export const petrolStationsResolver: ResolveFn<PetrolStation[]> = (route, state) => {
 	const psHolder = inject(PetrolStationLogosHolderService);
+	console.warn(psHolder.getCount());
+	console.warn(psHolder.getAll());
 	if (psHolder.getCount() === 0) {
 		return inject(PetrolStationRestApiService).getAllPetrolStations();
 	}
