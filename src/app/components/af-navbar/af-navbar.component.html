@@ -38,7 +38,9 @@
 		Shrani
 	</button>
 } @else {
-	<a mat-button routerLink="/vehicle">Vozila</a>
+	@if (vehiclesButton()) {
+		<a mat-button routerLink="/vehicle">Vozila</a>
+	}
 	<button [matMenuTriggerFor]="menu" mat-icon-button type="button">
 		<mat-icon>settings</mat-icon>
 	</button>
