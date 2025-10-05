@@ -14,7 +14,7 @@ export class PetrolStationLogosHolderService {
 	}
 
 	getCount(): number {
-		return this._petrolStationLogos.size;
+		return [...this._petrolStationLogos.values()].length;
 	}
 
 	getAll(): Map<number, StoredFile | undefined> {
