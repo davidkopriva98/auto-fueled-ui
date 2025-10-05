@@ -1,25 +1,23 @@
 .vehicle {
 	height: 250px;
 
+	--af-card-grid-template-areas: "image" "name";
+	--af-card-grid-template-rows: 198px 40px;
+	--af-card-grid-template-columns: 1fr;
+	--af-card-align-items: center;
+
 	#name {
 		font-family: var(--mat-sys-title-large-font), serif;
 		line-height: var(--mat-sys-title-large-line-height);
 		font-size: var(--mat-sys-title-large-size);
 		letter-spacing: var(--mat-sys-title-large-tracking);
 		font-weight: var(--mat-sys-title-large-weight);
+		grid-area: name;
 	}
 }
 
 :host {
 	position: relative;
-}
-
-img {
-	max-width: 100%;
-	max-height: 100%;
-	height: auto;
-	width: auto;
-	object-fit: contain;
 }
 
 #favourite-button {
@@ -38,15 +36,13 @@ img {
 }
 
 .image-wrapper {
-	flex: 1;
+	grid-area: image;
+	height: 100%;
 	width: 100%;
 	overflow: hidden;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	min-height: 0;
+	position: relative;
 
-	@media screen and (min-width: 600px) {
-
+	img {
+		object-fit: contain;
 	}
 }

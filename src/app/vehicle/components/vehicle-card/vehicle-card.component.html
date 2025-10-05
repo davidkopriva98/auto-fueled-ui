@@ -1,21 +1,20 @@
-<app-af-card class="vehicle" display="flex" link="{{ vehicle().id }}" matRipple padding="medium">
+<app-af-card class="vehicle" display="grid" link="{{ vehicle().id }}" matRipple padding="medium">
 	@if (vehicle().image) {
 		<div class="image-wrapper">
 			<img
 				priority
 				[ngSrc]="vehicle().image!.url"
-				[height]="imgHeight()"
-				[width]="imgWidth()"
 				alt="Car picture."
 				sizes="30vw,40vw,50vw,80vw,90vw,100vw"
+				fill
 				placeholder />
 		</div>
 	}
-	<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>
+		<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>
 </app-af-card>
 <button (click)="toggleFavourite()" id="favourite-button" mat-icon-button type="button">
 	<mat-icon [class.fill]="isFavourite()">star</mat-icon>
 	@if (isChristmasTime()) {
-		<img alt="Santa hat" id="santa-hat" ngSrc="assets/icons/santa-hat.png" height="24" width="24" />
+		<img alt="Santa hat" [loaderParams]="{ assets: true }" id="santa-hat" ngSrc="assets/icons/santa-hat.png" height="24" width="24" />
 	}
 </button>
