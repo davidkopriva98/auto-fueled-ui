@@ -10,7 +10,7 @@ import { shareReplay } from 'rxjs/operators';
 export class DeviceSizeService {
 	private breakpointObserver = inject(BreakpointObserver);
 	readonly isHandset = toSignal(
-		this.breakpointObserver.observe(Breakpoints.Handset).pipe(
+		this.breakpointObserver.observe(Breakpoints.HandsetPortrait).pipe(
 			takeUntilDestroyed(),
 			map((result) => result.matches),
 			shareReplay(),
