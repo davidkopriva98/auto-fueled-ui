@@ -1,0 +1,24 @@
+<app-af-grid allowOverflow="false" applyMainGridArea gap="none" gridTemplateRows="1fr auto" padding="none">
+	<div class="tyres-container">
+		<router-outlet />
+	</div>
+	<nav [tabPanel]="tabPanel" class="inverted-indicator middle-space" mat-tab-nav-bar>
+		<a
+			(click)="activeLink = 'changes'"
+			[active]="activeLink == 'changes'"
+			mat-tab-link
+			replaceUrl="true"
+			routerLink="changes">
+			Menjava pnevmatik
+		</a>
+		<a
+			(click)="activeLink = 'all'"
+			[active]="activeLink == 'all'"
+			mat-tab-link
+			replaceUrl="true"
+			routerLink="all">
+			Pnevmatike
+		</a>
+	</nav>
+	<mat-tab-nav-panel #tabPanel />
+</app-af-grid>
