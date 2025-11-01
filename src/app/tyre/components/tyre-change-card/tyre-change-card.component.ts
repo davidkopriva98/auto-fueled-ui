@@ -1,16 +1,14 @@
-import { ChangeDetectionStrategy, Component, input, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { TyreChange } from '../../entities/tyre-change';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { NgForOf, NgIf, NgOptimizedImage } from '@angular/common';
-import { TyreIconComponent } from '../tyre-icon/tyre-icon.component';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
-import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
-import { ITEMS_ANIMATION, LIST_ANIMATION_WITH_LEAVE } from '../../../animations/list-items.animation';
+import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
+import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 
 @Component({
 	selector: 'app-tyre-change-card',
@@ -21,23 +19,25 @@ import { ITEMS_ANIMATION, LIST_ANIMATION_WITH_LEAVE } from '../../../animations/
 		MatCardModule,
 		MatIconModule,
 		MatDividerModule,
-		TyreIconComponent,
-		NgIf,
 		MatButtonModule,
 		RouterLink,
 		DateFnsPipe,
-		NgForOf,
-		TyreLocationFriendlyNamePipe,
-		NgOptimizedImage,
-		LabelManageComponent,
+		AfCardWithDotComponent,
+		AfLabelValueComponent,
 	],
-	animations: [LIST_ANIMATION_WITH_LEAVE(), ITEMS_ANIMATION],
 })
-export class TyreChangeCardComponent {
-	showChangeDetails: WritableSignal<boolean> = signal(false);
-	tyreChange = input.required<TyreChange>();
+export class TyreChangeCardComponent extends AfMarginPaddingPropertiesDirective {
+	readonly tyreChange = input.required<TyreChange>();
+	readonly odd = input.required<boolean>();
+	readonly circlePosition = input<'left' | 'right' | undefined>(undefined);
 
-	toggleChangeDetails(show: boolean): void {
-		this.showChangeDetails.set(show);
-	}
+	readonly fromTo = computed(() => {
+		const fromToSet = new Set<string>();
+		this.tyreChange().tyreChangeDetails?.forEach((tyreChange) => {
+			fromToSet.add(
+				`${tyreChange.fromTyre.make} ${tyreChange.fromTyre.model} -> ${tyreChange.toTyre.make} ${tyreChange.toTyre.model}`,
+			);
+		});
+		return fromToSet;
+	});
 }

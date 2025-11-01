@@ -1,148 +1,22 @@
-mat-card {
-	padding: 1rem;
+:host {
+	display: flex;
 }
 
-.tyre-change {
+.tyre-change-card {
+	--af-card-grid-template-rows: auto;
+	--af-card-grid-template-columns: repeat(2, 1fr) auto;
+}
+
+
+div#actions {
 	display: flex;
 	flex-direction: column;
-
-	#top-part {
-		display: grid;
-
-		grid-template-columns: auto 1fr auto;
-		grid-auto-rows: auto;
-		--num-rows: 2;
-		--num-columns: 3;
-		gap: 0.5rem;
-
-		#location,
-		#trip,
-		#odo {
-			grid-column-start: 1;
-			grid-column-end: 4;
-		}
-
-		#tyre-change-icon {
-			grid-row-start: 1;
-			grid-row-end: var(--num-rows);
-
-			height: 40px;
-			width: 40px;
-		}
-
-		#actions {
-			grid-row-start: 1;
-			grid-row-end: var(--num-rows);
-
-			grid-column-start: var(--num-columns);
-			grid-column-end: var(--num-columns) + 1;
-
-			display: flex;
-		}
-
-		#description {
-			grid-column-start: 1;
-			grid-column-end: var(--num-columns);
-		}
-
-		@media screen and (min-width: 960px) {
-			grid-template-columns: auto repeat(3, 1fr) auto;
-			grid-auto-rows: auto;
-			--num-rows: 2;
-			--num-columns: 5;
-
-			&.has-location {
-				grid-template-columns: auto repeat(4, 1fr) auto;
-				--num-columns: 6;
-			}
-
-			&.has-description {
-				--num-rows: 3;
-
-				#tyre-change-icon {
-					height: 88px;
-					width: 88px;
-				}
-
-				#actions {
-					flex-direction: column;
-				}
-			}
-
-			#description {
-				grid-column-start: 2;
-				grid-column-end: calc(var(--num-columns) - 1);
-			}
-
-			#location,
-			#trip,
-			#odo {
-				grid-column-start: unset;
-				grid-column-end: unset;
-			}
-		}
-	}
+	gap: inherit;
+	height: 100%;
+	grid-column: 3/4;
+	grid-row: 1/4;
 }
 
-#change-details {
-	display: flex;
-	flex-direction: column;
-	row-gap: 1rem;
-
-	h3 {
-		margin-bottom: 0;
-	}
-
-	.change-detail {
-		padding: 0.5rem;
-		background-color: #f7f7f7;
-		flex: 1;
-
-		display: grid;
-
-		grid-template-columns: auto 1fr;
-		grid-template-rows: repeat(3, 1fr);
-		column-gap: 0.5rem;
-
-		--img-rows: 2;
-		--position-columns: 3;
-
-		@media screen and (min-width: 960px) {
-			grid-template-columns: auto 1fr 1fr;
-			grid-template-rows: auto;
-			--img-rows: 3;
-			--position-columns: 4;
-
-			p:not(#position) {
-				grid-column: unset;
-			}
-
-			img {
-				max-height: 48px;
-				max-width: 48px;
-			}
-		}
-
-		img {
-			grid-row: 1 / var(--img-rows);
-
-			max-height: 40px;
-			max-width: 40px;
-		}
-
-		p:not(#position) {
-			grid-column: 1/3;
-		}
-
-		p#position {
-			grid-column: 2 / var(--position-columns);
-		}
-	}
-}
-
-p {
-	display: flex;
-	align-items: center;
-	column-gap: 0.5rem;
-	margin: 0;
+div#fromToTyre, p#description {
+	grid-column: 1/3;
 }
