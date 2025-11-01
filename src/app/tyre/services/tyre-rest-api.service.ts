@@ -11,6 +11,8 @@ import { TyreResponse } from '../entities/tyre-response';
 export class TyreRestApiService {
 	constructor(private http: HttpClient) {}
 
+	getTyresUrl = (vehicleId: number)=> `${environment.apiUrl}/vehicle/${vehicleId}/tyre`;
+
 	getTyres(vehicleId: number): Observable<TyreResponse> {
 		return this.http.get<TyreResponse>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre`);
 	}
