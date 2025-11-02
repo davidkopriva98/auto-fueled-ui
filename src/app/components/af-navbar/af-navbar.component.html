@@ -3,9 +3,9 @@
 		<mat-icon>west</mat-icon>
 	</a>
 } @else if (backToPrev()) {
-	<a mat-icon-button routerLink="..">
+	<button (click)="navLocation.back()" mat-icon-button>
 		<mat-icon>west</mat-icon>
-	</a>
+	</button>
 }
 @if (!location()) {
 	<div id="logo">
