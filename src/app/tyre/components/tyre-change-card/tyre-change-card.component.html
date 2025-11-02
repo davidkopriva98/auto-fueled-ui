@@ -4,7 +4,7 @@
 	<app-af-label-value iconName="roundabout_right" label="Prevoženih" [value]="tyreChange().trip" id="trip" unit="km" />
 	<app-af-label-value iconName="share_location" [label]="tyreChange().location" id="location" />
 	<div id="actions">
-		<a [routerLink]="['edit', tyreChange().id]" mat-icon-button>
+		<a routerLink="../../edit/tyre/change/{{tyreChange().id}}" mat-icon-button>
 			<mat-icon>edit</mat-icon>
 		</a>
 		<button [disabled]="true" mat-icon-button>

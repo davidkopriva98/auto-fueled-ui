@@ -18,7 +18,7 @@
 		<app-af-label-value label="Trenutno na vozilu" iconName="task_alt" />
 	}
 	<div id="actions">
-		<a [routerLink]="['..', 'edit', tyre().id]" mat-icon-button>
+		<a routerLink="../../edit/tyre/{{tyre().id}}" mat-icon-button>
 			<mat-icon>edit</mat-icon>
 		</a>
 		<button [disabled]="true" mat-icon-button>
