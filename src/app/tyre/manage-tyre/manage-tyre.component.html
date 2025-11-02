@@ -1,70 +1,82 @@
-<div class="form-wrapper">
-	<form (submit)="saveTyre()" [formGroup]="tyreForm" autocomplete="off" id="form">
-		<app-label-manage title="Podatki o pnevmatiki" />
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@if (loading()) {
+		<mat-spinner class="centre-spinner" />
+	} @else {
+		<form (submit)="saveTyre()" [formGroup]="tyreForm" autocomplete="off" id="form">
+			<app-af-card display="grid" id="basicData" [padding]="innerCardPadding()">
+				<app-af-title class="full-width" title="Podatki o pnevmatiki" />
 
-		<div id="tyre-info">
-			<mat-form-field>
-				<mat-label>Znamka</mat-label>
-				<input formControlName="make" matInput placeholder="Pirelli" type="text" />
-				@if (tyreForm.controls.make.invalid) {
-					<mat-error> Znamka je obvezna.</mat-error>
-				}
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Model</mat-label>
-				<input formControlName="model" matInput placeholder="Angel Scooter Max" type="text" />
-				@if (tyreForm.controls.model.invalid) {
-					<mat-error> Model je obvezen.</mat-error>
-				}
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Velikost</mat-label>
-				<input formControlName="size" matInput placeholder="110/70R18" type="text" />
-				@if (tyreForm.controls.size.invalid) {
-					<mat-error> Velikost je obvezna.</mat-error>
-				}
-			</mat-form-field>
-		</div>
+				<mat-form-field>
+					<mat-label>Znamka</mat-label>
+					<input formControlName="make" matInput placeholder="Pirelli" type="text" />
+					@if (tyreForm.controls.make.invalid) {
+						<mat-error> Znamka je obvezna.</mat-error>
+					}
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Model</mat-label>
+					<input formControlName="model" matInput placeholder="Angel Scooter Max" type="text" />
+					@if (tyreForm.controls.model.invalid) {
+						<mat-error> Model je obvezen.</mat-error>
+					}
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Velikost</mat-label>
+					<input formControlName="size" matInput placeholder="110/70R18" type="text" />
+					@if (tyreForm.controls.size.invalid) {
+						<mat-error> Velikost je obvezna.</mat-error>
+					}
+				</mat-form-field>
 
-		<app-label-manage title="Ostali podatki" />
+			</app-af-card>
 
-		<div id="other-tyre-info">
-			<mat-form-field appearance="fill">
-				<mat-label>Vrsta pnevmatike</mat-label>
-				<mat-select formControlName="type">
-					<mat-option *ngFor="let type of TyreType | keyvalue" [value]="type.value">
-						{{ type.value | tyreTypeFriendlyName }}
-					</mat-option>
-				</mat-select>
-				@if (tyreForm.controls.type.invalid) {
-					<mat-error> Vrsta je obvezna.</mat-error>
-				}
-			</mat-form-field>
-			<p>Pozicija pnevmatike</p>
-			<mat-chip-listbox [multiple]="allowMultipleLocations" class="tyre-location" formControlName="position">
-				@for (location of TyreLocation | keyvalue; track $index) {
-					<mat-chip-option [value]="location.value.valueOf()">
-						{{ location.value.valueOf() | tyreLocationFriendlyName }}
-					</mat-chip-option>
-				}
-			</mat-chip-listbox>
-			<mat-form-field>
-				<mat-label>Podrobnosti</mat-label>
-				<input formControlName="description" matInput type="text" />
-			</mat-form-field>
-			<div id="sliders">
-				<mat-slide-toggle formControlName="retired">Pnevmatika več ni v uporabi</mat-slide-toggle>
-				<mat-slide-toggle formControlName="onVehicle">Pnevmatika je na vozilu</mat-slide-toggle>
-			</div>
-			<mat-form-field>
-				<mat-label>Prevoženi kilometri</mat-label>
-				<input formControlName="distanceDriven" matInput />
-				<span matSuffix>&nbsp; km&nbsp;</span>
-			</mat-form-field>
-		</div>
-	</form>
-</div>
+			<app-af-card display="grid" [padding]="innerCardPadding()">
+				<app-af-title class="full-width" title="Ostali podatki" />
+				<mat-form-field>
+					<mat-label>Vrsta pnevmatike</mat-label>
+					<mat-select formControlName="type">
+						@for (type of TyreType | keyvalue; track type) {
+							<mat-option [value]="type.value">
+								{{ type.value | tyreTypeFriendlyName }}
+							</mat-option>
+						}
+					</mat-select>
+					@if (tyreForm.controls.type.invalid) {
+						<mat-error> Vrsta je obvezna.</mat-error>
+					}
+				</mat-form-field>
+				<p>Pozicija pnevmatike</p>
+				<mat-chip-listbox [multiple]="allowMultipleLocations" class="tyre-location" formControlName="position">
+					@for (location of TyreLocation | keyvalue; track $index) {
+						<mat-chip-option [value]="location.value.valueOf()">
+							{{ location.value.valueOf() | tyreLocationFriendlyName }}
+						</mat-chip-option>
+					}
+				</mat-chip-listbox>
+				<mat-form-field>
+					<mat-label>Podrobnosti</mat-label>
+					<input formControlName="description" matInput type="text" />
+				</mat-form-field>
+				<div id="sliders">
+					<mat-slide-toggle formControlName="retired">Pnevmatika več ni v uporabi</mat-slide-toggle>
+					<mat-slide-toggle formControlName="onVehicle">Pnevmatika je na vozilu</mat-slide-toggle>
+				</div>
+				<mat-form-field>
+					<mat-label>Prevoženi kilometri</mat-label>
+					<input formControlName="distanceDriven" matInput />
+					<span matSuffix>&nbsp; km&nbsp;</span>
+				</mat-form-field>
+			</app-af-card>
+		</form>
+		@if (deviceSize.isHandset()) {
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		} @else {
+			<button class="fixed-br primary" form="form" mat-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		}
+	}
+</app-af-grid>
 
-<button class="fixed-br" form="form" mat-fab type="submit">
-	<mat-icon>save</mat-icon>
-</button>
