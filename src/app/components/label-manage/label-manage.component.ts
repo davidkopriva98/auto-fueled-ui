@@ -3,7 +3,7 @@ import { rotate } from '../../animations/animations';
 import { BehaviorSubject } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
-import { NgIf } from '@angular/common';
+
 import { MatDividerModule } from '@angular/material/divider';
 
 //TODO remove this
@@ -13,7 +13,7 @@ import { MatDividerModule } from '@angular/material/divider';
 	styleUrls: ['./label-manage.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [rotate],
-	imports: [MatDividerModule, NgIf, MatButtonModule, MatIconModule],
+	imports: [MatDividerModule, MatButtonModule, MatIconModule],
 })
 export class LabelManageComponent {
 	@Input() title?: string;

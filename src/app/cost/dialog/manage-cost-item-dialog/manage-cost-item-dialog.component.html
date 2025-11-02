@@ -1,41 +1,47 @@
 <div class="af-dialog-header" mat-dialog-title>Pozicija stroška</div>
 <div mat-dialog-content>
-	<form (ngSubmit)="onSave()" [formGroup]="costItemForm" id="form">
-		<mat-form-field>
-			<mat-label>Ime</mat-label>
-			<input #name formControlName="name" matInput placeholder="Vinjeta A1" required />
-			<mat-error *ngIf="costItemForm.controls.name.invalid">Ime je obvezno.</mat-error>
-			<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
-		</mat-form-field>
-		<div class="half">
-			<mat-form-field>
-				<mat-label>Število</mat-label>
-				<input formControlName="quantity" matInput placeholder="1" required type="number" />
-				<mat-error *ngIf="costItemForm.controls.quantity.invalid">Število je obvezno.</mat-error>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Cena na kos</mat-label>
-				<input formControlName="price" matInput placeholder="110.37" type="number" />
-				<span matSuffix>€&nbsp;</span>
-				<mat-error *ngIf="costItemForm.controls.price.invalid">Dovoljena samo števila.</mat-error>
-			</mat-form-field>
-		</div>
-		<mat-form-field>
-			<mat-label>Opis</mat-label>
-			<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
-			<textarea
-				#autosize="cdkTextareaAutosize"
-				#input
-				cdkAutosizeMaxRows="10"
-				cdkAutosizeMinRows="2"
-				cdkTextareaAutosize
-				formControlName="description"
-				matInput
-				maxlength="255"></textarea>
-		</mat-form-field>
-	</form>
+  <form (ngSubmit)="onSave()" [formGroup]="costItemForm" id="form">
+    <mat-form-field>
+      <mat-label>Ime</mat-label>
+      <input #name formControlName="name" matInput placeholder="Vinjeta A1" required />
+      @if (costItemForm.controls.name.invalid) {
+        <mat-error>Ime je obvezno.</mat-error>
+      }
+      <mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
+    </mat-form-field>
+    <div class="half">
+      <mat-form-field>
+        <mat-label>Število</mat-label>
+        <input formControlName="quantity" matInput placeholder="1" required type="number" />
+        @if (costItemForm.controls.quantity.invalid) {
+          <mat-error>Število je obvezno.</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field>
+        <mat-label>Cena na kos</mat-label>
+        <input formControlName="price" matInput placeholder="110.37" type="number" />
+        <span matSuffix>€&nbsp;</span>
+        @if (costItemForm.controls.price.invalid) {
+          <mat-error>Dovoljena samo števila.</mat-error>
+        }
+      </mat-form-field>
+    </div>
+    <mat-form-field>
+      <mat-label>Opis</mat-label>
+      <mat-hint align="end">{{ input.value.length }}/255</mat-hint>
+      <textarea
+        #autosize="cdkTextareaAutosize"
+        #input
+        cdkAutosizeMaxRows="10"
+        cdkAutosizeMinRows="2"
+        cdkTextareaAutosize
+        formControlName="description"
+        matInput
+      maxlength="255"></textarea>
+    </mat-form-field>
+  </form>
 </div>
 <div class="af-dialog-actions" mat-dialog-actions>
-	<button (click)="onCancel()" mat-button type="button">Prekliči</button>
-	<button class="primary" form="form" mat-raised-button type="submit">{{ confirmButton }}</button>
+  <button (click)="onCancel()" mat-button type="button">Prekliči</button>
+  <button class="primary" form="form" mat-raised-button type="submit">{{ confirmButton }}</button>
 </div>

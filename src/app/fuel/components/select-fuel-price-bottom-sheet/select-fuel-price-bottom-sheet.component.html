@@ -1,11 +1,11 @@
 <mat-nav-list>
-	<ng-container *ngFor="let price of data.prices">
-		<a (click)="selectPrice(price.price)" class="key-value" mat-list-item>
-			<span matListItemTitle>
-				{{ price.price }}
-				<span class="unit"> €/l </span>
-			</span>
-			<span matLine>{{ price.name }}</span>
-		</a>
-	</ng-container>
+  @for (price of data.prices; track price) {
+    <a (click)="selectPrice(price.price)" class="key-value" mat-list-item>
+      <span matListItemTitle>
+        {{ price.price }}
+        <span class="unit"> €/l </span>
+      </span>
+      <span matLine>{{ price.name }}</span>
+    </a>
+  }
 </mat-nav-list>

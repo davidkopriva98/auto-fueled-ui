@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
 	selector: 'app-confirm-dialog',
-	imports: [CommonModule, MatDialogModule, MatButtonModule],
+	imports: [MatDialogModule, MatButtonModule],
 	template: `
 		<h1 mat-dialog-title>Izbrisali boste porabo</h1>
 		<div mat-dialog-content>

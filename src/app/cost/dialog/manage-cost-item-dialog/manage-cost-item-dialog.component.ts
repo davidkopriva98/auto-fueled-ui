@@ -4,7 +4,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CostItemForm } from '../../entities/cost-item-form';
 import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { NgIf } from '@angular/common';
+
 import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { MatButton } from '@angular/material/button';
 import { CostItem } from '../../entities/cost-item';
@@ -21,7 +21,6 @@ import { UserService } from '../../../services/user.service';
     MatHint,
     MatInput,
     MatLabel,
-    NgIf,
     MatSuffix,
     CdkTextareaAutosize,
     MatDialogActions,

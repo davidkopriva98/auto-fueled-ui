@@ -17,7 +17,7 @@ import { Consumption } from '../../../entities/consumption';
 import { format, isSameHour } from 'date-fns';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Location, NgIf } from '@angular/common';
+import { Location } from '@angular/common';
 import { StopRestApiService } from '../../../services/stop-rest-api.service';
 import { Stop } from '../../../entities/stop';
 import { roundTo } from 'round-to';
@@ -61,7 +61,6 @@ import { AllConsumptionService } from '../../../services/all-consumption.service
 	styleUrls: ['./add-consumption-view.component.scss'],
 	animations: [slideVertical, fadeSlideInOut],
 	imports: [
-		NgIf,
 		MtxLoaderModule,
 		ReactiveFormsModule,
 		InputDateComponent,

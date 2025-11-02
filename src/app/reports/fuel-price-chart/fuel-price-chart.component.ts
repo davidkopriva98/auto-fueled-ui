@@ -9,7 +9,7 @@ import {
 	OnInit,
 	ViewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Chart } from 'chart.js/auto';
 import { Stop } from '../../entities/stop';
 import { format } from 'date-fns';
@@ -18,7 +18,7 @@ import { Gradient } from 'chartjs-plugin-gradient/types/options';
 
 @Component({
 	selector: 'app-fuel-price-chart',
-	imports: [CommonModule],
+	imports: [],
 	templateUrl: './fuel-price-chart.component.html',
 	styleUrls: ['./fuel-price-chart.component.scss'],
 })

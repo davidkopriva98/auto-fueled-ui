@@ -9,7 +9,7 @@ import {
 	OnInit,
 	ViewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { ActiveElement, Chart, ChartEvent } from 'chart.js/auto';
 import { format } from 'date-fns';
@@ -21,7 +21,7 @@ import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 
 @Component({
 	selector: 'app-consumption-chart',
-	imports: [CommonModule, MatSnackBarModule],
+	imports: [MatSnackBarModule],
 	templateUrl: './consumption-chart.component.html',
 	styleUrls: ['./consumption-chart.component.scss'],
 })

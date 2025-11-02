@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { CommonModule, NgOptimizedImage } from '@angular/common';
+import { NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-locations',
-	imports: [CommonModule, NgOptimizedImage],
+	imports: [NgOptimizedImage],
 	templateUrl: './locations.component.html',
 	styleUrls: ['./locations.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { httpResource } from '@angular/common/http';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -15,14 +15,13 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 @Component({
 	selector: 'app-trips-overlay',
 	imports: [
-		CommonModule,
-		MatCardModule,
-		MatButtonModule,
-		MatIconModule,
-		BasicTripCardComponent,
-		MatProgressSpinner,
-		AfGridComponent,
-	],
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    BasicTripCardComponent,
+    MatProgressSpinner,
+    AfGridComponent
+],
 	templateUrl: './trips-overlay.component.html',
 	styleUrls: ['./trips-overlay.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,
