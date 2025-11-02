@@ -2,7 +2,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, Vi
 import { DeviceSizeService } from '../../services/device-size.service';
 import { MatIcon } from '@angular/material/icon';
 import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { CreateVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/create-vehicle/create-vehicle.component';
 import { InfoRestApiService } from '../../services/api/info-rest-api.service';
@@ -12,6 +12,7 @@ import { AfNavbarService } from '../../shared/services/af-navbar.service';
 import { AfDialogService } from '../../shared/services/af-dialog.service';
 import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
 import { EditVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/edit-vehicle/edit-vehicle.component';
+import { Location } from '@angular/common';
 
 @Component({
 	selector: 'app-af-navbar',
@@ -46,6 +47,7 @@ export class AfNavbarComponent {
 	protected readonly frontVersion = packageJson.version;
 	private afDialog = inject(AfDialogService);
 	private infoApi = inject(InfoRestApiService);
+	protected navLocation = inject(Location);
 	protected readonly backVersion = rxResource({
 		loader: () => this.infoApi.getInfo(),
 	});

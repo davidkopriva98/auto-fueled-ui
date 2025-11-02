@@ -1,7 +1,7 @@
 import { Component, effect, inject, input, numberAttribute } from '@angular/core';
 import { ManageTyreComponent } from '../manage-tyre.component';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
-import { KeyValuePipe, NgFor } from '@angular/common';
+import { KeyValuePipe } from '@angular/common';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { Tyre } from '../../entities/tyre';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -12,12 +12,15 @@ import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
 import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-tyre',
@@ -25,11 +28,9 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 	styleUrls: ['../manage-tyre.component.scss'],
 	imports: [
 		ReactiveFormsModule,
-		LabelManageComponent,
 		MatFormFieldModule,
 		MatInputModule,
 		MatSelectModule,
-		NgFor,
 		MatOptionModule,
 		MatButtonModule,
 		MatIconModule,
@@ -40,6 +41,10 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 		MatChipsModule,
 		TyreLocationFriendlyNamePipe,
 		MatSlideToggleModule,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 })
 export class EditTyreComponent extends ManageTyreComponent {

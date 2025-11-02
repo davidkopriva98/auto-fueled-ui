@@ -35,11 +35,6 @@ export const routes: Routes = [
 		children: editToVehicleRoutes,
 	},
 	{
-		path: 'vehicle/:vehicleId/tyre',
-		loadChildren: () => import('./tyre/tyre.routing').then((r) => r.tyreRoutes),
-		canActivate: [AuthGuard],
-	},
-	{
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.routing').then((r) => r.petrolStationRoutes),
 		canActivate: [AuthGuard],

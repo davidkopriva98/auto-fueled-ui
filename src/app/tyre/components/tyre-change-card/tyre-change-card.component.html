@@ -1,55 +1,22 @@
-<mat-card class="custom-mat-card custom-mat-card__no-pointer">
-	<div class="tyre-change">
-		<div [class.has-description]="tyreChange().description" [class.has-location]="tyreChange().location" id="top-part">
-			<img alt="Tyre change" height="512" id="tyre-change-icon" ngSrc="assets/tyre-change.png" priority width="512" />
-			<p id="date">
-				<mat-icon>today</mat-icon>
-				{{ tyreChange().date | dateFns: 'eeee, d.MM.yyyy' }}
-			</p>
-			<p id="odo">
-				<mat-icon>sports_score</mat-icon>
-				Zamenjano pri: {{ tyreChange().odo }} kilometrih
-			</p>
-			<p id="trip">
-				<mat-icon>roundabout_right</mat-icon>
-				Prevoženih: {{ tyreChange().trip }} km
-			</p>
-			<p *ngIf="tyreChange().location" id="location">
-				<mat-icon>share_location</mat-icon>
-				{{ tyreChange().location }}
-			</p>
-			<div id="actions">
-				<a [routerLink]="['edit', tyreChange().id]" mat-icon-button>
-					<mat-icon>edit</mat-icon>
-				</a>
-				<button [disabled]="true" mat-icon-button>
-					<mat-icon>delete</mat-icon>
-				</button>
-			</div>
-			<ng-container *ngIf="tyreChange().description">
-				<p id="description">{{ tyreChange().description }}</p>
-			</ng-container>
-		</div>
-		<app-label-manage (toggled)="toggleChangeDetails($event)" [showToggle]="true" title="Zamenjane pnevmatike" />
-		<div *ngIf="showChangeDetails()" @list id="change-details">
-			<ng-container *ngFor="let tyreChange of tyreChange().tyreChangeDetails; let i = index">
-				<mat-card
-					@items
-					class="custom-mat-card custom-mat-card__no-pointer change-detail mat-elevation-z2 custom-mat-card__no-hover">
-					<img alt="Tyre" height="512" ngSrc="assets/wheel.png" width="512" />
-					<p id="position">Pozicija: {{ tyreChange.fromTyre.position | tyreLocationFriendlyName }}</p>
-					<p>
-						Stara pnevmatika:
-						<app-tyre-icon [type]="tyreChange.fromTyre.type!"></app-tyre-icon>
-						{{ tyreChange.fromTyre.make }} {{ tyreChange.fromTyre.model }} - {{ tyreChange.fromTyre.size }}
-					</p>
-					<p>
-						Nova pnevmatika:
-						<app-tyre-icon [type]="tyreChange.toTyre.type!"></app-tyre-icon>
-						{{ tyreChange.toTyre.make }} {{ tyreChange.toTyre.model }} - {{ tyreChange.toTyre.size }}
-					</p>
-				</mat-card>
-			</ng-container>
-		</div>
+<app-af-card-with-dot [dot]="circlePosition()" [odd]="odd()" [padding]="padding()" class="tyre-change-card" display="grid">
+	<app-af-label-value gap="half-ch" iconName="today" label="{{ tyreChange().date | dateFns: 'eeee, d. MMM, yyyy' }}" />
+	<app-af-label-value iconName="sports_score" label="Zamenjano pri" [value]="tyreChange().odo" id="odo" unit="km" />
+	<app-af-label-value iconName="roundabout_right" label="Prevoženih" [value]="tyreChange().trip" id="trip" unit="km" />
+	<app-af-label-value iconName="share_location" [label]="tyreChange().location" id="location" />
+	<div id="actions">
+		<a routerLink="../../edit/tyre/change/{{tyreChange().id}}" mat-icon-button>
+			<mat-icon>edit</mat-icon>
+		</a>
+		<button [disabled]="true" mat-icon-button>
+			<mat-icon>delete</mat-icon>
+		</button>
 	</div>
-</mat-card>
+	@if (tyreChange().description) {
+		<p id="description">{{ tyreChange().description }}</p>
+	}
+	<div id="fromToTyre">
+		@for (fromTo of fromTo(); track fromTo) {
+			<span>{{fromTo}}</span>
+		}
+	</div>
+</app-af-card-with-dot>

@@ -1,74 +1,74 @@
-import { Routes } from '@angular/router';
-import { AuthGuard } from '@auth0/auth0-angular';
-
-
-
-
-
-
-
+import { Route, Routes } from '@angular/router';
 import { tyresResolver } from './resolvers/tyres.resolver';
+import { vehicleStopResolver } from '../reports/resolvers/vehicle-stop.resolver';
+import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
+import { EditCostComponent } from '../cost/manage-cost/edit-cost/edit-cost.component';
+import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
+import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
+import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
+import { EditTyreChangeComponent } from './manage-tyre-change/edit-tyre-change/edit-tyre-change.component';
 
-export const tyreRoutes: Routes = [
+export const tyresChildRoutes: Routes = [
+	{ path: '', pathMatch: 'full', redirectTo: 'changes' },
 	{
-		path: '',
-		loadComponent: () => import('./tyres-main-page/tyres-main-page.component').then(m => m.TyresMainPageComponent),
+		path: 'changes',
+		loadComponent: () =>
+			import('./views/tyre-changes-view/tyre-changes-view.component').then((m) => m.TyreChangesViewComponent),
+	},
+	{
+		path: 'all',
 		title: 'Pnevmatike',
-		children: [
-			{ path: '', pathMatch: 'full', redirectTo: 'changes' },
-			{
-				path: 'all',
-				title: 'Pnevmatike',
-				canActivate: [AuthGuard],
-				loadComponent: () => import('./all-tyres/all-tyres.component').then(m => m.AllTyresComponent),
-				data: { title: 'Pnevmatike', cache: false },
-			},
-			{
-				path: 'changes',
-				canActivate: [AuthGuard],
-				loadComponent: () => import('./all-changes/all-changes.component').then(m => m.AllChangesComponent),
-				title: 'Menjava pnevmatik',
-				pathMatch: 'full',
-				data: { title: 'Menjava pnevmatik', cache: false },
-			},
-		],
+		loadComponent: () => import('./views/tyres-view/tyres-view.component').then((m) => m.TyresViewComponent),
+		resolve: { stops: vehicleStopResolver },
 	},
+];
+
+export const createTyresRoute: Route[] = [
 	{
-		path: 'add',
-		loadComponent: () => import('./manage-tyre/add-tyre/add-tyre.component').then(m => m.AddTyreComponent),
-		title: 'Dodaj novo pnevmatiko',
+		path: 'tyre',
+		component: AddTyreComponent,
+		title: 'Nova pnevmatika - Autofueled',
 		data: {
-			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
+			title: 'Dodaj novo pnevmatiko',
 		},
-	},
-	{
-		path: 'edit/:tyreId',
-		loadComponent: () => import('./manage-tyre/edit-tyre/edit-tyre.component').then(m => m.EditTyreComponent),
-		title: 'Uredi pnevmatiko',
-		data: {
-			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
-		},
-	},
-	{
-		path: 'changes/add',
-		loadComponent: () => import('./manage-tyre-change/add-tyre-change/add-tyre-change.component').then(m => m.AddTyreChangeComponent),
-		title: 'Dodaj novo menjavo pnevmatik',
 		resolve: {
 			tyres: tyresResolver,
 		},
-		data: {
-			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
-		},
 	},
 	{
-		path: 'changes/edit/:tyreChangeId',
-		loadComponent: () => import('./manage-tyre-change/edit-tyre-change/edit-tyre-change.component').then(m => m.EditTyreChangeComponent),
-		title: 'Uredi menjavo pnevmatik',
+		path: 'tyre/change',
+		component: AddTyreChangeComponent,
+		title: 'Nova menjava pnevmatik - Autofueled',
+		data: {
+			title: 'Dodaj novo menjavo pnevmatik',
+		},
 		resolve: {
 			tyres: tyresResolver,
 		},
+	},
+];
+
+export const editTyresRoute: Route[] = [
+	{
+		path: 'tyre/:tyreId',
+		component: EditTyreComponent,
+		title: 'Urejanje pnevmatika - Autofueled',
 		data: {
-			resetCache: ['Menjava pnevmatik', 'Pnevmatike'],
+			title: 'Urejanje pnevmatiko',
+		},
+		resolve: {
+			tyres: tyresResolver,
+		},
+	},
+	{
+		path: 'tyre/change/:tyreChangeId',
+		component: EditTyreChangeComponent,
+		title: 'Urejanje menjave pnevmatik - Autofueled',
+		data: {
+			title: 'Urejanje menjave pnevmatik',
+		},
+		resolve: {
+			tyres: tyresResolver,
 		},
 	},
 ];

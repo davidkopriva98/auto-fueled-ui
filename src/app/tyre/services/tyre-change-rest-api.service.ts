@@ -10,6 +10,8 @@ import { TyreChange } from '../entities/tyre-change';
 export class TyreChangeRestApiService {
 	constructor(private http: HttpClient) {}
 
+	getTyreChangesUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/tyre-change`;
+
 	getTyreChanges(vehicleId: number): Observable<TyreChange[]> {
 		return this.http.get<TyreChange[]>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre-change`);
 	}

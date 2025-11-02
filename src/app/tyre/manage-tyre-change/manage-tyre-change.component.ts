@@ -1,4 +1,15 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal, WritableSignal } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	effect,
+	inject,
+	input,
+	numberAttribute,
+	signal,
+	untracked,
+	WritableSignal
+} from '@angular/core';
 import { UserService } from '../../services/user.service';
 import { Location, NgOptimizedImage } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
@@ -14,7 +25,6 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../components/input-date/input-date.component';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { TyreChangeDetails } from '../entities/tyre-change-details';
 import { MatCardModule } from '@angular/material/card';
@@ -22,8 +32,13 @@ import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.servi
 import { TyreResponse } from '../entities/tyre-response';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ITEMS_ANIMATION, LIST_ANIMATION } from '../../animations/list-items.animation';
 import { BaseComponent } from '../../helpers/base-component';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { Gap } from '../../shared/types/gap.type';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -31,7 +46,6 @@ import { BaseComponent } from '../../helpers/base-component';
 	styleUrls: ['./manage-tyre-change.component.scss'],
 	imports: [
 		ReactiveFormsModule,
-		LabelManageComponent,
 		InputDateComponent,
 		MatFormFieldModule,
 		MatInputModule,
@@ -44,20 +58,23 @@ import { BaseComponent } from '../../helpers/base-component';
 		MatCardModule,
 		NgOptimizedImage,
 		TyreLocationFriendlyNamePipe,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 	providers: [TyreLocationFriendlyNamePipe],
-	animations: [LIST_ANIMATION(), ITEMS_ANIMATION],
+	animations: [],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
 })
 export class ManageTyreChangeComponent extends BaseComponent {
-	vehicleId = input.required({
-		transform: (value: undefined | string) => (typeof value === 'string' ? Number.parseInt(value) : undefined),
-	});
-	tyres = input.required<TyreResponse>();
+	readonly vehicleId = input.required({ transform: numberAttribute });
+	readonly tyres = input.required<TyreResponse>();
 	activeTyres: Tyre[] = [];
 	activeTyresOnVehicle: Tyre[] = [];
 	activeTyresNotOnVehicle: Tyre[] = [];
-	previousKilometres: WritableSignal<number | undefined> = signal(undefined);
+	readonly previousKilometres = signal<number | undefined>(undefined);
 
 	tyreChangeForm = new FormGroup<TyreChangeForm>({
 		date: new FormControl<Date>(new Date(), { nonNullable: true, validators: [Validators.required] }),
@@ -69,6 +86,7 @@ export class ManageTyreChangeComponent extends BaseComponent {
 			toTyre: new FormControl<Tyre | undefined>(undefined, { nonNullable: true }),
 		}),
 	});
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 
 	protected subtitle = signal<string | undefined>(undefined);
 	protected loading = signal(false);
@@ -80,9 +98,15 @@ export class ManageTyreChangeComponent extends BaseComponent {
 	protected location = inject(Location);
 	protected user = inject(UserService);
 	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
 		super();
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyreChange());
+
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(this.loading());
+		});
 
 		/*effect(
 			() => {

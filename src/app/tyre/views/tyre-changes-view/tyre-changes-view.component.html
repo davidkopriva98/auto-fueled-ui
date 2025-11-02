@@ -1,0 +1,43 @@
+@if (isLoading()) {
+	<app-af-skeleton-special-grid-cards
+		[padding]="gridPadding()"
+		@skeletonFadeOut
+		applyMainGridArea
+		numOfLines="4"
+		gridTemplateColumns="1fr"
+		skeletonHeight="auto" />
+}
+
+<app-af-grid #tyreChangeGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@for (tyreChange of tyreChanges(); track tyreChange.id) {
+		<app-tyre-change-card [padding]="gridPadding()"
+													[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'" [odd]="$odd"
+													[tyreChange]="tyreChange" />
+	} @empty {
+		@if (!isLoading()) {
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/tyre-change.png"
+				imgWidth="512"
+				subtitle="Dodaj novo zamenjavo pnevmatik."
+				title="Nobena zamenjava pnevmatik še ni bila vnešena." />
+		}
+	}
+</app-af-grid>
+@if (deviceSize.isHandset()) {
+	<a routerLink="../../add/tyre/change" class="fixed-br primary" mat-mini-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</a>
+} @else {
+	<a routerLink="../../add/tyre/change" class="fixed-br primary" mat-fab>
+		<ng-template [ngTemplateOutlet]="addButton" />
+	</a>
+}
+<ng-template #addButton>
+	@if (isChristmasTime()) {
+		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</ng-template>

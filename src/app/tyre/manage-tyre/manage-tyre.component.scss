@@ -1,38 +1,13 @@
-//@import '../../../styles/mixins';
-//@import '../../../styles/wrappers';
-
-/*:host {
-	@include manage-host();
-}
-
-.form-wrapper {
-	@include form-wrapper();
-}
-
 form {
-	@include form-flex();
-	@include limit-width(0px);
-	row-gap: 1rem;
+	gap: inherit;
+	display: inherit;
 }
 
-mat-form-field {
-	width: 100%;
+.full-width {
+	grid-column: 1/-1;
 }
 
-.fixed-br {
-	z-index: 5;
+#basicData {
+	--af-card-grid-template-rows: repeat(2, auto);
+	--af-card-grid-template-columns: repeat(3, 1fr);
 }
-
-.tyre-location {
-	padding-bottom: 22px;
-}
-
-#sliders {
-	display: flex;
-	flex-wrap: wrap;
-	flex-direction: row;
-	row-gap: 1rem;
-	justify-content: space-evenly;
-	padding-bottom: 1rem;
-}
-*/

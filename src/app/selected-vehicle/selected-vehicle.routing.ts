@@ -4,6 +4,7 @@ import { AuthGuard } from '@auth0/auth0-angular';
 import { reportsChildRoutes } from '../reports/reports.routing';
 import { costRoutes, createCostRoute, editCostRoute } from '../cost/cost.routing';
 import { createServiceRoute, editServiceRoute, serviceRoutes } from '../service/service.routing';
+import { createTyresRoute, editTyresRoute, tyresChildRoutes } from '../tyre/tyre.routing';
 
 export const selectedVehicleChildRoutes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
@@ -34,6 +35,14 @@ export const selectedVehicleChildRoutes: Routes = [
 		children: reportsChildRoutes,
 	},
 	{
+		path: 'tyre',
+		loadComponent: () =>
+			import('../tyre/views/tyre-navigation-view/tyre-navigation-view.component').then((m) => m.TyreNavigationViewComponent),
+		canActivate: [AuthGuard],
+		title: 'Pnevmatike - Autofueled',
+		children: tyresChildRoutes,
+	},
+	{
 		path: 'severity',
 		canActivate: [AuthGuard],
 		loadComponent: () =>
@@ -43,5 +52,5 @@ export const selectedVehicleChildRoutes: Routes = [
 	},
 ];
 
-export const createToVehicleRoutes: Routes = [...createFuelRoutes, createCostRoute, createServiceRoute];
-export const editToVehicleRoutes: Routes = [...editFuelRoutes, editCostRoute, editServiceRoute];
+export const createToVehicleRoutes: Routes = [...createFuelRoutes, createCostRoute, createServiceRoute, ...createTyresRoute];
+export const editToVehicleRoutes: Routes = [...editFuelRoutes, editCostRoute, editServiceRoute, ...editTyresRoute];

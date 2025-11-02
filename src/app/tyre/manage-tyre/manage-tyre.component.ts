@@ -1,10 +1,10 @@
-import { Component, inject, input, numberAttribute, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TyreForm } from '../entities/tyre-form';
 import { TyreType } from '../helpers/tyre-type';
 import { Tyre } from '../entities/tyre';
 import { UserService } from '../../services/user.service';
-import { KeyValuePipe, Location, NgFor } from '@angular/common';
+import { KeyValuePipe, Location } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TyreTypeFriendlyNamePipe } from '../pipes/tyre-type-friendly-name.pipe';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,13 +13,22 @@ import { MatOptionModule } from '@angular/material/core';
 import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { LabelManageComponent } from '../../components/label-manage/label-manage.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatChipsModule } from '@angular/material/chips';
 import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { BaseComponent } from '../../helpers/base-component';
+import { collapse, expand, fadeInExpand, fadeOutCollapse } from '../../animations/animations';
+import { ITEMS_ANIMATION } from '../../animations/list-items.animation';
+import { costListAnimation } from '../../cost/animations/cost-list.animation';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { Gap } from '../../shared/types/gap.type';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-manage-tyre',
@@ -27,11 +36,9 @@ import { BaseComponent } from '../../helpers/base-component';
 	styleUrls: ['./manage-tyre.component.scss'],
 	imports: [
 		ReactiveFormsModule,
-		LabelManageComponent,
 		MatFormFieldModule,
 		MatInputModule,
 		MatSelectModule,
-		NgFor,
 		MatOptionModule,
 		MatButtonModule,
 		MatIconModule,
@@ -42,10 +49,17 @@ import { BaseComponent } from '../../helpers/base-component';
 		MatChipsModule,
 		TyreLocationFriendlyNamePipe,
 		MatSlideToggleModule,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
+	animations: [fadeInExpand(300), fadeOutCollapse(300), ITEMS_ANIMATION, costListAnimation(), expand, collapse],
 })
 export class ManageTyreComponent extends BaseComponent {
-	vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
+	readonly vehicleId = input.required({ transform: numberAttribute });
 
 	tyreForm = new FormGroup<TyreForm>({
 		make: new FormControl(null, { nonNullable: true, validators: [Validators.required] }),
@@ -66,33 +80,16 @@ export class ManageTyreComponent extends BaseComponent {
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
 	private user = inject(UserService);
+	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
 		super();
 
-		/*this.navBarProperties.onSaveButtonClick.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyre());
+		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveTyre());
 
-		effect(
-			() => {
-				this.navBarProperties.disableSaveButton.set(this.loading());
-			},
-			{ allowSignalWrites: true },
-		);*/
-
-		/*effect(
-			() => {
-				if (this.subtitle() && this.vehicleId()) {
-					this.pageProperties.set({
-						title: this.subtitle()!,
-						forceHide: true,
-						mode: 'vehicle-details',
-						vehicleId: this.vehicleId()!,
-						pageMode: PageMode.CREATE_EDIT_TYRE,
-					});
-				}
-			},
-			{ allowSignalWrites: true },
-		);*/
+		effect(() => {
+			untracked(() => this.afNavbar.disableSaveButton).set(this.loading());
+		});
 	}
 
 	saveTyre(): void {}

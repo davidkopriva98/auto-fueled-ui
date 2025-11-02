@@ -1,113 +1,129 @@
-<div class="form-wrapper">
-	<form (submit)="saveTyreChange()" [formGroup]="tyreChangeForm" id="form">
-		<app-label-manage title="Podatki" />
+<app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
+	@if (loading()) {
+		<mat-spinner class="centre-spinner" />
+	} @else {
+		<form (submit)="saveTyreChange()" [formGroup]="tyreChangeForm" id="form">
+			<app-af-card display="grid" id="basicData" [padding]="innerCardPadding()">
+				<app-af-title class="full-width" title="Podatki" />
 
-		<div id="tyre-change-data">
-			<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date" [disableDate]="isEditMode()" />
-			<mat-form-field>
-				<mat-label>Kilometri</mat-label>
-				<input formControlName="odo" matInput type="number" />
-				@if (tyreChangeForm.controls.odo.hasError('required')) {
-					<mat-error> Vnos kilometrov ob menjavi je obvezen.</mat-error>
-				}
-				@if (tyreChangeForm.controls.odo.hasError('min')) {
-					<mat-error> Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)</mat-error>
-				}
-				@if (previousKilometres()) {
-					<mat-hint> Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
-				}
-			</mat-form-field>
-		</div>
 
-		<app-label-manage
-			(magicClicked)="magicChangeTyres()"
-			[disable]="isEditMode()"
-			[showMagicButton]="true"
-			title="Podatki o zamenjanih pnevmatikah" />
-
-		<div formGroupName="fromTo" id="tyre-swap-inputs">
-			<mat-form-field>
-				<mat-label>Stara pnevmatika</mat-label>
-				<mat-select formControlName="fromTyre">
-					@for (tyre of activeTyresOnVehicle; track tyre.id) {
-						<mat-option [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
-							{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
-						</mat-option>
+				<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date" [disableDate]="isEditMode()" />
+				<mat-form-field>
+					<mat-label>Kilometri</mat-label>
+					<input formControlName="odo" matInput type="number" />
+					@if (tyreChangeForm.controls.odo.hasError('required')) {
+						<mat-error> Vnos kilometrov ob menjavi je obvezen.</mat-error>
 					}
-				</mat-select>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Nova pnevmatika</mat-label>
-				<mat-select formControlName="toTyre">
-					@for (tyre of activeTyresNotOnVehicle; track tyre.id) {
-						<mat-option
-							[disabled]="alreadyUsedTyres().has(tyre.id!) || tyreChangeForm.value.fromTo?.fromTyre?.id === tyre.id"
-							[value]="tyre">
-							{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
-						</mat-option>
+					@if (tyreChangeForm.controls.odo.hasError('min')) {
+						<mat-error> Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)
+						</mat-error>
 					}
-				</mat-select>
-			</mat-form-field>
-		</div>
+					@if (previousKilometres()) {
+						<mat-hint> Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
+					}
+				</mat-form-field>
 
-		@if (tyreChangeDetails().length > 0) {
-			<div @list class="tyre-change-details">
-				@for (tyreChangeDetail of tyreChangeDetails(); track $index) {
-					<mat-card @items class="tyre-change-detail">
-						<img alt="Wheel - tyre" height="512" ngSrc="assets/wheel.png" width="512" />
-						<div>
-							<p>
-								Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
-								{{ tyreChangeDetail.fromTyre.position | tyreLocationFriendlyName }} -
-								{{ tyreChangeDetail.fromTyre.size }}
-							</p>
-							<p>
-								Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
-								{{ tyreChangeDetail.toTyre.position | tyreLocationFriendlyName }} - {{ tyreChangeDetail.toTyre.size }}
-							</p>
-						</div>
-						<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
-							<mat-icon>close</mat-icon>
-						</button>
-					</mat-card>
+			</app-af-card>
+
+			<app-af-card display="grid" id="fromToData" [padding]="innerCardPadding()">
+				<app-af-title
+					(magicClicked)="magicChangeTyres()"
+					[disabled]="isEditMode()"
+					showMagic
+					class="full-width"
+					title="Podatki o zamenjanih pnevmatikah" />
+
+				<div formGroupName="fromTo" id="tyre-swap-inputs">
+					<mat-form-field>
+						<mat-label>Stara pnevmatika</mat-label>
+						<mat-select formControlName="fromTyre">
+							@for (tyre of activeTyresOnVehicle; track tyre.id) {
+								<mat-option [disabled]="alreadyUsedTyres().has(tyre.id!)" [value]="tyre">
+									{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
+								</mat-option>
+							}
+						</mat-select>
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Nova pnevmatika</mat-label>
+						<mat-select formControlName="toTyre">
+							@for (tyre of activeTyresNotOnVehicle; track tyre.id) {
+								<mat-option
+									[disabled]="alreadyUsedTyres().has(tyre.id!) || tyreChangeForm.value.fromTo?.fromTyre?.id === tyre.id"
+									[value]="tyre">
+									{{ tyre.make }} {{ tyre.model }} - {{ tyre.position | tyreLocationFriendlyName }} - {{ tyre.size }}
+								</mat-option>
+							}
+						</mat-select>
+					</mat-form-field>
+				</div>
+
+				@if (tyreChangeDetails().length > 0) {
+
+					@for (tyreChangeDetail of tyreChangeDetails(); track $index) {
+						<app-af-card class="tyre-change-detail" neutral display="flex" [gap]="innerCardPadding()" [padding]="innerCardPadding()">
+							<img alt="Wheel - tyre" height="512" [loaderParams]="{ assets: true }" ngSrc="assets/wheel.png" width="512" />
+							<div>
+								<p>
+									Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
+									{{ tyreChangeDetail.fromTyre.position | tyreLocationFriendlyName }} -
+									{{ tyreChangeDetail.fromTyre.size }}
+								</p>
+								<p>
+									Nova pnevmatika: {{ tyreChangeDetail.toTyre.make }} {{ tyreChangeDetail.toTyre.model }} -
+									{{ tyreChangeDetail.toTyre.position | tyreLocationFriendlyName }}
+									- {{ tyreChangeDetail.toTyre.size }}
+								</p>
+							</div>
+							<button (click)="removeTyreDetail(tyreChangeDetail)" mat-icon-button type="button">
+								<mat-icon>close</mat-icon>
+							</button>
+						</app-af-card>
+					}
+
 				}
-			</div>
+			</app-af-card>
+			<app-af-card display="grid" id="otherData" [padding]="innerCardPadding()">
+				<app-af-title class="full-width" title="Ostali podatki" />
+
+				<mat-form-field>
+					<mat-label>Opis</mat-label>
+					<textarea
+						#autosize="cdkTextareaAutosize"
+						cdkAutosizeMaxRows="10"
+						cdkAutosizeMinRows="2"
+						cdkTextareaAutosize
+						formControlName="description"
+						matInput
+						maxlength="255"></textarea>
+				</mat-form-field>
+				<mat-form-field>
+					<mat-label>Lokacija</mat-label>
+					<textarea
+						#autosize="cdkTextareaAutosize"
+						#locationInput
+						cdkAutosizeMaxRows="10"
+						cdkAutosizeMinRows="2"
+						cdkTextareaAutosize
+						formControlName="location"
+						matInput
+						maxlength="255"></textarea>
+					<mat-hint align="end">{{ locationInput.value.length }}/255</mat-hint>
+					@if (tyreChangeForm.controls.location.hasError('maxLength')) {
+						<mat-error> Največja dovoljena dolžina je 255 znakov.</mat-error>
+					}
+				</mat-form-field>
+
+			</app-af-card>
+		</form>
+		@if (deviceSize.isHandset()) {
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
+		} @else {
+			<button class="fixed-br primary" form="form" mat-fab type="submit">
+				<mat-icon>save</mat-icon>
+			</button>
 		}
-
-		<app-label-manage title="Ostali podatki" />
-
-		<div id="other-tyre-info">
-			<mat-form-field>
-				<mat-label>Opis</mat-label>
-				<textarea
-					#autosize="cdkTextareaAutosize"
-					cdkAutosizeMaxRows="10"
-					cdkAutosizeMinRows="2"
-					cdkTextareaAutosize
-					formControlName="description"
-					matInput
-					maxlength="255"></textarea>
-			</mat-form-field>
-			<mat-form-field>
-				<mat-label>Lokacija</mat-label>
-				<textarea
-					#autosize="cdkTextareaAutosize"
-					#locationInput
-					cdkAutosizeMaxRows="10"
-					cdkAutosizeMinRows="2"
-					cdkTextareaAutosize
-					formControlName="location"
-					matInput
-					maxlength="255"></textarea>
-				<mat-hint align="end">{{ locationInput.value.length }}/255</mat-hint>
-				@if (tyreChangeForm.controls.location.hasError('maxLength')) {
-					<mat-error> Največja dovoljena dolžina je 255 znakov.</mat-error>
-				}
-			</mat-form-field>
-		</div>
-	</form>
-</div>
-
-<button class="fixed-br" form="form" mat-fab type="submit">
-	<mat-icon>save</mat-icon>
-</button>
+	}
+</app-af-grid>
