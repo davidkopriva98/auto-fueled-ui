@@ -10,11 +10,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { InputDateComponent } from '../../../components/input-date/input-date.component';
-import { LabelManageComponent } from '../../../components/label-manage/label-manage.component';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
 import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 
 @Component({
 	selector: 'app-edit-tyre-change',
@@ -22,7 +25,6 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 	styleUrls: ['../manage-tyre-change.component.scss'],
 	imports: [
 		ReactiveFormsModule,
-		LabelManageComponent,
 		InputDateComponent,
 		MatFormFieldModule,
 		MatInputModule,
@@ -35,6 +37,10 @@ import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly
 		MatCardModule,
 		NgOptimizedImage,
 		TyreLocationFriendlyNamePipe,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
 	],
 	providers: [TyreLocationFriendlyNamePipe],
 	changeDetection: ChangeDetectionStrategy.OnPush,
