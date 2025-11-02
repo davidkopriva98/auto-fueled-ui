@@ -26,8 +26,10 @@ import { rotate } from '../../../animations/animations';
 export class AfTitleComponent {
 	readonly title = input.required<string>();
 	readonly showToggle = input(false, { transform: booleanAttribute });
+	readonly showMagic = input(false, { transform: booleanAttribute });
 	readonly showAdd = input(false, { transform: booleanAttribute });
 	readonly disabled = input(false, { transform: booleanAttribute });
 	readonly toggled = model<boolean>(false);
 	readonly addClicked = output();
+	readonly magicClicked = output();
 }

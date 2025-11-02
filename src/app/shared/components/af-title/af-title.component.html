@@ -1,11 +1,16 @@
 <h3>{{ title() }}</h3>
 @if (showToggle()) {
-	<button type="button" mat-icon-button (click)="toggled.set(!toggled())">
+	<button [disabled]="disabled()" type="button" mat-icon-button (click)="toggled.set(!toggled())">
 		<mat-icon [@rotate]="toggled()">expand_circle_down</mat-icon>
 	</button>
 }
+@if (showMagic()) {
+	<button [disabled]="disabled()" type="button" (click)="magicClicked.emit()"  mat-icon-button>
+		<mat-icon>auto_fix_normal</mat-icon>
+	</button>
+}
 @if (showAdd()) {
-	<button type="button" mat-icon-button (click)="addClicked.emit()">
+	<button [disabled]="disabled()" type="button" mat-icon-button (click)="addClicked.emit()">
 		<mat-icon>add</mat-icon>
 	</button>
 }
