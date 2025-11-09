@@ -1,12 +1,15 @@
 <app-af-card-with-dot
-	[class.consumption-card--first-consumption]="consumption().firstFuel"
+	[class.consumption-card--first-consumption]="calculatedConsumption().firstFuel"
 	[dot]="circlePosition()"
 	[odd]="odd()"
 	[padding]="padding()"
 	class="consumption-card"
 	display="grid">
-	<a [queryParams]="{ previousConsumption: prevConsumption() }" [routerLink]="[consumption().id]" id="link"></a>
-	@if (consumption().firstFuel) {
+	<a
+		[queryParams]="{ previousConsumption: prevConsumption() }"
+		[routerLink]="[calculatedConsumption().id]"
+		id="link"></a>
+	@if (calculatedConsumption().firstFuel) {
 		<div id="banner">
 			<app-alert text="Prvo polno tankanje goriva!" />
 		</div>
@@ -21,75 +24,75 @@
 		id="datetime"
 		padding="none">
 		<mat-icon id="icon">today</mat-icon>
-		<div id="date">{{ consumption().date | dateFns: 'd. MMM, yyyy' }}</div>
-		<div id="time">{{ consumption().date | dateFns: 'HH:mm' }}</div>
+		<div id="date">{{ calculatedConsumption().date | dateFns: 'd. MMM, yyyy' }}</div>
+		<div id="time">{{ calculatedConsumption().date | dateFns: 'HH:mm' }}</div>
 	</app-af-grid>
 	<div id="km">
-		<app-af-label-value [value]="consumption().endKilometres" class="bold" gap="half-ch" unit="km" />
+		<app-af-label-value [value]="calculatedConsumption().endKilometres" class="bold" gap="half-ch" unit="km" />
 		<div id="trip">
-			@if (!consumption().firstFuel) {
-				<app-af-label-value label="+" [value]="consumption().tripKilometres" gap="half-ch" unit="km" />
+			@if (!calculatedConsumption().firstFuel) {
+				<app-af-label-value [value]="calculatedConsumption().tripKilometres" gap="half-ch" label="+" unit="km" />
 			}
 		</div>
 	</div>
 	<app-af-grid gap="small" id="stops" padding="none">
-		@for (stop of consumption().stopDtos; track stop.id) {
+		@for (stop of calculatedConsumption().stopDtos; track stop.id) {
 			<app-stop-inset [stop]="stop" />
 		}
 	</app-af-grid>
-	@if (!consumption().firstFuel) {
+	@if (!calculatedConsumption().firstFuel) {
 		<app-af-label-value
-			id="consumption"
-			fillIcon
 			[colourIcon]="consumptionColour()"
-			iconName="water_drop"
-			value="{{ consumption().consumption | number: '1.2' }}"
+			fillIcon
 			gap="half-ch"
-			unit="l/100km" />
+			iconName="water_drop"
+			id="consumption"
+			unit="l/100km"
+			value="{{ calculatedConsumption().consumption | number: '1.2' }}" />
 
 		<div id="data">
-			@if (consumption().roofBox) {
+			@if (calculatedConsumption().roofBox) {
 				<img
+					[loaderParams]="{ assets: true }"
 					alt="Roof box"
-					[loaderParams]="{ assets: true }"
+					height="512"
 					ngSrc="assets/icons/roofbox-2.png"
-					height="512"
 					width="512" />
 			}
-			@if (consumption().ecoDriving) {
-				<img alt="Eco image" [loaderParams]="{ assets: true }" ngSrc="assets/icons/eco.png" height="256" width="256" />
+			@if (calculatedConsumption().ecoDriving) {
+				<img [loaderParams]="{ assets: true }" alt="Eco image" height="256" ngSrc="assets/icons/eco.png" width="256" />
 			}
-			@if (consumption().normalDriving) {
+			@if (calculatedConsumption().normalDriving) {
 				<img
+					[loaderParams]="{ assets: true }"
 					alt="Normal image"
-					[loaderParams]="{ assets: true }"
-					ngSrc="assets/icons/slow.png"
 					height="512"
+					ngSrc="assets/icons/slow.png"
 					width="512" />
 			}
-			@if (consumption().stuckInQueues) {
+			@if (calculatedConsumption().stuckInQueues) {
 				<img
-					alt="Traffic jam image"
 					[loaderParams]="{ assets: true }"
-					ngSrc="assets/icons/fleet.png"
+					alt="Traffic jam image"
 					height="256"
+					ngSrc="assets/icons/fleet.png"
 					width="256" />
 			}
-			@if (consumption().spiritedDriving) {
+			@if (calculatedConsumption().spiritedDriving) {
 				<img
-					alt="Racing image"
 					[loaderParams]="{ assets: true }"
-					ngSrc="assets/icons/tyre.png"
+					alt="Racing image"
 					height="256"
+					ngSrc="assets/icons/tyre.png"
 					width="256" />
 			}
 			@if (cityPercent()) {
 				<div class="driven-percent">
 					<img
-						alt="City image"
 						[loaderParams]="{ assets: true }"
-						ngSrc="assets/icons/city.png"
+						alt="City image"
 						height="256"
+						ngSrc="assets/icons/city.png"
 						width="256" />
 					<span>{{ cityPercent() }}%</span>
 				</div>
@@ -97,10 +100,10 @@
 			@if (ruralPercent()) {
 				<div class="driven-percent">
 					<img
-						alt="Rural image"
 						[loaderParams]="{ assets: true }"
-						ngSrc="assets/icons/hills.png"
+						alt="Rural image"
 						height="256"
+						ngSrc="assets/icons/hills.png"
 						width="256" />
 					<span>{{ ruralPercent() }}%</span>
 				</div>
@@ -108,10 +111,10 @@
 			@if (motorwayPercent()) {
 				<div class="driven-percent">
 					<img
-						alt="Motorway image"
 						[loaderParams]="{ assets: true }"
-						ngSrc="assets/icons/motorway.png"
+						alt="Motorway image"
 						height="256"
+						ngSrc="assets/icons/motorway.png"
 						width="256" />
 					<span>{{ motorwayPercent() }}%</span>
 				</div>

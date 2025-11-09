@@ -1,4 +1,5 @@
 import { booleanAttribute, computed, Directive, input } from '@angular/core';
+
 import { AfCommonPropertiesDirective } from './af-common-properties.directive';
 
 @Directive({

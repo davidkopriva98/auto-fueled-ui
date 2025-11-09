@@ -1,3 +1,4 @@
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import {
 	afterRenderEffect,
 	ChangeDetectionStrategy,
@@ -10,26 +11,26 @@ import {
 	signal,
 	viewChild,
 } from '@angular/core';
-import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
-import { CostRestApiService } from '../../services/cost-rest-api.service';
-import { Cost } from '../../entities/cost';
-import { isChristmasTime } from '../../../helpers/christmas-time';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { Router } from '@angular/router';
-import { CostCardComponent } from '../../components/cost-card/cost-card.component';
 import { debounceTime, fromEvent, skip } from 'rxjs';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { AllCostsResponse } from '../../entities/all-costs-response';
-import { FormsModule } from '@angular/forms';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { BottomCostSearchFilterTypeComponent } from '../../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
-import { AllCostsFiltersService } from '../../services/all-costs-filters.service';
+
 import { BaseComponent } from '../../../helpers/base-component';
+import { isChristmasTime } from '../../../helpers/christmas-time';
+import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { BottomCostSearchFilterTypeComponent } from '../../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
+import { CostCardComponent } from '../../components/cost-card/cost-card.component';
+import { AllCostsResponse } from '../../entities/all-costs-response';
+import { Cost } from '../../entities/cost';
+import { AllCostsFiltersService } from '../../services/all-costs-filters.service';
+import { CostRestApiService } from '../../services/cost-rest-api.service';
 
 @Component({
 	selector: 'app-costs-view',
@@ -66,7 +67,7 @@ export class CostsViewComponent extends BaseComponent {
 
 	protected readonly isChristmasTime = isChristmasTime;
 	protected allCostsFilters = inject(AllCostsFiltersService);
-	protected internalScrollPosition: number = 0;
+	protected internalScrollPosition = 0;
 	private costApi = inject(CostRestApiService);
 	private router = inject(Router);
 	private bottomSheet = inject(MatBottomSheet);
@@ -83,13 +84,13 @@ export class CostsViewComponent extends BaseComponent {
 
 		afterRenderEffect(() => {
 			if (this.costGrid()) {
-				fromEvent(this.costGrid()!.nativeElement, 'scroll')
+				const rawElement = this.costGrid()!.nativeElement as HTMLElement;
+				fromEvent(rawElement, 'scroll')
 					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
 					.subscribe(() => {
-						const scrollPosition = this.costGrid()!.nativeElement.scrollTop;
-						const scrollWindow =
-							this.costGrid()!.nativeElement.scrollHeight - this.costGrid()!.nativeElement.offsetHeight;
-						this.internalScrollPosition = this.costGrid()!.nativeElement.scrollTop;
+						const scrollPosition = rawElement.scrollTop;
+						const scrollWindow = rawElement.scrollHeight - rawElement.offsetHeight;
+						this.internalScrollPosition = rawElement.scrollTop;
 
 						//Load new page if possible when 65% is scrolled
 						if (scrollPosition * 1.25 >= scrollWindow && (this.page + 1) * this.pageSize < this.allCostsCount()) {

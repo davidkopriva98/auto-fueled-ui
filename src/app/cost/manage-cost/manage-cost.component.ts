@@ -1,3 +1,7 @@
+import { SelectionModel } from '@angular/cdk/collections';
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { KeyValuePipe, Location, TitleCasePipe } from '@angular/common';
+import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -10,80 +14,77 @@ import {
 	signal,
 	untracked,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CostForm } from '../entities/cost-form';
-import { CostType } from '../../cost-type/entities/cost-type';
-import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
-import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { KeyValuePipe, Location, TitleCasePipe } from '@angular/common';
-import { InputDateComponent } from '../../components/input-date/input-date.component';
-import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { MatChipListbox, MatChipOption } from '@angular/material/chips';
+import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatOption, MatSelect } from '@angular/material/select';
-import { CostItem } from '../entities/cost-item';
-import { AddCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/add-cost-item-dialog/add-cost-item-dialog.component';
-import { CostItemCardComponent } from '../components/cost-item-card/cost-item-card.component';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { format } from 'date-fns';
+
 import { collapse, expand, fadeInExpand, fadeOutCollapse } from '../../animations/animations';
 import { ITEMS_ANIMATION } from '../../animations/list-items.animation';
-import { costListAnimation } from '../animations/cost-list.animation';
+import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { CostType } from '../../cost-type/entities/cost-type';
+import { BaseComponent } from '../../helpers/base-component';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
-import { EditCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/edit-cost-item-dialog/edit-cost-item-dialog.component';
-import { CostRestApiService } from '../services/cost-rest-api.service';
+import { SelectLocationFromMapComponent } from '../../map/dialogs/select-location-from-map/select-location-from-map.component';
 import { UserService } from '../../services/user.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Cost } from '../entities/cost';
-import { format } from 'date-fns';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatChipListbox, MatChipOption } from '@angular/material/chips';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../shared/services/af-dialog.service';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { Gap } from '../../shared/types/gap.type';
+import { costListAnimation } from '../animations/cost-list.animation';
+import { CostItemCardComponent } from '../components/cost-item-card/cost-item-card.component';
 import { ManageCostServiceItemCardComponent } from '../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
+import { AddCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/add-cost-item-dialog/add-cost-item-dialog.component';
+import { EditCostItemDialogComponent } from '../dialog/manage-cost-item-dialog/edit-cost-item-dialog/edit-cost-item-dialog.component';
+import { Cost } from '../entities/cost';
+import { CostForm } from '../entities/cost-form';
+import { CostItem } from '../entities/cost-item';
 import { CostServiceItem } from '../entities/cost-service-item';
-import { SelectionModel } from '@angular/cdk/collections';
 import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
-import { BaseComponent } from '../../helpers/base-component';
-import { SelectLocationFromMapComponent } from '../../map/dialogs/select-location-from-map/select-location-from-map.component';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
-import { Gap } from '../../shared/types/gap.type';
-import { AfNavbarService } from '../../shared/services/af-navbar.service';
-import { AfDialogService } from '../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
+import { CostRestApiService } from '../services/cost-rest-api.service';
 
 @Component({
 	selector: 'app-manage-cost',
 	imports: [
-    ReactiveFormsModule,
-    MatError,
-    MatFormField,
-    MatInput,
-    MatLabel,
-    InputDateComponent,
-    MatIcon,
-    MatPrefix,
-    MatHint,
-    CdkTextareaAutosize,
-    MatSelect,
-    MatOption,
-    MatMiniFabButton,
-    CostItemCardComponent,
-    MatSuffix,
-    MatFabButton,
-    TitleCasePipe,
-    MatChipListbox,
-    MatChipOption,
-    ManageCostServiceItemCardComponent,
-    KeyValuePipe,
-    TranslateServiceItemTypePipe,
-    MatIconButton,
-    AfGridComponent,
-    MatProgressSpinner,
-    AfCardComponent,
-    AfTitleComponent
-],
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatInput,
+		MatLabel,
+		InputDateComponent,
+		MatIcon,
+		MatPrefix,
+		MatHint,
+		CdkTextareaAutosize,
+		MatSelect,
+		MatOption,
+		MatMiniFabButton,
+		CostItemCardComponent,
+		MatSuffix,
+		MatFabButton,
+		TitleCasePipe,
+		MatChipListbox,
+		MatChipOption,
+		ManageCostServiceItemCardComponent,
+		KeyValuePipe,
+		TranslateServiceItemTypePipe,
+		MatIconButton,
+		AfGridComponent,
+		MatProgressSpinner,
+		AfCardComponent,
+		AfTitleComponent,
+	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
 	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
@@ -191,7 +192,7 @@ export class ManageCostComponent extends BaseComponent {
 			.openDialog(SelectLocationFromMapComponent, undefined, DesiredDialogWidth.MAP)
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((result) => {
+			.subscribe((result: [string, string]) => {
 				if (result !== undefined) {
 					this.costForm.controls.latitude.setValue(+result[1]);
 					this.costForm.controls.longitude.setValue(+result[0]);

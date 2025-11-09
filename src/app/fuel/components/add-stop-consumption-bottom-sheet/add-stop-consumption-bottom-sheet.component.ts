@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
-import { RouterLink } from '@angular/router';
 import { MatLineModule } from '@angular/material/core';
-import { MatListModule } from '@angular/material/list';
 import { MatIcon } from '@angular/material/icon';
+import { MatListModule } from '@angular/material/list';
+import { RouterLink } from '@angular/router';
+import { take } from 'rxjs';
+
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { ConnectTripDialogComponent } from '../../../trips/dialogs/connect-trip-dialog/connect-trip-dialog.component';
 import { CreateTripComponent } from '../../../trips/dialogs/create-edit-trip/create-trip/create-trip.component';
-import { take } from 'rxjs';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-add-stop-consumption-bottom-sheet',

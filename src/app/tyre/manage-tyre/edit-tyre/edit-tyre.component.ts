@@ -1,26 +1,27 @@
-import { Component, effect, inject, input, numberAttribute } from '@angular/core';
-import { ManageTyreComponent } from '../manage-tyre.component';
-import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 import { KeyValuePipe } from '@angular/common';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
-import { Tyre } from '../../entities/tyre';
 import { HttpErrorResponse } from '@angular/common/http';
-import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatOptionModule } from '@angular/material/core';
-import { MatSelectModule } from '@angular/material/select';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { Component, effect, inject, input, numberAttribute } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
-import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatOptionModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { Tyre } from '../../entities/tyre';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
+import { TyreRestApiService } from '../../services/tyre-rest-api.service';
+import { ManageTyreComponent } from '../manage-tyre.component';
 
 @Component({
 	selector: 'app-edit-tyre',
@@ -69,7 +70,7 @@ export class EditTyreComponent extends ManageTyreComponent {
 			entity.id = this.originalTyre!.id;
 			entity.createdBy = this.originalTyre!.createdBy;
 			this.tyreApi.updateTyre(this.vehicleId(), this.tyreId(), entity).subscribe({
-				next: (response) => {
+				next: () => {
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {
@@ -87,13 +88,13 @@ export class EditTyreComponent extends ManageTyreComponent {
 			next: (value) => {
 				this.originalTyre = value;
 				this.tyreForm.setValue({
-					type: value.type!,
+					type: value.type,
 					size: value.size ?? null,
-					distanceDriven: value.distanceDriven!,
-					model: value.model!,
-					retired: value.retired!,
+					distanceDriven: value.distanceDriven,
+					model: value.model,
+					retired: value.retired,
 					description: value.description ?? null,
-					make: value.make!,
+					make: value.make,
 					position: [value.position],
 					onVehicle: value.onVehicle ?? false,
 				});

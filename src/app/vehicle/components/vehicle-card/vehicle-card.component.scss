@@ -1,7 +1,7 @@
 .vehicle {
 	height: 250px;
 
-	--af-card-grid-template-areas: "image" "name";
+	--af-card-grid-template-areas: 'image' 'name';
 	--af-card-grid-template-rows: 198px 40px;
 	--af-card-grid-template-columns: 1fr;
 	--af-card-align-items: center;

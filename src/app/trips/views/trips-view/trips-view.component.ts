@@ -1,29 +1,29 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { TripsRestApiService } from '../../services/trips-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Trip } from '../../entities/trip';
 import { Location, NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
-import { isChristmasTime } from '../../../helpers/christmas-time';
+import { HttpErrorResponse, HttpParams, httpResource } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
+import { MatChipListbox, MatChipOption } from '@angular/material/chips';
 import { MatIcon } from '@angular/material/icon';
-import { BaseComponent } from '../../../helpers/base-component';
-import { HttpErrorResponse } from '@angular/common/http';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { take } from 'rxjs';
+
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
+import { BaseComponent } from '../../../helpers/base-component';
+import { isChristmasTime } from '../../../helpers/christmas-time';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { MatChipListbox, MatChipOption } from '@angular/material/chips';
-import { FormsModule } from '@angular/forms';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfSkeletonCardComponent } from '../../../shared/components/skeletons/af-skeleton-card/af-skeleton-card.component';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { TripCardComponent } from '../../components/trip-card/trip-card.component';
 import { CreateTripComponent } from '../../dialogs/create-edit-trip/create-trip/create-trip.component';
 import { EditTripComponent } from '../../dialogs/create-edit-trip/edit-trip/edit-trip.component';
-import { take } from 'rxjs';
-import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
-import { AfSkeletonCardComponent } from '../../../shared/components/skeletons/af-skeleton-card/af-skeleton-card.component';
-import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
-import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
-import { TripCardComponent } from '../../components/trip-card/trip-card.component';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { Trip } from '../../entities/trip';
+import { TripsRestApiService } from '../../services/trips-rest-api.service';
 
 @Component({
 	selector: 'app-trips-view',
@@ -59,23 +59,27 @@ export class TripsViewComponent extends BaseComponent {
 	);
 	readonly selectedLocationFilter = signal<string | undefined>(undefined);
 	protected readonly isChristmasTime = isChristmasTime;
+	private tripsParam = computed(() => {
+		if (this.selectedLocationFilter() && this.selectedLocationFilter()!.length > 0) {
+			return new HttpParams().set('location', this.selectedLocationFilter()!);
+		}
+		return new HttpParams();
+	});
 	private tripsApiService = inject(TripsRestApiService);
 	private location = inject(Location);
 	private snackBar = inject(MatSnackBar);
 	private afDialog = inject(AfDialogService);
-	private readonly tripsResource = rxResource({
-		request: () => this.selectedLocationFilter() ?? '',
-		loader: (params) => this.tripsApiService.getAllTrips(params.request),
-	});
+	private readonly tripsResource = httpResource<Trip[]>(() => ({
+		url: this.tripsApiService.getAllTripsUrl,
+		params: this.tripsParam(),
+	}));
 	trips = computed(() => {
-		if (this.tripsResource.hasValue() && this.tripsResource.value()!.status === 200) {
-			return this.tripsResource.value()!.body ?? [];
+		if (this.tripsResource.hasValue() && this.tripsResource.statusCode() === 200) {
+			return this.tripsResource.value() ?? [];
 		}
 		return [];
 	});
-	private readonly tripLocationsResource = rxResource({
-		loader: () => this.tripsApiService.getAllTripLocations(),
-	});
+	private readonly tripLocationsResource = httpResource<string[]>(() => this.tripsApiService.getAllTripLocationsUrl);
 	tripLocations = computed(() => {
 		if (this.tripLocationsResource.hasValue()) {
 			return this.tripLocationsResource.value() ?? [];
@@ -99,7 +103,7 @@ export class TripsViewComponent extends BaseComponent {
 
 	deleteTrip(trip: Trip): void {
 		this.tripsApiService.deleteTrip(trip.id!).subscribe({
-			next: (value) => {
+			next: () => {
 				this.tripsResource.reload();
 				this.snackBar
 					.open('Uspešno izbrisan.', 'Razveljavi')

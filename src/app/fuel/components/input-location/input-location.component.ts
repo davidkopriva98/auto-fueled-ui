@@ -1,3 +1,4 @@
+import { AsyncPipe, NgOptimizedImage } from '@angular/common';
 import {
 	Component,
 	computed,
@@ -5,40 +6,40 @@ import {
 	effect,
 	EventEmitter,
 	inject,
-	input,
 	Input,
+	input,
 	OnInit,
 	Output,
 	signal,
 	untracked,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
-import { PetrolStation } from '../../../entities/petrol-station';
-import { map, Observable, startWith } from 'rxjs';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatButtonModule } from '@angular/material/button';
+import { MatOptionModule } from '@angular/material/core';
+import { MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import * as countries from 'i18n-iso-countries';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
+import { map, Observable, startWith } from 'rxjs';
+
 import { Country } from '../../../entities/country';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { MatOptionModule } from '@angular/material/core';
-import { MatAutocompleteModule } from '@angular/material/autocomplete';
-import { AsyncPipe, NgOptimizedImage } from '@angular/common';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MapRestApiService } from '../../../map/services/map-rest-api.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatDialogRef } from '@angular/material/dialog';
+import { PetrolStation } from '../../../entities/petrol-station';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
-import { DeviceSizeService } from '../../../services/device-size.service';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
-import { Gap } from '../../../shared/types/gap.type';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { DeviceSizeService } from '../../../services/device-size.service';
+import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { Gap } from '../../../shared/types/gap.type';
 
 @Component({
 	selector: 'app-input-location',
@@ -66,7 +67,7 @@ export class InputLocationComponent implements OnInit {
 	@Input() countryCodeFormControl?: FormControl<Country | null>;
 	//@Input() selectedPetrolStation?: EventEmitter<string>;
 	readonly petrolStationNameFromPrice = input<string>();
-	@Input() autoGetLocation: boolean = true;
+	@Input() autoGetLocation = true;
 	@Output() gpsDisabled = new EventEmitter<boolean>();
 	petrolStations: PetrolStation[] = [];
 	filteredPetrolStations?: Observable<PetrolStation[]>;
@@ -99,7 +100,7 @@ export class InputLocationComponent implements OnInit {
 		effect(() => {
 			if (this.petrolStationNameFromPrice()) {
 				const correctStation = this.petrolStations.find((petrolStation) =>
-					this.petrolStationNameFromPrice()!.toUpperCase().includes(petrolStation.brand?.toUpperCase()!),
+					this.petrolStationNameFromPrice()!.toUpperCase().includes(petrolStation.brand!.toUpperCase()),
 				);
 				if (correctStation) {
 					this.petrolStationFormControl().setValue(correctStation);
@@ -112,8 +113,8 @@ export class InputLocationComponent implements OnInit {
 				.valueChanges.pipe(takeUntilDestroyed(this.destroy))
 				.subscribe((value) => {
 					if (value && value.image) {
-						this.imgHeight.set(value!.image!.tags!.height);
-						this.imgWidth.set(value!.image!.tags!.width);
+						this.imgHeight.set(value.image.tags!.height);
+						this.imgWidth.set(value.image.tags!.width);
 					}
 				});
 
@@ -121,8 +122,9 @@ export class InputLocationComponent implements OnInit {
 				takeUntilDestroyed(this.destroy),
 				startWith(''),
 				map((value) => {
+					// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
 					const name = value?.toString();
-					return name ? this.petrolStationAutocompleteFilter(name as string) : this.petrolStations.slice();
+					return name ? this.petrolStationAutocompleteFilter(name) : this.petrolStations.slice();
 				}),
 			);
 		});
@@ -141,7 +143,7 @@ export class InputLocationComponent implements OnInit {
 		this.mapDialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((result) => {
+			.subscribe((result?: [string, string]) => {
 				this.mapDialogRef = undefined;
 				if (result !== undefined) {
 					this.latitudeFormControl!.setValue(+result[1]);
@@ -155,8 +157,9 @@ export class InputLocationComponent implements OnInit {
 		this.filteredCountriesOfficial = this.countryCodeFormControl?.valueChanges.pipe(
 			startWith(''),
 			map((value) => {
+				// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
 				const name = value?.toString();
-				return name ? this.countryAutocompleteFilter(name as string) : this.countriesOfficial.slice();
+				return name ? this.countryAutocompleteFilter(name) : this.countriesOfficial.slice();
 			}),
 		);
 
@@ -249,6 +252,6 @@ export class InputLocationComponent implements OnInit {
 			return this.countriesOfficial;
 		}
 		const filterValue = value.toLocaleLowerCase();
-		return this.countriesOfficial.filter((option) => option.country!.toLocaleLowerCase().includes(filterValue));
+		return this.countriesOfficial.filter((option) => option.country.toLocaleLowerCase().includes(filterValue));
 	}
 }

@@ -1,4 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
+
 import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 
 @Pipe({
@@ -7,7 +8,7 @@ import { TyreLocationEnum } from '../helpers/tyre-location-enum';
 })
 export class TyreLocationFriendlyNamePipe implements PipeTransform {
 	transform(value: string): string {
-		const enumValue = <TyreLocationEnum>value.toLowerCase();
+		const enumValue = value.toLowerCase();
 
 		switch (enumValue) {
 			case TyreLocationEnum.FRONT.valueOf():

@@ -1,16 +1,18 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+import { inject,Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Cost } from '../entities/cost';
+
 import { environment } from '../../../environments/environment';
 import { AllCostsResponse } from '../entities/all-costs-response';
+import { Cost } from '../entities/cost';
 import { CostDetailsResponse } from '../entities/cost-details-response';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CostRestApiService {
-	constructor(private http: HttpClient) {}
+	private http = inject(HttpClient);
+
 
 	getAllCosts(
 		vehicleId: number,

@@ -1,19 +1,20 @@
-import { Component } from '@angular/core';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { InputLocationComponent } from '../../components/input-location/input-location.component';
-import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
-import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
+import { InputLocationComponent } from '../../components/input-location/input-location.component';
+import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 
 @Component({
 	selector: 'app-add-vehicle-stop',
@@ -47,8 +48,8 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 			this.prepareStopEntity();
 			if (this.stop) {
 				this.savingInProgress.set(true);
-				this.stopApi.saveStop(this.vehicleId(), this.stop!).subscribe({
-					next: (response) => {
+				this.stopApi.saveStop(this.vehicleId(), this.stop).subscribe({
+					next: () => {
 						this.location.back();
 					},
 					error: (err: HttpErrorResponse) => {

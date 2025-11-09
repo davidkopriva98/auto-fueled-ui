@@ -1,6 +1,7 @@
 import { Directive, input, numberAttribute } from '@angular/core';
-import { AfMarginPaddingPropertiesDirective } from './af-margin-padding-properties.directive';
+
 import { Gap } from '../types/gap.type';
+import { AfMarginPaddingPropertiesDirective } from './af-margin-padding-properties.directive';
 
 @Directive()
 export class AfCommonPropertiesDirective extends AfMarginPaddingPropertiesDirective {

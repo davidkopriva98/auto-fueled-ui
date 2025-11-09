@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { MatCard } from '@angular/material/card';
+
 import { CostServiceItem } from '../../entities/cost-service-item';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 

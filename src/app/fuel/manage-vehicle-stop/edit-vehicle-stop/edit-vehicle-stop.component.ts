@@ -1,29 +1,30 @@
-import { Component, effect, inject, input, numberAttribute } from '@angular/core';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
-import { Country } from '../../../entities/country';
-import * as countries from 'i18n-iso-countries';
-import { Stop } from '../../../entities/stop';
-import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
-import { Consumption } from '../../../entities/consumption';
-import { CreateConsumption } from '../../../entities/create-consumption';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { InputLocationComponent } from '../../components/input-location/input-location.component';
-import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
-import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { Component, effect, inject, input, numberAttribute } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule } from '@angular/material/dialog';
-import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
-import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
-import countryDataSl from 'i18n-iso-countries/langs/sl.json';
-import countryDataEn from 'i18n-iso-countries/langs/en.json';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import * as countries from 'i18n-iso-countries';
+import countryDataEn from 'i18n-iso-countries/langs/en.json';
+import countryDataSl from 'i18n-iso-countries/langs/sl.json';
+
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { Consumption } from '../../../entities/consumption';
+import { Country } from '../../../entities/country';
+import { CreateConsumption } from '../../../entities/create-consumption';
+import { Stop } from '../../../entities/stop';
+import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
+import { InputLocationComponent } from '../../components/input-location/input-location.component';
+import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
+import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 
 @Component({
 	selector: 'app-edit-vehicle-stop',
@@ -79,13 +80,13 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent {
 				this.stop.createdBy = this.originalStop!.createdBy;
 				this.stop.partOfConsumptionId = this.originalStop!.partOfConsumptionId;
 				const updateEntity: ConsumptionAndStopEntity = {
-					stopDto: this.stop!,
+					stopDto: this.stop,
 					consumptionDto: consumption,
 				};
 				this.stopApi
 					.updateStopAndConsumption(this.vehicleId(), this.stopId(), this.consumptionId(), updateEntity)
 					.subscribe({
-						next: (response) => {
+						next: () => {
 							this.location.back();
 						},
 						error: (err: HttpErrorResponse) => {

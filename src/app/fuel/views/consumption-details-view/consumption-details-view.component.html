@@ -4,47 +4,47 @@
 			<mat-icon>west</mat-icon>
 			Nazaj
 		</a>
-		<button (click)="openConsumptionEditBottomSheet()" mat-icon-button>
+		<button (click)="openConsumptionEditBottomSheet()" mat-icon-button type="button">
 			<mat-icon>edit</mat-icon>
 		</button>
 	</div>
-	@defer (when consumptionEntity()) {
-		@if (consumptionEntity().firstFuel) {
+	@defer (when consumption()) {
+		@if (consumption().firstFuel) {
 			<app-alert text="Prvo polno tankanje vozila." />
 		}
 		<app-af-card display="flex" padding="medium">
 			<app-af-title title="Datum in čas tankanja" />
-			<app-af-grid gridTemplateColumns="repeat(2, 1fr)" gridAutoRows="1fr" padding="none">
-				<app-af-label-value iconName="today" value="{{ consumptionEntity().date | dateFns: 'd. MMM, yyyy' }}" />
-				<app-af-label-value iconName="schedule" value="{{ consumptionEntity().date | dateFns: 'HH:mm' }}" />
+			<app-af-grid gridAutoRows="1fr" gridTemplateColumns="repeat(2, 1fr)" padding="none">
+				<app-af-label-value iconName="today" value="{{ consumption().date | dateFns: 'd. MMM, yyyy' }}" />
+				<app-af-label-value iconName="schedule" value="{{ consumption().date | dateFns: 'HH:mm' }}" />
 			</app-af-grid>
 		</app-af-card>
 		<app-af-card display="flex" padding="medium">
 			<app-af-title title="Kilometri" />
 			<app-af-grid [gridTemplateColumns]="numOfColumns()" gridAutoRows="1fr" padding="none">
 				<app-af-label-value
+					[value]="consumption().endKilometres"
 					iconName="sports_score"
 					label="Končni kilometri:"
-					[value]="consumptionEntity().endKilometres"
 					unit="km" />
-				@if (!consumptionEntity().firstFuel) {
+				@if (!consumption().firstFuel) {
 					<app-af-label-value
+						[value]="consumption().tripKilometres"
 						iconName="route"
 						label="Prevoženi kilometri:"
-						[value]="consumptionEntity().tripKilometres"
 						unit="km" />
 					<app-af-label-value
+						[value]="consumption().startKilometres"
 						iconName="start"
 						label="Začetni kilometri:"
-						[value]="consumptionEntity().startKilometres"
 						unit="km" />
 				}
-				@if (consumptionEntity().consumption && hasFuelCost()) {
+				@if (consumption().consumption && hasFuelCost()) {
 					<app-af-label-value
 						iconName="currency_exchange"
 						label="Cena kilometra:"
-						value="{{ priceOfKilometre() | number: '1.1-1' }}"
-						unit="centov" />
+						unit="centov"
+						value="{{ priceOfKilometre() | number: '1.1-1' }}" />
 				}
 			</app-af-grid>
 		</app-af-card>
@@ -56,48 +56,46 @@
 					label="Skupaj litrov"
 					unit="l"
 					value="{{ sumLitres() | number: '1.2' }}" />
-				@if (sumCosts() != undefined && sumCosts() > 0) {
+				@if (sumCosts() !== undefined && sumCosts() > 0) {
 					<app-af-label-value iconName="euro" label="Skupaj znesek" unit="€" value="{{ sumCosts() | number: '1.2' }}" />
 				}
 			</app-af-grid>
-			@for (stop of consumptionEntity().stopDtos; track stop.id) {
-				<app-stop-inset detailView [stop]="stop" />
+			@for (stop of consumption().stopDtos; track stop.id) {
+				<app-stop-inset [stop]="stop" detailView />
 			}
 		</app-af-card>
-		@if (!consumptionEntity().firstFuel && (showLocation() || showDrivingStyle())) {
+		@if (!consumption().firstFuel && (showLocation() || showDrivingStyle())) {
 			<app-af-card display="flex" padding="medium">
 				<app-af-title title="Podatki o vožnji" />
 				@if (showLocation()) {
 					<div id="locations">
 						<app-locations
-							[city]="consumptionEntity().cityDriving"
-							[motorway]="consumptionEntity().motorwayDriving"
-							[rural]="consumptionEntity().ruralDriving"
-							[trip]="consumptionEntity().tripKilometres!"
+							[city]="consumption().cityDriving"
+							[motorway]="consumption().motorwayDriving"
+							[rural]="consumption().ruralDriving"
+							[trip]="consumption().tripKilometres!"
 							[unknown]="unknownDistanceType()" />
 					</div>
 				}
 				@if (showDrivingStyle()) {
 					<app-input-driving-mode
-						showTitle="false"
 						[disable]="true"
 						[isFirstFuel]="false"
-						[selectedDrivingModes]="selectedDrivingModes" />
+						[selectedDrivingModes]="selectedDrivingModes"
+						showTitle="false" />
 				}
 			</app-af-card>
 		}
 		<app-af-card display="flex" padding="medium">
 			<app-af-title title="Podrobnejši opis" />
-			@if (consumptionEntity().description) {
-				<span>{{ consumptionEntity().description }}</span>
+			@if (consumption().description) {
+				<span>{{ consumption().description }}</span>
 			}
 			<span>
-				Zadnjič spremenil {{ consumptionEntity().modifiedBy }}, dne
-				{{ consumptionEntity().modifiedAt! | dateFns: 'd.M.yy HH:mm' }}.
+				Zadnjič spremenil {{ consumption().modifiedBy }}, dne {{ consumption().modifiedAt! | dateFns: 'd.M.yy HH:mm' }}.
 			</span>
 			<span>
-				Ustvaril {{ consumptionEntity().createdBy }}, dne
-				{{ consumptionEntity().createdAt! | dateFns: 'd.M.yy HH:mm' }}.
+				Ustvaril {{ consumption().createdBy }}, dne {{ consumption().createdAt! | dateFns: 'd.M.yy HH:mm' }}.
 			</span>
 		</app-af-card>
 		@if (showOptionForMap()) {
@@ -105,7 +103,7 @@
 				<app-af-title (toggledChange)="showMap.set($event)" showToggle title="Zemljevid" />
 				@if (showMap()) {
 					<div @fadeSlideInOut class="no-overflow" id="map">
-						<app-open-layers-map [disableRedirectClick]="true" [points]="consumptionEntity().stopDtos" />
+						<app-open-layers-map [disableRedirectClick]="true" [points]="consumption().stopDtos" />
 					</div>
 				}
 			</app-af-card>

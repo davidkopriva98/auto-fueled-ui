@@ -7,9 +7,9 @@
 			@for (geocode of locations(); track $index) {
 				<mat-button-toggle [value]="geocode">
 					<div
-						class="circle"
 						[style.background-color]="getCircleColour($index)[0]"
-						[style.border-color]="getCircleColour($index)[1]"></div>
+						[style.border-color]="getCircleColour($index)[1]"
+						class="circle"></div>
 				</mat-button-toggle>
 			}
 		</mat-button-toggle-group>
@@ -17,7 +17,8 @@
 			(click)="selectedLocation.emit(tempSelectedLocation)"
 			[disabled]="!tempSelectedLocation"
 			class="primary"
-			mat-raised-button>
+			mat-raised-button
+			type="button">
 			IZBERI
 		</button>
 	</div>

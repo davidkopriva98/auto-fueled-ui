@@ -1,10 +1,7 @@
+import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject, model, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TripForm } from '../../entities/trip-form';
-import { DIALOG_DATA } from '@angular/cdk/dialog';
-import { Trip } from '../../entities/trip';
-import { TripsRestApiService } from '../../services/trips-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatButton } from '@angular/material/button';
 import {
 	MatDialogActions,
 	MatDialogClose,
@@ -13,10 +10,14 @@ import {
 	MatDialogTitle,
 } from '@angular/material/dialog';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { AfDrivingLocationsComponent } from '../../../shared/components/af-driving-locations/af-driving-locations.component';
+import { Trip } from '../../entities/trip';
+import { TripForm } from '../../entities/trip-form';
+import { TripsRestApiService } from '../../services/trips-rest-api.service';
 
 @Component({
 	selector: 'app-create-edit-trip',
@@ -72,7 +73,9 @@ export class CreateEditTripComponent {
 	protected tripApi = inject(TripsRestApiService);
 	protected snackBar = inject(MatSnackBar);
 
-	saveTrip(): void {}
+	saveTrip(): void {
+		// Needs to be overridden
+	}
 
 	protected createTripEntity(): void {
 		this.newTrip = {

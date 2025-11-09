@@ -1,30 +1,31 @@
-import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { StopForm } from '../../entities/stop-form';
-import { PetrolStation } from '../../entities/petrol-station';
-import { Country } from '../../entities/country';
-import { Stop } from '../../entities/stop';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { UserService } from '../../services/user.service';
-import { format, isSameHour } from 'date-fns';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { InputLocationComponent } from '../components/input-location/input-location.component';
-import { InputLitresComponent } from '../components/input-litres/input-litres.component';
-import { InputDateComponent } from '../../components/input-date/input-date.component';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { MatDialogModule } from '@angular/material/dialog';
 import { Location } from '@angular/common';
+import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { StopRestApiService } from '../../services/stop-rest-api.service';
-import { BaseComponent } from '../../helpers/base-component';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
-import { Gap } from '../../shared/types/gap.type';
-import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { format, isSameHour } from 'date-fns';
+
+import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { Country } from '../../entities/country';
+import { PetrolStation } from '../../entities/petrol-station';
+import { Stop } from '../../entities/stop';
+import { StopForm } from '../../entities/stop-form';
+import { BaseComponent } from '../../helpers/base-component';
 import { AllConsumptionService } from '../../services/all-consumption.service';
+import { StopRestApiService } from '../../services/stop-rest-api.service';
+import { UserService } from '../../services/user.service';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { Gap } from '../../shared/types/gap.type';
+import { InputLitresComponent } from '../components/input-litres/input-litres.component';
+import { InputLocationComponent } from '../components/input-location/input-location.component';
 
 @Component({
 	selector: 'app-manage-vehicle-stop',

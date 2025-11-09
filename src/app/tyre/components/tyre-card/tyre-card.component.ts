@@ -1,19 +1,20 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
-import { Tyre } from '../../entities/tyre';
-import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
-import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
-import { MatButtonModule } from '@angular/material/button';
-import { TyreIconComponent } from '../tyre-icon/tyre-icon.component';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatCardModule } from '@angular/material/card';
-import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
-import { TyreRestApiService } from '../../services/tyre-rest-api.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { RouterLink } from '@angular/router';
+
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
-import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
+import { Tyre } from '../../entities/tyre';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { TyreTypeFriendlyNamePipe } from '../../pipes/tyre-type-friendly-name.pipe';
+import { TyreRestApiService } from '../../services/tyre-rest-api.service';
+import { TyreIconComponent } from '../tyre-icon/tyre-icon.component';
 
 @Component({
 	selector: 'app-tyre-card',

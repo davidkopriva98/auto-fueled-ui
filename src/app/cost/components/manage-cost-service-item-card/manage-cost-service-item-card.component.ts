@@ -9,14 +9,15 @@ import {
 	output,
 	signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatIconButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 import { MatError, MatFormField } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { CostServiceItem } from '../../entities/cost-service-item';
-import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
+
+import { CostServiceItem } from '../../entities/cost-service-item';
 import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 
@@ -58,15 +59,15 @@ export class ManageCostServiceItemCardComponent {
 
 	constructor() {
 		this.formGroup.valueChanges.pipe(takeUntilDestroyed()).subscribe((value) => {
-			this.costServiceItem.set(<CostServiceItem>{ ...value });
+			this.costServiceItem.set({ ...value } as CostServiceItem);
 		});
 
 		effect(() => {
 			if (this.existingCostServiceItem()) {
 				this.formGroup.setValue({
 					type: this.existingCostServiceItem()!.type!,
-					name: this.existingCostServiceItem()!.name!,
-					quantity: this.existingCostServiceItem()!.quantity!,
+					name: this.existingCostServiceItem()!.name,
+					quantity: this.existingCostServiceItem()!.quantity,
 					description: this.existingCostServiceItem()!.description ?? '',
 				});
 			}

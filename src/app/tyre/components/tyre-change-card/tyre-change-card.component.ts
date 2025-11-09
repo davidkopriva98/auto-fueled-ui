@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { TyreChange } from '../../entities/tyre-change';
-import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
-import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { MatCardModule } from '@angular/material/card';
-import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
+import { RouterLink } from '@angular/router';
+
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
+import { TyreChange } from '../../entities/tyre-change';
 
 @Component({
 	selector: 'app-tyre-change-card',

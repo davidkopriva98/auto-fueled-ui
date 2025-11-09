@@ -5,7 +5,7 @@
 	<nav [tabPanel]="tabPanel" class="inverted-indicator middle-space" mat-tab-nav-bar>
 		<a
 			(click)="activeLink = 'consumption'"
-			[active]="activeLink == 'consumption'"
+			[active]="activeLink === 'consumption'"
 			mat-tab-link
 			replaceUrl="true"
 			routerLink="consumption">
@@ -13,7 +13,7 @@
 		</a>
 		<a
 			(click)="activeLink = 'fuel-price'"
-			[active]="activeLink == 'fuel-price'"
+			[active]="activeLink === 'fuel-price'"
 			mat-tab-link
 			replaceUrl="true"
 			routerLink="fuel-price">

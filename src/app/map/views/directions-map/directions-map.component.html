@@ -2,49 +2,49 @@
 	@if (!loading()) {
 		@if (!lastStep.getValue()) {
 			<app-search-for-route
-				@fadeInOut
-				[selectedFinishLocation]="selectedFinishLocation"
-				[selectedStartLocation]="selectedStartLocation"
-				[selectedWaypointLocation]="selectedWaypointLocation"
-				(startGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.START)"
 				(finishGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.FINISH)"
-				(waypointGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.WAY_POINT)"
 				(locationCleared)="clearLocation($event)"
 				(routes)="receiveRoutes($event)"
-				[gpsDisabled]="gpsDisabled" />
+				(startGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.START)"
+				(waypointGeocodeLocations)="chooseFromGeoSearch($event, TapLocation.WAY_POINT)"
+				@fadeInOut
+				[gpsDisabled]="gpsDisabled"
+				[selectedFinishLocation]="selectedFinishLocation"
+				[selectedStartLocation]="selectedStartLocation"
+				[selectedWaypointLocation]="selectedWaypointLocation" />
 		}
 		<app-open-layers-map-route
-			[previewRoute]="previewRoute"
-			[zoomToRoad]="zoomToRoad"
-			[routePartEvent]="routePartEvent"
-			[displayStartMarker]="selectedStartLocation"
-			[displayFinishMarker]="selectedFinishLocation"
-			[displayWaypointMarker]="selectedWaypointLocation"
 			(selectedFinishLocation)="selectedFinishLocation.emit($event)"
 			(selectedStartLocation)="selectedStartLocation.emit($event)"
 			(selectedWaypointLocation)="selectedWaypointLocation.emit($event)"
+			[displayFinishMarker]="selectedFinishLocation"
+			[displayStartMarker]="selectedStartLocation"
+			[displayWaypointMarker]="selectedWaypointLocation"
 			[geoSearchLocations]="geoSearchLocations"
 			[gpsDisabled]="gpsDisabled"
 			[lastStep]="lastStep"
-			[routesEvents]="routesEvents" />
-		@if (geoSearchMode() != undefined) {
+			[previewRoute]="previewRoute"
+			[routePartEvent]="routePartEvent"
+			[routesEvents]="routesEvents"
+			[zoomToRoad]="zoomToRoad" />
+		@if (geoSearchMode() !== undefined) {
 			<app-geocode-select
-				[geoSearchLocations]="geoSearchLocations"
-				(selectedLocation)="selectedLocationFromGeoSearch($event)" />
+				(selectedLocation)="selectedLocationFromGeoSearch($event)"
+				[geoSearchLocations]="geoSearchLocations" />
 		} @else {
 			@if (routes().length > 0 && !lastStep.getValue()) {
 				<app-route-select
+					(routeSelected)="nextStep()"
 					@slideInOut
 					[previewRoute]="previewRoute"
-					[routes]="routes.asReadonly()"
-					(routeSelected)="nextStep()" />
+					[routes]="routes.asReadonly()" />
 			} @else if (lastStep.getValue()) {
 				<app-part-route-type-select
-					@slideInOut
 					(addToCity)="addToCity()"
 					(addToMotorway)="addToMotorway()"
 					(addToRural)="addToRural()"
-					(zoomToRoad)="zoomToRoad.emit()" />
+					(zoomToRoad)="zoomToRoad.emit()"
+					@slideInOut />
 			}
 		}
 	} @else {

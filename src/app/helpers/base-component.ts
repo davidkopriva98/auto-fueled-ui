@@ -1,6 +1,7 @@
 import { computed, DestroyRef, Directive, inject, input } from '@angular/core';
-import { DeviceSizeService } from '../services/device-size.service';
 import { v4 as uuidv4 } from 'uuid';
+
+import { DeviceSizeService } from '../services/device-size.service';
 import { Gap } from '../shared/types/gap.type';
 
 @Directive()

@@ -1,19 +1,23 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Vehicle } from '../../entities/vehicle';
+
 import { environment } from '../../../environments/environment';
+import { Vehicle } from '../../entities/vehicle';
 import { Trip } from '../../trips/entities/trip';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class VehicleRestApiService {
-	constructor(private http: HttpClient) {}
+	getAllVehiclesUrl = `${environment.apiUrl}/vehicle`;
+	private http = inject(HttpClient);
 
 	getAllVehicles(): Observable<HttpResponse<Vehicle[]>> {
 		return this.http.get<Vehicle[]>(`${environment.apiUrl}/vehicle`, { observe: 'response' });
 	}
+
+	getVehicleUrl = (id: number) => `${environment.apiUrl}/vehicle/${id}`;
 
 	getVehicle(id: number, includeImage?: boolean): Observable<Vehicle> {
 		let params = new HttpParams();

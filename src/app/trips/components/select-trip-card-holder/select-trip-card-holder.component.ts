@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
-import { MatIcon } from '@angular/material/icon';
 import { MatIconButton } from '@angular/material/button';
-import { TripCardComponent } from '../trip-card/trip-card.component';
+import { MatIcon } from '@angular/material/icon';
+
 import { Trip } from '../../entities/trip';
+import { TripCardComponent } from '../trip-card/trip-card.component';
 
 @Component({
 	selector: 'app-select-trip-card-holder',

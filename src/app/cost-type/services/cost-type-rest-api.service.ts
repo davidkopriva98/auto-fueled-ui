@@ -1,13 +1,15 @@
-import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CostType } from '../entities/cost-type';
+
 import { environment } from '../../../environments/environment';
+import { CostType } from '../entities/cost-type';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CostTypeRestApiService {
+	getAllCostTypesUrl = `${environment.apiUrl}/costs/type`;
 	private http = inject(HttpClient);
 
 	getAllCostTypes(): Observable<HttpResponse<CostType[]>> {

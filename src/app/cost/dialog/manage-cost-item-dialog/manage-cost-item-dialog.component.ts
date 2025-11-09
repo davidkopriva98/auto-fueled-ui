@@ -1,31 +1,31 @@
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CostItemForm } from '../../entities/cost-item-form';
+import { MatButton } from '@angular/material/button';
+import { MatDialogActions, MatDialogContent, MatDialogRef, MatDialogTitle } from '@angular/material/dialog';
 import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { MatButton } from '@angular/material/button';
-import { CostItem } from '../../entities/cost-item';
 import { UserService } from '../../../services/user.service';
+import { CostItem } from '../../entities/cost-item';
+import { CostItemForm } from '../../entities/cost-item-form';
 
 @Component({
 	selector: 'app-manage-cost-item-dialog',
 	imports: [
-    MatDialogTitle,
-    MatDialogContent,
-    ReactiveFormsModule,
-    MatError,
-    MatFormField,
-    MatHint,
-    MatInput,
-    MatLabel,
-    MatSuffix,
-    CdkTextareaAutosize,
-    MatDialogActions,
-    MatButton
-],
+		MatDialogTitle,
+		MatDialogContent,
+		ReactiveFormsModule,
+		MatError,
+		MatFormField,
+		MatHint,
+		MatInput,
+		MatLabel,
+		MatSuffix,
+		CdkTextareaAutosize,
+		MatDialogActions,
+		MatButton,
+	],
 	templateUrl: './manage-cost-item-dialog.component.html',
 	styleUrl: './manage-cost-item-dialog.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

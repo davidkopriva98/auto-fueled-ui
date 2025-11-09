@@ -1,12 +1,12 @@
 <h1 mat-dialog-title>Izberi črpalko</h1>
 <div mat-dialog-content>
-  <mat-radio-group [(ngModel)]="selectedStation" aria-label="Select an option">
-    @for (station of data.nearestStations; track station) {
-      <mat-radio-button [value]="station">{{ station.name }}</mat-radio-button>
-    }
-  </mat-radio-group>
+	<mat-radio-group [(ngModel)]="selectedStation" aria-label="Select an option">
+		@for (station of data.nearestStations; track station) {
+			<mat-radio-button [value]="station">{{ station.name }}</mat-radio-button>
+		}
+	</mat-radio-group>
 </div>
 <div mat-dialog-actions>
-  <button [mat-dialog-close]="undefined" mat-button>Prekliči</button>
-  <button [mat-dialog-close]="selectedStation" class="primary" mat-button>Izberi</button>
+	<button [mat-dialog-close]="undefined" mat-button type="button">Prekliči</button>
+	<button [mat-dialog-close]="selectedStation" class="primary" mat-button type="button">Izberi</button>
 </div>

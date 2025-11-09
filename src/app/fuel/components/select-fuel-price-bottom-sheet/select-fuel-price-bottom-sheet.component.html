@@ -1,11 +1,11 @@
 <mat-nav-list>
-  @for (price of data.prices; track price) {
-    <a (click)="selectPrice(price.price)" class="key-value" mat-list-item>
-      <span matListItemTitle>
-        {{ price.price }}
-        <span class="unit"> €/l </span>
-      </span>
-      <span matLine>{{ price.name }}</span>
-    </a>
-  }
+	@for (price of data.prices; track price) {
+		<a (click)="selectPrice(price.price)" class="key-value" mat-list-item>
+			<span matListItemTitle>
+				{{ price.price }}
+				<span class="unit"> €/l </span>
+			</span>
+			<span matLine>{{ price.name }}</span>
+		</a>
+	}
 </mat-nav-list>

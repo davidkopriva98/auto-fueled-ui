@@ -1,24 +1,24 @@
+import { Location } from '@angular/common';
+import { HttpErrorResponse, httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
-import { CostType } from '../../entities/cost-type';
 import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { CostTypeRowComponent } from '../../components/cost-type-row/cost-type-row.component';
-import { CostTypeRestApiService } from '../../services/cost-type-rest-api.service';
-import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
-import { BaseComponent } from '../../../helpers/base-component';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
+import { BaseComponent } from '../../../helpers/base-component';
+import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { HttpErrorResponse } from '@angular/common/http';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { Location } from '@angular/common';
-import { EditCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/edit-cost-type-dialog/edit-cost-type-dialog.component';
-import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/create-cost-type-dialog/create-cost-type-dialog.component';
-import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
-import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { CostTypeRowComponent } from '../../components/cost-type-row/cost-type-row.component';
+import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/create-cost-type-dialog/create-cost-type-dialog.component';
+import { EditCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/edit-cost-type-dialog/edit-cost-type-dialog.component';
+import { CostType } from '../../entities/cost-type';
+import { CostTypeRestApiService } from '../../services/cost-type-rest-api.service';
 
 @Component({
 	selector: 'app-cost-types-view',
@@ -45,12 +45,10 @@ export class CostTypesViewComponent extends BaseComponent {
 	private snackbar = inject(MatSnackBar);
 	private location = inject(Location);
 	private costTypeApi = inject(CostTypeRestApiService);
-	private readonly costTypesResource = rxResource({
-		loader: () => this.costTypeApi.getAllCostTypes(),
-	});
+	private readonly costTypesResource = httpResource<CostType[]>(() => this.costTypeApi.getAllCostTypesUrl);
 	readonly costTypes = computed(() => {
-		if (this.costTypesResource.hasValue() && this.costTypesResource.value()!.status === 200) {
-			return this.costTypesResource.value()!.body ?? [];
+		if (this.costTypesResource.hasValue() && this.costTypesResource.statusCode() === 200) {
+			return this.costTypesResource.value() ?? [];
 		}
 		return [];
 	});

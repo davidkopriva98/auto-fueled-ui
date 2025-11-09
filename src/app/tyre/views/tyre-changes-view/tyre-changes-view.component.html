@@ -10,9 +10,11 @@
 
 <app-af-grid #tyreChangeGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	@for (tyreChange of tyreChanges(); track tyreChange.id) {
-		<app-tyre-change-card [padding]="gridPadding()"
-													[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'" [odd]="$odd"
-													[tyreChange]="tyreChange" />
+		<app-tyre-change-card
+			[padding]="gridPadding()"
+			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
+			[odd]="$odd"
+			[tyreChange]="tyreChange" />
 	} @empty {
 		@if (!isLoading()) {
 			<app-af-no-data

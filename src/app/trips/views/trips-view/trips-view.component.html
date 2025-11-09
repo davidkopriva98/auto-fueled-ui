@@ -1,13 +1,13 @@
 <app-af-navbar backToHome location="Shranjene poti" shortLogo />
 <app-af-card [margin]="cardMargin()" [padding]="gridPadding()" display="grid" flexOne neutral overflow="hidden">
 	@if (isLoading()) {
-		<app-af-skeleton-card numOfLines="2" [style.height]="'100px'" />
+		<app-af-skeleton-card [style.height]="'100px'" numOfLines="2" />
 		<app-af-skeleton-grid-cards
 			@skeletonFadeOut
-			applyMainGridArea
-			numOfLines="2"
 			[gridTemplateColumns]="gridColumns()"
 			[padding]="gridPadding()"
+			applyMainGridArea
+			numOfLines="2"
 			skeletonHeight="112" />
 	}
 	<mat-chip-listbox [(ngModel)]="selectedLocationFilter" [style.padding]="chipPadding()">
@@ -24,7 +24,7 @@
 		gridAutoRows="min-content"
 		topPadding="0">
 		@for (trip of trips(); track trip.id) {
-			<app-trip-card (editClicked)="openEditDialog(trip)" [trip]="trip" (deleteClicked)="deleteTrip(trip)" />
+			<app-trip-card (deleteClicked)="deleteTrip(trip)" (editClicked)="openEditDialog(trip)" [trip]="trip" />
 		} @empty {
 			<app-af-no-data
 				[unlimitedWidth]="!this.deviceSize.isHandset()"
@@ -37,17 +37,17 @@
 	</app-af-grid>
 </app-af-card>
 @if (deviceSize.isHandset()) {
-	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab>
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab type="button">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</button>
 } @else {
-	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab type="button">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</button>
 }
 <ng-template #addButton>
 	@if (isChristmasTime()) {
-		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+		<img alt="Add" height="32" ngSrc="../../../../assets/icons/santa-claus-sled.png" priority="" width="32" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}

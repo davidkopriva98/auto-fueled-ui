@@ -11,10 +11,10 @@
 			<p>Vrednost porabe večja od vključno {{ severity().min | number: '1.1' }}.</p>
 		}
 		<div>
-			<button (click)="onEdit.emit()" mat-icon-button>
+			<button (click)="editClicked.emit()" mat-icon-button type="button">
 				<mat-icon>edit</mat-icon>
 			</button>
-			<button (click)="onDelete.emit()" mat-icon-button>
+			<button (click)="deleteClicked.emit()" mat-icon-button type="button">
 				<mat-icon>delete</mat-icon>
 			</button>
 		</div>

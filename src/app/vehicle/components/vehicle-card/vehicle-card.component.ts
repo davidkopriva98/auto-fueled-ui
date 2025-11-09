@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, effect, input, output, signal } from '@angular/core';
-import { Vehicle } from '../../../entities/vehicle';
-import { CookieManagerService } from '../../../services/cookie-manager.service';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { MatRippleModule } from '@angular/material/core';
+import { MatIconModule } from '@angular/material/icon';
+
+import { Vehicle } from '../../../entities/vehicle';
 import { isChristmasTime } from '../../../helpers/christmas-time';
+import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 
 @Component({
@@ -22,8 +23,9 @@ export class VehicleCardComponent {
 	readonly isFavourite = signal(false);
 	readonly changedFavourite = output<Vehicle>();
 	protected readonly isChristmasTime = isChristmasTime;
+	private cookie = inject(CookieManagerService);
 
-	constructor(private cookie: CookieManagerService) {
+	constructor() {
 		effect(() => {
 			this.isFavourite.set(this.cookie.favouriteVehicles.has(this.vehicle().id!));
 		});

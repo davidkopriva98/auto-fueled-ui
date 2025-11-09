@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Consumption } from '../../entities/consumption';
 import { FormGroup } from '@angular/forms';
+import { format } from 'date-fns';
+
+import { Consumption } from '../../entities/consumption';
 import { ConsumptionForm } from '../../entities/consumption-form';
 import { CreateConsumption } from '../../entities/create-consumption';
-import { format } from 'date-fns';
 
 @Injectable({
 	providedIn: 'root',
@@ -17,14 +18,14 @@ export class ConvertTypesService {
 			consumption: consumption.consumption === undefined ? null : consumption.consumption,
 			cityDriving: consumption.cityDriving ?? null,
 			description: consumption.description!,
-			ecoDriving: consumption.ecoDriving!,
+			ecoDriving: consumption.ecoDriving,
 			motorwayDriving: consumption.motorwayDriving ?? null,
-			normalDriving: consumption.normalDriving!,
+			normalDriving: consumption.normalDriving,
 			ruralDriving: consumption.ruralDriving ?? null,
-			spiritedDriving: consumption.spiritedDriving!,
-			roofBox: consumption.roofBox!,
+			spiritedDriving: consumption.spiritedDriving,
+			roofBox: consumption.roofBox,
 			start: consumption.startKilometres ?? null,
-			stuckInQueues: consumption.stuckInQueues!,
+			stuckInQueues: consumption.stuckInQueues,
 			firstFuel: consumption.firstFuel,
 		});
 	}

@@ -1,18 +1,19 @@
+import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatOption } from '@angular/material/autocomplete';
+import { MatButton } from '@angular/material/button';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
-import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { MatOption } from '@angular/material/autocomplete';
 import { MatSelect } from '@angular/material/select';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
-import { ReactiveFormsModule } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
-import { CreateEditVehicleComponent } from '../create-edit-vehicle.component';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+
+import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
 import { Vehicle } from '../../../../entities/vehicle';
-import { DIALOG_DATA } from '@angular/cdk/dialog';
+import { VehicleRestApiService } from '../../../services/vehicle-rest-api.service';
+import { CreateEditVehicleComponent } from '../create-edit-vehicle.component';
 
 @Component({
 	selector: 'app-edit-vehicle',

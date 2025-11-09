@@ -32,13 +32,13 @@ export class TripDescriptionsHelper {
 					for (let i = 0; i < tripsCount.get(trip.id!)!; i++) {
 						comingBackToStart.push(trip);
 					}
-					let finishCount = finishStartLocation.get(`${trip.start};${trip.finish}`) ?? 0;
+					const finishCount = finishStartLocation.get(`${trip.start};${trip.finish}`) ?? 0;
 					finishStartLocation.set(`${trip.start};${trip.finish}`, finishCount + tripsCount.get(trip.id!)!);
 				} else {
 					for (let i = 0; i < tripsCount.get(trip.id!)!; i++) {
 						leavingStart.push(trip);
 					}
-					let startCount = startFinishLocation.get(`${trip.start};${trip.finish}`) ?? 0;
+					const startCount = startFinishLocation.get(`${trip.start};${trip.finish}`) ?? 0;
 					startFinishLocation.set(`${trip.start};${trip.finish}`, startCount + tripsCount.get(trip.id!)!);
 				}
 			}

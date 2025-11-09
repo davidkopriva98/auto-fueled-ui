@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
 	booleanAttribute,
 	ChangeDetectionStrategy,
@@ -10,22 +11,22 @@ import {
 	output,
 	signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSliderModule } from '@angular/material/slider';
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { NgOptimizedImage } from '@angular/common';
 import { MatInput } from '@angular/material/input';
+import { MatSliderModule } from '@angular/material/slider';
 import { debounceTime, Subject } from 'rxjs';
+
 import { fadeSlideInOut } from '../../../animations/animations';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { SelectTripDialogComponent } from '../../../trips/dialogs/select-trip-dialog/select-trip-dialog.component';
 import { Trip } from '../../../trips/entities/trip';
-import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -160,9 +161,9 @@ export class InputDrivingLocationComponent {
 		dialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((data) => {
+			.subscribe((data?: Trip) => {
 				if (data !== undefined) {
-					const savedData: Trip = data;
+					const savedData = data;
 					if (savedData.cityDriving !== undefined) {
 						this.cityKilometres.set((this.cityKilometres() ?? 0) + savedData.cityDriving);
 					}

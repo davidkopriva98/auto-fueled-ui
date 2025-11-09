@@ -1,15 +1,15 @@
-import { Injectable } from '@angular/core';
+import { inject,Injectable } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
+
 import { DefaultSortService } from './default-sort.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class CookieManagerService {
-	constructor(
-		private cookie: CookieService,
-		private defaultSort: DefaultSortService,
-	) {}
+	private cookie = inject(CookieService);
+	private defaultSort = inject(DefaultSortService);
+
 
 	private _favouriteVehicles: Set<number> = new Set<number>();
 
@@ -17,7 +17,7 @@ export class CookieManagerService {
 		return this._favouriteVehicles;
 	}
 
-	private _sortConsumptionAscending: boolean = false;
+	private _sortConsumptionAscending = false;
 
 	get sortConsumptionAscending(): boolean {
 		return this._sortConsumptionAscending;

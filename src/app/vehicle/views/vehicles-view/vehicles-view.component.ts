@@ -1,26 +1,25 @@
+import { HttpErrorResponse, httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { HttpErrorResponse } from '@angular/common/http';
-import { CookieManagerService } from '../../../services/cookie-manager.service';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatDividerModule } from '@angular/material/divider';
-
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { BaseComponent } from '../../../helpers/base-component';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { Vehicle } from '../../../entities/vehicle';
-import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { BaseComponent } from '../../../helpers/base-component';
+import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card.component';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 
 @Component({
 	selector: 'app-vehicles-view',
@@ -50,20 +49,14 @@ export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
 	private vehiclesApi = inject(VehicleRestApiService);
-	private readonly vehicleResource = rxResource({
-		loader: () => this.vehiclesApi.getAllVehicles(),
-	});
+	private readonly vehicleResource = httpResource<Vehicle[]>(() => this.vehiclesApi.getAllVehiclesUrl);
 	readonly isLoading = this.vehicleResource.isLoading;
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
 	private readonly favVehicles = signal(new Set<number>());
 	protected readonly vehicles = computed<Vehicle[]>(() => {
-		if (
-			this.vehicleResource.hasValue() &&
-			this.vehicleResource.value() &&
-			this.vehicleResource.value()!.status === 200
-		) {
-			return this.vehicleResource.value()!.body!.sort((a, b) => {
+		if (this.vehicleResource.hasValue() && this.vehicleResource.value() && this.vehicleResource.statusCode() === 200) {
+			return this.vehicleResource.value().sort((a, b) => {
 				if (this.favVehicles().has(a.id!) && !this.favVehicles().has(b.id!)) {
 					return -1;
 				} else if (!this.favVehicles().has(a.id!) && this.favVehicles().has(b.id!)) {

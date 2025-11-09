@@ -1,9 +1,10 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { MatListModule } from '@angular/material/list';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatLineModule } from '@angular/material/core';
+import { MatListModule } from '@angular/material/list';
+
 import { TapLocation } from '../../enums/tap-location';
-import { NgOptimizedImage } from '@angular/common';
 
 @Component({
 	selector: 'app-routing-point-bottom-sheet',
@@ -20,7 +21,7 @@ export class RoutingPointBottomSheetComponent {
 	protected readonly TapLocation = TapLocation;
 
 	protected selectAsLocation(type: TapLocation): void {
-		let confirm: { start: boolean; finish: boolean } = {
+		const confirm: { start: boolean; finish: boolean } = {
 			finish: type === TapLocation.FINISH,
 			start: type === TapLocation.START,
 		};

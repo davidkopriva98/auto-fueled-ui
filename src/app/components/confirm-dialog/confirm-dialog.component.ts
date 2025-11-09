@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-
-import { MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @Component({
 	selector: 'app-confirm-dialog',
@@ -12,8 +11,8 @@ import { MatButtonModule } from '@angular/material/button';
 			Z porabo se bodo izbrisala tudi vsa povezana tankanja. Tega dejanja se ne da preklicati in obnoviti.
 		</div>
 		<div mat-dialog-actions>
-			<button mat-button mat-dialog-close>Prekliči</button>
-			<button mat-button [mat-dialog-close]="true" color="warn">Izbriši</button>
+			<button type="button" mat-button mat-dialog-close>Prekliči</button>
+			<button type="button" mat-button [mat-dialog-close]="true" color="warn">Izbriši</button>
 		</div>
 	`,
 	styles: [],

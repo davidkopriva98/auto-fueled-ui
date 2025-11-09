@@ -1,12 +1,11 @@
 import { Route, Routes } from '@angular/router';
-import { tyresResolver } from './resolvers/tyres.resolver';
+
 import { vehicleStopResolver } from '../reports/resolvers/vehicle-stop.resolver';
-import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
-import { EditCostComponent } from '../cost/manage-cost/edit-cost/edit-cost.component';
 import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
-import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
 import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
+import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
 import { EditTyreChangeComponent } from './manage-tyre-change/edit-tyre-change/edit-tyre-change.component';
+import { tyresResolver } from './resolvers/tyres.resolver';
 
 export const tyresChildRoutes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'changes' },

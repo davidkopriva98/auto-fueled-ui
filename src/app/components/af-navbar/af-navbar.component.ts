@@ -1,18 +1,19 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, ViewEncapsulation } from '@angular/core';
-import { DeviceSizeService } from '../../services/device-size.service';
-import { MatIcon } from '@angular/material/icon';
-import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
-import { Router, RouterLink } from '@angular/router';
-import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
-import { CreateVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/create-vehicle/create-vehicle.component';
-import { InfoRestApiService } from '../../services/api/info-rest-api.service';
-import packageJson from '../../../../package.json';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { AfNavbarService } from '../../shared/services/af-navbar.service';
-import { AfDialogService } from '../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
-import { EditVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/edit-vehicle/edit-vehicle.component';
 import { Location } from '@angular/common';
+import { httpResource } from '@angular/common/http';
+import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, ViewEncapsulation } from '@angular/core';
+import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { RouterLink } from '@angular/router';
+
+import packageJson from '../../../../package.json';
+import { InfoRestApiService } from '../../services/api/info-rest-api.service';
+import { DeviceSizeService } from '../../services/device-size.service';
+import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../shared/services/af-dialog.service';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { CreateVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/create-vehicle/create-vehicle.component';
+import { EditVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/edit-vehicle/edit-vehicle.component';
 
 @Component({
 	selector: 'app-af-navbar',
@@ -45,12 +46,10 @@ export class AfNavbarComponent {
 	protected deviceSizeService = inject(DeviceSizeService);
 	protected afNavbar = inject(AfNavbarService);
 	protected readonly frontVersion = packageJson.version;
+	protected navLocation = inject(Location);
 	private afDialog = inject(AfDialogService);
 	private infoApi = inject(InfoRestApiService);
-	protected navLocation = inject(Location);
-	protected readonly backVersion = rxResource({
-		loader: () => this.infoApi.getInfo(),
-	});
+	protected readonly backVersion = httpResource.text(() => this.infoApi.getInfoUrl);
 
 	openCreateNewVehicleDialog(): void {
 		this.afDialog.openDialog(CreateVehicleComponent, undefined, DesiredDialogWidth.EIGHTY);

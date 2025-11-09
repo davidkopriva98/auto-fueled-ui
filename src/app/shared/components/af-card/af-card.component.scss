@@ -8,7 +8,7 @@ $sizes: 'none', 'small', 'medium', 'large', 'extra-large';
 
 	&--grid {
 		display: grid;
-		grid-template-areas: var(--af-card-grid-template-areas, "main");
+		grid-template-areas: var(--af-card-grid-template-areas, 'main');
 		grid-template-rows: var(--af-card-grid-template-rows);
 		grid-template-columns: var(--af-card-grid-template-columns);
 		align-items: var(--af-card-align-items);

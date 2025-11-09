@@ -6,6 +6,5 @@ export const tripRoutes: Routes = [
 		pathMatch: 'full',
 		loadComponent: () => import('./views/trips-view/trips-view.component').then((m) => m.TripsViewComponent),
 		title: 'Shranjene poti - Autofueled',
-		data: { cache: false, title: 'Shranjene poti' },
 	},
 ];

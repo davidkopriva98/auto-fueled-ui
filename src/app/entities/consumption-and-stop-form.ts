@@ -1,6 +1,7 @@
 import { FormControl } from '@angular/forms';
-import { PetrolStation } from './petrol-station';
+
 import { Country } from './country';
+import { PetrolStation } from './petrol-station';
 
 export interface ConsumptionAndStopForm {
 	trip: FormControl<number | null>;

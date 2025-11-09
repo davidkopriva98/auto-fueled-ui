@@ -1,24 +1,25 @@
+import { HttpErrorResponse, httpResource } from '@angular/common/http';
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { roundTo } from 'round-to';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
-import { SelectFuelStationDialogComponent } from '../select-fuel-station-dialog/select-fuel-station-dialog.component';
-import { FuelPrice } from '../../../entities/fuel-price';
-import { SelectFuelPriceBottomSheetComponent } from '../select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
-import { HttpErrorResponse } from '@angular/common/http';
-import { NearestFuelPricesRestApiService } from '../../../services/nearest-fuel-prices-rest-api.service';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
 import { MatButtonModule } from '@angular/material/button';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { roundTo } from 'round-to';
+
+import { FuelPrice } from '../../../entities/fuel-price';
+import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
+import { Vehicle } from '../../../entities/vehicle';
 import { DeviceSizeService } from '../../../services/device-size.service';
+import { NearestFuelPricesRestApiService } from '../../../services/nearest-fuel-prices-rest-api.service';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { Gap } from '../../../shared/types/gap.type';
+import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
+import { SelectFuelPriceBottomSheetComponent } from '../select-fuel-price-bottom-sheet/select-fuel-price-bottom-sheet.component';
+import { SelectFuelStationDialogComponent } from '../select-fuel-station-dialog/select-fuel-station-dialog.component';
 
 @Component({
 	selector: 'app-input-litres',
@@ -51,13 +52,10 @@ export class InputLitresComponent {
 	private bottomSheet = inject(MatBottomSheet);
 	private afDialog = inject(AfDialogService);
 	private vehicleApi = inject(VehicleRestApiService);
-	private readonly vehicleResponse = rxResource({
-		request: () => this.vehicleId(),
-		loader: (params) => this.vehicleApi.getVehicle(params.request),
-	});
+	private readonly vehicleResponse = httpResource<Vehicle>(() => this.vehicleApi.getVehicleUrl(this.vehicleId()));
 	private readonly fuelType = computed(() => {
 		if (this.vehicleResponse.hasValue() && this.vehicleResponse.value()) {
-			return this.vehicleResponse.value()!.fuelType;
+			return this.vehicleResponse.value().fuelType;
 		}
 		return undefined;
 	});
@@ -178,7 +176,7 @@ export class InputLitresComponent {
 				disableClose: true,
 			})
 			.afterDismissed()
-			.subscribe((response) => {
+			.subscribe((response?: number) => {
 				if (response != undefined) {
 					this.pricePerLitreFormControl().setValue(response);
 					this.calculatePrices('ppl');

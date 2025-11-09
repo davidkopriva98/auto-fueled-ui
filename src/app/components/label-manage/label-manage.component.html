@@ -1,18 +1,18 @@
 <div class="part-label">
-  <mat-divider id="first"></mat-divider>
-  <h3>{{ title }}</h3>
-  <mat-divider id="second"></mat-divider>
-  @if (showToggle) {
-    <button (click)="toggled.next(!toggled.getValue())" [disabled]="disable" mat-icon-button type="button">
-      <mat-icon [@rotate]="toggled.getValue()">expand_circle_down</mat-icon>
-    </button>
-  }
-  @if (showMagicButton) {
-    <button (click)="magicClicked.emit()" [disabled]="disable" mat-icon-button type="button">
-      <mat-icon>auto_fix_normal</mat-icon>
-    </button>
-  }
-  @if (showToggle || showMagicButton) {
-    <mat-divider id="third"></mat-divider>
-  }
+	<mat-divider id="first"></mat-divider>
+	<h3>{{ title }}</h3>
+	<mat-divider id="second"></mat-divider>
+	@if (showToggle) {
+		<button (click)="toggled.next(!toggled.getValue())" [disabled]="disable" mat-icon-button type="button">
+			<mat-icon [@rotate]="toggled.getValue()">expand_circle_down</mat-icon>
+		</button>
+	}
+	@if (showMagicButton) {
+		<button (click)="magicClicked.emit()" [disabled]="disable" mat-icon-button type="button">
+			<mat-icon>auto_fix_normal</mat-icon>
+		</button>
+	}
+	@if (showToggle || showMagicButton) {
+		<mat-divider id="third"></mat-divider>
+	}
 </div>

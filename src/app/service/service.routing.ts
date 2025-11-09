@@ -1,9 +1,8 @@
 import { Route, Routes } from '@angular/router';
 
 import { AddCostComponent } from '../cost/manage-cost/add-cost/add-cost.component';
-import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
-
 import { EditCostComponent } from '../cost/manage-cost/edit-cost/edit-cost.component';
+import { costTypesResolver } from '../cost-type/resolvers/cost-types.resolver';
 
 export const serviceRoutes: Routes = [
 	{
@@ -13,8 +12,6 @@ export const serviceRoutes: Routes = [
 		data: {
 			onlyServices: true,
 			title: 'Servisi',
-			cache: false,
-			resetCache: ['Dodajanje servisa - Autofueled', 'Urejanje servisa - Autofueled'],
 		},
 	},
 	{
@@ -33,8 +30,6 @@ export const createServiceRoute: Route = {
 	data: {
 		title: 'Dodaj nov servis',
 		onlyServices: true,
-		resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'],
-		cache: false,
 	},
 	resolve: { costTypesResponse: costTypesResolver },
 };
@@ -46,8 +41,6 @@ export const editServiceRoute: Route = {
 	data: {
 		title: 'Uredi servis',
 		onlyServices: true,
-		resetCache: ['Stroški - Autofueled', 'Servisi - Autofueled'],
-		cache: false,
 	},
 	resolve: { costTypesResponse: costTypesResolver },
 };

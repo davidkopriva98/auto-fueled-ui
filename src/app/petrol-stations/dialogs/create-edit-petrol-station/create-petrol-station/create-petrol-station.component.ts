@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { CreateEditPetrolStationComponent } from '../create-edit-petrol-station.component';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
-import { MatButton } from '@angular/material/button';
-import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
-import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
+import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+
+import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
+import { CreateEditPetrolStationComponent } from '../create-edit-petrol-station.component';
 
 @Component({
 	selector: 'app-create-petrol-station',

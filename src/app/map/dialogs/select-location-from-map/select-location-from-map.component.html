@@ -8,8 +8,13 @@
 	</div>
 </mat-dialog-content>
 <mat-dialog-actions>
-	<button [mat-dialog-close]="undefined" mat-button>Prekliči</button>
-	<button [disabled]="saveDisabled()" [mat-dialog-close]="selectedLocation()" class="primary" mat-raised-button>
+	<button [mat-dialog-close]="undefined" mat-button type="button">Prekliči</button>
+	<button
+		[disabled]="saveDisabled()"
+		[mat-dialog-close]="selectedLocation()"
+		class="primary"
+		mat-raised-button
+		type="button">
 		Izberi
 	</button>
 </mat-dialog-actions>

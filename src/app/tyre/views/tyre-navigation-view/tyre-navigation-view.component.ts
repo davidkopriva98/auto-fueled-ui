@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
 import { RouterLink, RouterOutlet } from '@angular/router';
+
 import { BaseComponent } from '../../../helpers/base-component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 
 @Component({
 	selector: 'app-tyre-navigation-view',

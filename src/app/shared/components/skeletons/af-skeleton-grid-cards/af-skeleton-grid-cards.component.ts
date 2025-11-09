@@ -6,9 +6,10 @@ import {
 	numberAttribute,
 	ViewEncapsulation,
 } from '@angular/core';
+
+import { AfCommonGridPropertiesDirective } from '../../../directives/af-common-grid-properties.directive';
 import { AfGridComponent } from '../../af-grid/af-grid.component';
 import { AfSkeletonCardComponent } from '../af-skeleton-card/af-skeleton-card.component';
-import { AfCommonGridPropertiesDirective } from '../../../directives/af-common-grid-properties.directive';
 
 @Component({
 	selector: 'app-af-skeleton-grid-cards',

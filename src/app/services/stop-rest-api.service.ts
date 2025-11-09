@@ -1,15 +1,16 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Stop } from '../entities/stop';
+
 import { environment } from '../../environments/environment';
+import { Stop } from '../entities/stop';
 import { ConsumptionAndStopEntity } from '../fuel/entities/consumption-and-stop-entity';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class StopRestApiService {
-	constructor(private http: HttpClient) {}
+	private http = inject(HttpClient);
 
 	getStop(vehicleId: number, stopId: number): Observable<Stop> {
 		return this.http.get<Stop>(`${environment.apiUrl}/vehicle/${vehicleId}/stop/${stopId}`);
@@ -38,8 +39,8 @@ export class StopRestApiService {
 		stopId: number,
 		consumptionId: number,
 		stopAndConsumption: ConsumptionAndStopEntity,
-	): Observable<HttpResponse<any>> {
-		return this.http.put<any>(
+	): Observable<HttpResponse<never>> {
+		return this.http.put<never>(
 			`${environment.apiUrl}/vehicle/${vehicleId}/stop/${stopId}/with-consumption/${consumptionId}`,
 			stopAndConsumption,
 		);

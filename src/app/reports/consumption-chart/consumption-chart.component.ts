@@ -9,15 +9,14 @@ import {
 	OnInit,
 	ViewChild,
 } from '@angular/core';
-
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { ActiveElement, Chart, ChartEvent } from 'chart.js/auto';
 import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
-import { Severity } from '../../entities/severity';
-import { Gradient } from 'chartjs-plugin-gradient/types/options';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+
 import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
+import { Severity } from '../../entities/severity';
 
 @Component({
 	selector: 'app-consumption-chart',
@@ -51,7 +50,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		this.chart?.destroy();
 	}
 
-	openConsumption = (event: ChartEvent, elements: ActiveElement[], chart: Chart) => {
+	openConsumption = (event: ChartEvent, elements: ActiveElement[]) => {
 		if (elements.length > 0) {
 			const index = elements[0].index;
 
@@ -65,7 +64,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 							{ duration: 4000 },
 						)
 						.onAction()
-						.subscribe((value) => {
+						.subscribe(() => {
 							void this.router.navigate([`/vehicle/${this.vehicleId}/fuel/${cons.id}`]);
 						});
 				});
@@ -84,7 +83,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		});
 
 		const consumptionValues: number[] = this.consumptions.map((consumption) => consumption.consumption!);
-		let floatingAverage: number[] = [];
+		const floatingAverage: number[] = [];
 		consumptionValues.forEach((cons, index) => {
 			if (index === 0) {
 				floatingAverage.push(cons);
@@ -180,13 +179,12 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 		});
 	}
 
-	private getSeverityToGradient(): Gradient {
+	private getSeverityToGradient(): Record<number, string> {
 		if (this.severities.length === 0) {
 			return { 0: 'rgb(87,75,192)' };
 		} else {
-			let gradient: Gradient = {};
+			const gradient: Record<number, string> = {};
 			this.severities.forEach((severity) => {
-				// @ts-ignore
 				gradient[severity.min ?? 0] = severity.hex;
 			});
 			return gradient;
@@ -201,7 +199,7 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 				const correctSeverity = this.severities.find((value) => {
 					const newMin = value.min ?? Number.MIN_VALUE;
 					const newMax = value.max ?? Number.MAX_VALUE;
-					return consumption!.consumption! >= newMin && consumption!.consumption! < newMax;
+					return consumption.consumption! >= newMin && consumption.consumption! < newMax;
 				});
 				return correctSeverity?.hex ?? 'rgb(87,75,192)';
 			});

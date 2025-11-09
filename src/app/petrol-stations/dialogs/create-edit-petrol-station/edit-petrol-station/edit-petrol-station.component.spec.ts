@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { EditPetrolStationComponent } from './edit-petrol-station.component';
 
 describe('EditPetrolStationComponent', () => {
-  let component: EditPetrolStationComponent;
-  let fixture: ComponentFixture<EditPetrolStationComponent>;
+	let component: EditPetrolStationComponent;
+	let fixture: ComponentFixture<EditPetrolStationComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [EditPetrolStationComponent]
-    })
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [EditPetrolStationComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(EditPetrolStationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(EditPetrolStationComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

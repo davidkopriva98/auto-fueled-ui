@@ -1,4 +1,5 @@
 import { Directive, input } from '@angular/core';
+
 import { Gap } from '../types/gap.type';
 
 @Directive()

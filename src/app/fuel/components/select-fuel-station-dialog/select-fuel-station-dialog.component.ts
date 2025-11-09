@@ -1,10 +1,10 @@
-import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
-import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
-import { MatButtonModule } from '@angular/material/button';
-
+import { Component, inject } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatRadioModule } from '@angular/material/radio';
+
+import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
 
 @Component({
 	selector: 'app-select-fuel-station-dialog',
@@ -13,7 +13,9 @@ import { MatRadioModule } from '@angular/material/radio';
 	imports: [MatDialogModule, MatRadioModule, ReactiveFormsModule, FormsModule, MatButtonModule],
 })
 export class SelectFuelStationDialogComponent {
-	selectedStation?: NearestFuelPrices;
+	data = inject<{
+    nearestStations: NearestFuelPrices[];
+}>(MAT_DIALOG_DATA);
 
-	constructor(@Inject(MAT_DIALOG_DATA) public data: { nearestStations: NearestFuelPrices[] }) {}
+	selectedStation?: NearestFuelPrices;
 }

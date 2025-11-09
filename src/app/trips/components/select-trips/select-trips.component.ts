@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, model, output } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { Trip } from '../../entities/trip';
 import { TripsRestApiService } from '../../services/trips-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { SelectTripCardHolderComponent } from '../select-trip-card-holder/select-trip-card-holder.component';
 
 @Component({

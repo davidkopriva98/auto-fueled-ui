@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { TyreType } from '../../helpers/tyre-type';
 import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+
+import { TyreType } from '../../helpers/tyre-type';
 
 @Component({
 	selector: 'app-tyre-icon',

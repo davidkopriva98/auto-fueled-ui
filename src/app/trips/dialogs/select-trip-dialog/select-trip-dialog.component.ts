@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Trip } from '../../entities/trip';
+import { MatButton } from '@angular/material/button';
 import {
 	MatDialogActions,
 	MatDialogClose,
@@ -7,23 +7,23 @@ import {
 	MatDialogRef,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-
-import { MatButton } from '@angular/material/button';
-import { SelectTripsComponent } from '../../components/select-trips/select-trips.component';
-import { TripDescriptionsHelper } from '../../helpers/trip-descriptions.helper';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+
+import { SelectTripsComponent } from '../../components/select-trips/select-trips.component';
+import { Trip } from '../../entities/trip';
+import { TripDescriptionsHelper } from '../../helpers/trip-descriptions.helper';
 
 @Component({
 	selector: 'app-select-trip-dialog',
 	imports: [
-    MatDialogTitle,
-    MatDialogContent,
-    MatDialogActions,
-    MatButton,
-    MatDialogClose,
-    SelectTripsComponent,
-    MatProgressSpinner
-],
+		MatDialogTitle,
+		MatDialogContent,
+		MatDialogActions,
+		MatButton,
+		MatDialogClose,
+		SelectTripsComponent,
+		MatProgressSpinner,
+	],
 	templateUrl: './select-trip-dialog.component.html',
 	styleUrl: './select-trip-dialog.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

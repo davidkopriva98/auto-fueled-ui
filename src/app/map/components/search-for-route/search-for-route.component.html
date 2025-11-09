@@ -16,7 +16,11 @@
 			<mat-icon> more_vert</mat-icon>
 		</button>
 		<mat-menu #moreOptions="matMenu">
-			<button (click)="getGpsLocation(true, false)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
+			<button
+				(click)="getGpsLocation(true, false)"
+				[disabled]="gpsDisabled() || gettingLocation()"
+				mat-menu-item
+				type="button">
 				<mat-icon>
 					@if (gpsDisabled()) {
 						gps_not_fixed
@@ -26,7 +30,11 @@
 				</mat-icon>
 				Trenutna lokacija kot štart
 			</button>
-			<button (click)="getGpsLocation(false, true)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
+			<button
+				(click)="getGpsLocation(false, true)"
+				[disabled]="gpsDisabled() || gettingLocation()"
+				mat-menu-item
+				type="button">
 				<mat-icon>
 					@if (gpsDisabled()) {
 						gps_not_fixed
@@ -37,7 +45,11 @@
 				Trenutna lokacija kot cilj
 			</button>
 			@if (enableWaypoint()) {
-				<button (click)="getGpsLocation(false, false)" [disabled]="gpsDisabled() || gettingLocation()" mat-menu-item>
+				<button
+					(click)="getGpsLocation(false, false)"
+					[disabled]="gpsDisabled() || gettingLocation()"
+					mat-menu-item
+					type="button">
 					<mat-icon>
 						@if (gpsDisabled()) {
 							gps_not_fixed
@@ -47,12 +59,12 @@
 					</mat-icon>
 					Trenutna lokacija kot vmesna točka
 				</button>
-				<button (click)="locationCleared.emit(TapLocation.WAY_POINT)" mat-menu-item>
+				<button (click)="locationCleared.emit(TapLocation.WAY_POINT)" mat-menu-item type="button">
 					<mat-icon>cancel</mat-icon>
 					Odstrani vmesno točko
 				</button>
 			} @else {
-				<button (click)="enableWaypoint.set(true)" mat-menu-item>
+				<button (click)="enableWaypoint.set(true)" mat-menu-item type="button">
 					<mat-icon>add_circle</mat-icon>
 					Dodaj vmesno točko
 				</button>
@@ -60,10 +72,10 @@
 		</mat-menu>
 	</div>
 	@if (enableWaypoint()) {
-		<div id="waypoint" @fadeInExpand @fadeOutCollapse>
+		<div @fadeInExpand @fadeOutCollapse id="waypoint">
 			<img alt="Map marker" height="64" ngSrc="/assets/icons/location-pin-blue.png" width="64" />
 			<mat-form-field class="small-input no-error-no-hint">
-				<input placeholder="Vmesna lokacija" formControlName="waypoint" matInput #waypoint />
+				<input #waypoint formControlName="waypoint" matInput placeholder="Vmesna lokacija" />
 				<button
 					(click)="geoSearch(TapLocation.WAY_POINT)"
 					[disabled]="waypoint.value.length <= 0"

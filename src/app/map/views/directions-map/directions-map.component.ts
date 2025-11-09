@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -7,28 +8,28 @@ import {
 	numberAttribute,
 	signal,
 } from '@angular/core';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { Location } from '@angular/common';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { OpenLayersMapRouteComponent } from '../../components/open-layers-map-route/open-layers-map-route.component';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 import { ReactiveFormsModule } from '@angular/forms';
-import { GHRoute, GHRouteBySpeed } from '../../entities/GHRoute';
-import { BehaviorSubject } from 'rxjs';
+import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
-import { fadeInOut, slideInOutV2 } from '../../../animations/animations';
-import { SearchForRouteComponent } from '../../components/search-for-route/search-for-route.component';
-import { Coordinate } from 'ol/coordinate';
-import { RouteToDrivingLocationsService } from '../../services/route-to-driving-locations.service';
-import { TapLocation } from '../../enums/tap-location';
-import { GeocodeSelectComponent } from '../../components/geocode-select/geocode-select.component';
-import { NominatimGeocode } from '../../entities/NominatimGeocode';
-import { RouteSelectComponent } from '../../components/route-select/route-select.component';
-import { PartRouteTypeSelectComponent } from '../../components/part-route-type-select/part-route-type-select.component';
-import { BaseComponent } from '../../../helpers/base-component';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { Coordinate } from 'ol/coordinate';
+import { BehaviorSubject } from 'rxjs';
+
+import { fadeInOut, slideInOutV2 } from '../../../animations/animations';
+import { BaseComponent } from '../../../helpers/base-component';
+import { GeocodeSelectComponent } from '../../components/geocode-select/geocode-select.component';
+import { OpenLayersMapRouteComponent } from '../../components/open-layers-map-route/open-layers-map-route.component';
+import { PartRouteTypeSelectComponent } from '../../components/part-route-type-select/part-route-type-select.component';
+import { RouteSelectComponent } from '../../components/route-select/route-select.component';
+import { SearchForRouteComponent } from '../../components/search-for-route/search-for-route.component';
+import { GHRoute, GHRouteBySpeed } from '../../entities/GHRoute';
+import { NominatimGeocode } from '../../entities/NominatimGeocode';
+import { TapLocation } from '../../enums/tap-location';
+import { RouteToDrivingLocationsService } from '../../services/route-to-driving-locations.service';
 
 @Component({
 	selector: 'app-directions-map',

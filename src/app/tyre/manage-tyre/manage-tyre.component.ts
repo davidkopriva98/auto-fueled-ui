@@ -1,34 +1,35 @@
-import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TyreForm } from '../entities/tyre-form';
-import { TyreType } from '../helpers/tyre-type';
-import { Tyre } from '../entities/tyre';
-import { UserService } from '../../services/user.service';
 import { KeyValuePipe, Location } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { TyreTypeFriendlyNamePipe } from '../pipes/tyre-type-friendly-name.pipe';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatOptionModule } from '@angular/material/core';
-import { MatSelectModule } from '@angular/material/select';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { Component, computed, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
-import { TyreLocationEnum } from '../helpers/tyre-location-enum';
-import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
+import { MatOptionModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { BaseComponent } from '../../helpers/base-component';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+
 import { collapse, expand, fadeInExpand, fadeOutCollapse } from '../../animations/animations';
 import { ITEMS_ANIMATION } from '../../animations/list-items.animation';
 import { costListAnimation } from '../../cost/animations/cost-list.animation';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { BaseComponent } from '../../helpers/base-component';
+import { UserService } from '../../services/user.service';
 import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { Gap } from '../../shared/types/gap.type';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
 import { AfNavbarService } from '../../shared/services/af-navbar.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Gap } from '../../shared/types/gap.type';
+import { Tyre } from '../entities/tyre';
+import { TyreForm } from '../entities/tyre-form';
+import { TyreLocationEnum } from '../helpers/tyre-location-enum';
+import { TyreType } from '../helpers/tyre-type';
+import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
+import { TyreTypeFriendlyNamePipe } from '../pipes/tyre-type-friendly-name.pipe';
 
 @Component({
 	selector: 'app-manage-tyre',
@@ -92,7 +93,9 @@ export class ManageTyreComponent extends BaseComponent {
 		});
 	}
 
-	saveTyre(): void {}
+	saveTyre(): void {
+		// Needs to be overridden
+	}
 
 	protected createTyreEntity(): Tyre {
 		return {

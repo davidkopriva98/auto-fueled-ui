@@ -8,9 +8,10 @@ import {
 	model,
 	output,
 } from '@angular/core';
+import { MatError } from '@angular/material/form-field';
+
 import { DrivingLocation } from '../../enums/driving-location';
 import { AfDrivingLocationComponent } from '../af-driving-location/af-driving-location.component';
-import { MatError } from '@angular/material/form-field';
 
 @Component({
 	selector: 'app-af-driving-locations',

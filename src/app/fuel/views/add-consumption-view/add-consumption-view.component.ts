@@ -1,3 +1,6 @@
+import { TextFieldModule } from '@angular/cdk/text-field';
+import { Location } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
 	Component,
 	computed,
@@ -10,50 +13,47 @@ import {
 	untracked,
 	viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ConsumptionAndStopForm } from '../../../entities/consumption-and-stop-form';
-import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
-import { Consumption } from '../../../entities/consumption';
-import { format, isSameHour } from 'date-fns';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { HttpErrorResponse } from '@angular/common/http';
-import { Location } from '@angular/common';
-import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Stop } from '../../../entities/stop';
-import { roundTo } from 'round-to';
-import { PetrolStation } from '../../../entities/petrol-station';
-import { Country } from '../../../entities/country';
-import { UserService } from '../../../services/user.service';
-import { CreateConsumption } from '../../../entities/create-consumption';
-import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
-import { fadeSlideInOut, slideVertical } from '../../../animations/animations';
-import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { TextFieldModule } from '@angular/cdk/text-field';
-import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
-import { InputLocationComponent } from '../../components/input-location/input-location.component';
-import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
-
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { InputDateComponent } from '../../../components/input-date/input-date.component';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { MatDialogModule } from '@angular/material/dialog';
-import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BaseComponent } from '../../../helpers/base-component';
-import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
-import { TripDescriptionsHelper } from '../../../trips/helpers/trip-descriptions.helper';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
-import { Gap } from '../../../shared/types/gap.type';
-import { AfNavbarService } from '../../../shared/services/af-navbar.service';
-import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { format, isSameHour } from 'date-fns';
+import { roundTo } from 'round-to';
+
+import { fadeSlideInOut, slideVertical } from '../../../animations/animations';
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { Consumption } from '../../../entities/consumption';
+import { ConsumptionAndStopForm } from '../../../entities/consumption-and-stop-form';
+import { Country } from '../../../entities/country';
+import { CreateConsumption } from '../../../entities/create-consumption';
+import { PetrolStation } from '../../../entities/petrol-station';
+import { Stop } from '../../../entities/stop';
+import { BaseComponent } from '../../../helpers/base-component';
 import { AllConsumptionService } from '../../../services/all-consumption.service';
+import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
+import { UserService } from '../../../services/user.service';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { AfNavbarService } from '../../../shared/services/af-navbar.service';
+import { Gap } from '../../../shared/types/gap.type';
+import { TripDescriptionsHelper } from '../../../trips/helpers/trip-descriptions.helper';
+import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
+import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
+import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
+import { InputLocationComponent } from '../../components/input-location/input-location.component';
+import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -171,7 +171,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveConsumption());
 
 		this.consumptionStopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
-			this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value!, new Date());
+			this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value, new Date());
 		});
 
 		effect(() => {
@@ -202,7 +202,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			};
 
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId(), newConsumptionEntity).subscribe({
-				next: (response) => {
+				next: () => {
 					this.allConsumptionService.consumptions.delete(this.vehicleId());
 					this.location.back();
 				},
@@ -304,7 +304,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 				}
 				setTimeout(() => this.loadingLatest.set(false));
 			},
-			error: (err) => {
+			error: () => {
 				//no data exists
 				//this.consumptionStopForm.controls.start.addValidators(Validators.required);
 				this.firstFuelling = true;
@@ -368,7 +368,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			sumTotalPrice += danglingStopsCostMap.reduce((sum, current) => sum + current);
 		}
 
-		let trip = this.consumptionStopForm.value.trip ?? 0;
+		const trip = this.consumptionStopForm.value.trip ?? 0;
 		let city = this.consumptionStopForm.value.cityDriving ?? undefined;
 		let rural = this.consumptionStopForm.value.ruralDriving ?? undefined;
 		let motorway = this.consumptionStopForm.value.motorwayDriving ?? undefined;

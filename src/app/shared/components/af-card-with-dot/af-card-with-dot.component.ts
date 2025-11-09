@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
-import { AfCardComponent } from '../af-card/af-card.component';
+
 import { AfCardPropertiesDirective } from '../../directives/af-card-properties.directive';
+import { AfCardComponent } from '../af-card/af-card.component';
 
 @Component({
 	selector: 'app-af-card-with-dot',

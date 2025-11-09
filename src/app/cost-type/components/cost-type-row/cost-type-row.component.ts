@@ -1,9 +1,10 @@
+import { TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { CostType } from '../../entities/cost-type';
+import { MatIconButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
-import { MatIconButton } from '@angular/material/button';
-import { TitleCasePipe } from '@angular/common';
+
+import { CostType } from '../../entities/cost-type';
 
 @Component({
 	selector: 'app-cost-type-row',

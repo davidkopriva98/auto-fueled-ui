@@ -1,4 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
 import {
 	MatDialogActions,
 	MatDialogClose,
@@ -6,20 +9,18 @@ import {
 	MatDialogRef,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-import { MatButton } from '@angular/material/button';
-import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatInput } from '@angular/material/input';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
-import { PetrolStationForm } from '../../../entities/petrol-station-form';
-import { PetrolStation } from '../../../entities/petrol-station';
 import { MatSnackBar } from '@angular/material/snack-bar';
+
+import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
+import { PetrolStation } from '../../../entities/petrol-station';
+import { PetrolStationForm } from '../../../entities/petrol-station-form';
+import { StoredFile } from '../../../entities/stored-file';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { UserService } from '../../../services/user.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
-import { StoredFile } from '../../../entities/stored-file';
 
 @Component({
 	selector: 'app-create-edit-petrol-station',
@@ -67,7 +68,9 @@ export class CreateEditPetrolStationComponent {
 		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.savePetrolStation());
 	}
 
-	savePetrolStation(): void {}
+	savePetrolStation(): void {
+		//Needs to be overridden
+	}
 
 	protected createPetrolStation(): void {
 		this.newPetrolStation = {

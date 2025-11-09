@@ -13,17 +13,17 @@
 	<span>Razdalja: {{ tripSum() }}km</span>
 	@if (trip().cityDriving) {
 		<div class="driven">
-			<img alt="City image" [loaderParams]="{ assets: true }" ngSrc="assets/icons/city.png" height="256" width="256" />
+			<img [loaderParams]="{ assets: true }" alt="City image" height="256" ngSrc="assets/icons/city.png" width="256" />
 			<span>{{ trip().cityDriving }}km</span>
 		</div>
 	}
 	@if (trip().ruralDriving) {
 		<div class="driven">
 			<img
-				alt="Rural image"
 				[loaderParams]="{ assets: true }"
-				ngSrc="assets/icons/hills.png"
+				alt="Rural image"
 				height="256"
+				ngSrc="assets/icons/hills.png"
 				width="256" />
 			<span>{{ trip().ruralDriving }}km</span>
 		</div>
@@ -31,20 +31,20 @@
 	@if (trip().motorwayDriving) {
 		<div class="driven">
 			<img
-				alt="Motorway image"
 				[loaderParams]="{ assets: true }"
-				ngSrc="assets/icons/motorway.png"
+				alt="Motorway image"
 				height="256"
+				ngSrc="assets/icons/motorway.png"
 				width="256" />
 			<span>{{ trip().motorwayDriving }}km</span>
 		</div>
 	}
 	@if (showActionButtons()) {
 		<div class="actions">
-			<button (click)="editClicked.emit()" mat-icon-button>
+			<button (click)="editClicked.emit()" mat-icon-button type="button">
 				<mat-icon>edit</mat-icon>
 			</button>
-			<button (click)="deleteClicked.emit()" mat-icon-button>
+			<button (click)="deleteClicked.emit()" mat-icon-button type="button">
 				<mat-icon>delete</mat-icon>
 			</button>
 		</div>

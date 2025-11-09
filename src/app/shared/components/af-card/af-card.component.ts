@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, ViewEncapsulation } from '@angular/core';
-import { AfCardPropertiesDirective } from '../../directives/af-card-properties.directive';
 import { RouterLink, UrlTree } from '@angular/router';
+
+import { AfCardPropertiesDirective } from '../../directives/af-card-properties.directive';
 
 @Component({
 	selector: 'app-af-card',
@@ -21,5 +22,6 @@ import { RouterLink, UrlTree } from '@angular/router';
 	},
 })
 export class AfCardComponent extends AfCardPropertiesDirective {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	readonly link = input<any[] | string | UrlTree | null | undefined>();
 }

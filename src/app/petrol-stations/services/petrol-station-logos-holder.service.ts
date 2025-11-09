@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
-import { StoredFile } from '../../entities/stored-file';
+
 import { PetrolStation } from '../../entities/petrol-station';
+import { StoredFile } from '../../entities/stored-file';
 
 @Injectable({
 	providedIn: 'root',

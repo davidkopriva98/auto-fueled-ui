@@ -1,21 +1,22 @@
+import { DecimalPipe, NgOptimizedImage } from '@angular/common';
 import { Component, computed, input } from '@angular/core';
-import { Consumption } from '../../../entities/consumption';
-import { Severity } from '../../../entities/severity';
-import { ConsumptionIconColour } from '../../helpers/consumption-icon-colour';
-import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
-import { StopInsetComponent } from '../stop-inset/stop-inset.component';
+import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { AlertComponent } from '../../../components/alert/alert.component';
-import { DecimalPipe, NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { MatCardModule } from '@angular/material/card';
 import { roundTo } from 'round-to';
-import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
-import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
-import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+
+import { AlertComponent } from '../../../components/alert/alert.component';
+import { Consumption } from '../../../entities/consumption';
+import { Severity } from '../../../entities/severity';
 import { StoredFile } from '../../../entities/stored-file';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
+import { ConsumptionIconColour } from '../../helpers/consumption-icon-colour';
+import { StopInsetComponent } from '../stop-inset/stop-inset.component';
 
 @Component({
 	selector: 'app-consumption-card',
@@ -37,7 +38,7 @@ import { StoredFile } from '../../../entities/stored-file';
 	],
 })
 export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective {
-	readonly consumptionInput = input.required<Consumption>({ alias: 'consumption' });
+	readonly consumption = input.required<Consumption>();
 	readonly prevConsumption = input<number | undefined>(undefined);
 	readonly sortDescending = input(true);
 	readonly severity = input<Severity[] | undefined>(undefined);
@@ -46,8 +47,8 @@ export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective
 
 	readonly paddingStyle = computed(() => `var(--af-gap-${this.padding()}`);
 
-	readonly consumption = computed(() => {
-		const consumption = this.consumptionInput();
+	readonly calculatedConsumption = computed(() => {
+		const consumption = this.consumption();
 		const stops = consumption.stopDtos;
 		stops.sort((a, b) => {
 			if (this.sortDescending()) {
@@ -57,8 +58,8 @@ export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective
 			}
 		});
 		stops.forEach((stop) => {
-			if (stop.petrolStationDto && this.petrolStations().has(stop.petrolStationDto!.id!)) {
-				stop.petrolStationDto!.image = this.petrolStations().get(stop.petrolStationDto!.id!);
+			if (stop.petrolStationDto && this.petrolStations().has(stop.petrolStationDto.id!)) {
+				stop.petrolStationDto.image = this.petrolStations().get(stop.petrolStationDto.id!);
 			}
 		});
 		consumption.stopDtos = stops;
@@ -66,26 +67,35 @@ export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective
 	});
 
 	readonly motorwayPercent = computed(() => {
-		if (this.consumption().motorwayDriving && this.consumption().tripKilometres) {
-			return roundTo((this.consumption().motorwayDriving! * 100) / this.consumption().tripKilometres!, 0);
+		if (this.calculatedConsumption().motorwayDriving && this.calculatedConsumption().tripKilometres) {
+			return roundTo(
+				(this.calculatedConsumption().motorwayDriving! * 100) / this.calculatedConsumption().tripKilometres!,
+				0,
+			);
 		}
 		return undefined;
 	});
 	readonly ruralPercent = computed(() => {
-		if (this.consumption().ruralDriving && this.consumption().tripKilometres) {
-			return roundTo((this.consumption().ruralDriving! * 100) / this.consumption().tripKilometres!, 0);
+		if (this.calculatedConsumption().ruralDriving && this.calculatedConsumption().tripKilometres) {
+			return roundTo(
+				(this.calculatedConsumption().ruralDriving! * 100) / this.calculatedConsumption().tripKilometres!,
+				0,
+			);
 		}
 		return undefined;
 	});
 	readonly cityPercent = computed(() => {
-		if (this.consumption().cityDriving && this.consumption().tripKilometres) {
-			return roundTo((this.consumption().cityDriving! * 100) / this.consumption().tripKilometres!, 0);
+		if (this.calculatedConsumption().cityDriving && this.calculatedConsumption().tripKilometres) {
+			return roundTo(
+				(this.calculatedConsumption().cityDriving! * 100) / this.calculatedConsumption().tripKilometres!,
+				0,
+			);
 		}
 		return undefined;
 	});
 
 	readonly consumptionColour = computed(() => {
-		return ConsumptionIconColour.getColour(this.severity(), this.consumption(), this.prevConsumption());
+		return ConsumptionIconColour.getColour(this.severity(), this.calculatedConsumption(), this.prevConsumption());
 	});
 	readonly odd = input.required<boolean>();
 }

@@ -3,7 +3,7 @@
 		<mat-icon>west</mat-icon>
 	</a>
 } @else if (backToPrev()) {
-	<button (click)="navLocation.back()" mat-icon-button>
+	<button (click)="navLocation.back()" mat-icon-button type="button">
 		<mat-icon>west</mat-icon>
 	</button>
 }
@@ -31,10 +31,11 @@
 <div class="spacer"></div>
 @if (saveButton()) {
 	<button
-		[disabled]="afNavbar.disableSaveButton()"
 		(click)="afNavbar.saveButtonClicked.emit()"
+		[disabled]="afNavbar.disableSaveButton()"
+		class="primary"
 		mat-raised-button
-		class="primary">
+		type="button">
 		Shrani
 	</button>
 } @else {
@@ -49,9 +50,9 @@
 	<a mat-menu-item routerLink="/petrol-station">Bencinske postaje</a>
 	<a mat-menu-item routerLink="/cost/type">Kategorije stroškov</a>
 	<a mat-menu-item routerLink="/trip">Shranjene poti</a>
-	<button (click)="openCreateNewVehicleDialog()" mat-menu-item>Novo vozilo</button>
+	<button (click)="openCreateNewVehicleDialog()" mat-menu-item type="button">Novo vozilo</button>
 	@if (selectedVehicleId()) {
-		<button (click)="openEditVehicleDialog()" mat-menu-item>Uredi vozilo</button>
+		<button (click)="openEditVehicleDialog()" mat-menu-item type="button">Uredi vozilo</button>
 	}
 	<div disabled mat-menu-item>
 		<span>Verzija: {{ frontVersion }} / {{ backVersion.value() }}</span>

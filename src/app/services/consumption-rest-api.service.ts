@@ -1,19 +1,20 @@
-import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Consumption } from '../entities/consumption';
-import { ConsumptionStatistics } from '../entities/consumption-statistics';
+
 import { environment } from '../../environments/environment';
-import { CreateConsumption } from '../entities/create-consumption';
-import { ConsumptionResponse } from '../entities/consumption-response';
+import { Consumption } from '../entities/consumption';
 import { ConsumptionBareBone } from '../entities/consumption-bare-bone';
+import { ConsumptionResponse } from '../entities/consumption-response';
+import { ConsumptionStatistics } from '../entities/consumption-statistics';
+import { CreateConsumption } from '../entities/create-consumption';
 import { ConsumptionAndStopEntity } from '../fuel/entities/consumption-and-stop-entity';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class ConsumptionRestApiService {
-	constructor(private http: HttpClient) {}
+	private http = inject(HttpClient);
 
 	getConsumptionById(vehicleId: number, consumptionId: number): Observable<Consumption> {
 		return this.http.get<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumptionId}`);
@@ -22,6 +23,8 @@ export class ConsumptionRestApiService {
 	getConsumptionStatistics(vehicleId: number): Observable<ConsumptionStatistics> {
 		return this.http.get<ConsumptionStatistics>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/statistics`);
 	}
+
+	getAllConsumptionsByVehicleIdUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/consumption`;
 
 	getAllConsumptionsByVehicleId(
 		vehicleId: number,
@@ -60,8 +63,8 @@ export class ConsumptionRestApiService {
 		);
 	}
 
-	deleteConsumption(vehicleId: number, consumptionId: number): Observable<HttpResponse<any>> {
-		return this.http.delete(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumptionId}`, {
+	deleteConsumption(vehicleId: number, consumptionId: number): Observable<HttpResponse<never>> {
+		return this.http.delete<never>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumptionId}`, {
 			observe: 'response',
 		});
 	}

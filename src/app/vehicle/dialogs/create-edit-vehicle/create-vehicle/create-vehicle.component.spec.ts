@@ -3,21 +3,20 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CreateVehicleComponent } from './create-vehicle.component';
 
 describe('CreateVehicleComponent', () => {
-  let component: CreateVehicleComponent;
-  let fixture: ComponentFixture<CreateVehicleComponent>;
+	let component: CreateVehicleComponent;
+	let fixture: ComponentFixture<CreateVehicleComponent>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [CreateVehicleComponent]
-    })
-    .compileComponents();
+	beforeEach(async () => {
+		await TestBed.configureTestingModule({
+			imports: [CreateVehicleComponent],
+		}).compileComponents();
 
-    fixture = TestBed.createComponent(CreateVehicleComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+		fixture = TestBed.createComponent(CreateVehicleComponent);
+		component = fixture.componentInstance;
+		fixture.detectChanges();
+	});
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+	it('should create', () => {
+		expect(component).toBeTruthy();
+	});
 });

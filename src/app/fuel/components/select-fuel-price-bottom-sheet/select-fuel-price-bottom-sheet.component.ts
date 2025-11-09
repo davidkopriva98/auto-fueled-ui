@@ -1,9 +1,9 @@
-import { Component, Inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
-import { FuelPrice } from '../../../entities/fuel-price';
 import { MatLineModule } from '@angular/material/core';
-
 import { MatListModule } from '@angular/material/list';
+
+import { FuelPrice } from '../../../entities/fuel-price';
 
 @Component({
 	selector: 'app-select-fuel-price-bottom-sheet',
@@ -12,10 +12,11 @@ import { MatListModule } from '@angular/material/list';
 	imports: [MatListModule, MatLineModule],
 })
 export class SelectFuelPriceBottomSheetComponent {
-	constructor(
-		private _bottomSheetRef: MatBottomSheetRef<SelectFuelPriceBottomSheetComponent>,
-		@Inject(MAT_BOTTOM_SHEET_DATA) public data: { prices: FuelPrice[] },
-	) {}
+	private _bottomSheetRef = inject<MatBottomSheetRef<SelectFuelPriceBottomSheetComponent>>(MatBottomSheetRef);
+	data = inject<{
+    prices: FuelPrice[];
+}>(MAT_BOTTOM_SHEET_DATA);
+
 
 	selectPrice(price: number): void {
 		this._bottomSheetRef.dismiss(price);

@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+
 import { environment } from '../../../environments/environment';
 import { Tyre } from '../entities/tyre';
 import { TyreResponse } from '../entities/tyre-response';
@@ -9,9 +10,9 @@ import { TyreResponse } from '../entities/tyre-response';
 	providedIn: 'root',
 })
 export class TyreRestApiService {
-	constructor(private http: HttpClient) {}
+	private http = inject(HttpClient);
 
-	getTyresUrl = (vehicleId: number)=> `${environment.apiUrl}/vehicle/${vehicleId}/tyre`;
+	getTyresUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/tyre`;
 
 	getTyres(vehicleId: number): Observable<TyreResponse> {
 		return this.http.get<TyreResponse>(`${environment.apiUrl}/vehicle/${vehicleId}/tyre`);

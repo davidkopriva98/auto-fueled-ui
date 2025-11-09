@@ -2,12 +2,12 @@
 <div class="content">
 	<div (fileDropped)="setFile($event)" appDragAndDrop class="drag-and-drop">
 		@if (selectedFile() === undefined) {
-			<button (click)="imageUpload.click()" class="tertiary" mat-raised-button>Izberite datoteko</button>
+			<button (click)="imageUpload.click()" class="tertiary" mat-raised-button type="button">Izberite datoteko</button>
 			<span>ali</span>
 			<span>povleci in spusti datoteko tukaj.</span>
 		} @else {
 			<span>{{ selectedFile()!.name }}</span>
-			<button (click)="removeFile()" class="tertiary" mat-raised-button>Odstrani datoteko</button>
+			<button (click)="removeFile()" class="tertiary" mat-raised-button type="button">Odstrani datoteko</button>
 		}
 		<input #imageUpload (change)="oldSetFile($event)" id="file-upload" type="file" />
 
@@ -17,6 +17,6 @@
 	</div>
 </div>
 <div class="actions">
-	<button (click)="bottomSheetRef.dismiss('false')" mat-button>Prekliči</button>
-	<button (click)="uploadFile()" cdkFocusInitial class="primary" mat-raised-button>Naloži</button>
+	<button (click)="bottomSheetRef.dismiss('false')" mat-button type="button">Prekliči</button>
+	<button (click)="uploadFile()" cdkFocusInitial class="primary" mat-raised-button type="button">Naloži</button>
 </div>

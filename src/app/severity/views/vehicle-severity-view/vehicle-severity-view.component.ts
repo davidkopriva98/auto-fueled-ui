@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -8,25 +9,25 @@ import {
 	numberAttribute,
 	signal,
 } from '@angular/core';
-import { Severity } from '../../../entities/severity';
-import { SeverityRestApiService } from '../../services/severity-rest-api.service';
-import { HttpErrorResponse } from '@angular/common/http';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MatDialogModule } from '@angular/material/dialog';
-import { ColourSeverityDialogComponent } from '../../dialogs/colour-severity-dialog/colour-severity-dialog.component';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { ColourCardComponent } from '../../components/colour-card/colour-card.component';
-import { QuickCreateSeverityDialogComponent } from '../../dialogs/quick-create-severity-dialog/quick-create-severity-dialog.component';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+
+import { Severity } from '../../../entities/severity';
 import { BaseComponent } from '../../../helpers/base-component';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { ColourCardComponent } from '../../components/colour-card/colour-card.component';
+import { ColourSeverityDialogComponent } from '../../dialogs/colour-severity-dialog/colour-severity-dialog.component';
+import { QuickCreateSeverityDialogComponent } from '../../dialogs/quick-create-severity-dialog/quick-create-severity-dialog.component';
+import { SeverityRestApiService } from '../../services/severity-rest-api.service';
 
 @Component({
 	selector: 'app-vehicle-severity-view',
@@ -46,7 +47,7 @@ import { AfDialogService } from '../../../shared/services/af-dialog.service';
 		AfNoDataComponent,
 	],
 	animations: [skeletonFadeOut],
-	host: { class: 'page-column' },
+	host: { class: 'selected-vehicle-page page-column' },
 })
 export class VehicleSeverityViewComponent extends BaseComponent {
 	readonly loading = signal(true);
@@ -86,7 +87,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	addNewColour(): void {
 		this.afDialog
 			.openDialog(ColourSeverityDialogComponent, {
-				data: { title: 'Dodaj novo barvo', vehicleId: this.vehicleId()! },
+				data: { title: 'Dodaj novo barvo', vehicleId: this.vehicleId() },
 			})
 			.afterClosed()
 			.subscribe((value) => {
@@ -100,7 +101,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	editColour(severity: Severity): void {
 		this.afDialog
 			.openDialog(ColourSeverityDialogComponent, {
-				data: { title: 'Uredi barvo', vehicleId: this.vehicleId()!, severity: severity },
+				data: { title: 'Uredi barvo', vehicleId: this.vehicleId(), severity: severity },
 			})
 			.afterClosed()
 			.subscribe((value) => {
@@ -114,7 +115,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	magicSeverity(): void {
 		this.afDialog
 			.openDialog(QuickCreateSeverityDialogComponent, {
-				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId()! },
+				data: { title: 'Hitro ustvari barvno lestvico', vehicleId: this.vehicleId() },
 				width: smallerDialogWidth,
 				minWidth: smallerDialogMinWidth,
 			})

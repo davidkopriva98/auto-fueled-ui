@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, ViewEncapsulation } from '@angular/core';
-import { AfSkeletonGridCardsComponent } from '../af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+
 import { AfGridComponent } from '../../af-grid/af-grid.component';
 import { AfSkeletonCardComponent } from '../af-skeleton-card/af-skeleton-card.component';
+import { AfSkeletonGridCardsComponent } from '../af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 
 @Component({
 	selector: 'app-af-skeleton-special-grid-cards',

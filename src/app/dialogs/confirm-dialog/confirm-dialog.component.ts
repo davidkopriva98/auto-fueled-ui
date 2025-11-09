@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButton } from '@angular/material/button';
 import {
 	MAT_DIALOG_DATA,
 	MatDialogActions,
@@ -7,7 +8,6 @@ import {
 	MatDialogRef,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-import { MatButton } from '@angular/material/button';
 
 @Component({
 	selector: 'app-confirm-dialog',
@@ -17,6 +17,6 @@ import { MatButton } from '@angular/material/button';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfirmDialogComponent {
-	public data = inject(MAT_DIALOG_DATA);
+	public data = inject<{ title: string; description: string }>(MAT_DIALOG_DATA);
 	public dialogRef = inject(MatDialogRef<ConfirmDialogComponent>);
 }

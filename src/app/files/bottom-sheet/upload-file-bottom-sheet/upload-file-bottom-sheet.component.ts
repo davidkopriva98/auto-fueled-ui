@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { MatButton } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { DragAndDropDirective } from '../../../directives/drag-and-drop.directive';
 import { FilesRestApiService } from '../../files-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 
 @Component({
 	selector: 'app-upload-file-bottom-sheet',
@@ -17,7 +18,7 @@ export class UploadFileBottomSheetComponent {
 	protected bottomSheetRef = inject(MatBottomSheetRef<UploadFileBottomSheetComponent>);
 	private filesApi = inject(FilesRestApiService);
 	private snackbar = inject(MatSnackBar);
-	private data = inject(MAT_BOTTOM_SHEET_DATA);
+	private data = inject<{ id: number; type: string }>(MAT_BOTTOM_SHEET_DATA);
 
 	oldSetFile(event: Event): void {
 		const element = event.currentTarget as HTMLInputElement;
@@ -36,8 +37,8 @@ export class UploadFileBottomSheetComponent {
 
 	uploadFile(): void {
 		if (this.selectedFile() !== undefined) {
-			this.filesApi.uploadFile(<File>this.selectedFile(), this.data.type, this.data.id).subscribe({
-				next: (value) => {
+			this.filesApi.uploadFile(this.selectedFile() as File, this.data.type, this.data.id).subscribe({
+				next: () => {
 					this.snackbar.open('Datoteka uspešno shranjena.', 'OK');
 					this.bottomSheetRef.dismiss('true');
 				},

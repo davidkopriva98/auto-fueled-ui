@@ -1,6 +1,7 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+
 import { environment } from '../../../environments/environment';
 import { Severity } from '../../entities/severity';
 
@@ -8,7 +9,7 @@ import { Severity } from '../../entities/severity';
 	providedIn: 'root',
 })
 export class SeverityRestApiService {
-	constructor(private http: HttpClient) {}
+	private http = inject(HttpClient);
 
 	getSeverities(vehicleId: number): Observable<Severity[]> {
 		return this.http.get<Severity[]>(`${environment.apiUrl}/vehicle/${vehicleId}/severity`);

@@ -1,3 +1,4 @@
+import { Location, TitleCasePipe } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -9,34 +10,34 @@ import {
 	Signal,
 	signal,
 } from '@angular/core';
-import { CostRestApiService } from '../../services/cost-rest-api.service';
-import { Cost } from '../../entities/cost';
-import { Location, TitleCasePipe } from '@angular/common';
-import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
-import { MatIcon } from '@angular/material/icon';
-import { CostImageService } from '../../services/cost-image.service';
-import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
-import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
-import { LatLong } from '../../../map/entities/lat-lon';
-import { collapse, expand } from '../../../animations/animations';
-import { FileName } from '../../../files/entities/file-name';
-import { FileCardComponent } from '../../../files/components/file-card/file-card.component';
-import { FilesRestApiService } from '../../../files/files-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { FileNamePipe } from '../../../files/pipes/file-name.pipe';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { RouterLink } from '@angular/router';
+
+import { collapse, expand } from '../../../animations/animations';
 import { ConfirmDialogComponent } from '../../../dialogs/confirm-dialog/confirm-dialog.component';
 import { UploadFileBottomSheetComponent } from '../../../files/bottom-sheet/upload-file-bottom-sheet/upload-file-bottom-sheet.component';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { CostServiceItemCardComponent } from '../../components/cost-service-item-card/cost-service-item-card.component';
+import { FileCardComponent } from '../../../files/components/file-card/file-card.component';
+import { FileName } from '../../../files/entities/file-name';
+import { FilesRestApiService } from '../../../files/files-rest-api.service';
+import { FileNamePipe } from '../../../files/pipes/file-name.pipe';
 import { BaseComponent } from '../../../helpers/base-component';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { MatAnchor, MatIconAnchor, MatIconButton } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
+import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
+import { LatLong } from '../../../map/entities/lat-lon';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
+import { CostServiceItemCardComponent } from '../../components/cost-service-item-card/cost-service-item-card.component';
+import { Cost } from '../../entities/cost';
+import { CostImageService } from '../../services/cost-image.service';
+import { CostRestApiService } from '../../services/cost-rest-api.service';
 
 @Component({
 	selector: 'app-cost-details-view',
@@ -56,6 +57,7 @@ import { AfDialogService } from '../../../shared/services/af-dialog.service';
 		AfLabelValueComponent,
 		AfTitleComponent,
 		MatIconAnchor,
+		MatButton,
 	],
 	templateUrl: './cost-details-view.component.html',
 	styleUrl: './cost-details-view.component.scss',
@@ -148,7 +150,7 @@ export class CostDetailsViewComponent extends BaseComponent {
 
 	private deleteFile(fileName: string): void {
 		this.filesApi.deleteFile(fileName).subscribe({
-			next: (value) => {
+			next: () => {
 				this.costFiles.update((oldValues) => oldValues.slice().filter((file) => file.name !== fileName));
 				this.snackbar.open(`Datoteka ${this.fileNamePipe.transform(fileName)} izbrisana`, 'OK');
 			},
@@ -160,7 +162,7 @@ export class CostDetailsViewComponent extends BaseComponent {
 	}
 
 	private getCostItem(): void {
-		this.costApi.getCost(this.vehicleId()!, this.costId()!).subscribe({
+		this.costApi.getCost(this.vehicleId(), this.costId()).subscribe({
 			next: (value) => {
 				if (value.status !== 204) {
 					this.cost.set(value.body?.costEntity ?? undefined);
