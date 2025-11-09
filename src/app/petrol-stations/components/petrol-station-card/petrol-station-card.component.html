@@ -1,22 +1,22 @@
 <app-af-card display="grid" id="petrol-station-card">
 	<span>{{ petrolStation().brand }}</span>
 	<div id="buttons">
-		<button (click)="openEditDialog()" mat-icon-button>
+		<button (click)="openEditDialog()" mat-icon-button type="button">
 			<mat-icon>edit</mat-icon>
 		</button>
-		<button disabled mat-icon-button>
+		<button disabled mat-icon-button type="button">
 			<mat-icon>delete</mat-icon>
 		</button>
 	</div>
 	@if (petrolStation().image) {
 		<div id="img-wrapper">
 			<img
+				[height]="imgHeight()"
 				[ngSrc]="petrolStation().image!.url"
+				[width]="imgWidth()"
 				alt="Brand picture."
 				placeholder
-				sizes="10wv,20wv,30wv,40wv,50vw"
-				[height]="imgHeight()"
-				[width]="imgWidth()" />
+				sizes="10wv,20wv,30wv,40wv,50vw" />
 		</div>
 	}
 </app-af-card>

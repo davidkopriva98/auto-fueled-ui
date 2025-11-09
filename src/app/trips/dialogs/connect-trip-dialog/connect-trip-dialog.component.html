@@ -10,8 +10,13 @@
 		[(loading)]="loading" />
 </div>
 <div class="af-dialog-actions" mat-dialog-actions>
-	<button [matDialogClose]="undefined" mat-button>Prekliči</button>
-	<button (click)="useSelectedTrips()" [disabled]="selectedTrips.size < 1" class="primary" mat-raised-button>
+	<button [matDialogClose]="undefined" mat-button type="button">Prekliči</button>
+	<button
+		(click)="useSelectedTrips()"
+		[disabled]="selectedTrips.size < 1"
+		class="primary"
+		mat-raised-button
+		type="button">
 		Uporabi
 	</button>
 </div>

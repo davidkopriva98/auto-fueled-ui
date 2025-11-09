@@ -1,13 +1,14 @@
-import { booleanAttribute, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
-import { Stop } from '../../../entities/stop';
-import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
 import { DecimalPipe, NgOptimizedImage, UpperCasePipe } from '@angular/common';
+import { booleanAttribute, Component, computed, inject, input, ViewEncapsulation } from '@angular/core';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+
+import { Stop } from '../../../entities/stop';
+import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { DeviceSizeService } from '../../../services/device-size.service';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
-import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 
 @Component({
 	selector: 'app-stop-inset',

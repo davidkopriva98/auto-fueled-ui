@@ -3,10 +3,10 @@
 	@if (isLoading()) {
 		<app-af-skeleton-grid-cards
 			@skeletonFadeOut
-			applyMainGridArea
-			numOfLines="2"
 			[gridTemplateColumns]="gridColumns()"
 			[padding]="gridPadding()"
+			applyMainGridArea
+			numOfLines="2"
 			skeletonHeight="100" />
 	}
 	<app-af-grid
@@ -16,9 +16,9 @@
 		gridAutoRows="min-content">
 		@for (costType of costTypes(); track costType.id) {
 			<app-cost-type-row
-				[costType]="costType"
 				(delete)="deleteCostType(costType.id!)"
-				(edit)="editCostType(costType)" />
+				(edit)="editCostType(costType)"
+				[costType]="costType" />
 		} @empty {
 			<app-af-no-data
 				[unlimitedWidth]="!this.deviceSize.isHandset()"
@@ -30,11 +30,11 @@
 	</app-af-grid>
 </app-af-card>
 @if (deviceSize.isHandset()) {
-	<button (click)="addCostType()" class="fixed-br primary" mat-mini-fab>
+	<button (click)="addCostType()" class="fixed-br primary" mat-mini-fab type="button">
 		<mat-icon>add</mat-icon>
 	</button>
 } @else {
-	<button (click)="addCostType()" class="fixed-br primary" mat-fab>
+	<button (click)="addCostType()" class="fixed-br primary" mat-fab type="button">
 		<mat-icon>add</mat-icon>
 	</button>
 }

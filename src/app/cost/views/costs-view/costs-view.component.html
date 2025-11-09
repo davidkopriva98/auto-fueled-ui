@@ -1,22 +1,22 @@
 @if (isLoading()) {
 	<app-af-skeleton-special-grid-cards
-		[padding]="gridPadding()"
 		@skeletonFadeOut
+		[padding]="gridPadding()"
 		applyMainGridArea
-		numOfLines="4"
 		gridTemplateColumns="1fr"
+		numOfLines="4"
 		skeletonHeight="auto" />
 }
 
 <app-af-grid #costGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	@for (cost of costs(); track cost.id) {
 		<app-cost-card
+			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
+			[cost]="cost"
+			[displayAsService]="onlyServices()"
 			[odd]="$odd"
 			[padding]="gridPadding()"
-			[displayAsService]="onlyServices()"
-			class="cost-card"
-			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
-			[cost]="cost" />
+			class="cost-card" />
 	} @empty {
 		@if (allCostsCount() === 0 || (this.onlyServices() && allCostsFilters.search.getValue() === '')) {
 			<app-af-no-data
@@ -38,17 +38,17 @@
 	}
 </app-af-grid>
 @if (deviceSize.isHandset()) {
-	<button (click)="createNew()" class="fixed-br primary" mat-mini-fab>
+	<button (click)="createNew()" class="fixed-br primary" mat-mini-fab type="button">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</button>
 } @else {
-	<button (click)="createNew()" class="fixed-br primary" mat-fab>
+	<button (click)="createNew()" class="fixed-br primary" mat-fab type="button">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</button>
 }
 <ng-template #addButton>
 	@if (isChristmasTime()) {
-		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+		<img alt="Add" height="32" ngSrc="../../../../assets/icons/santa-claus-sled.png" priority="" width="32" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}

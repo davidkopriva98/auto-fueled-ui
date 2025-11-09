@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, numberAttribute, output } from '@angular/core';
-import { LocationsComponent } from '../../../fuel/components/locations/locations.component';
+import { MatIconAnchor, MatIconButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
-import { MatIconAnchor, MatIconButton } from '@angular/material/button';
-import { Trip } from '../../entities/trip';
 import { RouterLink } from '@angular/router';
+
+import { LocationsComponent } from '../../../fuel/components/locations/locations.component';
+import { Trip } from '../../entities/trip';
 
 @Component({
 	selector: 'app-basic-trip-card',

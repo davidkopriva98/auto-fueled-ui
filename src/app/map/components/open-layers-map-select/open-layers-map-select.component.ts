@@ -1,11 +1,12 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, output } from '@angular/core';
-import { Feature, MapBrowserEvent } from 'ol';
-import { fromLonLat, toLonLat } from 'ol/proj';
-import { Point } from 'ol/geom';
-import { toStringXY } from 'ol/coordinate';
-import { GenericMap } from '../generic-map';
 import { NgOptimizedImage } from '@angular/common';
+import { AfterViewInit, ChangeDetectionStrategy, Component, output } from '@angular/core';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { Feature, MapBrowserEvent } from 'ol';
+import { toStringXY } from 'ol/coordinate';
+import { Point } from 'ol/geom';
+import { fromLonLat, toLonLat } from 'ol/proj';
+
+import { GenericMap } from '../generic-map';
 
 @Component({
 	selector: 'app-open-layers-map-select',
@@ -15,7 +16,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OpenLayersMapSelectComponent extends GenericMap implements AfterViewInit {
-	selectedLatLon = output<string[]>();
+	selectedLatLon = output<[string, string]>();
 
 	private targetIconFeature?: Feature<Point>;
 
@@ -31,7 +32,7 @@ export class OpenLayersMapSelectComponent extends GenericMap implements AfterVie
 		});
 	}
 
-	protected override clickListener = (event: MapBrowserEvent<any>) => {
+	protected override clickListener = (event: MapBrowserEvent<UIEvent>) => {
 		const clickedCoordinate = toLonLat(event.coordinate);
 
 		if (this.targetIconFeature) {
@@ -41,9 +42,10 @@ export class OpenLayersMapSelectComponent extends GenericMap implements AfterVie
 		this.targetIconFeature = new Feature({
 			geometry: new Point(fromLonLat(clickedCoordinate)),
 		});
-		this.targetIconFeature!.setStyle(this.targetIconStyle);
-		this.iconVectorSource?.addFeature(this.targetIconFeature!);
+		this.targetIconFeature.setStyle(this.targetIconStyle);
+		this.iconVectorSource?.addFeature(this.targetIconFeature);
 
-		this.selectedLatLon.emit(toStringXY(clickedCoordinate, 6).split(','));
+		const splitXY = toStringXY(clickedCoordinate, 6).split(',');
+		this.selectedLatLon.emit([splitXY[0], splitXY[1]]);
 	};
 }

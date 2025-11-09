@@ -1,13 +1,16 @@
-import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Trip } from '../entities/trip';
+
 import { environment } from '../../../environments/environment';
+import { Trip } from '../entities/trip';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class TripsRestApiService {
+	getAllTripsUrl = `${environment.apiUrl}/trip`;
+	getAllTripLocationsUrl = `${environment.apiUrl}/trip/locations`;
 	private http = inject(HttpClient);
 
 	getAllTrips(location?: string): Observable<HttpResponse<Trip[]>> {

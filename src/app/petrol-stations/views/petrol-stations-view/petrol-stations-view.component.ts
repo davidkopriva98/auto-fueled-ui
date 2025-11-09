@@ -1,24 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
-import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Location } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { PetrolStationCardComponent } from '../../components/petrol-station-card/petrol-station-card.component';
+import { HttpErrorResponse, httpResource } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { BaseComponent } from '../../../helpers/base-component';
-import { rxResource } from '@angular/core/rxjs-interop';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { take } from 'rxjs';
+
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
+import { PetrolStation } from '../../../entities/petrol-station';
+import { BaseComponent } from '../../../helpers/base-component';
+import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
+import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
-import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';
-import { take } from 'rxjs';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
-import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { PetrolStationCardComponent } from '../../components/petrol-station-card/petrol-station-card.component';
+import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';
 import { PetrolStationLogosHolderService } from '../../services/petrol-station-logos-holder.service';
 
 @Component({
@@ -46,9 +47,9 @@ export class PetrolStationsViewComponent extends BaseComponent {
 	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private location = inject(Location);
-	private readonly petrolStationsResource = rxResource({
-		loader: () => this.petrolStationApi.getAllPetrolStations(),
-	});
+	private readonly petrolStationsResource = httpResource<PetrolStation[]>(
+		() => this.petrolStationApi.getAllPetrolStationsUrl,
+	);
 	readonly petrolStations = computed(() => {
 		if (this.petrolStationsResource.hasValue()) {
 			return this.petrolStationsResource.value() ?? [];

@@ -1,3 +1,6 @@
+import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
+import { HttpParams, httpResource, HttpResourceRequest } from '@angular/common/http';
 import {
 	afterRenderEffect,
 	ChangeDetectionStrategy,
@@ -14,39 +17,38 @@ import {
 	untracked,
 	viewChild,
 } from '@angular/core';
-import { Vehicle } from '../../../entities/vehicle';
-import { Severity } from '../../../entities/severity';
-import { PetrolStation } from '../../../entities/petrol-station';
-import { debounceTime, fromEvent, of } from 'rxjs';
-import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
-import { StopRestApiService } from '../../../services/stop-rest-api.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { DefaultSortService } from '../../../services/default-sort.service';
-import { AllConsumptionService } from '../../../services/all-consumption.service';
-import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
-import { CommunicatorService } from '../../services/communicator.service';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { isChristmasTime } from '../../../helpers/christmas-time';
-import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BaseComponent } from '../../../helpers/base-component';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { debounceTime, fromEvent } from 'rxjs';
+
 import { Consumption } from '../../../entities/consumption';
-import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
-import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
-import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
-import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
-import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
-import { CdkConnectedOverlay, CdkOverlayOrigin } from '@angular/cdk/overlay';
-import { TripsOverlayComponent } from '../../../trips/overlays/trips-overlay/trips-overlay.component';
-import { httpResource } from '@angular/common/http';
+import { ConsumptionResponse } from '../../../entities/consumption-response';
+import { PetrolStation } from '../../../entities/petrol-station';
+import { Severity } from '../../../entities/severity';
 import { Stop } from '../../../entities/stop';
+import { Vehicle } from '../../../entities/vehicle';
+import { BaseComponent } from '../../../helpers/base-component';
+import { isChristmasTime } from '../../../helpers/christmas-time';
+import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { AllConsumptionService } from '../../../services/all-consumption.service';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
+import { DefaultSortService } from '../../../services/default-sort.service';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
+import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
+import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { TripsOverlayComponent } from '../../../trips/overlays/trips-overlay/trips-overlay.component';
+import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 import { DanglingStopsOverlayComponent } from '../../overlays/dangling-stops-overlay/dangling-stops-overlay.component';
+import { CommunicatorService } from '../../services/communicator.service';
 
 @Component({
 	selector: 'app-all-consumptions-view',
@@ -82,7 +84,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	readonly vehicle = input.required<Vehicle>();
 	readonly sortDescending = signal(true);
 	readonly consumptions = signal<Consumption[]>([]);
-	protected internalScrollPosition: number = 0;
+	protected internalScrollPosition = 0;
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
 	protected petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
@@ -112,29 +114,33 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 		return [];
 	});
 	private readonly pageRendered = signal(false);
-	private readonly requestParams = computed(() => {
+	/*private readonly requestParams = computed(() => {
 		return {
 			page: this.page(),
 			pageSize: this.pageSize(),
 			sort: this.defaultSort.defaultSort(),
 			pageRendered: this.pageRendered(),
 		};
-	});
-	private readonly consumptionResource = rxResource({
-		request: () => this.requestParams(),
-		loader: (params) => {
-			if (this.pageRendered() && !this.skipFetch) {
-				return this.consumptionRestApi.getAllConsumptionsByVehicleId(
-					this.vehicleId(),
-					params.request.sort,
-					params.request.page,
-					params.request.pageSize,
-				);
+	});*/
+	private readonly consumptionResourceRequest = computed<HttpResourceRequest | undefined>(() => {
+		let params = new HttpParams().append('sortDirection', this.defaultSort.defaultSort());
+		if (this.page() !== undefined) {
+			params = params.append('page', this.page());
+			if (this.pageSize() !== undefined) {
+				params = params.append('pageSize', this.pageSize());
 			}
+		}
+		if (this.pageRendered() && !this.skipFetch) {
+			return {
+				url: this.consumptionRestApi.getAllConsumptionsByVehicleIdUrl(this.vehicleId()),
+				params: params,
+			};
+		} else {
 			this.skipFetch = false;
-			return of(undefined);
-		},
+			return undefined;
+		}
 	});
+	private readonly consumptionResource = httpResource<ConsumptionResponse>(this.consumptionResourceRequest);
 	private readonly firstLoading = signal(true);
 	readonly isLoading: Signal<boolean> = computed(
 		() => (this.consumptionResource.isLoading() && this.firstLoading()) || this.danglingStopsResource.isLoading(),
@@ -172,18 +178,18 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 
 			console.debug(this.consumptionGrid());
 			if (this.consumptionGrid()) {
-				fromEvent(this.consumptionGrid()!.nativeElement, 'scroll')
+				const rawElement = this.consumptionGrid()!.nativeElement as HTMLElement;
+				fromEvent(rawElement, 'scroll')
 					.pipe(takeUntilDestroyed(this.destroy), debounceTime(150))
 					.subscribe(() => {
-						const scrollPosition = this.consumptionGrid()!.nativeElement.scrollTop;
-						const scrollWindow =
-							this.consumptionGrid()!.nativeElement.scrollHeight - this.consumptionGrid()!.nativeElement.offsetHeight;
-						this.internalScrollPosition = this.consumptionGrid()!.nativeElement.scrollTop;
+						const scrollPosition = rawElement.scrollTop;
+						const scrollWindow = rawElement.scrollHeight - rawElement.offsetHeight;
+						this.internalScrollPosition = rawElement.scrollTop;
 
 						//when we restore consumptions we can't set count
 						const consmpCount =
 							this.consumptionCount() < this.consumptions().length
-								? this.allConsumptionService.consumptionsCount.get(this.vehicleId()) ?? 0
+								? (this.allConsumptionService.consumptionsCount.get(this.vehicleId()) ?? 0)
 								: this.consumptionCount();
 
 						//Load new page if possible when 65% is scrolled
@@ -211,9 +217,9 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 			);
 			if (untracked(() => this.pageRendered())) {
 				untracked(() => {
-					if (this.requestParams().sort === 'ASCENDING' && this.firstLoad) {
+					if (this.defaultSort.defaultSort() === 'ASCENDING' && this.firstLoad) {
 						setTimeout(() => this.scrollBottom(this.previousScrollPosition));
-					} else if (this.requestParams().sort === 'DESCENDING' && this.firstLoad) {
+					} else if (this.defaultSort.defaultSort() === 'DESCENDING' && this.firstLoad) {
 						setTimeout(() => this.scrollTop(this.previousScrollPosition));
 					}
 					this.firstLoad = false;

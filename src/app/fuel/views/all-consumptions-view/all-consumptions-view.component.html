@@ -1,19 +1,19 @@
 @if (isLoading()) {
 	<app-af-skeleton-special-grid-cards
-		[padding]="gridPadding()"
 		@skeletonFadeOut
+		[padding]="gridPadding()"
 		applyMainGridArea
-		numOfLines="4"
 		gridTemplateColumns="1fr"
+		numOfLines="4"
 		skeletonHeight="auto" />
 }
 <app-af-grid #consumptionGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	@for (fuel of consumptions(); track fuel.id) {
 		<app-consumption-card
-			[odd]="$odd"
-			[padding]="gridPadding()"
 			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
 			[consumption]="fuel"
+			[odd]="$odd"
+			[padding]="gridPadding()"
 			[petrolStations]="petrolStationLogosHolder.getAll()"
 			[prevConsumption]="getConsumptionByIndex($index)"
 			[severity]="severities()"
@@ -50,7 +50,7 @@
 			cdkConnectedOverlayHasBackdrop
 			cdkConnectedOverlayHeight="calc(80vh - 122px)"
 			cdkConnectedOverlayPanelClass="af-popover">
-			<app-dangling-stops-overlay [vehicleId]="vehicleId()" [danglingStops]="danglingStops()" />
+			<app-dangling-stops-overlay [danglingStops]="danglingStops()" [vehicleId]="vehicleId()" />
 		</ng-template>
 	}
 	<button
@@ -80,14 +80,14 @@
 			<ng-template [ngTemplateOutlet]="addButton" />
 		</button>
 	} @else {-->
-	<button (click)="openBottomSheet()" class="primary" mat-fab>
+	<button (click)="openBottomSheet()" class="primary" mat-fab type="button">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</button>
 	<!--}-->
 </div>
 <ng-template #addButton>
 	@if (isChristmasTime()) {
-		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+		<img alt="Add" height="32" ngSrc="../../../../assets/icons/santa-claus-sled.png" priority="" width="32" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}

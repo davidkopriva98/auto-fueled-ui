@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { CostItem } from '../../entities/cost-item';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { CostItem } from '../../entities/cost-item';
 
 @Component({
 	selector: 'app-cost-item-card',

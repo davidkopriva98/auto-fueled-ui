@@ -8,7 +8,9 @@
 				<mat-form-field>
 					<mat-label>{{ strings().nameLabel }}</mat-label>
 					<input #name [placeholder]="strings().namePlaceholder" formControlName="name" matInput required />
-					<mat-error *ngIf="costForm.controls.name.invalid">Ime je obvezno.</mat-error>
+					@if (costForm.controls.name.invalid) {
+						<mat-error>Ime je obvezno.</mat-error>
+					}
 					<mat-hint [align]="'end'">{{ name.value.length }}/ 255</mat-hint>
 				</mat-form-field>
 			</app-af-card>
@@ -53,7 +55,9 @@
 							<mat-option [value]="type">{{ type.name | titlecase }}</mat-option>
 						}
 					</mat-select>
-					<mat-error *ngIf="costForm.controls.costType.invalid">Tip je obvezen.</mat-error>
+					@if (costForm.controls.costType.invalid) {
+						<mat-error>Tip je obvezen.</mat-error>
+					}
 				</mat-form-field>
 				<mat-form-field>
 					<mat-label>Cena</mat-label>

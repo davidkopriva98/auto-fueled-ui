@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
-import { FileNamePipe } from '../../pipes/file-name.pipe';
 import { MatIconButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
-import { FilesRestApiService } from '../../files-rest-api.service';
-import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { MatRipple } from '@angular/material/core';
+import { MatIcon } from '@angular/material/icon';
+
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { FilesRestApiService } from '../../files-rest-api.service';
+import { FileNamePipe } from '../../pipes/file-name.pipe';
 
 @Component({
 	selector: 'app-file-card',

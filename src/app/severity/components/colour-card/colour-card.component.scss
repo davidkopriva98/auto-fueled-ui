@@ -8,8 +8,8 @@
 }
 
 .severity-colour {
-	border-bottom-left-radius: var(--mdc-elevated-card-container-shape, var(--mdc-shape-medium, 4px));
-	border-top-left-radius: var(--mdc-elevated-card-container-shape, var(--mdc-shape-medium, 4px));
+	border-bottom-left-radius: var(--mat-card-elevated-container-shape, var(--mat-shape-medium, 4px));
+	border-top-left-radius: var(--mat-card-elevated-container-shape, var(--mat-shape-medium, 4px));
 }
 
 .severity-content {

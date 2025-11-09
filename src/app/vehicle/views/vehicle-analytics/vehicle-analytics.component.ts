@@ -1,20 +1,21 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
-import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
-import { Vehicle } from '../../../entities/vehicle';
-import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 import { DecimalPipe, Location, NgOptimizedImage } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+
+import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
+import { Vehicle } from '../../../entities/vehicle';
 import { BaseComponent } from '../../../helpers/base-component';
+import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 
 @Component({
 	selector: 'app-vehicle-analytics',

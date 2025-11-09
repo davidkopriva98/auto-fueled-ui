@@ -18,10 +18,6 @@ export const fuelRoutes: Routes = [
 			severities: severityResolver,
 			vehicle: vehicleResolver,
 		},
-		data: {
-			title: 'Poraba goriva',
-			cache: false,
-		},
 	},
 	{
 		path: 'fuel/:consumptionId',
@@ -33,17 +29,6 @@ export const fuelRoutes: Routes = [
 		resolve: {
 			consumption: consumptionResolver,
 		},
-		data: {
-			resetCache: [
-				'Dodajanje tankanja - Autofueled',
-				'Dodajanje porabe - Autofueled',
-				'Uredi tankanje - Autofueled',
-				'Urejanje lokacije in načina vožnje',
-				'Urejanje lokacije vožnje',
-				'Urejanje kilometrov',
-			],
-			title: 'Podrobnosti porabe',
-		},
 	},
 ];
 
@@ -53,11 +38,6 @@ export const createFuelRoutes: Routes = [
 		loadComponent: () =>
 			import('./views/add-consumption-view/add-consumption-view.component').then((m) => m.AddConsumptionViewComponent),
 		title: 'Dodajanje porabe - Autofueled',
-		data: {
-			cache: false,
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
-			title: 'Dodajanje porabe',
-		},
 	},
 	{
 		path: 'fuel/partial',
@@ -66,11 +46,6 @@ export const createFuelRoutes: Routes = [
 				(m) => m.AddVehicleStopComponent,
 			),
 		title: 'Dodajanje tankanja - Autofueled',
-		data: {
-			cache: false,
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
-			title: 'Dodajanje tankanja',
-		},
 	},
 ];
 
@@ -83,10 +58,6 @@ export const editFuelRoutes: Routes = [
 		resolve: {
 			consumption: consumptionResolver,
 		},
-		data: {
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
-			title: 'Urejanje kilometrov',
-		},
 	},
 	{
 		path: 'fuel/:consumptionId/driving',
@@ -98,10 +69,6 @@ export const editFuelRoutes: Routes = [
 		resolve: {
 			consumption: consumptionResolver,
 		},
-		data: {
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
-			title: 'Urejanje lokacije in načina vožnje',
-		},
 	},
 	{
 		path: 'fuel/:consumptionId/stop/:stopId',
@@ -110,11 +77,6 @@ export const editFuelRoutes: Routes = [
 				(m) => m.EditVehicleStopComponent,
 			),
 		title: 'Uredi tankanje - Autofueled',
-		data: {
-			cache: false,
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled', 'Podrobnosti porabe - Autofueled'],
-			title: 'Uredi tankanje',
-		},
 	},
 ];
 
@@ -125,9 +87,5 @@ export const fuelRoutesOld: Routes = [
 		loadComponent: () =>
 			import('../map/views/directions-map/directions-map.component').then((m) => m.DirectionsMapComponent),
 		title: 'Urejanje lokacije vožnje',
-		data: {
-			resetCache: ['Poraba goriva - Autofueled', 'Statistika vozila - Autofueled'],
-			title: 'Urejanje lokacije vožnje',
-		},
 	},
 ];

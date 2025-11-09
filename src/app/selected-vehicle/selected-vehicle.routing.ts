@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
-import { createFuelRoutes, editFuelRoutes, fuelRoutes } from '../fuel/fuel.routing';
 import { AuthGuard } from '@auth0/auth0-angular';
-import { reportsChildRoutes } from '../reports/reports.routing';
+
 import { costRoutes, createCostRoute, editCostRoute } from '../cost/cost.routing';
+import { createFuelRoutes, editFuelRoutes, fuelRoutes } from '../fuel/fuel.routing';
+import { reportsChildRoutes } from '../reports/reports.routing';
 import { createServiceRoute, editServiceRoute, serviceRoutes } from '../service/service.routing';
 import { createTyresRoute, editTyresRoute, tyresChildRoutes } from '../tyre/tyre.routing';
 
@@ -16,10 +17,6 @@ export const selectedVehicleChildRoutes: Routes = [
 		loadComponent: () =>
 			import('../vehicle/views/vehicle-analytics/vehicle-analytics.component').then((c) => c.VehicleAnalyticsComponent),
 		title: 'Statistika vozila - Autofueled',
-		data: {
-			cache: false,
-			title: 'Statistika vozila',
-		},
 	},
 	{
 		path: 'map',
@@ -37,7 +34,9 @@ export const selectedVehicleChildRoutes: Routes = [
 	{
 		path: 'tyre',
 		loadComponent: () =>
-			import('../tyre/views/tyre-navigation-view/tyre-navigation-view.component').then((m) => m.TyreNavigationViewComponent),
+			import('../tyre/views/tyre-navigation-view/tyre-navigation-view.component').then(
+				(m) => m.TyreNavigationViewComponent,
+			),
 		canActivate: [AuthGuard],
 		title: 'Pnevmatike - Autofueled',
 		children: tyresChildRoutes,
@@ -52,5 +51,10 @@ export const selectedVehicleChildRoutes: Routes = [
 	},
 ];
 
-export const createToVehicleRoutes: Routes = [...createFuelRoutes, createCostRoute, createServiceRoute, ...createTyresRoute];
+export const createToVehicleRoutes: Routes = [
+	...createFuelRoutes,
+	createCostRoute,
+	createServiceRoute,
+	...createTyresRoute,
+];
 export const editToVehicleRoutes: Routes = [...editFuelRoutes, editCostRoute, editServiceRoute, ...editTyresRoute];

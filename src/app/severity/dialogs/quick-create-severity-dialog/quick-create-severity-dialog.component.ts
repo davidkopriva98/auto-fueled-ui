@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { SeverityRestApiService } from '../../services/severity-rest-api.service';
-import { Severity } from '../../../entities/severity';
-import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
-import { QuickCreateSeverityForm } from '../../../entities/quick-create-severity-form';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
+
+import { QuickCreateSeverityForm } from '../../../entities/quick-create-severity-form';
+import { Severity } from '../../../entities/severity';
+import { SeverityRestApiService } from '../../services/severity-rest-api.service';
 
 @Component({
 	selector: 'app-colour-severity-dialog',
@@ -36,7 +37,7 @@ export class QuickCreateSeverityDialogComponent {
 
 	saveColours(): void {
 		if (this.severityForm.valid) {
-			let severities = [
+			const severities = [
 				this.prepareSeverityEntity(undefined, this.severityForm.value.veryGreen!, '#57bb8a'),
 				this.prepareSeverityEntity(this.severityForm.value.veryGreen!, this.severityForm.value.green!, '#6aa84f'),
 				this.prepareSeverityEntity(this.severityForm.value.green!, this.severityForm.value.yellow!, '#ffd666'),
@@ -49,7 +50,7 @@ export class QuickCreateSeverityDialogComponent {
 
 	createColour(severity: Severity, severities: Severity[]): void {
 		this.severityApi.postSeverity(this.data.vehicleId, severity).subscribe({
-			next: (value) => {
+			next: () => {
 				if (severities.length > 0) {
 					this.createColour(severities.pop()!, severities);
 				} else {

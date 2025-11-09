@@ -1,6 +1,7 @@
 import { booleanAttribute, Directive, input } from '@angular/core';
-import { AfCommonPropertiesDirective } from './af-common-properties.directive';
+
 import { Gap } from '../types/gap.type';
+import { AfCommonPropertiesDirective } from './af-common-properties.directive';
 
 @Directive()
 export class AfCommonGridPropertiesDirective extends AfCommonPropertiesDirective {

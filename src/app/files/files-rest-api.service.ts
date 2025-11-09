@@ -1,6 +1,7 @@
-import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -16,14 +17,14 @@ export class FilesRestApiService {
 		});
 	}
 
-	deleteFile(fileName: string): Observable<HttpResponse<Object>> {
+	deleteFile(fileName: string): Observable<HttpResponse<object>> {
 		return this.http.delete(`${environment.apiUrl}/files/file`, {
 			observe: 'response',
 			params: new HttpParams().set('fileName', fileName),
 		});
 	}
 
-	uploadFile(file: File, type: string, id: number): Observable<HttpResponse<Object>> {
+	uploadFile(file: File, type: string, id: number): Observable<HttpResponse<object>> {
 		const formData = new FormData();
 		formData.append('file', file);
 		return this.http.post(`${environment.apiUrl}/files/file`, formData, {

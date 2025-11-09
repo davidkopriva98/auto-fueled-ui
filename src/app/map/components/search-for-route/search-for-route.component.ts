@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -10,20 +11,20 @@ import {
 	signal,
 	WritableSignal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
 import { MatFormField, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
-import { Coordinate, toStringXY } from 'ol/coordinate';
-import { MapRestApiService } from '../../services/map-rest-api.service';
-import { GHRoute } from '../../entities/GHRoute';
 import { MatInput } from '@angular/material/input';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatMenuModule } from '@angular/material/menu';
+import { Coordinate, toStringXY } from 'ol/coordinate';
+
 import { fadeInExpand, fadeOutCollapse } from '../../../animations/animations';
+import { GHRoute } from '../../entities/GHRoute';
 import { NominatimGeocode } from '../../entities/NominatimGeocode';
 import { TapLocation } from '../../enums/tap-location';
-import { NgOptimizedImage } from '@angular/common';
-import { MatMenuModule } from '@angular/material/menu';
+import { MapRestApiService } from '../../services/map-rest-api.service';
 
 @Component({
 	selector: 'app-search-for-route',

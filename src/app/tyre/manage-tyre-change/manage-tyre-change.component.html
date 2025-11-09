@@ -6,7 +6,6 @@
 			<app-af-card display="grid" id="basicData" [padding]="innerCardPadding()">
 				<app-af-title class="full-width" title="Podatki" />
 
-
 				<app-input-date [datetimeFormControl]="tyreChangeForm.controls.date" [disableDate]="isEditMode()" />
 				<mat-form-field>
 					<mat-label>Kilometri</mat-label>
@@ -15,14 +14,14 @@
 						<mat-error> Vnos kilometrov ob menjavi je obvezen.</mat-error>
 					}
 					@if (tyreChangeForm.controls.odo.hasError('min')) {
-						<mat-error> Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)
+						<mat-error>
+							Kilometri ne morejo biti nižji kot pri prejšnji menjavi ({{ previousKilometres() }}km)
 						</mat-error>
 					}
 					@if (previousKilometres()) {
 						<mat-hint> Prejšnji kilometri: {{ previousKilometres() }}km</mat-hint>
 					}
 				</mat-form-field>
-
 			</app-af-card>
 
 			<app-af-card display="grid" id="fromToData" [padding]="innerCardPadding()">
@@ -59,10 +58,19 @@
 				</div>
 
 				@if (tyreChangeDetails().length > 0) {
-
 					@for (tyreChangeDetail of tyreChangeDetails(); track $index) {
-						<app-af-card class="tyre-change-detail" neutral display="flex" [gap]="innerCardPadding()" [padding]="innerCardPadding()">
-							<img alt="Wheel - tyre" height="512" [loaderParams]="{ assets: true }" ngSrc="assets/wheel.png" width="512" />
+						<app-af-card
+							class="tyre-change-detail"
+							neutral
+							display="flex"
+							[gap]="innerCardPadding()"
+							[padding]="innerCardPadding()">
+							<img
+								alt="Wheel - tyre"
+								height="512"
+								[loaderParams]="{ assets: true }"
+								ngSrc="assets/wheel.png"
+								width="512" />
 							<div>
 								<p>
 									Stara pnevmatika: {{ tyreChangeDetail.fromTyre.make }} {{ tyreChangeDetail.fromTyre.model }} -
@@ -80,7 +88,6 @@
 							</button>
 						</app-af-card>
 					}
-
 				}
 			</app-af-card>
 			<app-af-card display="grid" id="otherData" [padding]="innerCardPadding()">
@@ -113,7 +120,6 @@
 						<mat-error> Največja dovoljena dolžina je 255 znakov.</mat-error>
 					}
 				</mat-form-field>
-
 			</app-af-card>
 		</form>
 		@if (deviceSize.isHandset()) {

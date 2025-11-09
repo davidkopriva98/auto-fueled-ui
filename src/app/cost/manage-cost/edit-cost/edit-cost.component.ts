@@ -1,23 +1,24 @@
+import { CdkTextareaAutosize } from '@angular/cdk/text-field';
+import { KeyValuePipe, TitleCasePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, input, numberAttribute } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
-import { MatInput } from '@angular/material/input';
-import { KeyValuePipe, NgIf, TitleCasePipe } from '@angular/common';
-import { InputDateComponent } from '../../../components/input-date/input-date.component';
-import { MatIcon } from '@angular/material/icon';
 import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
-import { CdkTextareaAutosize } from '@angular/cdk/text-field';
-import { MatOption, MatSelect } from '@angular/material/select';
-import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
-import { ManageCostComponent } from '../manage-cost.component';
 import { MatChipListbox, MatChipOption } from '@angular/material/chips';
-import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
-import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
-import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatError, MatFormField, MatHint, MatLabel, MatPrefix, MatSuffix } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
+import { MatInput } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatOption, MatSelect } from '@angular/material/select';
+
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { CostItemCardComponent } from '../../components/cost-item-card/cost-item-card.component';
+import { ManageCostServiceItemCardComponent } from '../../components/manage-cost-service-item-card/manage-cost-service-item-card.component';
+import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
+import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
+import { ManageCostComponent } from '../manage-cost.component';
 
 @Component({
 	selector: 'app-edit-cost',
@@ -27,7 +28,6 @@ import { AfTitleComponent } from '../../../shared/components/af-title/af-title.c
 		MatFormField,
 		MatInput,
 		MatLabel,
-		NgIf,
 		InputDateComponent,
 		MatIcon,
 		MatPrefix,
@@ -95,7 +95,7 @@ export class EditCostComponent extends ManageCostComponent {
 					this.snackbar.open('Strošek ni najden!', 'OK');
 					this.location.back();
 				} else {
-					const cost = data.body!.costEntity!;
+					const cost = data.body!.costEntity;
 					this.costForm.setValue({
 						costType: this.costTypes().find((costType) => costType.id === cost.costType.id) ?? null,
 						location: cost.location ?? null,
@@ -107,7 +107,7 @@ export class EditCostComponent extends ManageCostComponent {
 						name: cost.name ?? null,
 						sumPrice: cost.sumPrice ?? null,
 						refundAmount: cost.refundAmount ?? null,
-						refundDate: cost.refundDate == undefined ? null : new Date(cost.refundDate!),
+						refundDate: cost.refundDate == undefined ? null : new Date(cost.refundDate),
 					});
 
 					this.ignoreSelectionChange = true;

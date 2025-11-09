@@ -1,3 +1,4 @@
+import { Location, NgOptimizedImage } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -8,37 +9,37 @@ import {
 	numberAttribute,
 	signal,
 	untracked,
-	WritableSignal
+	WritableSignal,
 } from '@angular/core';
-import { UserService } from '../../services/user.service';
-import { Location, NgOptimizedImage } from '@angular/common';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TyreChangeForm } from '../entities/tyre-change-form';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { MatOptionModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { format } from 'date-fns';
+
+import { InputDateComponent } from '../../components/input-date/input-date.component';
+import { BaseComponent } from '../../helpers/base-component';
+import { UserService } from '../../services/user.service';
+import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
+import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { Gap } from '../../shared/types/gap.type';
 import { Tyre } from '../entities/tyre';
 import { TyreChange } from '../entities/tyre-change';
-import { format } from 'date-fns';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatOptionModule } from '@angular/material/core';
-import { MatSelectModule } from '@angular/material/select';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { InputDateComponent } from '../../components/input-date/input-date.component';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { TyreChangeDetails } from '../entities/tyre-change-details';
-import { MatCardModule } from '@angular/material/card';
-import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
+import { TyreChangeForm } from '../entities/tyre-change-form';
 import { TyreResponse } from '../entities/tyre-response';
 import { TyreLocationFriendlyNamePipe } from '../pipes/tyre-location-friendly-name.pipe';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { BaseComponent } from '../../helpers/base-component';
-import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
-import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
-import { AfTitleComponent } from '../../shared/components/af-title/af-title.component';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { Gap } from '../../shared/types/gap.type';
-import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { TyreChangeRestApiService } from '../services/tyre-change-rest-api.service';
 
 @Component({
 	selector: 'app-manage-tyre-change',
@@ -157,7 +158,9 @@ export class ManageTyreChangeComponent extends BaseComponent {
 		});
 	}
 
-	saveTyreChange(): void {}
+	saveTyreChange(): void {
+		// Needs to be overridden
+	}
 
 	addTyreChangeDetail(from: Tyre, to: Tyre): void {
 		const tyreSwap: TyreChangeDetails = {

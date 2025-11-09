@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { SeverityForm } from '../../../entities/severity-form';
-import { SeverityRestApiService } from '../../services/severity-rest-api.service';
-import { Severity } from '../../../entities/severity';
-import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
+import { MatButtonModule } from '@angular/material/button';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
+import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
+
+import { Severity } from '../../../entities/severity';
+import { SeverityForm } from '../../../entities/severity-form';
+import { SeverityRestApiService } from '../../services/severity-rest-api.service';
 
 @Component({
 	selector: 'app-colour-severity-dialog',
@@ -57,7 +58,7 @@ export class ColourSeverityDialogComponent {
 		const severity = this.prepareSeverityEntity();
 		if (severity) {
 			this.severityApi.postSeverity(this.data.vehicleId, severity).subscribe({
-				next: (value) => {
+				next: () => {
 					this.dialogRef.close(true);
 				},
 				error: (err) => {
@@ -73,7 +74,7 @@ export class ColourSeverityDialogComponent {
 		severity!.id = this.oldColourSeverity!.id;
 		if (severity) {
 			this.severityApi.updateSeverity(this.data.vehicleId, severity).subscribe({
-				next: (value) => {
+				next: () => {
 					this.dialogRef.close(true);
 				},
 				error: (err) => {

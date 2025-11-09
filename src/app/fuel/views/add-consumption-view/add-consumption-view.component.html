@@ -16,7 +16,9 @@
 							<input (keyup)="calculateKilometres()" formControlName="trip" matInput required type="number" />
 							<span matSuffix>&nbsp; km&nbsp;</span>
 							<mat-icon matIconPrefix>route</mat-icon>
-							<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+							@if (previousFuel) {
+								<mat-hint>Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+							}
 						</mat-form-field>
 					} @else {
 						<mat-form-field>
@@ -24,8 +26,12 @@
 							<input (keyup)="calculateKilometres()" formControlName="end" matInput required type="number" />
 							<span matSuffix>&nbsp; km&nbsp;</span>
 							<mat-icon matIconPrefix>sports_score</mat-icon>
-							<mat-hint *ngIf="previousFuel">Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
-							<mat-error *ngIf="consumptionStopForm.controls.end.hasError('min')">Neveljavna vrednost!</mat-error>
+							@if (previousFuel) {
+								<mat-hint>Zadnja vrednost: {{ previousFuel.endKilometres }} km</mat-hint>
+							}
+							@if (consumptionStopForm.controls.end.hasError('min')) {
+								<mat-error>Neveljavna vrednost!</mat-error>
+							}
 						</mat-form-field>
 					}
 					<button (click)="switchKilometreMode()" mat-icon-button type="button">

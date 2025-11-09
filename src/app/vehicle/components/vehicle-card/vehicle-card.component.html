@@ -10,11 +10,17 @@
 				placeholder />
 		</div>
 	}
-		<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>
+	<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>
 </app-af-card>
 <button (click)="toggleFavourite()" id="favourite-button" mat-icon-button type="button">
 	<mat-icon [class.fill]="isFavourite()">star</mat-icon>
 	@if (isChristmasTime()) {
-		<img alt="Santa hat" [loaderParams]="{ assets: true }" id="santa-hat" ngSrc="assets/icons/santa-hat.png" height="24" width="24" />
+		<img
+			alt="Santa hat"
+			[loaderParams]="{ assets: true }"
+			id="santa-hat"
+			ngSrc="assets/icons/santa-hat.png"
+			height="24"
+			width="24" />
 	}
 </button>

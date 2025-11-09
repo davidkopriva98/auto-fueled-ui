@@ -1,8 +1,8 @@
 @if (deviceSize.isHandset()) {
-	<button class="card-button card-button--left" mat-flat-button [matMenuTriggerFor]="menu">
+	<button [matMenuTriggerFor]="menu" class="card-button card-button--left" mat-flat-button type="button">
 		{{ currentFirstChildRouteButtonPreview() }}
 	</button>
-	<button class="card-button card-button--right" mat-flat-button [matMenuTriggerFor]="menu">
+	<button [matMenuTriggerFor]="menu" class="card-button card-button--right" mat-flat-button type="button">
 		<mat-icon>arrow_drop_down</mat-icon>
 	</button>
 	<mat-menu #menu>

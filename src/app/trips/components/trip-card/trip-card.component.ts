@@ -1,11 +1,11 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { Trip } from '../../entities/trip';
-
 import { NgOptimizedImage } from '@angular/common';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MtxTooltip } from '@ng-matero/extensions/tooltip';
+
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { Trip } from '../../entities/trip';
 
 @Component({
 	selector: 'app-trip-card',

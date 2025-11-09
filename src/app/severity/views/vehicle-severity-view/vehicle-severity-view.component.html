@@ -37,10 +37,10 @@
 @if (loading()) {
 	<app-af-skeleton-grid-cards
 		@skeletonFadeOut
-		applyMainGridArea
-		numOfLines="2"
 		[gridTemplateColumns]="gridColumns()"
 		[padding]="gridPadding()"
+		applyMainGridArea
+		numOfLines="2"
 		skeletonHeight="112" />
 }
 <app-af-grid
@@ -49,23 +49,26 @@
 	applyMainGridArea
 	gridAutoRows="min-content">
 	@for (severity of severities; track severity.id) {
-		<app-colour-card (onDelete)="deleteColour(severity.id!)" (onEdit)="editColour(severity)" [severity]="severity" />
+		<app-colour-card
+			(deleteClicked)="deleteColour(severity.id!)"
+			(editClicked)="editColour(severity)"
+			[severity]="severity" />
 	} @empty {
 		<app-af-no-data
 			[unlimitedWidth]="!this.deviceSize.isHandset()"
 			imgHeight="450"
+			imgSrc="../../../../assets/bojan.png"
 			imgWidth="450"
-			title="Barvna lestvica je prazna."
-			imgSrc="../../../../assets/bojan.png" />
+			title="Barvna lestvica je prazna." />
 	}
 </app-af-grid>
 <div class="fixed-br">
 	@if (severities.length === 0) {
-		<button (click)="magicSeverity()" id="autoSeverity" class="primary" mat-mini-fab>
+		<button (click)="magicSeverity()" class="primary" id="autoSeverity" mat-mini-fab type="button">
 			<mat-icon>auto_fix_normal</mat-icon>
 		</button>
 	}
-	<button (click)="addNewColour()" class="primary" mat-fab>
+	<button (click)="addNewColour()" class="primary" mat-fab type="button">
 		<mat-icon>add</mat-icon>
 	</button>
 </div>

@@ -1,5 +1,6 @@
 import { inject, Injectable, Type } from '@angular/core';
 import { MatDialog, MatDialogConfig, MatDialogRef } from '@angular/material/dialog';
+
 import { DesiredDialogWidth } from '../enums/desired-dialog-width';
 
 @Injectable({

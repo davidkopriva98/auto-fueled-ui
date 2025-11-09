@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
-import { MatButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
-import { CreateEditTripComponent } from '../create-edit-trip.component';
+
 import { AfDrivingLocationsComponent } from '../../../../shared/components/af-driving-locations/af-driving-locations.component';
+import { CreateEditTripComponent } from '../create-edit-trip.component';
 
 @Component({
 	selector: 'app-edit-trip',

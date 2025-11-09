@@ -1,10 +1,11 @@
-import { ResolveFn } from '@angular/router';
-import { PetrolStation } from '../../entities/petrol-station';
 import { inject } from '@angular/core';
+import { ResolveFn } from '@angular/router';
+
+import { PetrolStation } from '../../entities/petrol-station';
 import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
 import { PetrolStationLogosHolderService } from '../services/petrol-station-logos-holder.service';
 
-export const petrolStationsResolver: ResolveFn<PetrolStation[]> = (route, state) => {
+export const petrolStationsResolver: ResolveFn<PetrolStation[]> = () => {
 	const psHolder = inject(PetrolStationLogosHolderService);
 	if (psHolder.getCount() === 0) {
 		return inject(PetrolStationRestApiService).getAllPetrolStations();

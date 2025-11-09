@@ -1,7 +1,9 @@
+import { registerLocaleData } from '@angular/common';
+import sl from '@angular/common/locales/sl';
 import { Component, inject, OnInit } from '@angular/core';
-import { AuthService } from '@auth0/auth0-angular';
-import { UserService } from './services/user.service';
-import { CookieManagerService } from './services/cookie-manager.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { MatIconRegistry } from '@angular/material/icon';
+import { MatSidenavModule } from '@angular/material/sidenav';
 import {
 	NavigationCancel,
 	NavigationEnd,
@@ -10,14 +12,13 @@ import {
 	Router,
 	RouterOutlet,
 } from '@angular/router';
-import { NavigationStatusService } from './services/navigation-status.service';
-import sl from '@angular/common/locales/sl';
-import { registerLocaleData } from '@angular/common';
-import { MatIconRegistry } from '@angular/material/icon';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { AuthService } from '@auth0/auth0-angular';
+
+import { CookieManagerService } from './services/cookie-manager.service';
 import { DeviceSizeService } from './services/device-size.service';
+import { NavigationStatusService } from './services/navigation-status.service';
 import { TimeoutService } from './services/timeout.service';
+import { UserService } from './services/user.service';
 
 @Component({
 	selector: 'app-root',

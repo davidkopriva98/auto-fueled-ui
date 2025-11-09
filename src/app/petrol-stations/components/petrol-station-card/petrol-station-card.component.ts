@@ -1,14 +1,15 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
-import { PetrolStation } from '../../../entities/petrol-station';
-import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { EditPetrolStationComponent } from '../../dialogs/create-edit-petrol-station/edit-petrol-station/edit-petrol-station.component';
-import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
-import { NgOptimizedImage } from '@angular/common';
-import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { MatIconModule } from '@angular/material/icon';
 import { take } from 'rxjs';
+
+import { PetrolStation } from '../../../entities/petrol-station';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { AfDialogService } from '../../../shared/services/af-dialog.service';
+import { EditPetrolStationComponent } from '../../dialogs/create-edit-petrol-station/edit-petrol-station/edit-petrol-station.component';
 
 @Component({
 	selector: 'app-petrol-station-card',

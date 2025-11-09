@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
 	booleanAttribute,
 	ChangeDetectionStrategy,
@@ -8,7 +9,6 @@ import {
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink, UrlTree } from '@angular/router';
-import { NgTemplateOutlet } from '@angular/common';
 
 @Component({
 	selector: 'app-af-label-value',
@@ -33,5 +33,6 @@ export class AfLabelValueComponent {
 	readonly colourIcon = input<string>();
 
 	readonly gapStyle = computed(() => `var(--af-gap-${this.gap()})`);
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	readonly link = input<any[] | string | UrlTree | undefined>(undefined);
 }

@@ -1,5 +1,5 @@
-import { Stop } from './stop';
 import { Metadata } from './metadata';
+import { Stop } from './stop';
 
 export interface Consumption extends Metadata {
 	id: number;

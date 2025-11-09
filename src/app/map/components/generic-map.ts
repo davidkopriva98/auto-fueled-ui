@@ -1,14 +1,14 @@
-import { Feature, Map, MapBrowserEvent, View } from 'ol';
 import { inject, NgZone, signal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Icon, Style } from 'ol/style';
-import VectorSource from 'ol/source/Vector';
+import { Feature, Map, MapBrowserEvent, View } from 'ol';
 import { Geometry } from 'ol/geom';
-import TileLayer from 'ol/layer/Tile';
-import { OSM } from 'ol/source';
-import { fromLonLat } from 'ol/proj';
-import VectorLayer from 'ol/layer/Vector';
 import BaseLayer from 'ol/layer/Base';
+import TileLayer from 'ol/layer/Tile';
+import VectorLayer from 'ol/layer/Vector';
+import { fromLonLat } from 'ol/proj';
+import { OSM } from 'ol/source';
+import VectorSource from 'ol/source/Vector';
+import { Icon, Style } from 'ol/style';
 
 export class GenericMap {
 	gpsDisabled = signal(false);
@@ -59,11 +59,14 @@ export class GenericMap {
 		}
 	}
 
-	protected clickListener = (event: MapBrowserEvent<any>) => {};
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	protected clickListener = (event: MapBrowserEvent<MouseEvent>) => {
+		/* empty */
+	};
 
 	protected initMap(): void {
 		this.iconVectorSource = new VectorSource();
-		this.initLayers.push(new VectorLayer({ source: this.iconVectorSource! }));
+		this.initLayers.push(new VectorLayer({ source: this.iconVectorSource }));
 
 		this.map = new Map({
 			target: 'olm',

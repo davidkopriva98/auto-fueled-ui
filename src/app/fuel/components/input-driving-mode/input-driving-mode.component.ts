@@ -1,7 +1,7 @@
-import { booleanAttribute, Component, effect, input, signal } from '@angular/core';
-import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
-import { FormControl } from '@angular/forms';
 import { NgOptimizedImage } from '@angular/common';
+import { booleanAttribute, Component, effect, input, signal } from '@angular/core';
+import { FormControl } from '@angular/forms';
+import { MatButtonToggleChange, MatButtonToggleModule } from '@angular/material/button-toggle';
 
 @Component({
 	selector: 'app-input-driving-mode',
@@ -34,7 +34,7 @@ export class InputDrivingModeComponent {
 	}
 
 	drivingModeChanged(event: MatButtonToggleChange): void {
-		this.selectedModes.set(event.value);
+		this.selectedModes.set(event.value as string[]);
 
 		this.normalDrivingControl()?.setValue(this.selectedModes().includes('normal'));
 		this.ecoDrivingControl()?.setValue(this.selectedModes().includes('eco'));

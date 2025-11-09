@@ -7,7 +7,6 @@
 	--af-card-grid-template-columns: repeat(2, 1fr) auto;
 }
 
-
 div#actions {
 	display: flex;
 	flex-direction: column;
@@ -17,6 +16,7 @@ div#actions {
 	grid-row: 1/4;
 }
 
-div#fromToTyre, p#description {
+div#fromToTyre,
+p#description {
 	grid-column: 1/3;
 }

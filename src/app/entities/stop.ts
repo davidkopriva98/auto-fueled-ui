@@ -1,5 +1,5 @@
-import { PetrolStation } from './petrol-station';
 import { LatLong } from '../map/entities/lat-lon';
+import { PetrolStation } from './petrol-station';
 
 export interface Stop extends LatLong {
 	id?: number;

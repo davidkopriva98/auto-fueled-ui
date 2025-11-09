@@ -1,5 +1,5 @@
-import { Severity } from '../../entities/severity';
 import { Consumption } from '../../entities/consumption';
+import { Severity } from '../../entities/severity';
 
 export class ConsumptionIconColour {
 	public static getColour(severity?: Severity[], consumption?: Consumption, prevConsumption?: number) {
@@ -16,11 +16,11 @@ export class ConsumptionIconColour {
 				return '#000';
 			}
 		} else {
-			if (prevConsumption !== null && consumption?.consumption === prevConsumption) {
+			if (prevConsumption !== null && consumption && consumption.consumption === prevConsumption) {
 				return '#ffecb5';
-			} else if (prevConsumption !== null && consumption?.consumption! > prevConsumption!) {
+			} else if (prevConsumption !== null && consumption && consumption.consumption! > prevConsumption!) {
 				return 'indianred';
-			} else if (prevConsumption !== null && consumption?.consumption! < prevConsumption!) {
+			} else if (prevConsumption !== null && consumption && consumption.consumption! < prevConsumption!) {
 				return 'lightgreen';
 			}
 			return '#000';

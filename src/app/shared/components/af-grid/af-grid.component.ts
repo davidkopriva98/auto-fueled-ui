@@ -6,6 +6,7 @@ import {
 	input,
 	ViewEncapsulation,
 } from '@angular/core';
+
 import { AfCommonGridPropertiesDirective } from '../../directives/af-common-grid-properties.directive';
 import { AlignItems } from '../../types/align-items.type';
 

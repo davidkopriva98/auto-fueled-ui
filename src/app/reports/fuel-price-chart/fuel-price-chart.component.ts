@@ -9,16 +9,15 @@ import {
 	OnInit,
 	ViewChild,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Chart } from 'chart.js/auto';
-import { Stop } from '../../entities/stop';
 import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
-import { Gradient } from 'chartjs-plugin-gradient/types/options';
+
+import { Stop } from '../../entities/stop';
 
 @Component({
 	selector: 'app-fuel-price-chart',
-	imports: [CommonModule],
+	imports: [],
 	templateUrl: './fuel-price-chart.component.html',
 	styleUrls: ['./fuel-price-chart.component.scss'],
 })
@@ -55,17 +54,17 @@ export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit
 			return (previousValue.pricePerLitre ?? 0) > (currentValue.pricePerLitre ?? 0) ? previousValue : currentValue;
 		});
 
-		let gradient: Gradient = {};
-
 		const pricePerLitreValues: number[] = this.stops.map((consumption) => consumption.pricePerLitre!);
 
 		const sortedPPL: number[] = [...pricePerLitreValues].sort();
 
-		gradient[sortedPPL[sortedPPL[0]]] = '#57bb8a';
-		gradient[sortedPPL[Math.floor(sortedPPL.length * 0.2)]] = '#6aa84f';
-		gradient[sortedPPL[Math.floor(sortedPPL.length * 0.65)]] = '#ffd666';
-		gradient[sortedPPL[Math.floor(sortedPPL.length * 0.75)]] = '#e69138';
-		gradient[sortedPPL[Math.floor(sortedPPL.length * 0.85)]] = '#e67c73';
+		const gradient = {
+			[sortedPPL[0]]: '#57bb8a',
+			[sortedPPL[Math.floor(sortedPPL.length * 0.2)]]: '#6aa84f',
+			[sortedPPL[Math.floor(sortedPPL.length * 0.65)]]: '#ffd666',
+			[sortedPPL[Math.floor(sortedPPL.length * 0.75)]]: '#e69138',
+			[sortedPPL[Math.floor(sortedPPL.length * 0.85)]]: '#e67c73',
+		};
 
 		const ctx = this.pricePerLitreChart!.nativeElement.getContext('2d')!;
 		this.chart = new Chart(ctx, {

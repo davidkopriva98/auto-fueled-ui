@@ -1,30 +1,29 @@
 <app-af-card-with-dot [dot]="circlePosition()" [odd]="odd()" [padding]="padding()" class="tyre-card" display="grid">
-
-	<app-af-label-value id="name" label="{{tyre().make}} {{tyre().model}}"/>
+	<app-af-label-value id="name" label="{{ tyre().make }} {{ tyre().model }}" />
 	<div id="type">
-		<app-tyre-icon [type]="tyre().type!"/>
+		<app-tyre-icon [type]="tyre().type!" />
 		{{ tyre().type! | tyreTypeFriendlyName }}
 	</div>
-	<app-af-label-value label="Dimenzija" [value]="tyre().size" />
+	<app-af-label-value [value]="tyre().size" label="Dimenzija" />
 	@if (tyre().retired) {
 		<p id="retired">Zavržena guma!</p>
 	}
-	<app-af-label-value label="Prevoža razdalja" unit="km" [value]="tyre().distanceDriven" />
+	<app-af-label-value [value]="tyre().distanceDriven" label="Prevoža razdalja" unit="km" />
 	<app-af-label-value label="Pozicija:" value="{{ tyre().position | tyreLocationFriendlyName }}" />
 	@if (tyre().description) {
 		<p id="description">{{ tyre().description }}</p>
 	}
 	@if (tyre().onVehicle) {
-		<app-af-label-value label="Trenutno na vozilu" iconName="task_alt" />
+		<app-af-label-value iconName="task_alt" label="Trenutno na vozilu" />
 	}
 	<div id="actions">
-		<a routerLink="../../edit/tyre/{{tyre().id}}" mat-icon-button>
+		<a mat-icon-button routerLink="../../edit/tyre/{{ tyre().id }}">
 			<mat-icon>edit</mat-icon>
 		</a>
-		<button [disabled]="true" mat-icon-button>
+		<button [disabled]="true" mat-icon-button type="button">
 			<mat-icon>delete</mat-icon>
 		</button>
-		<button (click)="retireTyre()" [disabled]="tyre().onVehicle" mat-icon-button>
+		<button (click)="retireTyre()" [disabled]="tyre().onVehicle" mat-icon-button type="button">
 			@if (tyre().retired) {
 				<mat-icon>unarchive</mat-icon>
 			} @else {

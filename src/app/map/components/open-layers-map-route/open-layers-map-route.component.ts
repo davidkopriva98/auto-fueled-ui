@@ -9,24 +9,25 @@ import {
 	Output,
 	WritableSignal,
 } from '@angular/core';
-import { Feature, MapBrowserEvent } from 'ol';
-import { fromLonLat, toLonLat } from 'ol/proj';
-import { Coordinate, toStringXY } from 'ol/coordinate';
-import { MatBottomSheet } from '@angular/material/bottom-sheet';
-import { RoutingPointBottomSheetComponent } from '../routing-point-bottom-sheet/routing-point-bottom-sheet.component';
-import { BehaviorSubject, take } from 'rxjs';
-import { GHRoute, GHRouteBySpeed } from '../../entities/GHRoute';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import VectorSource from 'ol/source/Vector';
-import VectorLayer from 'ol/layer/Vector';
-import { Geometry, LineString, Point } from 'ol/geom';
-import { Fill, Icon, Stroke, Style } from 'ol/style';
-import { NominatimGeocode } from '../../entities/NominatimGeocode';
-import CircleStyle from 'ol/style/Circle';
-import { getCircleColour } from '../../helpers/circle-colour';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { Feature, MapBrowserEvent } from 'ol';
+import { Coordinate, toStringXY } from 'ol/coordinate';
 import { createEmpty, extend } from 'ol/extent';
+import { Geometry, LineString, Point } from 'ol/geom';
+import VectorLayer from 'ol/layer/Vector';
+import { fromLonLat, toLonLat } from 'ol/proj';
+import VectorSource from 'ol/source/Vector';
+import { Fill, Icon, Stroke, Style } from 'ol/style';
+import CircleStyle from 'ol/style/Circle';
+import { BehaviorSubject, take } from 'rxjs';
+
+import { GHRoute, GHRouteBySpeed } from '../../entities/GHRoute';
+import { NominatimGeocode } from '../../entities/NominatimGeocode';
+import { getCircleColour } from '../../helpers/circle-colour';
 import { GenericMap } from '../generic-map';
-import {MatProgressSpinner} from "@angular/material/progress-spinner";
+import { RoutingPointBottomSheetComponent } from '../routing-point-bottom-sheet/routing-point-bottom-sheet.component';
 
 @Component({
 	selector: 'app-open-layers-map-route',
@@ -109,7 +110,7 @@ export class OpenLayersMapRouteComponent extends GenericMap implements AfterView
 			}
 		});
 		this.zoomToRoad.pipe(takeUntilDestroyed(this.destroy)).subscribe(() => {
-			this.map?.getView().fit(this.routePartVector!.getExtent()!);
+			this.map?.getView().fit(this.routePartVector!.getExtent());
 		});
 		this.displayStartMarker.pipe(takeUntilDestroyed(this.destroy)).subscribe((coords) => {
 			if (this.startIconFeature) {
@@ -172,12 +173,12 @@ export class OpenLayersMapRouteComponent extends GenericMap implements AfterView
 			});
 
 			if (locations.length > 0) {
-				this.map?.getView().fit(this.selectLocationVectorSource!.getExtent()!, { maxZoom: 14 });
+				this.map?.getView().fit(this.selectLocationVectorSource!.getExtent(), { maxZoom: 14 });
 			}
 		});
 	}
 
-	protected override clickListener = (event: MapBrowserEvent<any>) => {
+	protected override clickListener = (event: MapBrowserEvent<UIEvent>) => {
 		const clickedCoordinate = toLonLat(event.coordinate);
 
 		const targetIconFeature = new Feature({
@@ -213,7 +214,7 @@ export class OpenLayersMapRouteComponent extends GenericMap implements AfterView
 
 	protected override initMap(): void {
 		this.selectLocationVectorSource = new VectorSource();
-		this.initLayers.push(new VectorLayer({ source: this.selectLocationVectorSource! }));
+		this.initLayers.push(new VectorLayer({ source: this.selectLocationVectorSource }));
 
 		super.initMap();
 
@@ -223,6 +224,7 @@ export class OpenLayersMapRouteComponent extends GenericMap implements AfterView
 			const sources: VectorSource<Feature<Geometry>>[] = [];
 			routesDetails.forEach((routesDetails) => {
 				if (this.lastStep.getValue()) {
+					//FIXME ??
 				} else {
 					sources.push(this.createRoutePreviewVectors(routesDetails));
 				}
@@ -230,7 +232,7 @@ export class OpenLayersMapRouteComponent extends GenericMap implements AfterView
 			const newExtent = createEmpty();
 
 			sources.forEach((layer) => {
-				extend(newExtent, layer.getExtent()!);
+				extend(newExtent, layer.getExtent());
 			});
 
 			this.map?.getView().fit(newExtent);

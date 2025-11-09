@@ -9,13 +9,14 @@ import {
 	Output,
 	signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatButton } from '@angular/material/button';
+import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
+import { BehaviorSubject } from 'rxjs';
+
 import { fadeInOut } from '../../../animations/animations';
 import { NominatimGeocode } from '../../entities/NominatimGeocode';
-import { BehaviorSubject } from 'rxjs';
 import { getCircleColour } from '../../helpers/circle-colour';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
 	selector: 'app-geocode-select',

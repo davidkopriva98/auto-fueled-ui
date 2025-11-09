@@ -1,12 +1,13 @@
+import { DIALOG_DATA } from '@angular/cdk/dialog';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { MatDialogModule } from '@angular/material/dialog';
-import { MatButton } from '@angular/material/button';
-import { CreateEditCostTypeDialogComponent } from '../create-edit-cost-type-dialog.component';
-import { DIALOG_DATA } from '@angular/cdk/dialog';
+
 import { CostType } from '../../../entities/cost-type';
+import { CreateEditCostTypeDialogComponent } from '../create-edit-cost-type-dialog.component';
 
 @Component({
 	selector: 'app-edit-cost-type-dialog',
@@ -32,7 +33,7 @@ export class EditCostTypeDialogComponent extends CreateEditCostTypeDialogCompone
 		if (this.costTypeForm.valid) {
 			const costType: CostType = this.costTypeForm.value as CostType;
 			this.costTypeApi.putCostType(this.data.id!, costType).subscribe({
-				next: (value) => {
+				next: () => {
 					console.log('Cost type successfully updated');
 					this.matDialog.close(true);
 				},

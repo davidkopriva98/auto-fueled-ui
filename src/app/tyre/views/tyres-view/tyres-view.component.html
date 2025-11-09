@@ -10,8 +10,12 @@
 
 <app-af-grid #tyreChangeGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	@for (tyre of activeTyres(); track tyre.id) {
-		<app-tyre-card [circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'" [odd]="$odd"
-									 [padding]="gridPadding()" (fetchData)="reloadTyres($event)" [tyre]="tyre" />
+		<app-tyre-card
+			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
+			[odd]="$odd"
+			[padding]="gridPadding()"
+			(fetchData)="reloadTyres($event)"
+			[tyre]="tyre" />
 	} @empty {
 		@if (!isLoading()) {
 			<app-af-no-data
@@ -23,8 +27,12 @@
 		}
 	}
 	@for (tyre of retiredTyres(); track tyre.id) {
-		<app-tyre-card [circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'" [odd]="$odd"
-									 [padding]="gridPadding()" (fetchData)="reloadTyres($event)" [tyre]="tyre" />
+		<app-tyre-card
+			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
+			[odd]="$odd"
+			[padding]="gridPadding()"
+			(fetchData)="reloadTyres($event)"
+			[tyre]="tyre" />
 	}
 </app-af-grid>
 @if (deviceSize.isHandset()) {

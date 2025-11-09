@@ -1,24 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
-import { Cost } from '../../entities/cost';
-import { RouterLink } from '@angular/router';
-import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
-
 import { NgOptimizedImage, TitleCasePipe } from '@angular/common';
-import { CostImageService } from '../../services/cost-image.service';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
-import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
+import { Cost } from '../../entities/cost';
+import { CostImageService } from '../../services/cost-image.service';
 
 @Component({
 	selector: 'app-cost-card',
-	imports: [
-    RouterLink,
-    DateFnsPipe,
-    NgOptimizedImage,
-    TitleCasePipe,
-    AfCardWithDotComponent,
-    AfLabelValueComponent
-],
+	imports: [RouterLink, DateFnsPipe, NgOptimizedImage, TitleCasePipe, AfCardWithDotComponent, AfLabelValueComponent],
 	templateUrl: './cost-card.component.html',
 	styleUrl: './cost-card.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,16 @@
+Dockerfile
+Dockerfile.prod
+.angular
+node_modules
+package.json
+package-lock.json
+dist
+e2e/**
+karma.conf.js
+.*ignore
+.husky
+*.png
+*.svg
+*.ico
+*.woff2
+docker

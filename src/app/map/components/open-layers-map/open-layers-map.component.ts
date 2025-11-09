@@ -1,20 +1,21 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { Router } from '@angular/router';
 import { Feature, MapBrowserEvent } from 'ol';
+import { boundingExtent } from 'ol/extent';
+import { Point } from 'ol/geom';
+import VectorLayer from 'ol/layer/Vector';
+import { fromLonLat } from 'ol/proj';
 import { Cluster } from 'ol/source';
 import VectorSource from 'ol/source/Vector';
-import VectorLayer from 'ol/layer/Vector';
-import { Point } from 'ol/geom';
-import { fromLonLat } from 'ol/proj';
-import { Stop } from '../../../entities/stop';
 import { Fill, Icon, Stroke, Style, Text } from 'ol/style';
-import proj4 from 'proj4';
 import CircleStyle from 'ol/style/Circle';
-import { boundingExtent } from 'ol/extent';
+import proj4 from 'proj4';
+
+import { Stop } from '../../../entities/stop';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
-import { Router } from '@angular/router';
-import { GenericMap } from '../generic-map';
 import { LatLong } from '../../entities/lat-lon';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { GenericMap } from '../generic-map';
 
 @Component({
 	selector: 'app-open-layers-map',
@@ -78,7 +79,7 @@ export class OpenLayersMapComponent extends GenericMap {
 	protected override calculateCentre(): void {
 		this.mapPoints.set([...this.points().filter((location) => location.latitude && location.longitude)]);
 
-		if (this.points.length > 1) {
+		if (this.points().length > 1) {
 			const projectedCoordinates = this.mapPoints().map((stop) =>
 				proj4(this.fromProjection, this.toProjection, [stop.latitude!, stop.longitude!]),
 			);
@@ -87,9 +88,9 @@ export class OpenLayersMapComponent extends GenericMap {
 			const y = projectedCoordinates.map((coord) => coord[1]);
 			const z = projectedCoordinates.map((coord) => coord[2]);
 			const centroid = [
-				x.reduce((sum, value) => sum + value, 0) / this.points.length,
-				y.reduce((sum, value) => sum + value, 0) / this.points.length,
-				z.reduce((sum, value) => sum + value, 0) / this.points.length,
+				x.reduce((sum, value) => sum + value, 0) / this.points().length,
+				y.reduce((sum, value) => sum + value, 0) / this.points().length,
+				z.reduce((sum, value) => sum + value, 0) / this.points().length,
 			];
 			this.centre = proj4(this.toProjection, this.fromProjection, centroid);
 			this.centre = [this.centre[1], this.centre[0], this.centre[2]];
@@ -98,7 +99,7 @@ export class OpenLayersMapComponent extends GenericMap {
 		}
 	}
 
-	protected override clickListener = (event: MapBrowserEvent<any>) => {
+	protected override clickListener = (event: MapBrowserEvent<MouseEvent>) => {
 		// get the clicked pixel
 		const pixel = event.pixel;
 
@@ -109,40 +110,46 @@ export class OpenLayersMapComponent extends GenericMap {
 			visibleLayer = ourLayers[1];
 		}
 
-		visibleLayer.getFeatures(pixel).then((clickedFeatures) => {
+		void visibleLayer.getFeatures(pixel).then((clickedFeatures) => {
 			if (clickedFeatures.length && !this.disableClick()) {
 				// Get clustered Coordinates
-				const features: Feature[] = clickedFeatures[0].get('features');
+
+				let features: Feature[] = clickedFeatures[0].get('features') as Feature[];
+				let feature;
+				if (Object.keys(clickedFeatures[0].getProperties()).includes('features')) {
+					feature = features[0].getProperties();
+				} else {
+					feature = clickedFeatures[0].getProperties();
+					features = [];
+				}
+
+				//const features: Feature[] = clickedFeatures[0].get('features') as Feature[];
 				if (features.length > 1) {
 					const extent = boundingExtent(features.map((r) => r.getGeometry()!.getExtent()));
 					this.map!.getView().fit(extent, { duration: 1000, padding: [50, 50, 50, 50] });
 				} else {
-					const feature = features[0];
+					//const feature = features[0];
+					console.warn(feature);
 					this.zone.run(() => {
 						if (this.disableRedirectClick()) {
 							this.snackbar.open(
-								`${feature.get('petrolStationBrand')}, ${this.date.transform(
-									feature.get('date'),
+								`${feature['petrolStationBrand']}, ${this.date.transform(
+									feature['date'] as Date,
 									'd.M.yy',
-								)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`,
+								)} ob ${this.date.transform(feature['date'] as Date, 'HH:mm')}`,
 							);
 						} else {
 							this.snackbar
 								.open(
-									`${feature.get('petrolStationBrand')}, ${this.date.transform(
-										feature.get('date'),
+									`${feature['petrolStationBrand']}, ${this.date.transform(
+										feature['date'] as Date,
 										'd.M.yy',
-									)} ob ${this.date.transform(feature.get('date'), 'HH:mm')}`,
+									)} ob ${this.date.transform(feature['date'] as Date, 'HH:mm')}`,
 									'ODPRI',
 								)
 								.onAction()
 								.subscribe(() => {
-									void this.router.navigate([
-										'/vehicle',
-										feature.get('vehicleId'),
-										'fuel',
-										feature.get('consumptionId'),
-									]);
+									void this.router.navigate(['/vehicle', feature['vehicleId'], 'fuel', feature['consumptionId']]);
 								});
 						}
 					});
@@ -158,9 +165,9 @@ export class OpenLayersMapComponent extends GenericMap {
 		let pointsAreStops = false;
 		for (const location of this.mapPoints()) {
 			let feature: Feature<Point>;
-			if ((<Stop>location)?.id) {
+			if ((location as Stop)?.id) {
 				pointsAreStops = true;
-				const stop = <Stop>location;
+				const stop = location as Stop;
 				//Is stop
 				feature = new Feature({
 					consumptionId: stop.partOfConsumptionId,
@@ -209,7 +216,7 @@ export class OpenLayersMapComponent extends GenericMap {
 			maxZoom: 16,
 			properties: { id: 'clusters' },
 			style: (feature) => {
-				const size = feature.get('features').length;
+				const size = (feature.get('features') as Feature[]).length;
 				if (size === 1) {
 					// individual feature style
 					return iconStyle;
@@ -242,6 +249,6 @@ export class OpenLayersMapComponent extends GenericMap {
 		this.map!.addLayer(clusterLayer);
 		this.map!.addLayer(notClusterLayer);
 
-		this.map!.getView().fit(markerSource.getExtent()!, { maxZoom: 10 });
+		this.map!.getView().fit(markerSource.getExtent(), { maxZoom: 10 });
 	}
 }

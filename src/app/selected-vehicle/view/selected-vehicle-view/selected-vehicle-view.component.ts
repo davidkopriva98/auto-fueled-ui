@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, input, numberAttribute } from '@angular/core';
-import { AfCardButtonsComponent } from '../../../shared/components/af-card-buttons/af-card-buttons.component';
-import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
-import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { RouterOutlet } from '@angular/router';
+
+import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfCardButtonsComponent } from '../../../shared/components/af-card-buttons/af-card-buttons.component';
 import { SelectedVehiclePropertiesDirective } from '../../directives/selected-vehicle-properties.directive';
 
 @Component({

@@ -1,5 +1,5 @@
-import { Severity } from './severity';
 import { Metadata } from './metadata';
+import { Severity } from './severity';
 import { StoredFile } from './stored-file';
 
 export interface Vehicle extends Metadata {

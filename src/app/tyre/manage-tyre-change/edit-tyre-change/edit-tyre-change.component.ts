@@ -1,23 +1,24 @@
-import { ChangeDetectionStrategy, Component, effect, input, OnInit } from '@angular/core';
-import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 import { NgOptimizedImage } from '@angular/common';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { HttpErrorResponse } from '@angular/common/http';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatOptionModule } from '@angular/material/core';
-import { MatSelectModule } from '@angular/material/select';
-import { MatInputModule } from '@angular/material/input';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { InputDateComponent } from '../../../components/input-date/input-date.component';
+import { ChangeDetectionStrategy, Component, effect, input, OnInit } from '@angular/core';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
-import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { MatOptionModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
+import { InputDateComponent } from '../../../components/input-date/input-date.component';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
+import { TyreLocationFriendlyNamePipe } from '../../pipes/tyre-location-friendly-name.pipe';
+import { ManageTyreChangeComponent } from '../manage-tyre-change.component';
 
 @Component({
 	selector: 'app-edit-tyre-change',
@@ -67,7 +68,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent implement
 	}
 
 	ngOnInit() {
-		this.tyreChangeApi.getTyreChanges(this.vehicleId()!).subscribe((response) => {
+		this.tyreChangeApi.getTyreChanges(this.vehicleId()).subscribe((response) => {
 			if (response.length > 0) {
 				const currentIndex = response.findIndex((value) => value.id === this.tyreChangeId());
 
@@ -83,7 +84,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent implement
 		if (this.tyreChangeForm.valid) {
 			const updatedTyreChange = this.createTyreChangeEntity();
 
-			this.tyreChangeApi.updateTyreChange(this.vehicleId()!, this.tyreChangeId()!, updatedTyreChange).subscribe({
+			this.tyreChangeApi.updateTyreChange(this.vehicleId(), this.tyreChangeId()!, updatedTyreChange).subscribe({
 				next: () => {
 					this.snackbar.open(`Uspešno posodobljeno!`, 'OK');
 					this.location.back();
@@ -99,7 +100,7 @@ export class EditTyreChangeComponent extends ManageTyreChangeComponent implement
 	}
 
 	private getTyreChange(): void {
-		this.tyreChangeApi.getTyreChange(this.vehicleId()!, this.tyreChangeId()!).subscribe({
+		this.tyreChangeApi.getTyreChange(this.vehicleId(), this.tyreChangeId()!).subscribe({
 			next: (value) => {
 				this.tyreChangeForm.patchValue({
 					date: new Date(value.date),

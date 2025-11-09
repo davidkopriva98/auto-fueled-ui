@@ -13,11 +13,12 @@
 } @else if (searchOrFilter() === 'search') {
 	<mat-form-field class="no-error-no-hint">
 		<mat-label>Išči po imenu stroška</mat-label>
-		<input #input matInput [ngModel]="allCostsFilters.search.getValue()" />
+		<input #input [ngModel]="allCostsFilters.search.getValue()" matInput />
 		<button
+			(click)="$event.stopImmediatePropagation(); allCostsFilters.search.next(input.value)"
 			mat-icon-button
 			matSuffix
-			(click)="$event.stopImmediatePropagation(); allCostsFilters.search.next(input.value)">
+			type="button">
 			<mat-icon>search</mat-icon>
 		</button>
 	</mat-form-field>

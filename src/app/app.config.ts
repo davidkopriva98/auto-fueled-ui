@@ -1,30 +1,29 @@
+import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { ApplicationConfig, importProvidersFrom, inject, LOCALE_ID, provideAppInitializer } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MAT_DATE_LOCALE } from '@angular/material/core';
+import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
+import { BrowserModule } from '@angular/platform-browser';
+import { provideAnimations } from '@angular/platform-browser/animations';
 import {
 	PreloadAllModules,
 	provideRouter,
-	RouteReuseStrategy,
 	withComponentInputBinding,
 	withHashLocation,
 	withPreloading,
 	withRouterConfig,
 } from '@angular/router';
-import { routes } from './app.routing';
-import { BrowserModule } from '@angular/platform-browser';
-import { ReactiveFormsModule } from '@angular/forms';
-import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
-import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { AuthHttpInterceptor, AuthService, provideAuth0 } from '@auth0/auth0-angular';
-import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { MAT_DATE_LOCALE } from '@angular/material/core';
+import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
+import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { sl } from 'date-fns/locale';
-import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
-import { checkAuthStateV2 } from './helpers/check-auth-state.helper';
-import { CacheRouteReuseStrategy } from './cache-route-reuse.strategy';
+
 import { environment } from '../environments/environment';
+import { routes } from './app.routing';
+import { checkAuthStateV2 } from './helpers/check-auth-state.helper';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -112,6 +111,7 @@ export const appConfig: ApplicationConfig = {
 			},
 		}),
 		provideAppInitializer(() => {
+			// eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 			return checkAuthStateV2(inject(AuthService));
 		}),
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
@@ -148,7 +148,6 @@ export const appConfig: ApplicationConfig = {
 				}
 			},
 		},
-		{ provide: RouteReuseStrategy, useClass: CacheRouteReuseStrategy },
 		provideAnimations(),
 		provideHttpClient(withInterceptorsFromDi()),
 	],

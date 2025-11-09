@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
 import {
 	MAT_DIALOG_DATA,
 	MatDialogActions,
@@ -6,14 +8,13 @@ import {
 	MatDialogContent,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-import { CreateEditPetrolStationComponent } from '../create-edit-petrol-station.component';
-import { MatButton } from '@angular/material/button';
-import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
-import { ReactiveFormsModule } from '@angular/forms';
 import { MatInput } from '@angular/material/input';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+
+import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
 import { PetrolStation } from '../../../../entities/petrol-station';
+import { CreateEditPetrolStationComponent } from '../create-edit-petrol-station.component';
 
 @Component({
 	selector: 'app-edit-petrol-station',

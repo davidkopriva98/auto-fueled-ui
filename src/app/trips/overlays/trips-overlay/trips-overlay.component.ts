@@ -1,28 +1,20 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { httpResource } from '@angular/common/http';
-import { MatCardModule } from '@angular/material/card';
+import { ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
-import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
-import { Trip } from '../../entities/trip';
-import { BasicTripCardComponent } from '../../components/basic-trip-card/basic-trip-card.component';
-import { TripsRestApiService } from '../../services/trips-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
+import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
+import { BasicTripCardComponent } from '../../components/basic-trip-card/basic-trip-card.component';
+import { Trip } from '../../entities/trip';
+import { TripsRestApiService } from '../../services/trips-rest-api.service';
 
 @Component({
 	selector: 'app-trips-overlay',
-	imports: [
-		CommonModule,
-		MatCardModule,
-		MatButtonModule,
-		MatIconModule,
-		BasicTripCardComponent,
-		MatProgressSpinner,
-		AfGridComponent,
-	],
+	imports: [MatCardModule, MatButtonModule, MatIconModule, BasicTripCardComponent, MatProgressSpinner, AfGridComponent],
 	templateUrl: './trips-overlay.component.html',
 	styleUrls: ['./trips-overlay.component.scss'],
 	changeDetection: ChangeDetectionStrategy.OnPush,

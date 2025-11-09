@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output, Signal } from '@angular/core';
 import { MatButton } from '@angular/material/button';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
-import { GHRoute } from '../../entities/GHRoute';
 import { BehaviorSubject } from 'rxjs';
+
+import { GHRoute } from '../../entities/GHRoute';
 
 @Component({
 	selector: 'app-route-select',

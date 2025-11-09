@@ -3,10 +3,10 @@
 	@if (isLoading()) {
 		<app-af-skeleton-grid-cards
 			@skeletonFadeOut
-			applyMainGridArea
-			numOfLines="2"
 			[gridTemplateColumns]="gridColumns()"
 			[padding]="gridPadding()"
+			applyMainGridArea
+			numOfLines="2"
 			skeletonHeight="112" />
 	}
 	<app-af-grid
@@ -22,11 +22,11 @@
 	</app-af-grid>
 </app-af-card>
 @if (deviceSize.isHandset()) {
-	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab>
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-mini-fab type="button">
 		<mat-icon>add</mat-icon>
 	</button>
 } @else {
-	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab>
+	<button (click)="openCreateDialog()" class="fixed-br primary" mat-fab type="button">
 		<mat-icon>add</mat-icon>
 	</button>
 }

@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
-import { StopRestApiService } from '../../../services/stop-rest-api.service';
-import { Stop } from '../../../entities/stop';
 import { HttpErrorResponse } from '@angular/common/http';
+import { ChangeDetectionStrategy, Component, effect, inject, input, numberAttribute, signal } from '@angular/core';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { OpenLayersMapComponent } from '../../components/open-layers-map/open-layers-map.component';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+
+import { Stop } from '../../../entities/stop';
 import { BaseComponent } from '../../../helpers/base-component';
+import { StopRestApiService } from '../../../services/stop-rest-api.service';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
-import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { OpenLayersMapComponent } from '../../components/open-layers-map/open-layers-map.component';
 
 @Component({
 	selector: 'app-all-stops-map',

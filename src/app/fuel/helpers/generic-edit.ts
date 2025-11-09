@@ -1,17 +1,19 @@
-import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ConsumptionForm } from '../../entities/consumption-form';
-import { computed, Directive, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
 import { Location } from '@angular/common';
-import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { ConvertTypesService } from '../services/convert-types.service';
-import { UserService } from '../../services/user.service';
-import { Consumption } from '../../entities/consumption';
-import { BaseComponent } from '../../helpers/base-component';
+import { HttpErrorResponse } from '@angular/common/http';
+import { computed, Directive, effect, inject, input, numberAttribute, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Gap } from '../../shared/types/gap.type';
-import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
+import { Consumption } from '../../entities/consumption';
+import { ConsumptionForm } from '../../entities/consumption-form';
+import { BaseComponent } from '../../helpers/base-component';
 import { AllConsumptionService } from '../../services/all-consumption.service';
+import { ConsumptionRestApiService } from '../../services/consumption-rest-api.service';
+import { UserService } from '../../services/user.service';
+import { AfNavbarService } from '../../shared/services/af-navbar.service';
+import { Gap } from '../../shared/types/gap.type';
+import { ConvertTypesService } from '../services/convert-types.service';
 
 @Directive()
 export class GenericEdit extends BaseComponent {
@@ -66,8 +68,8 @@ export class GenericEdit extends BaseComponent {
 
 	protected updateConsumption(): void {
 		const updatedConsumption = this.convertTypes.convertFormGroupToConsumption(
-			this.consumptionForm!,
-			this.consumption()!,
+			this.consumptionForm,
+			this.consumption(),
 			this.user.email!,
 		);
 		this.consumptionApi.updateConsumption(this.vehicleId(), updatedConsumption).subscribe({
@@ -76,7 +78,7 @@ export class GenericEdit extends BaseComponent {
 				this.allConsumptionService.resetForVehicle(this.vehicleId());
 				setTimeout(() => this.location.back());
 			},
-			error: (err) => {
+			error: (err: HttpErrorResponse) => {
 				this.snackbar.open(`Napaka med posodobljanjem porabe (${err.status})`, 'OK');
 				console.error('Error while updating consumption', err);
 				this.location.back();
@@ -84,7 +86,11 @@ export class GenericEdit extends BaseComponent {
 		});
 	}
 
-	protected convertConsumptionToData(): void {}
+	protected convertConsumptionToData(): void {
+		//Needs to be overridden
+	}
 
-	protected save(): void {}
+	protected save(): void {
+		//Needs to be overridden
+	}
 }

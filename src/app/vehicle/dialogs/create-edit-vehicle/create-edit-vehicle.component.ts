@@ -1,10 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FuelType } from '../../../entities/fuel-type';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { VehicleForm } from '../../../entities/vehicle-form';
-import { Vehicle } from '../../../entities/vehicle';
-import { UserService } from '../../../services/user.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatOption } from '@angular/material/autocomplete';
+import { MatButton } from '@angular/material/button';
 import {
 	MatDialogActions,
 	MatDialogClose,
@@ -12,14 +10,17 @@ import {
 	MatDialogRef,
 	MatDialogTitle,
 } from '@angular/material/dialog';
-import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
 import { MatError, MatFormField, MatLabel } from '@angular/material/form-field';
-import { MatButton } from '@angular/material/button';
 import { MatInput } from '@angular/material/input';
-import { MatOption } from '@angular/material/autocomplete';
 import { MatSelect } from '@angular/material/select';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
+
+import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
+import { FuelType } from '../../../entities/fuel-type';
 import { StoredFile } from '../../../entities/stored-file';
+import { Vehicle } from '../../../entities/vehicle';
+import { VehicleForm } from '../../../entities/vehicle-form';
+import { UserService } from '../../../services/user.service';
 
 @Component({
 	selector: 'app-create-edit-vehicle',
@@ -70,7 +71,9 @@ export class CreateEditVehicleComponent {
 		});
 	}
 
-	saveVehicle(): void {}
+	saveVehicle(): void {
+		//Needs to be overridden
+	}
 
 	protected createVehicleEntity(): void {
 		this.newVehicle = {
