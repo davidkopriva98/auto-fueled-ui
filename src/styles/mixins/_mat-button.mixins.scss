@@ -32,7 +32,9 @@
 }
 @mixin -primary-fab() {
 	button[mat-fab].primary,
-	button[mat-mini-fab].primary {
+	button[mat-mini-fab].primary,
+	a[mat-fab].primary,
+	a[mat-mini-fab].primary {
 		@include mat.fab-overrides(
 			(
 				container-color: var(--mat-sys-primary),
