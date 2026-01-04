@@ -1,7 +1,7 @@
 import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, inject, input, numberAttribute } from '@angular/core';
-import { MatFabAnchor, MatMiniFabAnchor } from '@angular/material/button';
+import { MatFabAnchor, MatFabButton, MatMiniFabAnchor, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { isChristmasTime } from 'src/app/helpers/christmas-time';
@@ -28,6 +28,8 @@ import { TyreChangeRestApiService } from '../../services/tyre-change-rest-api.se
 		MatFabAnchor,
 		NgTemplateOutlet,
 		RouterLink,
+		MatFabButton,
+		MatMiniFabButton,
 	],
 	templateUrl: './tyre-changes-view.component.html',
 	styleUrl: './tyre-changes-view.component.scss',

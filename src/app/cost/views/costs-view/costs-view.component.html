@@ -48,7 +48,13 @@
 }
 <ng-template #addButton>
 	@if (isChristmasTime()) {
-		<img alt="Add" height="32" ngSrc="../../../../assets/icons/santa-claus-sled.png" priority="" width="32" />
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Add"
+			height="32"
+			ngSrc="../../../../assets/icons/santa-claus-sled.png"
+			priority=""
+			width="32" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}
