@@ -36,6 +36,7 @@ import { Vehicle } from '../../../entities/vehicle';
 import { BaseComponent } from '../../../helpers/base-component';
 import { isChristmasTime } from '../../../helpers/christmas-time';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { LinkedRoutesOverlayComponent } from '../../../routes/overlays/linked-routes-overlay/linked-routes-overlay.component';
 import { AllConsumptionService } from '../../../services/all-consumption.service';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { DefaultSortService } from '../../../services/default-sort.service';
@@ -44,7 +45,6 @@ import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skel
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
-import { TripsOverlayComponent } from '../../../trips/overlays/trips-overlay/trips-overlay.component';
 import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 import { DanglingStopsOverlayComponent } from '../../overlays/dangling-stops-overlay/dangling-stops-overlay.component';
@@ -72,8 +72,8 @@ import { CommunicatorService } from '../../services/communicator.service';
 		NgTemplateOutlet,
 		CdkConnectedOverlay,
 		CdkOverlayOrigin,
-		TripsOverlayComponent,
 		DanglingStopsOverlayComponent,
+		LinkedRoutesOverlayComponent,
 	],
 	host: { class: 'selected-vehicle-page' },
 })
@@ -88,7 +88,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
 	protected petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
-	protected areTripsOpen = false;
+	protected areLinkedRoutesOpen = false;
 	protected areDanglingOpen = false;
 	private readonly pageSize = signal(15);
 	private readonly page = signal(0);
