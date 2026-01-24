@@ -1,0 +1,63 @@
+<app-af-card [appHighlight]="isSelected()" [class.pointer]="!hidePointerCursor()" [neutral]="neutral()" display="grid">
+	<section id="startFinish">
+		<mat-icon>line_start_circle</mat-icon>
+		<span>{{ route().startLocation }}</span>
+		<mat-icon>line_end_arrow_notch</mat-icon>
+		<span>{{ route().endLocation }}</span>
+		<mat-icon>line_end_circle</mat-icon>
+	</section>
+	<span id="name">Opis: {{ route().description }}</span>
+	<span>Razdalja: {{ route().totalDistance }}km</span>
+	@if (showActionButtons()) {
+		<div class="actions">
+			@if (!hideLinkButton()) {
+				<button (click)="linkedClicked.emit(); $event.stopImmediatePropagation()" mat-icon-button type="button">
+					<mat-icon>add</mat-icon>
+				</button>
+			}
+			<!--<button (click)="editClicked.emit()" disabled mat-icon-button type="button">
+				<mat-icon>edit</mat-icon>
+			</button>-->
+			@if (!hideDeleteButton()) {
+				<button (click)="deleteClicked.emit(); $event.stopImmediatePropagation()" mat-icon-button type="button">
+					<mat-icon>delete</mat-icon>
+				</button>
+			}
+		</div>
+	}
+	<div class="locations">
+		@if (route().cityDriving) {
+			<div class="driven">
+				<img
+					[loaderParams]="{ assets: true }"
+					alt="City image"
+					height="256"
+					ngSrc="assets/icons/city.png"
+					width="256" />
+				<span>{{ route().cityDriving }}km</span>
+			</div>
+		}
+		@if (route().ruralDriving) {
+			<div class="driven">
+				<img
+					[loaderParams]="{ assets: true }"
+					alt="Rural image"
+					height="256"
+					ngSrc="assets/icons/hills.png"
+					width="256" />
+				<span>{{ route().ruralDriving }}km</span>
+			</div>
+		}
+		@if (route().motorwayDriving) {
+			<div class="driven">
+				<img
+					[loaderParams]="{ assets: true }"
+					alt="Motorway image"
+					height="256"
+					ngSrc="assets/icons/motorway.png"
+					width="256" />
+				<span>{{ route().motorwayDriving }}km</span>
+			</div>
+		}
+	</div>
+</app-af-card>

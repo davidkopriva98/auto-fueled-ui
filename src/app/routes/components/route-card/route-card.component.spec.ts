@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { TripCardComponent } from './trip-card.component';
+import { RouteCardComponent } from './route-card.component';
 
-xdescribe('SavedRouteCardComponent', () => {
-	let component: TripCardComponent;
-	let fixture: ComponentFixture<TripCardComponent>;
+xdescribe('RouteCardComponent', () => {
+	let component: RouteCardComponent;
+	let fixture: ComponentFixture<RouteCardComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [TripCardComponent],
+			imports: [RouteCardComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(TripCardComponent);
+		fixture = TestBed.createComponent(RouteCardComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
