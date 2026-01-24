@@ -1,0 +1,18 @@
+<mat-form-field class="no-error-no-hint">
+	<mat-label>Poišči lokacijo</mat-label>
+	<input
+		#input
+		(focus)="applyFilter()"
+		(input)="applyFilter()"
+		[formControl]="selectedLocationControl"
+		[matAutocomplete]="auto"
+		aria-label="Search location"
+		matInput
+		placeholder="Ljubljana"
+		type="text" />
+	<mat-autocomplete #auto="matAutocomplete" requireSelection>
+		@for (option of filteredRouteLocations(); track option) {
+			<mat-option [value]="option">{{ option }}</mat-option>
+		}
+	</mat-autocomplete>
+</mat-form-field>
