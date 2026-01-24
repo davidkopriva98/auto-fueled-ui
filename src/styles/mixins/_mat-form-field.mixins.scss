@@ -1,0 +1,13 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -no-error-hint();
+}
+
+@mixin -no-error-hint() {
+	mat-form-field.no-error-no-hint {
+		.mat-mdc-form-field-subscript-wrapper {
+			display: none;
+		}
+	}
+}

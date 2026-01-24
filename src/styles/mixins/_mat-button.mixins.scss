@@ -33,6 +33,8 @@
 @mixin -primary-fab() {
 	button[mat-fab].primary,
 	button[mat-mini-fab].primary,
+	button[matfab].primary,
+	button[matminifab].primary,
 	a[mat-fab].primary,
 	a[mat-mini-fab].primary {
 		@include mat.fab-overrides(

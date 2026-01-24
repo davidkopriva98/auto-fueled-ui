@@ -8,6 +8,8 @@
 @use '../mixins/scrollbar.mixins' as scrollbar;
 @use '../mixins/af-components.mixins' as af-components;
 @use '../mixins/af-typography.mixins' as af-typography;
+@use '../mixins/mat-form-field.mixins' as mat-form-field;
+@use '../mixins/mat-badge.mixins' as mat-badge;
 
 html {
 	background-color: var(--mat-sys-surface-container);
@@ -32,4 +34,6 @@ html {
 	@include scrollbar.change-scrollbar();
 	@include af-components.colours();
 	@include af-typography.apply-typography();
+	@include mat-form-field.overrides();
+	@include mat-badge.overrides();
 }
