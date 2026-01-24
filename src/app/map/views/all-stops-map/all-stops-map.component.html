@@ -2,7 +2,7 @@
 	@if (loading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
-		<app-open-layers-map [points]="stops" />
+		<app-open-layers-map [points]="stops" enableExistingPointClick zoomToPoints />
 		@if (displayError) {
 			<app-af-no-data
 				[unlimitedWidth]="!this.deviceSize.isHandset()"
