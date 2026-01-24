@@ -1,0 +1,17 @@
+<mat-card class="trip custom-mat-card custom-mat-card__no-pointer custom-mat-card__no-hover">
+	<p>{{ route().description }}</p>
+	<div id="actions">
+		<button (click)="deleteClicked.emit()" mat-icon-button type="button">
+			<mat-icon>delete</mat-icon>
+		</button>
+	</div>
+	<section id="details">
+		<p>{{ route().startLocation }} → {{ route().endLocation }}</p>
+		<p>Razdalja: {{ route().totalDistance }}km</p>
+	</section>
+	<app-locations
+		[city]="route().cityDriving"
+		[motorway]="route().motorwayDriving"
+		[rural]="route().ruralDriving"
+		[trip]="route().totalDistance" />
+</mat-card>
