@@ -52,8 +52,8 @@ export const routes: Routes = [
 		canActivate: [AuthGuard],
 	},
 	{
-		path: 'trip',
-		loadChildren: () => import('./trips/trips.routing').then((r) => r.tripRoutes),
+		path: 'routes',
+		loadChildren: () => import('./routes/routes.routing').then((r) => r.routesRoutes),
 		canActivate: [AuthGuard],
 	},
 	{
