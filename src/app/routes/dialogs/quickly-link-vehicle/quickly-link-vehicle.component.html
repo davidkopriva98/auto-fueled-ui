@@ -1,0 +1,24 @@
+<div class="af-dialog-header" mat-dialog-title>Izberi vozilo</div>
+<div id="content" mat-dialog-content>
+	@if (isLoading()) {
+		<mat-spinner />
+	}
+	<mat-radio-group [(ngModel)]="selectedVehicle">
+		@for (vehicle of vehicles(); track vehicle.id) {
+			<mat-radio-button [value]="vehicle" class="example-radio-button">
+				{{ vehicle.make }} {{ vehicle.model }}
+			</mat-radio-button>
+		}
+	</mat-radio-group>
+</div>
+<div class="af-dialog-actions" mat-dialog-actions>
+	<button [matDialogClose]="undefined" mat-button type="button">Prekliči</button>
+	<button
+		[disabled]="selectedVehicle() === undefined"
+		[matDialogClose]="selectedVehicle()?.id"
+		class="primary"
+		mat-raised-button
+		type="button">
+		Dodaj
+	</button>
+</div>
