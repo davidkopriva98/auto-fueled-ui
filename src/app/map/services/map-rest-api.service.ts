@@ -1,11 +1,11 @@
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Coordinate } from 'ol/coordinate';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { GHRoute } from '../entities/GHRoute';
-import { NominatimGeocode } from '../entities/NominatimGeocode';
+import { GhRoute } from '../entities/gh-route';
+import { LatLong } from '../entities/lat-lon';
+import { NominatimGeocode } from '../entities/nominatim-geocode';
 
 @Injectable({
 	providedIn: 'root',
@@ -32,17 +32,17 @@ export class MapRestApiService {
 		});
 	}
 
-	getDirections(from: Coordinate, to: Coordinate, waypoint?: Coordinate): Observable<HttpResponse<GHRoute[]>> {
+	getDirections(from: LatLong, to: LatLong, waypoint?: LatLong): Observable<HttpResponse<GhRoute[]>> {
 		let params = new HttpParams()
-			.set('fromLat', from[1])
-			.set('fromLon', from[0])
-			.set('toLat', to[1])
-			.set('toLon', to[0]);
+			.set('fromLat', from.latitude!)
+			.set('fromLon', from.longitude!)
+			.set('toLat', to.latitude!)
+			.set('toLon', to.longitude!);
 
 		if (waypoint) {
-			params = params.set('waypointLat', waypoint[1]).set('waypointLon', waypoint[0]);
+			params = params.set('waypointLat', waypoint.latitude!).set('waypointLon', waypoint.longitude!);
 		}
 
-		return this.http.get<GHRoute[]>(`${environment.apiUrl}/map/directions`, { params: params, observe: 'response' });
+		return this.http.get<GhRoute[]>(`${environment.apiUrl}/map/directions`, { params: params, observe: 'response' });
 	}
 }
