@@ -1,7 +1,10 @@
 <mat-dialog-content>
 	<div class="map-view">
 		@defer (on immediate) {
-			<app-open-layers-map-select (selectedLatLon)="selectedLocation.set($event)" />
+			<app-open-layers-map
+				(clickedPoint)="updateSelectedPoint($event)"
+				[points]="selectedLocation() ? [selectedLocation()!] : []"
+				enableNewPointClick />
 		} @loading {
 			<mat-spinner />
 		}
