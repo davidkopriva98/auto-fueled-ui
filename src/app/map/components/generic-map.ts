@@ -11,7 +11,7 @@ import VectorSource from 'ol/source/Vector';
 import { Icon, Style } from 'ol/style';
 
 export class GenericMap {
-	gpsDisabled = signal(false);
+	readonly gpsDisabled = signal(false);
 	protected map?: Map;
 	protected centre = [14.5286193, 46.0432608];
 	protected initZoom = 10;
@@ -32,6 +32,7 @@ export class GenericMap {
 			source: new OSM(),
 		}),
 	];
+	protected mapLoaded = signal(false);
 
 	protected calculateCentre(): void {
 		if (navigator.geolocation) {
@@ -64,6 +65,10 @@ export class GenericMap {
 		/* empty */
 	};
 
+	protected displayPoints(): void {
+		/* empty */
+	}
+
 	protected initMap(): void {
 		this.iconVectorSource = new VectorSource();
 		this.initLayers.push(new VectorLayer({ source: this.iconVectorSource }));
@@ -77,6 +82,8 @@ export class GenericMap {
 			}),
 		});
 		this.addOnClickEventListener();
+		this.mapLoaded.set(true);
+		//this.addPoints();
 	}
 
 	private addOnClickEventListener(): void {
