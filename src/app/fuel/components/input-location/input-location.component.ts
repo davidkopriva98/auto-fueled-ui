@@ -32,6 +32,7 @@ import { map, Observable, startWith } from 'rxjs';
 import { Country } from '../../../entities/country';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
+import { LatLong } from '../../../map/entities/lat-lon';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 import { DeviceSizeService } from '../../../services/device-size.service';
@@ -143,12 +144,12 @@ export class InputLocationComponent implements OnInit {
 		this.mapDialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((result?: [string, string]) => {
+			.subscribe((result?: LatLong) => {
 				this.mapDialogRef = undefined;
 				if (result !== undefined) {
-					this.latitudeFormControl!.setValue(+result[1]);
-					this.longitudeFormControl!.setValue(+result[0]);
-					this.getCountryFromLocation(+result[1], +result[0]);
+					this.latitudeFormControl!.setValue(result.latitude!);
+					this.longitudeFormControl!.setValue(result.longitude!);
+					this.getCountryFromLocation(result.latitude!, result.longitude!);
 				}
 			});
 	}

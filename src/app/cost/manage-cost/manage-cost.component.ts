@@ -53,6 +53,7 @@ import { CostServiceItem } from '../entities/cost-service-item';
 import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
 import { CostRestApiService } from '../services/cost-rest-api.service';
+import { LatLong } from '../../map/entities/lat-lon';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -192,10 +193,10 @@ export class ManageCostComponent extends BaseComponent {
 			.openDialog(SelectLocationFromMapComponent, undefined, DesiredDialogWidth.MAP)
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((result: [string, string]) => {
+			.subscribe((result?: LatLong) => {
 				if (result !== undefined) {
-					this.costForm.controls.latitude.setValue(+result[1]);
-					this.costForm.controls.longitude.setValue(+result[0]);
+					this.costForm.controls.latitude.setValue(result.latitude!);
+					this.costForm.controls.longitude.setValue(result.longitude!);
 				}
 			});
 	}

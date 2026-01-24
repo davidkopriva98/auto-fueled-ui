@@ -1,6 +1,6 @@
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { Location } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, httpResource } from '@angular/common/http';
 import {
 	Component,
 	computed,
@@ -37,6 +37,8 @@ import { CreateConsumption } from '../../../entities/create-consumption';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { Stop } from '../../../entities/stop';
 import { BaseComponent } from '../../../helpers/base-component';
+import { Route } from '../../../routes/entities/route';
+import { updateRouteSummary } from '../../../routes/helpers/route-name-utils';
 import { AllConsumptionService } from '../../../services/all-consumption.service';
 import { CalculateConsumptionService } from '../../../services/calculate-consumption.service';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
@@ -48,7 +50,6 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 import { Gap } from '../../../shared/types/gap.type';
-import { TripDescriptionsHelper } from '../../../trips/helpers/trip-descriptions.helper';
 import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
 import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
 import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
@@ -93,13 +94,9 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	readonly showAdvancedSettings = signal(false);
 	readonly showDrivingDetails = signal(false);
 
-	readonly loadingTrips = signal(true);
 	readonly loadingDangling = signal(true);
 	readonly loadingLatest = signal(true);
 	readonly savingInProgress = signal(false);
-	readonly loading = computed(
-		() => this.loadingLatest() || this.loadingDangling() || this.loadingLatest() || this.savingInProgress(),
-	);
 	consumptionStopForm = new FormGroup<ConsumptionAndStopForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),
@@ -154,6 +151,20 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		}
 		return false;
 	});
+	private readonly linkedRoutesResource = httpResource<Route[]>(
+		() => this.vehicleApi.vehicleLinkedRoutesUrl(this.vehicleId()),
+		{
+			defaultValue: [],
+		},
+	);
+	readonly loading = computed(
+		() =>
+			this.linkedRoutesResource.isLoading() ||
+			this.loadingLatest() ||
+			this.loadingDangling() ||
+			this.loadingLatest() ||
+			this.savingInProgress(),
+	);
 
 	constructor() {
 		super('medium', 'large');
@@ -161,7 +172,33 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		effect(() => {
 			this.getDanglingStops(this.vehicleId());
 			this.getLatestConsumption(this.vehicleId());
-			this.getTrips(this.vehicleId());
+		});
+
+		effect(() => {
+			if (this.linkedRoutesResource.hasValue() || !this.linkedRoutesResource.isLoading()) {
+				let rural = 0;
+				let city = 0;
+				let motorway = 0;
+
+				const linkedRoutes = this.linkedRoutesResource.value();
+				const activeRoutes: Map<string, number> = new Map<string, number>();
+				let description = '';
+
+				linkedRoutes.forEach((route) => {
+					rural += route.ruralDriving;
+					city += route.cityDriving;
+					motorway += route.motorwayDriving;
+					description = updateRouteSummary(
+						activeRoutes,
+						`${route.startLocation}::${route.endLocation}::${route.description}`,
+					);
+				});
+
+				this.consumptionStopForm.controls.cityDriving.setValue(city > 0 ? city : null);
+				this.consumptionStopForm.controls.ruralDriving.setValue(rural > 0 ? rural : null);
+				this.consumptionStopForm.controls.motorwayDriving.setValue(motorway > 0 ? motorway : null);
+				this.consumptionStopForm.controls.description.setValue(description);
+			}
 		});
 
 		effect(() => {
@@ -255,40 +292,6 @@ export class AddConsumptionViewComponent extends BaseComponent {
 				this.consumptionStopForm.controls.start.addValidators(Validators.required);
 			}
 		}
-	}
-
-	private getTrips(vehicleId: number): void {
-		this.vehicleApi.getVehicleTrips(vehicleId).subscribe({
-			next: (response) => {
-				let rural = 0;
-				let city = 0;
-				let motorway = 0;
-				let desc = '';
-
-				(response.body ?? []).forEach((trip) => {
-					rural += trip.ruralDriving ?? 0;
-					city += trip.cityDriving ?? 0;
-					motorway += trip.motorwayDriving ?? 0;
-				});
-				if (response.body && response.body.length > 0) {
-					const trips = TripDescriptionsHelper.prepareTripsForDescription(response.body);
-					desc = TripDescriptionsHelper.getTripsDescription(trips[0], trips[1]);
-				}
-
-				setTimeout(() => {
-					this.consumptionStopForm.controls.cityDriving.setValue(city > 0 ? city : null);
-					this.consumptionStopForm.controls.ruralDriving.setValue(rural > 0 ? rural : null);
-					this.consumptionStopForm.controls.motorwayDriving.setValue(motorway > 0 ? motorway : null);
-					this.consumptionStopForm.controls.description.setValue(desc);
-					this.loadingTrips.set(false);
-				});
-			},
-			error: (err: HttpErrorResponse) => {
-				console.error('Error while getting dangling stops.', err);
-				this.snackBar.open(`Napaka pri pridobivanju podatkov (${err.status})`, 'OK');
-				this.location.back();
-			},
-		});
 	}
 
 	private getLatestConsumption(vehicleId: number): void {
