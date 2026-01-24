@@ -21,9 +21,8 @@
 	</span>
 	<mat-form-field>
 		<input
-			#input="ngModel"
-			[(ngModel)]="locationDistance"
 			[disabled]="disabledInput()"
+			[formControl]="numberFormControl()"
 			[max]="maxDistance()"
 			autocomplete="off"
 			class="right-align"
@@ -31,10 +30,8 @@
 			min="0"
 			type="number" />
 		<span matTextSuffix>&nbsp;km</span>
-		@if (input.hasError('max')) {
-			<mat-error>Prevelika razdalja (max. {{ maxDistance() }})</mat-error>
-		} @else if (input.hasError('min')) {
-			<mat-error>Razdalja mora biti večja od 0</mat-error>
+		@if (numberFormControl().hasError('distanceSumExceedsTotal')) {
+			<mat-error>Previsoka razdalja!</mat-error>
 		}
 	</mat-form-field>
 	<button (click)="autoFixClicked.emit()" mat-icon-button type="button">

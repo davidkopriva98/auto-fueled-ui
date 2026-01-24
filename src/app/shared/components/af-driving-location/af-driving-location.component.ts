@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, model, output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 import { MatError, MatFormField, MatSuffix } from '@angular/material/form-field';
@@ -21,18 +21,19 @@ import { DrivingLocation } from '../../enums/driving-location';
 		FormsModule,
 		MatSuffix,
 		MatError,
+		ReactiveFormsModule,
 	],
 	templateUrl: './af-driving-location.component.html',
 	styleUrl: './af-driving-location.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AfDrivingLocationComponent {
+	readonly numberFormControl = input.required<FormControl<number>>();
 	readonly drivingLocation = input.required<DrivingLocation>();
-	readonly neutralCard = input(false, { transform: (v) => booleanAttribute(v) });
+	readonly neutralCard = input(false, { transform: booleanAttribute });
 	readonly autoFixClicked = output();
 	readonly maxDistance = input.required<number>();
-	readonly disabledInput = input(false, { transform: (v) => booleanAttribute(v) });
-	readonly locationDistance = model<number | undefined>(undefined);
+	readonly disabledInput = input(false, { transform: booleanAttribute });
 	readonly image = computed(() => {
 		switch (this.drivingLocation()) {
 			case DrivingLocation.CITY:
