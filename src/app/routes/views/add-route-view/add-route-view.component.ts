@@ -71,18 +71,8 @@ export class AddRouteViewComponent extends BaseComponent {
 	readonly step = signal<AddRouteStep>(AddRouteStep.START_FINISH_SELECT);
 	readonly loading = computed(() => false);
 	readonly locationPointType = signal('start');
-	readonly startPoint = signal<LatLong | undefined>({
-		latitude: 46.033347,
-		longitude: 14.518264,
-		iconColour: '#8fc276',
-		iconPath: '/assets/icons/pin-location-icon.svg',
-	});
-	readonly endPoint = signal<LatLong | undefined>({
-		latitude: 46.230837,
-		longitude: 14.342127,
-		iconColour: '#574bc0',
-		iconPath: '/assets/icons/pin-location-icon.svg',
-	});
+	readonly startPoint = signal<LatLong | undefined>(undefined);
+	readonly endPoint = signal<LatLong | undefined>(undefined);
 	readonly waypointPoint = signal<LatLong | undefined>(undefined);
 	readonly points = computed<LatLong[]>(() => {
 		const points: LatLong[] = [];
