@@ -103,7 +103,7 @@
 				<app-af-title (toggledChange)="showMap.set($event)" showToggle title="Zemljevid" />
 				@if (showMap()) {
 					<div @fadeSlideInOut class="no-overflow" id="map">
-						<app-open-layers-map [disableRedirectClick]="true" [points]="consumption().stopDtos" />
+						<app-open-layers-map [points]="consumption().stopDtos" zoomToPoints />
 					</div>
 				}
 			</app-af-card>
