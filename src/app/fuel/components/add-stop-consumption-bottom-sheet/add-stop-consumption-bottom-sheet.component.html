@@ -6,14 +6,22 @@
 				Nazaj
 			</span>
 		</mat-list-item>
-		<mat-list-item (click)="openCreateNewTripDialog()" mat-list-item>
+		<a
+			(click)="bottomSheetRef.dismiss()"
+			[queryParams]="{ temporary: data.id }"
+			[routerLink]="['routes', 'add']"
+			mat-list-item>
 			<span matListItemTitle>Začasno shrani novo vožnjo</span>
 			<span matLine>Dodaj vožnjo, ki se bo samodejno prištela k tankanju.</span>
-		</mat-list-item>
-		<mat-list-item (click)="openConnectTripDialog()" mat-list-item>
+		</a>
+		<a
+			(click)="bottomSheetRef.dismiss()"
+			[queryParams]="{ quicklyAddToVehicle: data.id }"
+			[routerLink]="['routes']"
+			mat-list-item>
 			<span matListItemTitle>Uporabi obstoječo vožnjo</span>
 			<span matLine>Uporabi vožnjo, ki se bo samodejno prištela k tankanju.</span>
-		</mat-list-item>
+		</a>
 	} @else {
 		<a (click)="bottomSheetRef.dismiss()" [routerLink]="['vehicle', data.id, 'add', 'fuel', 'full']" mat-list-item>
 			<span matListItemTitle>Tankano polno</span>
