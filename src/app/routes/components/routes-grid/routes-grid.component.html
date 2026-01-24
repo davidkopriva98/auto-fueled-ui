@@ -1,0 +1,52 @@
+<app-af-grid [gridTemplateColumns]="gridColumns()" [padding]="gridPadding()" gridAutoRows="min-content">
+	@for (route of routes(); track route.id) {
+		<div class="route-card-wrapper">
+			@if (selectMultiple()) {
+				@if (deviceSize.isHandset()) {
+					<button (click)="removeRouteFromSelectedRoutes(route)" class="primary" matMiniFab type="button">
+						<mat-icon>remove</mat-icon>
+					</button>
+				} @else {
+					<button (click)="removeRouteFromSelectedRoutes(route)" class="primary" matFab type="button">
+						<mat-icon>remove</mat-icon>
+					</button>
+				}
+			}
+			<app-route-card
+				(click)="handleRouteClick(route)"
+				(deleteClicked)="deleteRoute(route)"
+				(linkedClicked)="openQuicklyLinkDialog(route.id!)"
+				[class.with-buttons]="selectMultiple()"
+				[hideDeleteButton]="hideDeleteButton()"
+				[hideLinkButton]="hideLinkButton()"
+				[hidePointerCursor]="selectMultiple()"
+				[matBadgeHidden]="!selectMultiple()"
+				[matBadge]="selectedRouteCount().get(route.id!)"
+				[neutral]="neutral()"
+				[route]="route"
+				[selectedRoutes]="selectedRoutes()"
+				class="tertiary" />
+			@if (selectMultiple()) {
+				@if (deviceSize.isHandset()) {
+					<button (click)="addRouteToSelectedRoutes(route)" class="primary" matMiniFab type="button">
+						<mat-icon>add</mat-icon>
+					</button>
+				} @else {
+					<button (click)="addRouteToSelectedRoutes(route)" class="primary" matFab type="button">
+						<mat-icon>add</mat-icon>
+					</button>
+				}
+			}
+		</div>
+	} @empty {
+		@if (!routesResource.isLoading()) {
+			<app-af-no-data
+				[unlimitedWidth]="!this.deviceSize.isHandset()"
+				imgHeight="512"
+				imgSrc="../../../../assets/car.png"
+				imgWidth="512"
+				subtitle="Dodaj novo"
+				title="Nobena shranjena pot še ni dodana." />
+		}
+	}
+</app-af-grid>

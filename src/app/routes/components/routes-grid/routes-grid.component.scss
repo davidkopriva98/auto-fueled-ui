@@ -1,0 +1,32 @@
+app-af-grid {
+	height: 100%;
+}
+
+.route-card-wrapper {
+	display: flex;
+	position: relative;
+	justify-content: center;
+
+	app-route-card {
+		flex: 1;
+
+		&.with-buttons {
+			max-width: 95%;
+		}
+	}
+
+	&> button {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 2;
+
+		&:first-of-type {
+			left: 0;
+		}
+
+		&:last-of-type {
+			right: 0;
+		}
+	}
+}
