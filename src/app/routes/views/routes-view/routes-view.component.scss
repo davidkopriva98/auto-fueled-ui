@@ -1,0 +1,57 @@
+:host {
+	--af-card-grid-template-areas: 'filter' 'main';
+	--af-card-grid-template-rows: auto 1fr;
+}
+
+div#location-filter {
+	display: flex;
+	gap: var(--af-gap-medium);
+	grid-area: filter;
+	align-items: center;
+
+	app-route-location-filter {
+		flex: 1;
+	}
+
+	button {
+		flex-shrink: 0;
+		margin-left: auto;
+	}
+}
+.routes-map-wrapper {
+	grid-area: main;
+	display: flex;
+	gap: var(--af-gap-small);
+	overflow: hidden;
+	flex-direction: column;
+	position: relative;
+
+	@media screen and (min-width: 960px) {
+		flex-direction: row;
+		gap: var(--af-gap-medium);
+	}
+
+	app-routes-grid {
+		flex: 2;
+		overflow: hidden;
+	}
+
+	app-selected-route-map {
+		flex: 1;
+		border-radius: var(--mat-sys-corner-medium);
+		overflow: hidden;
+		margin: 0 var(--af-gap-small);
+
+		@media screen and (min-width: 960px) {
+			gap: var(--af-gap-medium);
+			margin: 0;
+		}
+	}
+
+	button#map-view-button {
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		z-index: 2;
+	}
+}

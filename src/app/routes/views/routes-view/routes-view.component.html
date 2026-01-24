@@ -1,0 +1,71 @@
+<app-af-navbar backToHome location="Shranjene poti" shortLogo />
+<app-af-card
+	[margin]="cardMargin()"
+	[padding]="gridPadding()"
+	display="grid"
+	flexOne
+	gap="none"
+	neutral
+	overflow="hidden">
+	@if (isLoading()) {
+		<app-af-skeleton-card [style.grid-area]="'filter'" numOfLines="1" />
+		<app-af-skeleton-grid-cards
+			@skeletonFadeOut
+			[gridTemplateColumns]="gridColumns()"
+			[padding]="gridPadding()"
+			applyMainGridArea
+			numOfLines="2"
+			skeletonHeight="112" />
+	}
+	<div [style.padding]="filterPadding()" id="location-filter">
+		<app-route-location-filter
+			(isLoading)="areRouteLocationsLoading.set($event)"
+			(selectedLocationFilterChange)="selectedLocationFilter.set($event)" />
+		@if (isNaN(quicklyAddToVehicle())) {
+			@if (deviceSize.isHandset()) {
+				<button class="primary" mat-mini-fab routerLink="add" type="button">
+					<ng-template [ngTemplateOutlet]="addButton" />
+				</button>
+			} @else {
+				<button class="primary" mat-fab routerLink="add" type="button">
+					<ng-template [ngTemplateOutlet]="addButton" />
+				</button>
+			}
+		}
+	</div>
+	<div class="routes-map-wrapper">
+		<app-routes-grid
+			(isLoading)="areRoutesLoading.set($event)"
+			(selectedRoutesChange)="selectedRoutes.set($event)"
+			[hideDeleteButton]="!isNaN(quicklyAddToVehicle())"
+			[quicklyLinkToVehicleId]="quicklyAddToVehicle()"
+			[selectedLocationFilter]="selectedLocationFilter()"
+			title="Seznam shranjenih poti" />
+		@if (isMapVisible()) {
+			<app-selected-route-map [selectedRoutes]="selectedRoutes()" />
+		}
+		@if (deviceSize.isHandset()) {
+			<button (click)="isMapVisible.set(!isMapVisible())" id="map-view-button" matIconButton type="button">
+				@if (isMapVisible()) {
+					<mat-icon>visibility_off</mat-icon>
+				} @else {
+					<mat-icon>visibility</mat-icon>
+				}
+			</button>
+		}
+	</div>
+</app-af-card>
+
+<ng-template #addButton>
+	@if (isChristmasTime()) {
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Add"
+			height="32"
+			ngSrc="../../../../assets/icons/santa-claus-sled.png"
+			priority=""
+			width="32" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</ng-template>

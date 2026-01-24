@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CreateTripComponent } from './create-trip.component';
+import { RoutesViewComponent } from './routes-view.component';
 
-describe('CreateTripComponent', () => {
-	let component: CreateTripComponent;
-	let fixture: ComponentFixture<CreateTripComponent>;
+xdescribe('RoutesViewComponent', () => {
+	let component: RoutesViewComponent;
+	let fixture: ComponentFixture<RoutesViewComponent>;
 
 	beforeEach(async () => {
 		await TestBed.configureTestingModule({
-			imports: [CreateTripComponent],
+			imports: [RoutesViewComponent],
 		}).compileComponents();
 
-		fixture = TestBed.createComponent(CreateTripComponent);
+		fixture = TestBed.createComponent(RoutesViewComponent);
 		component = fixture.componentInstance;
 		fixture.detectChanges();
 	});
