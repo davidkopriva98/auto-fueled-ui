@@ -4,13 +4,14 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
 import { Vehicle } from '../../entities/vehicle';
-import { Trip } from '../../trips/entities/trip';
+import { Route } from '../../routes/entities/route';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class VehicleRestApiService {
 	getAllVehiclesUrl = `${environment.apiUrl}/vehicle`;
+	getAllBasicVehiclesUrl = `${environment.apiUrl}/vehicle/basic`;
 	private http = inject(HttpClient);
 
 	getAllVehicles(): Observable<HttpResponse<Vehicle[]>> {
@@ -35,13 +36,9 @@ export class VehicleRestApiService {
 		return this.http.put<Vehicle>(`${environment.apiUrl}/vehicle/${vehicle.id}`, vehicle);
 	}
 
-	getVehicleTrips(id: number): Observable<HttpResponse<Trip[]>> {
-		return this.http.get<Trip[]>(`${environment.apiUrl}/vehicle/${id}/trips`, { observe: 'response' });
+	getVehicleLinkedRoutes(id: number): Observable<HttpResponse<Route[]>> {
+		return this.http.get<Route[]>(`${environment.apiUrl}/vehicle/${id}/linked-routes`, { observe: 'response' });
 	}
 
-	vehicleTripsUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/trips`;
-
-	saveVehicleTrips(vehicleId: number, ids: number[]): Observable<HttpResponse<number>> {
-		return this.http.post<number>(`${environment.apiUrl}/vehicle/${vehicleId}/trips`, ids, { observe: 'response' });
-	}
+	vehicleLinkedRoutesUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/linked-routes`;
 }

@@ -299,3 +299,8 @@ a.fixed-br {
 	top: 0;
 	bottom: unset !important;
 }
+
+.highlight {
+	box-shadow: 0 0 12px var(--highlight-color, var(--mat-sys-primary));
+	transition: box-shadow 0.3s ease-in-out;
+}

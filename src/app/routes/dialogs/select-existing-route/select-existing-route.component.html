@@ -1,0 +1,43 @@
+<div class="af-dialog-header" mat-dialog-title>Izberi obstoječo pot</div>
+<div id="content" mat-dialog-content>
+	@if (isLoading()) {
+		<div class="full-page">
+			<mat-spinner />
+		</div>
+	}
+	<div class="wrapper">
+		<div id="header">
+			<app-route-location-filter
+				(isLoading)="areRouteLocationsLoading.set($event)"
+				(selectedLocationFilterChange)="selectedLocationFilter.set($event)" />
+			<mat-slide-toggle (change)="showMap.set($event.checked)" [checked]="showMap()">
+				Prikaži zemljevid
+			</mat-slide-toggle>
+		</div>
+		<div id="data-map">
+			<app-routes-grid
+				(isLoading)="areRoutesLoading.set($event)"
+				(selectedRoutesChange)="selectedRoutes.set($event)"
+				[selectedLocationFilter]="selectedLocationFilter()"
+				hideDeleteButton
+				hideLinkButton
+				neutral
+				selectMultiple
+				title="Seznam shranjenih poti" />
+			@if (showMap()) {
+				<app-selected-route-map [selectedRoutes]="selectedRoutes()" />
+			}
+		</div>
+	</div>
+</div>
+<div class="af-dialog-actions" mat-dialog-actions>
+	<button [matDialogClose]="[]" mat-button type="button">Prekliči</button>
+	<button
+		[disabled]="selectedRoutes().length === 0"
+		[matDialogClose]="selectedRoutes()"
+		class="primary"
+		mat-raised-button
+		type="button">
+		Potrdi izbiro
+	</button>
+</div>

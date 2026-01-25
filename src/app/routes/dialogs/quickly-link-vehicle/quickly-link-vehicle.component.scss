@@ -1,0 +1,19 @@
+mat-spinner {
+	flex: 1;
+}
+
+div#content {
+	min-height: 200px;
+	display: flex;
+
+	mat-spinner {
+		flex: 1;
+		margin: auto;
+	}
+
+	mat-radio-group {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+	}
+}

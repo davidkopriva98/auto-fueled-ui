@@ -124,7 +124,7 @@
 				<app-af-title (toggledChange)="showMap.set($event)" showToggle title="Zemljevid" />
 				@if (showMap()) {
 					<div @fadeSlideInOut class="no-overflow" id="map">
-						<app-open-layers-map [disableClick]="true" [points]="[mapPoint()!]"></app-open-layers-map>
+						<app-open-layers-map [points]="[mapPoint()!]"></app-open-layers-map>
 					</div>
 				}
 			</app-af-card>

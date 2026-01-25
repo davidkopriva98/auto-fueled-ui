@@ -1,9 +1,0 @@
-<div class="trips-content">
-	@if (!loading()) {
-		@for (trip of trips(); track trip.id) {
-			<app-select-trip-card-holder [trip]="trip" (tripUsedChange)="updateTrip(trip, $event)" />
-		} @empty {
-			<p>Ni shranjenih poti.</p>
-		}
-	}
-</div>

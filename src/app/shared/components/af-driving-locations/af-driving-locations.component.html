@@ -1,24 +1,22 @@
 <div id="driving-locations">
 	<h4>Lokacije vožnje</h4>
+	@let maxDistance = formGroup().value.totalDistance!;
 	<app-af-driving-location
 		(autoFixClicked)="magicCorrectCity()"
-		[(locationDistance)]="cityKilometres"
 		[drivingLocation]="DrivingLocation.CITY"
-		[maxDistance]="maxDistance()"
-		[neutralCard]="neutralCard()" />
+		[maxDistance]="maxDistance"
+		[neutralCard]="neutralCard()"
+		[numberFormControl]="formGroup().controls.cityDriving" />
 	<app-af-driving-location
 		(autoFixClicked)="magicCorrectRural()"
-		[(locationDistance)]="ruralKilometres"
 		[drivingLocation]="DrivingLocation.RURAL"
-		[maxDistance]="maxDistance()"
-		[neutralCard]="neutralCard()" />
+		[maxDistance]="maxDistance"
+		[neutralCard]="neutralCard()"
+		[numberFormControl]="formGroup().controls.ruralDriving" />
 	<app-af-driving-location
 		(autoFixClicked)="magicCorrectMotorway()"
-		[(locationDistance)]="motorwayKilometres"
 		[drivingLocation]="DrivingLocation.MOTORWAY"
-		[maxDistance]="maxDistance()"
-		[neutralCard]="neutralCard()" />
-	@if (sumError()) {
-		<mat-error>Vsota je prevelika.</mat-error>
-	}
+		[maxDistance]="maxDistance"
+		[neutralCard]="neutralCard()"
+		[numberFormControl]="formGroup().controls.motorwayDriving" />
 </div>

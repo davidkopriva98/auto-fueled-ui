@@ -46,6 +46,7 @@
 			(detach)="areDanglingOpen = false"
 			[cdkConnectedOverlayOpen]="areDanglingOpen"
 			[cdkConnectedOverlayOrigin]="danglingTrigger"
+			[cdkConnectedOverlayWidth]="deviceSize.isHandset() ? '78vw' : '40vw'"
 			cdkConnectedOverlay
 			cdkConnectedOverlayHasBackdrop
 			cdkConnectedOverlayHeight="calc(80vh - 122px)"
@@ -55,7 +56,7 @@
 	}
 	<button
 		#tripsTrigger="cdkOverlayOrigin"
-		(click)="areTripsOpen = !areTripsOpen"
+		(click)="areLinkedRoutesOpen = !areLinkedRoutesOpen"
 		cdkOverlayOrigin
 		class="tertiary"
 		mat-mini-fab
@@ -63,16 +64,17 @@
 		<mat-icon>swap_driving_apps</mat-icon>
 	</button>
 	<ng-template
-		(backdropClick)="areTripsOpen = false"
-		(detach)="areTripsOpen = false"
-		[cdkConnectedOverlayOpen]="areTripsOpen"
+		(backdropClick)="areLinkedRoutesOpen = false"
+		(detach)="areLinkedRoutesOpen = false"
+		[cdkConnectedOverlayOpen]="areLinkedRoutesOpen"
 		[cdkConnectedOverlayOrigin]="tripsTrigger"
+		[cdkConnectedOverlayWidth]="deviceSize.isHandset() ? '78vw' : '40vw'"
 		cdkConnectedOverlay
 		cdkConnectedOverlayHasBackdrop
 		cdkConnectedOverlayHeight="calc(80vh - 122px)"
 		cdkConnectedOverlayPanelClass="af-popover">
-		@if (areTripsOpen) {
-			<app-trips-overlay [vehicleId]="vehicleId()" />
+		@if (areLinkedRoutesOpen) {
+			<app-linked-routes-overlay [vehicleId]="vehicleId()" />
 		}
 	</ng-template>
 	<!--	@if (deviceSize.isHandset()) {
@@ -87,7 +89,13 @@
 </div>
 <ng-template #addButton>
 	@if (isChristmasTime()) {
-		<img alt="Add" height="32" ngSrc="../../../../assets/icons/santa-claus-sled.png" priority="" width="32" />
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Add"
+			height="32"
+			ngSrc="../../../../assets/icons/santa-claus-sled.png"
+			priority=""
+			width="32" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}

@@ -22,11 +22,11 @@ import { MatSliderModule } from '@angular/material/slider';
 import { debounceTime, Subject } from 'rxjs';
 
 import { fadeSlideInOut } from '../../../animations/animations';
+import { SelectExistingRouteComponent } from '../../../routes/dialogs/select-existing-route/select-existing-route.component';
+import { Route } from '../../../routes/entities/route';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import { SelectTripDialogComponent } from '../../../trips/dialogs/select-trip-dialog/select-trip-dialog.component';
-import { Trip } from '../../../trips/entities/trip';
 
 @Component({
 	selector: 'app-input-driving-location',
@@ -150,30 +150,21 @@ export class InputDrivingLocationComponent {
 	}
 
 	openSavedRoutes(): void {
-		const dialogRef = this.afDialog.openDialog(
-			SelectTripDialogComponent,
-			{
-				data: { vehicleId: this.vehicleId() },
-			},
-			DesiredDialogWidth.NINETY_FIVE,
-		);
+		const dialogRef = this.afDialog.openDialog(SelectExistingRouteComponent, undefined, DesiredDialogWidth.NINETY_FIVE);
 
 		dialogRef
 			.afterClosed()
 			.pipe(takeUntilDestroyed(this.destroy))
-			.subscribe((data?: Trip) => {
-				if (data !== undefined) {
-					const savedData = data;
-					if (savedData.cityDriving !== undefined) {
-						this.cityKilometres.set((this.cityKilometres() ?? 0) + savedData.cityDriving);
-					}
-					if (savedData.ruralDriving !== undefined) {
-						this.ruralKilometres.set((this.ruralKilometres() ?? 0) + savedData.ruralDriving);
-					}
-					if (savedData.motorwayDriving !== undefined) {
-						this.motorwayKilometres.set((this.motorwayKilometres() ?? 0) + savedData.motorwayDriving);
-					}
-					this.addToDescription.emit(savedData.name.trim());
+			.subscribe((routes: Route[]) => {
+				if (routes.length > 0) {
+					routes.forEach((route: Route) => {
+						this.cityKilometres.set((this.cityKilometres() ?? 0) + route.cityDriving);
+						this.ruralKilometres.set((this.ruralKilometres() ?? 0) + route.ruralDriving);
+						this.motorwayKilometres.set((this.motorwayKilometres() ?? 0) + route.motorwayDriving);
+						this.addToDescription.emit(
+							`${route.startLocation.trim()}::${route.endLocation.trim()}::${route.description?.trim()}`,
+						);
+					});
 				}
 			});
 	}

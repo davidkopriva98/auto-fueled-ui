@@ -1,0 +1,9 @@
+.route-location-filter {
+	display: flex;
+
+	mat-form-field {
+		flex: 1;
+		max-width: 500px;
+		min-width: 0;
+	}
+}

@@ -1,0 +1,12 @@
+<app-af-grid gridAutoRows="auto" gridTemplateColumns="1fr">
+	<h3 class="no-margin">Shranjene vožnje:</h3>
+	@if (!loading()) {
+		@for (route of linkedRoutes(); track route.id) {
+			<app-basic-route-card (deleteClicked)="deleteRoute(route)" [route]="route" [vehicleId]="vehicleId()" />
+		} @empty {
+			<span id="no-linked-routes">Ni shranjenih voženj.</span>
+		}
+	} @else {
+		<mat-spinner />
+	}
+</app-af-grid>

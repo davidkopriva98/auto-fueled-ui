@@ -1,0 +1,16 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -tertiary-badge();
+}
+
+@mixin -tertiary-badge() {
+	.mat-badge.tertiary {
+		@include mat.badge-overrides(
+			(
+				background-color: var(--mat-sys-tertiary-fixed-dim),
+				text-color: var(--mat-sys-on-tertiary-fixed-dim, black),
+			)
+		);
+	}
+}

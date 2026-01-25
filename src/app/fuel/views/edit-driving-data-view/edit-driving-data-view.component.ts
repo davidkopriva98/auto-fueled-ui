@@ -18,6 +18,7 @@ import { AfTitleComponent } from '../../../shared/components/af-title/af-title.c
 import { InputDrivingLocationComponent } from '../../components/input-driving-location/input-driving-location.component';
 import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
 import { GenericEdit } from '../../helpers/generic-edit';
+import { hydrateRouteMap, updateRouteSummary } from '../../../routes/helpers/route-name-utils';
 
 @Component({
 	selector: 'app-edit-driving-data',
@@ -48,6 +49,8 @@ export class EditDrivingDataViewComponent extends GenericEdit {
 
 	protected routeToDrivingLocations = inject(RouteToDrivingLocationsService);
 
+	private readonly activeRoutes: Map<string, number>;
+
 	constructor() {
 		super();
 
@@ -67,6 +70,8 @@ export class EditDrivingDataViewComponent extends GenericEdit {
 			);
 			this.routeToDrivingLocations.reset();
 		}
+
+		this.activeRoutes = hydrateRouteMap(this.consumptionForm.value.description ?? '');
 	}
 
 	override save(): void {
@@ -81,13 +86,7 @@ export class EditDrivingDataViewComponent extends GenericEdit {
 	}
 
 	combineDescriptions(newDescription: string): void {
-		if (this.consumptionForm.value.description === null || this.consumptionForm.value.description?.length === 0) {
-			this.consumptionForm.controls.description.setValue(newDescription);
-		} else {
-			this.consumptionForm.controls.description.setValue(
-				this.consumptionForm.value.description + ', ' + newDescription,
-			);
-		}
+		this.consumptionForm.controls.description.setValue(updateRouteSummary(this.activeRoutes, newDescription));
 	}
 
 	protected override convertConsumptionToData(): void {

@@ -1,0 +1,5 @@
+export enum AddRouteStep {
+	START_FINISH_SELECT,
+	ROUTE_SELECT,
+	ROUTE_DETAILS,
+}

@@ -1,20 +1,20 @@
 @if (isLoading()) {
 	<app-af-skeleton-special-grid-cards
-		[padding]="gridPadding()"
 		@skeletonFadeOut
+		[padding]="gridPadding()"
 		applyMainGridArea
-		numOfLines="4"
 		gridTemplateColumns="1fr"
+		numOfLines="4"
 		skeletonHeight="auto" />
 }
 
 <app-af-grid #tyreChangeGrid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	@for (tyre of activeTyres(); track tyre.id) {
 		<app-tyre-card
+			(fetchData)="reloadTyres($event)"
 			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
 			[odd]="$odd"
 			[padding]="gridPadding()"
-			(fetchData)="reloadTyres($event)"
 			[tyre]="tyre" />
 	} @empty {
 		@if (!isLoading()) {
@@ -28,25 +28,31 @@
 	}
 	@for (tyre of retiredTyres(); track tyre.id) {
 		<app-tyre-card
+			(fetchData)="reloadTyres($event)"
 			[circlePosition]="deviceSize.isHandset() ? undefined : $even ? 'right' : 'left'"
 			[odd]="$odd"
 			[padding]="gridPadding()"
-			(fetchData)="reloadTyres($event)"
 			[tyre]="tyre" />
 	}
 </app-af-grid>
 @if (deviceSize.isHandset()) {
-	<a routerLink="../../add/tyre" class="fixed-br primary" mat-mini-fab>
+	<a class="fixed-br primary" mat-mini-fab routerLink="../../add/tyre">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</a>
 } @else {
-	<a routerLink="../../add/tyre" class="fixed-br primary" mat-fab>
+	<a class="fixed-br primary" mat-fab routerLink="../../add/tyre">
 		<ng-template [ngTemplateOutlet]="addButton" />
 	</a>
 }
 <ng-template #addButton>
 	@if (isChristmasTime()) {
-		<img alt="Add" ngSrc="../../../../assets/icons/santa-claus-sled.png" height="32" width="32" priority="" />
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Add"
+			height="32"
+			ngSrc="../../../../assets/icons/santa-claus-sled.png"
+			priority=""
+			width="32" />
 	} @else {
 		<mat-icon>add</mat-icon>
 	}

@@ -23,3 +23,13 @@ form {
 .full-width {
 	grid-column: 1/-1;
 }
+
+#lon {
+	display: flex;
+	gap: inherit;
+	align-items: baseline;
+
+	mat-form-field {
+		flex: 1;
+	}
+}

@@ -1,0 +1,157 @@
+<app-af-grid
+	[padding]="gridPadding()"
+	applyMainGridArea
+	gridAutoRows="auto"
+	gridTemplateColumns="1fr"
+	gridTemplateRows="1fr auto">
+	@if (loading()) {
+		<mat-spinner class="centre-spinner" />
+	} @else {
+		<app-open-layers-map
+			(clickedPoint)="handleSelectedPoint($event)"
+			[class.hide-mobile]="deviceSize.isHandset() && step() === AddRouteStep.ROUTE_DETAILS"
+			[enableNewPointClick]="step() === AddRouteStep.START_FINISH_SELECT"
+			[points]="points()"
+			[routes]="routes()"
+			[selectedRoutes]="selectedRoute() ? [selectedRoute()!] : []"
+			zoomToRoutes />
+		@if (step() === AddRouteStep.ROUTE_DETAILS) {
+			<form (ngSubmit)="saveRoute()" [formGroup]="routeForm" id="form">
+				<div id="inputs">
+					<mat-form-field>
+						<mat-label>Opis poti</mat-label>
+						<input
+							#descriptionInput
+							autocomplete="off"
+							formControlName="description"
+							matInput
+							placeholder="Avtocesta, do Kranja"
+							required />
+						<mat-hint [align]="'end'">{{ descriptionInput.value.length }}/ 255</mat-hint>
+						@if (routeForm.controls.description.invalid) {
+							<mat-error>Opis je predolg.</mat-error>
+						}
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Dolžina poti</mat-label>
+						<input
+							autocomplete="off"
+							formControlName="totalDistance"
+							matInput
+							required
+							style="text-align: end"
+							type="number" />
+						<span matTextSuffix>km</span>
+						@if (routeForm.controls.totalDistance.hasError('distanceSumExceedsTotal')) {
+							<mat-error>Previsoka razdalja!</mat-error>
+						}
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Začetna lokacija</mat-label>
+						<input #start autocomplete="off" formControlName="startLocation" matInput placeholder="Ljubljana" />
+						<mat-hint [align]="'end'">{{ start.value.length }}/ 128</mat-hint>
+						@if (routeForm.controls.startLocation.invalid) {
+							<mat-error>Začetna lokacija je obvezna.</mat-error>
+						}
+					</mat-form-field>
+					<mat-form-field>
+						<mat-label>Končna lokacija</mat-label>
+						<input #finish autocomplete="off" formControlName="endLocation" matInput placeholder="Rakitna" />
+						<mat-hint [align]="'end'">{{ finish.value.length }}/ 128</mat-hint>
+						@if (routeForm.controls.endLocation.invalid) {
+							<mat-error>Končna lokacija je obvezna.</mat-error>
+						}
+					</mat-form-field>
+				</div>
+				<app-af-driving-locations [formGroup]="routeForm" />
+			</form>
+		}
+		<div class="footer-actions">
+			@if (step() === AddRouteStep.START_FINISH_SELECT) {
+				<span>Izberi način točke</span>
+				<div class="button-wrapper">
+					<mat-button-toggle-group [(ngModel)]="locationPointType" aria-label="Location point type" name="pointType">
+						<mat-button-toggle value="start">Start</mat-button-toggle>
+						<mat-button-toggle value="end">Cilj</mat-button-toggle>
+						<mat-button-toggle value="waypoint">Vmesna točka</mat-button-toggle>
+					</mat-button-toggle-group>
+				</div>
+				<div class="m-left">
+					<button (click)="getRoutes()" class="primary" mat-raised-button type="button">Izračunaj pot</button>
+				</div>
+			} @else if (step() === AddRouteStep.ROUTE_SELECT) {
+				<mat-button-toggle-group [(value)]="selectedRoute" aria-label="Selected route" name="selectedRoute">
+					@for (route of routes(); track route) {
+						<mat-button-toggle [value]="route">Pot {{ $index + 1 }}</mat-button-toggle>
+					}
+				</mat-button-toggle-group>
+				<div class="select-route-wrapper">
+					@if (selectedRoute()) {
+						@if (selectedRoute()!.distances.cityKm) {
+							<div class="driven">
+								<img
+									[loaderParams]="{ assets: true }"
+									alt="City image"
+									height="256"
+									ngSrc="assets/icons/city.png"
+									width="256" />
+								<span>{{ selectedRoute()!.distances.cityKm | number: '1.0-0' }}km</span>
+							</div>
+						}
+						@if (selectedRoute()!.distances.ruralKm) {
+							<div class="driven">
+								<img
+									[loaderParams]="{ assets: true }"
+									alt="Rural image"
+									height="256"
+									ngSrc="assets/icons/hills.png"
+									width="256" />
+								<span>{{ selectedRoute()!.distances.ruralKm | number: '1.0-0' }}km</span>
+							</div>
+						}
+						@if (selectedRoute()!.distances.motorwayKm) {
+							<div class="driven">
+								<img
+									[loaderParams]="{ assets: true }"
+									alt="Motorway image"
+									height="256"
+									ngSrc="assets/icons/motorway.png"
+									width="256" />
+								<span>{{ selectedRoute()!.distances.motorwayKm | number: '1.0-0' }}km</span>
+							</div>
+						}
+					}
+				</div>
+				<div class="m-left">
+					<button
+						(click)="this.step.set(AddRouteStep.START_FINISH_SELECT)"
+						class="primary"
+						mat-raised-button
+						type="button">
+						Nazaj
+					</button>
+					<button
+						(click)="proceedToRouteDetailsStep()"
+						[disabled]="selectedRoute() === undefined"
+						class="primary"
+						mat-raised-button
+						type="button">
+						Naprej
+					</button>
+				</div>
+			} @else {
+				<button (click)="step.set(AddRouteStep.ROUTE_SELECT)" class="primary" mat-raised-button type="button">
+					Nazaj
+				</button>
+			}
+		</div>
+	}
+</app-af-grid>
+<img
+	[loaderParams]="{ assets: true }"
+	alt="Icon preload"
+	class="hidden"
+	height="40"
+	ngSrc="/assets/icons/pin-location-icon.svg"
+	priority=""
+	width="30" />
