@@ -136,7 +136,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	private stopRestApi = inject(StopRestApiService);
 	private location = inject(Location);
 	private snackBar = inject(MatSnackBar);
-	private user = inject(UserService);
+	private userService = inject(UserService);
 	private calcConsumptionService = inject(CalculateConsumptionService);
 	private vehicleApi = inject(VehicleRestApiService);
 	private allConsumptionService = inject(AllConsumptionService);
@@ -353,8 +353,8 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.consumptionStopForm.controls.countryCode.value?.countryCode ?? undefined,
-			createdBy: this.user.email!,
-			modifiedBy: this.user.email!,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 
@@ -401,8 +401,8 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.consumptionStopForm.value.trip ?? undefined,
 			firstFuel: this.consumptionStopForm.value.firstFuel,
-			createdBy: this.user.email!,
-			modifiedBy: this.user.email!,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 }

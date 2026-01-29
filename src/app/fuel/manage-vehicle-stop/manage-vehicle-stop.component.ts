@@ -79,7 +79,7 @@ export class ManageVehicleStopComponent extends BaseComponent {
 	protected location = inject(Location);
 	protected stopApi = inject(StopRestApiService);
 	protected stop?: Stop;
-	private user = inject(UserService);
+	private userService = inject(UserService);
 	private afNavbar = inject(AfNavbarService);
 	private allConsumptionService = inject(AllConsumptionService);
 
@@ -122,8 +122,8 @@ export class ManageVehicleStopComponent extends BaseComponent {
 			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.stopForm.controls.countryCode.value?.countryCode ?? undefined,
-			createdBy: this.user.email!,
-			modifiedBy: this.user.email!,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 

@@ -62,7 +62,7 @@ export class CreateEditVehicleComponent {
 	newVehicle?: Vehicle;
 	protected readonly edit = signal(false);
 	protected dialogRef = inject<MatDialogRef<CreateEditVehicleComponent>>(MatDialogRef);
-	private user = inject(UserService);
+	private userService = inject(UserService);
 
 	constructor() {
 		this.vehicleForm.controls.newImage.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
@@ -82,8 +82,8 @@ export class CreateEditVehicleComponent {
 			make: this.vehicleForm.controls.make.value.trim(),
 			model: this.vehicleForm.controls.model.value.trim(),
 			fuelType: this.vehicleForm.controls.fuelType.value ?? undefined,
-			createdBy: this.user.email!,
-			modifiedBy: this.user.email!,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 }

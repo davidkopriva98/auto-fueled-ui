@@ -57,7 +57,7 @@ export class CreateEditPetrolStationComponent {
 	protected snackBar = inject(MatSnackBar);
 	protected dialogRef = inject<MatDialogRef<CreateEditPetrolStationComponent>>(MatDialogRef);
 	protected petrolStationApi = inject(PetrolStationRestApiService);
-	protected user = inject(UserService);
+	protected userService = inject(UserService);
 	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
@@ -77,8 +77,8 @@ export class CreateEditPetrolStationComponent {
 			newImage: this.petrolStationForm.controls.newImage.value,
 			replaceImage: this.petrolStationForm.controls.replaceImage.value,
 			brand: this.petrolStationForm.controls.brand.value,
-			createdBy: this.user.email!,
-			modifiedBy: this.user.email!,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 }
