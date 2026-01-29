@@ -12,13 +12,10 @@ import {
 	Router,
 	RouterOutlet,
 } from '@angular/router';
-import { AuthService } from '@auth0/auth0-angular';
 
 import { CookieManagerService } from './services/cookie-manager.service';
 import { DeviceSizeService } from './services/device-size.service';
 import { NavigationStatusService } from './services/navigation-status.service';
-import { TimeoutService } from './services/timeout.service';
-import { UserService } from './services/user.service';
 
 @Component({
 	selector: 'app-root',
@@ -29,13 +26,10 @@ import { UserService } from './services/user.service';
 export class AppComponent implements OnInit {
 	title = 'auto-fueled-ui';
 	protected deviceSize = inject(DeviceSizeService);
-	private authService = inject(AuthService);
-	private userService = inject(UserService);
 	private cookieService = inject(CookieManagerService);
 	private router = inject(Router);
 	private navigationStatus = inject(NavigationStatusService);
 	private iconRegistry = inject(MatIconRegistry);
-	private timeoutService = inject(TimeoutService);
 
 	constructor() {
 		this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
@@ -50,14 +44,6 @@ export class AppComponent implements OnInit {
 				this.navigationStatus.loading.next(false);
 			}
 		});
-
-		this.authService.user$.pipe(takeUntilDestroyed()).subscribe((value) => {
-			if (value?.email) {
-				this.userService.email = value.email;
-			}
-		});
-
-		this.timeoutService.startTimer();
 	}
 
 	ngOnInit(): void {

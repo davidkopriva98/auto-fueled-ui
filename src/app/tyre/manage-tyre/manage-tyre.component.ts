@@ -80,7 +80,7 @@ export class ManageTyreComponent extends BaseComponent {
 	public snackbar = inject(MatSnackBar);
 	protected readonly TyreType = TyreType;
 	protected readonly TyreLocation = TyreLocationEnum;
-	private user = inject(UserService);
+	private userService = inject(UserService);
 	private afNavbar = inject(AfNavbarService);
 
 	constructor() {
@@ -108,8 +108,8 @@ export class ManageTyreComponent extends BaseComponent {
 			position: this.tyreForm.value.position!.join(','),
 			onVehicle: this.tyreForm.value.onVehicle!,
 			distanceDriven: this.tyreForm.controls.distanceDriven.value!,
-			createdBy: this.user.email!,
-			modifiedBy: this.user.email!,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 }

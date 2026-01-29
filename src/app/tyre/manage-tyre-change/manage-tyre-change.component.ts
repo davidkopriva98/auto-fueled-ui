@@ -97,7 +97,7 @@ export class ManageTyreChangeComponent extends BaseComponent {
 	protected snackbar = inject(MatSnackBar);
 	protected tyreChangeApi = inject(TyreChangeRestApiService);
 	protected location = inject(Location);
-	protected user = inject(UserService);
+	protected userService = inject(UserService);
 	private tyreLocationFriendlyNamePipe = inject(TyreLocationFriendlyNamePipe);
 	private afNavbar = inject(AfNavbarService);
 
@@ -226,8 +226,8 @@ export class ManageTyreChangeComponent extends BaseComponent {
 			tyreChangeDetails: this.tyreChangeDetails(),
 			trip: this.tyreChangeForm.value.odo! - (this.previousKilometres() ?? 0),
 			odo: this.tyreChangeForm.value.odo!,
-			createdBy: this.user.email,
-			modifiedBy: this.user.email,
+			createdBy: this.userService.user!.email,
+			modifiedBy: this.userService.user!.email,
 		};
 	}
 }

@@ -33,6 +33,7 @@ import { CostType } from '../../cost-type/entities/cost-type';
 import { BaseComponent } from '../../helpers/base-component';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../helpers/dialog-dimensions';
 import { SelectLocationFromMapComponent } from '../../map/dialogs/select-location-from-map/select-location-from-map.component';
+import { LatLong } from '../../map/entities/lat-lon';
 import { UserService } from '../../services/user.service';
 import { AfCardComponent } from '../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../shared/components/af-grid/af-grid.component';
@@ -53,7 +54,6 @@ import { CostServiceItem } from '../entities/cost-service-item';
 import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
 import { CostRestApiService } from '../services/cost-rest-api.service';
-import { LatLong } from '../../map/entities/lat-lon';
 
 @Component({
 	selector: 'app-manage-cost',
@@ -126,7 +126,7 @@ export class ManageCostComponent extends BaseComponent {
 	protected loading = signal(false);
 	protected location = inject(Location);
 	protected costApi = inject(CostRestApiService);
-	protected user = inject(UserService);
+	protected userService = inject(UserService);
 	protected snackbar = inject(MatSnackBar);
 	protected newCost?: Cost;
 	protected costTypesResponse = input.required<HttpResponse<CostType[]> | HttpErrorResponse>();
@@ -274,8 +274,8 @@ export class ManageCostComponent extends BaseComponent {
 				odo: this.costForm.value.odo ?? undefined,
 				location: this.costForm.value.location ?? undefined,
 				sumPrice: this.costForm.value.sumPrice ?? undefined,
-				createdBy: this.user.email!,
-				modifiedBy: this.user.email!,
+				createdBy: this.userService.user!.email,
+				modifiedBy: this.userService.user!.email,
 				refundAmount: this.costForm.value.refundAmount ?? undefined,
 				refundDate:
 					this.costForm.value.refundDate == null

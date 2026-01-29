@@ -46,7 +46,7 @@ export class GenericEdit extends BaseComponent {
 	protected convertTypes = inject(ConvertTypesService);
 	private location = inject(Location);
 	private consumptionApi = inject(ConsumptionRestApiService);
-	private user = inject(UserService);
+	private userService = inject(UserService);
 	private afNavbar = inject(AfNavbarService);
 	private allConsumptionService = inject(AllConsumptionService);
 
@@ -70,7 +70,7 @@ export class GenericEdit extends BaseComponent {
 		const updatedConsumption = this.convertTypes.convertFormGroupToConsumption(
 			this.consumptionForm,
 			this.consumption(),
-			this.user.email!,
+			this.userService.user!.email,
 		);
 		this.consumptionApi.updateConsumption(this.vehicleId(), updatedConsumption).subscribe({
 			next: () => {

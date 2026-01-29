@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from '@auth0/auth0-angular';
 
 import {
 	createToVehicleRoutes,
@@ -12,11 +11,9 @@ export const routes: Routes = [
 	{
 		path: 'vehicle',
 		loadChildren: () => import('./vehicle/vehicle.routing').then((r) => r.vehicleRoutes),
-		canActivate: [AuthGuard],
 	},
 	{
 		path: 'vehicle/:vehicleId',
-		canActivateChild: [AuthGuard],
 		loadComponent: () =>
 			import('./selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component').then(
 				(m) => m.SelectedVehicleViewComponent,
@@ -25,7 +22,6 @@ export const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/add',
-		canActivateChild: [AuthGuard],
 		loadComponent: () =>
 			import('./selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(
 				(m) => m.CreateEditToVehicleViewComponent,
@@ -34,7 +30,6 @@ export const routes: Routes = [
 	},
 	{
 		path: 'vehicle/:vehicleId/edit',
-		canActivateChild: [AuthGuard],
 		loadComponent: () =>
 			import('./selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(
 				(m) => m.CreateEditToVehicleViewComponent,
@@ -44,17 +39,14 @@ export const routes: Routes = [
 	{
 		path: 'petrol-station',
 		loadChildren: () => import('./petrol-stations/petrol-stations.routing').then((r) => r.petrolStationRoutes),
-		canActivate: [AuthGuard],
 	},
 	{
 		path: 'cost/type',
 		loadChildren: () => import('./cost-type/cost-type.routing').then((r) => r.costTypeRoutes),
-		canActivate: [AuthGuard],
 	},
 	{
 		path: 'routes',
 		loadChildren: () => import('./routes/routes.routing').then((r) => r.routesRoutes),
-		canActivate: [AuthGuard],
 	},
 	{
 		path: 'error',
