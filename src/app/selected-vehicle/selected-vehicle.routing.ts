@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from '@auth0/auth0-angular';
 
 import { costRoutes, createCostRoute, editCostRoute } from '../cost/cost.routing';
 import { createFuelRoutes, editFuelRoutes, fuelRoutes } from '../fuel/fuel.routing';
@@ -21,13 +20,11 @@ export const selectedVehicleChildRoutes: Routes = [
 	{
 		path: 'map',
 		loadChildren: () => import('../map/map.routing').then((r) => r.mapRoutes),
-		canActivate: [AuthGuard],
 	},
 	{
 		path: 'chart',
 		loadComponent: () =>
 			import('../reports/charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
-		canActivate: [AuthGuard],
 		title: 'Grafi - Autofueled',
 		children: reportsChildRoutes,
 	},
@@ -37,13 +34,11 @@ export const selectedVehicleChildRoutes: Routes = [
 			import('../tyre/views/tyre-navigation-view/tyre-navigation-view.component').then(
 				(m) => m.TyreNavigationViewComponent,
 			),
-		canActivate: [AuthGuard],
 		title: 'Pnevmatike - Autofueled',
 		children: tyresChildRoutes,
 	},
 	{
 		path: 'severity',
-		canActivate: [AuthGuard],
 		loadComponent: () =>
 			import('../severity/views/vehicle-severity-view/vehicle-severity-view.component').then(
 				(m) => m.VehicleSeverityViewComponent,
