@@ -1,9 +1,9 @@
 import { FormControl } from '@angular/forms';
 
-import { Country } from './country';
+import { LocationCountryForm } from './location-country-form';
 import { PetrolStation } from './petrol-station';
 
-export interface ConsumptionAndStopForm {
+export interface ConsumptionAndStopForm extends LocationCountryForm {
 	trip: FormControl<number | null>;
 	start: FormControl<number | null>;
 	end: FormControl<number | null>;
@@ -11,9 +11,6 @@ export interface ConsumptionAndStopForm {
 	litres: FormControl<number | null>;
 	pricePerLitre: FormControl<number | null>;
 	totalPrice: FormControl<number | null>;
-	lat: FormControl<number | null>;
-	lon: FormControl<number | null>;
-	location: FormControl<string | null>;
 	cityDriving: FormControl<number | null>;
 	ruralDriving: FormControl<number | null>;
 	motorwayDriving: FormControl<number | null>;
@@ -24,6 +21,5 @@ export interface ConsumptionAndStopForm {
 	roofBox: FormControl<boolean>;
 	description: FormControl<string | null>;
 	petrolStation: FormControl<PetrolStation | null>;
-	countryCode: FormControl<Country | null>;
 	firstFuel: FormControl<boolean>;
 }
