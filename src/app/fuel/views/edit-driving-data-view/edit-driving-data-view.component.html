@@ -4,7 +4,7 @@
 		<mat-spinner class="centre-spinner" />
 	} @else {
 		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form">
-			<app-af-card display="flex" [padding]="innerCardPadding()">
+			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<div id="header">
 					Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
 					<!-- TODO reimplement map?  Or is saved trips good enough -->
@@ -18,18 +18,18 @@
 					<li>Poraba goriva: {{ consumption()!.consumption }}l/100km</li>
 				</ul>
 			</app-af-card>
-			<app-af-card display="flex" [padding]="innerCardPadding()">
+			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<app-af-title title="Podatki o vožnji" />
 				<app-input-driving-location
-					neutral
+					(addToDescription)="combineDescriptions($event)"
 					(hasErrors)="hasErrors.set($event)"
 					[cityFormControl]="consumptionForm!.controls.cityDriving"
 					[motorwayFormControl]="consumptionForm!.controls.motorwayDriving"
 					[ruralFormControl]="consumptionForm!.controls.ruralDriving"
 					[tripDistance]="consumptionForm!.controls.trip.value!"
-					showSavedRoutesButton
 					[vehicleId]="vehicleId()"
-					(addToDescription)="combineDescriptions($event)" />
+					neutral
+					showSavedRoutesButton />
 
 				<app-input-driving-mode
 					[ecoDrivingControl]="consumptionForm!.controls.ecoDriving"
@@ -42,16 +42,13 @@
 
 				<mat-form-field>
 					<mat-label>Opis</mat-label>
-					<mat-hint align="end">{{ input.value.length }}/255</mat-hint>
 					<textarea
 						#autosize="cdkTextareaAutosize"
-						#input
-						formControlName="description"
 						cdkAutosizeMaxRows="10"
 						cdkAutosizeMinRows="2"
 						cdkTextareaAutosize
-						matInput
-						maxlength="255"></textarea>
+						formControlName="description"
+						matInput></textarea>
 				</mat-form-field>
 			</app-af-card>
 		</form>
