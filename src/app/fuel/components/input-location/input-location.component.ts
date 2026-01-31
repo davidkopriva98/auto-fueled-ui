@@ -1,20 +1,7 @@
 import { AsyncPipe, NgOptimizedImage } from '@angular/common';
-import {
-	Component,
-	computed,
-	DestroyRef,
-	effect,
-	EventEmitter,
-	inject,
-	Input,
-	input,
-	OnInit,
-	Output,
-	signal,
-	untracked,
-} from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
@@ -30,6 +17,7 @@ import countryDataSl from 'i18n-iso-countries/langs/sl.json';
 import { map, Observable, startWith } from 'rxjs';
 
 import { Country } from '../../../entities/country';
+import { LocationCountryForm } from '../../../entities/location-country-form';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
 import { LatLong } from '../../../map/entities/lat-lon';
@@ -60,22 +48,16 @@ import { Gap } from '../../../shared/types/gap.type';
 		NgOptimizedImage,
 	],
 })
-export class InputLocationComponent implements OnInit {
-	@Input() latitudeFormControl?: FormControl<number | null>;
-	@Input() longitudeFormControl?: FormControl<number | null>;
-	@Input() locationFormControl?: FormControl<string | null>;
+export class InputLocationComponent {
+	readonly locationForm = input.required<FormGroup<LocationCountryForm>>();
 	readonly petrolStationFormControl = input.required<FormControl<PetrolStation | null>>();
-	@Input() countryCodeFormControl?: FormControl<Country | null>;
-	//@Input() selectedPetrolStation?: EventEmitter<string>;
 	readonly petrolStationNameFromPrice = input<string>();
-	@Input() autoGetLocation = true;
-	@Output() gpsDisabled = new EventEmitter<boolean>();
+	readonly autoGetLocation = input(true);
 	petrolStations: PetrolStation[] = [];
 	filteredPetrolStations?: Observable<PetrolStation[]>;
 	countriesOfficial: Country[] = [];
 	filteredCountriesOfficial?: Observable<Country[]>;
 	loadingCountry = false;
-	@Input({ required: true }) vehicleId!: number;
 	readonly imgWidth = signal('0');
 	readonly imgHeight = signal('0');
 	protected isGpsDisabled = false;
@@ -100,8 +82,10 @@ export class InputLocationComponent implements OnInit {
 
 		effect(() => {
 			if (this.petrolStationNameFromPrice()) {
+				// TODO temp fix from wrong PS name from API -> MOL PAY&GO is really INA
+				const fixPSNameFromPrice = this.petrolStationNameFromPrice()!.replace('MOL PAY&GO', 'INA');
 				const correctStation = this.petrolStations.find((petrolStation) =>
-					this.petrolStationNameFromPrice()!.toUpperCase().includes(petrolStation.brand!.toUpperCase()),
+					fixPSNameFromPrice.toUpperCase().includes(petrolStation.brand!.toUpperCase()),
 				);
 				if (correctStation) {
 					this.petrolStationFormControl().setValue(correctStation);
@@ -137,6 +121,37 @@ export class InputLocationComponent implements OnInit {
 				this.petrolStations = this.petrolStationLogosHolder.allPetrolStations();
 			}
 		});
+
+		effect(() => {
+			if (this.autoGetLocation()) {
+				untracked(() => this.getLocation());
+			}
+		});
+
+		this.filteredCountriesOfficial = this.countryCodeControl.valueChanges.pipe(
+			startWith(''),
+			map((value) => {
+				// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
+				const name = value?.toString();
+				return name ? this.countryAutocompleteFilter(name) : this.countriesOfficial.slice();
+			}),
+		);
+	}
+	
+	protected get latitudeControl() {
+		return this.locationForm().controls.lat;
+	}
+
+	protected get longitudeControl() {
+		return this.locationForm().controls.lon;
+	}
+
+	protected get locationControl() {
+		return this.locationForm().controls.location;
+	}
+
+	protected get countryCodeControl() {
+		return this.locationForm().controls.countryCode;
 	}
 
 	openMapDialog(): void {
@@ -147,40 +162,25 @@ export class InputLocationComponent implements OnInit {
 			.subscribe((result?: LatLong) => {
 				this.mapDialogRef = undefined;
 				if (result !== undefined) {
-					this.latitudeFormControl!.setValue(result.latitude!);
-					this.longitudeFormControl!.setValue(result.longitude!);
+					this.latitudeControl.setValue(result.latitude!);
+					this.longitudeControl.setValue(result.longitude!);
 					this.getCountryFromLocation(result.latitude!, result.longitude!);
 				}
 			});
 	}
 
-	ngOnInit(): void {
-		this.filteredCountriesOfficial = this.countryCodeFormControl?.valueChanges.pipe(
-			startWith(''),
-			map((value) => {
-				// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
-				const name = value?.toString();
-				return name ? this.countryAutocompleteFilter(name) : this.countriesOfficial.slice();
-			}),
-		);
-
-		if (this.autoGetLocation) {
-			this.getLocation();
-		}
-	}
-
 	getCountryFromLocation(lat: number, lon: number): void {
 		this.loadingCountry = true;
-		this.countryCodeFormControl?.setValue(null);
-		this.locationFormControl?.setValue(null);
+		this.countryCodeControl.setValue(null);
+		this.locationControl.setValue(null);
 
 		this.mapApi.getReverseGeocode(lat, lon, 10).subscribe({
 			next: (response) => {
-				this.countryCodeFormControl?.setValue({
+				this.countryCodeControl.setValue({
 					countryCode: response.body!.address.countryCode,
 					country: response.body!.address.country,
 				});
-				this.locationFormControl?.setValue(response.body!.name);
+				this.locationControl.setValue(response.body!.name);
 				this.loadingCountry = false;
 			},
 			error: (err) => {
@@ -193,25 +193,22 @@ export class InputLocationComponent implements OnInit {
 
 	getLocation(): void {
 		if (navigator.geolocation) {
-			this.gpsDisabled.emit(false);
 			this.isGpsDisabled = false;
 			navigator.geolocation.getCurrentPosition(
 				(position) => {
 					const longitude = position.coords.longitude;
 					const latitude = position.coords.latitude;
-					this.latitudeFormControl!.setValue(latitude);
-					this.longitudeFormControl!.setValue(longitude);
+					this.latitudeControl.setValue(latitude);
+					this.longitudeControl.setValue(longitude);
 					this.getCountryFromLocation(latitude, longitude);
 				},
 				(error) => {
-					this.gpsDisabled.emit(true);
 					this.isGpsDisabled = true;
 					console.warn('Error geolocation', error);
 					this.snackbar.open('Pridobivanje GPS lokacije ni uspelo.', 'OK');
 				},
 			);
 		} else {
-			this.gpsDisabled.emit(true);
 			this.isGpsDisabled = true;
 			console.warn('No support for geolocation');
 			this.snackbar.open('Ni podpore za GPS.', 'OK');
@@ -227,8 +224,8 @@ export class InputLocationComponent implements OnInit {
 	}
 
 	coordinatesChange(): void {
-		if (this.latitudeFormControl!.value && this.longitudeFormControl!.value) {
-			this.getCountryFromLocation(this.latitudeFormControl!.value, this.longitudeFormControl!.value);
+		if (this.latitudeControl.value && this.longitudeControl.value) {
+			this.getCountryFromLocation(this.latitudeControl.value, this.longitudeControl.value);
 		}
 	}
 
