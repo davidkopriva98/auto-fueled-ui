@@ -5,13 +5,13 @@
 	padding="none">
 	<mat-form-field>
 		<mat-label>Dolžina</mat-label>
-		<input (change)="coordinatesChange()" [formControl]="latitudeFormControl!" matInput type="number" />
+		<input (change)="coordinatesChange()" [formControl]="latitudeControl" matInput type="number" />
 		<mat-icon matIconPrefix>share_location</mat-icon>
 	</mat-form-field>
 	<app-af-grid [gridColumnGap]="gridColumnGap()" alignItems="baseline" gridTemplateColumns="1fr auto" padding="none">
 		<mat-form-field>
 			<mat-label>Širina</mat-label>
-			<input (change)="coordinatesChange()" [formControl]="longitudeFormControl!" matInput type="number" />
+			<input (change)="coordinatesChange()" [formControl]="longitudeControl" matInput type="number" />
 		</mat-form-field>
 		<button (click)="openMapDialog()" mat-icon-button type="button">
 			<mat-icon>map</mat-icon>
@@ -21,7 +21,7 @@
 	<app-af-grid [gridColumnGap]="gridColumnGap()" alignItems="baseline" gridTemplateColumns="1fr auto" padding="none">
 		<mat-form-field>
 			<mat-label>Lokacija</mat-label>
-			<input [formControl]="locationFormControl!" matInput />
+			<input [formControl]="locationControl" matInput />
 			<mat-icon matIconPrefix>where_to_vote</mat-icon>
 		</mat-form-field>
 		<button (click)="getLocation()" [disabled]="isGpsDisabled" mat-icon-button type="button">
@@ -37,13 +37,13 @@
 		<input [formControl]="petrolStationFormControl()" [matAutocomplete]="auto" matInput type="text" />
 		@if (petrolStationFormControl().value && petrolStationFormControl().value!.image && imgHeight() !== '0') {
 			<img
-				[ngSrc]="petrolStationFormControl().value!.image!.url"
 				[height]="imgHeight()"
+				[ngSrc]="petrolStationFormControl().value!.image!.url"
 				[width]="imgWidth()"
-				sizes="5vw,10vw,15vw"
 				alt="Petrol station logo"
 				id="petrol-station-logo"
-				matIconPrefix />
+				matIconPrefix
+				sizes="5vw,10vw,15vw" />
 		}
 		@if (petrolStationFormControl().value) {
 			<button
@@ -64,10 +64,10 @@
 	</mat-form-field>
 	<mat-form-field>
 		<mat-label>Država</mat-label>
-		<input [formControl]="countryCodeFormControl!" [matAutocomplete]="auto1" matInput type="text" />
+		<input [formControl]="countryCodeControl" [matAutocomplete]="auto1" matInput type="text" />
 		@if (!loadingCountry) {
 			<button
-				(click)="countryCodeFormControl!.setValue(null); $event.stopPropagation()"
+				(click)="countryCodeControl.setValue(null); $event.stopPropagation()"
 				mat-icon-button
 				matSuffix
 				type="button">
