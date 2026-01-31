@@ -25,8 +25,7 @@
 							autocomplete="off"
 							formControlName="description"
 							matInput
-							placeholder="Avtocesta, do Kranja"
-							required />
+							placeholder="Avtocesta, do Kranja" />
 						<mat-hint [align]="'end'">{{ descriptionInput.value.length }}/ 255</mat-hint>
 						@if (routeForm.controls.description.invalid) {
 							<mat-error>Opis je predolg.</mat-error>
