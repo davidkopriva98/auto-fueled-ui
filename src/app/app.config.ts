@@ -19,9 +19,11 @@ import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
 import { sl } from 'date-fns/locale';
+import { forkJoin } from 'rxjs';
 
 import { environment } from '../environments/environment';
 import { routes } from './app.routing';
+import { PetrolStationLogosHolderService } from './petrol-stations/services/petrol-station-logos-holder.service';
 import { UserService } from './services/user.service';
 
 export const appConfig: ApplicationConfig = {
@@ -41,7 +43,11 @@ export const appConfig: ApplicationConfig = {
 			MtxLoaderModule,
 			NgOptimizedImage,
 		),
-		provideAppInitializer(() => inject(UserService).loadUser()),
+		provideAppInitializer(() => {
+			const userResult = inject(UserService).loadUser();
+			const prResult = inject(PetrolStationLogosHolderService).prefetchPetrolStations();
+			return forkJoin([userResult, prResult]);
+		}),
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
 		{
 			provide: MAT_DATE_LOCALE,

@@ -1,17 +1,13 @@
-import { Location } from '@angular/common';
-import { HttpErrorResponse, httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { take } from 'rxjs';
 
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
-import { PetrolStation } from '../../../entities/petrol-station';
 import { BaseComponent } from '../../../helpers/base-component';
-import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
@@ -44,47 +40,19 @@ import { PetrolStationLogosHolderService } from '../../services/petrol-station-l
 })
 export class PetrolStationsViewComponent extends BaseComponent {
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
-	private petrolStationApi = inject(PetrolStationRestApiService);
-	private snackbar = inject(MatSnackBar);
-	private location = inject(Location);
-	private readonly petrolStationsResource = httpResource<PetrolStation[]>(
-		() => this.petrolStationApi.getAllPetrolStationsUrl,
-	);
-	readonly petrolStations = computed(() => {
-		if (this.petrolStationsResource.hasValue()) {
-			return this.petrolStationsResource.value() ?? [];
-		}
-		return [];
-	});
-	readonly isLoading = this.petrolStationsResource.isLoading;
+	readonly isLoading = signal(false);
 	private afDialog = inject(AfDialogService);
 	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
+	readonly petrolStations = this.petrolStationLogosHolder.allPetrolStations;
 
 	constructor() {
 		super();
-
-		effect(() => {
-			if (this.petrolStations().length > 0) {
-				this.petrolStations().forEach((petrolStation) => {
-					this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
-				});
-				untracked(() => this.petrolStationLogosHolder.allPetrolStations).set(this.petrolStations());
-			}
-		});
-
-		effect(() => {
-			if (this.petrolStationsResource.error()) {
-				const error = this.petrolStationsResource.error() as HttpErrorResponse;
-				console.error('Error while fetching petrol stations', error);
-				this.snackbar.open(`Napaka (${error.status}) med pridobivanjem bencinskih postaj.`, 'OK');
-				this.location.back();
-			}
-		});
 	}
 
 	reload(): void {
+		this.isLoading.set(true);
 		this.petrolStationLogosHolder.reset();
-		this.petrolStationsResource.reload();
+		this.petrolStationLogosHolder.prefetchPetrolStations().subscribe(() => this.isLoading.set(false));
 	}
 
 	protected openCreateDialog() {

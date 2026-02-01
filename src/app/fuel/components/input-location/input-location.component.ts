@@ -128,16 +128,18 @@ export class InputLocationComponent {
 			}
 		});
 
-		this.filteredCountriesOfficial = this.countryCodeControl.valueChanges.pipe(
-			startWith(''),
-			map((value) => {
-				// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
-				const name = value?.toString();
-				return name ? this.countryAutocompleteFilter(name) : this.countriesOfficial.slice();
-			}),
-		);
+		effect(() => {
+			this.filteredCountriesOfficial = this.locationForm().controls.countryCode.valueChanges.pipe(
+				startWith(''),
+				map((value) => {
+					// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
+					const name = value?.toString();
+					return name ? this.countryAutocompleteFilter(name) : this.countriesOfficial.slice();
+				}),
+			);
+		});
 	}
-	
+
 	protected get latitudeControl() {
 		return this.locationForm().controls.lat;
 	}
