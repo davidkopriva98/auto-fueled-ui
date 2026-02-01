@@ -1,18 +1,18 @@
 @if (detailView()) {
 	<app-af-label-value
-		id="datetime"
+		gap="half-ch"
 		iconName="today"
-		value="{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}"
-		gap="half-ch" />
+		id="datetime"
+		value="{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}" />
 }
 @if (stationLogo()) {
 	<div id="logo">
 		<img
-			[ngSrc]="stationLogo()!.url"
 			[height]="imgHeight()"
+			[ngSrc]="stationLogo()!.url"
 			[width]="imgWidth()"
-			sizes="10vw,20vw,30vw,40vw"
-			alt="Petrol station logo" />
+			alt="Petrol station logo"
+			sizes="10vw,20vw,30vw,40vw" />
 	</div>
 }
 <app-af-label-value
@@ -23,7 +23,7 @@
 	value="{{ stop().litres | number: '1.2' }}" />
 @if (stop().totalPrice) {
 	<app-af-label-value gap="half-ch" id="ppl" unit="€/l" value="{{ stop().pricePerLitre | number: '1.3' }}" />
-	<app-af-label-value gap="half-ch" class="bold" id="cost" unit="€" value="{{ stop().totalPrice | number: '1.2' }}" />
+	<app-af-label-value class="bold" gap="half-ch" id="cost" unit="€" value="{{ stop().totalPrice | number: '1.2' }}" />
 }
 
 @if (stop().countryCode) {
@@ -34,14 +34,14 @@
 
 @if (detailView() && (stop().location || stop().latitude || stop().longitude)) {
 	@if (stop().location && stop().location!.trim().length > 0) {
-		<app-af-label-value gap="half-ch" iconName="where_to_vote" id="location" [value]="stop().location!.trim()" />
+		<app-af-label-value [value]="stop().location!.trim()" gap="half-ch" iconName="where_to_vote" id="location" />
 	}
 	@if (stop().latitude) {
 		<app-af-label-value
 			gap="half-ch"
 			iconName="share_location"
 			id="latlon"
-			label="{{ `Dolžina: ${stop().latitude}` }},"
+			label="{{ `Dolžina: ${stop().latitude}` }},&nbsp;"
 			value="{{ `Širina: ${stop().longitude}` }}" />
 	}
 }
