@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { petrolStationsResolver } from '../petrol-stations/resolvers/petrol-stations.resolver';
 import { severityResolver } from '../severity/resolvers/severity.resolver';
 import { vehicleResolver } from '../vehicle/resolvers/vehicle.resolver';
 import { consumptionResolver } from './resolvers/consumption.resolver';
@@ -14,7 +13,6 @@ export const fuelRoutes: Routes = [
 			),
 		title: 'Poraba goriva - Autofueled',
 		resolve: {
-			petrolStations: petrolStationsResolver,
 			severities: severityResolver,
 			vehicle: vehicleResolver,
 		},
