@@ -1,21 +1,20 @@
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
+import { catchError, of, tap } from 'rxjs';
 
 import { PetrolStation } from '../../entities/petrol-station';
 import { StoredFile } from '../../entities/stored-file';
+import { PetrolStationRestApiService } from '../../services/petrol-station-rest-api.service';
 
 @Injectable({
 	providedIn: 'root',
 })
 export class PetrolStationLogosHolderService {
-	allPetrolStations = signal<PetrolStation[]>([]);
+	readonly allPetrolStations = signal<PetrolStation[]>([]);
 	private _petrolStationLogos = new Map<number, StoredFile | undefined>();
+	private petrolStationApi = inject(PetrolStationRestApiService);
 
 	getPetrolStationLogo(petrolStation: number): StoredFile | undefined {
 		return this._petrolStationLogos.get(petrolStation);
-	}
-
-	getCount(): number {
-		return [...this._petrolStationLogos.values()].length;
 	}
 
 	getAll(): Map<number, StoredFile | undefined> {
@@ -26,7 +25,18 @@ export class PetrolStationLogosHolderService {
 		this._petrolStationLogos.clear();
 	}
 
-	addPetrolStationLogo(petrolStation: number, logo: StoredFile | undefined): void {
-		this._petrolStationLogos.set(petrolStation, logo);
+	prefetchPetrolStations() {
+		return this.petrolStationApi.getAllPetrolStations().pipe(
+			tap((petrolStations) => {
+				petrolStations.forEach((petrolStation) => {
+					this._petrolStationLogos.set(petrolStation.id!, petrolStation.image);
+				});
+				this.allPetrolStations.set(petrolStations);
+			}),
+			catchError(() => {
+				this.reset();
+				return of(undefined);
+			}),
+		);
 	}
 }
