@@ -29,7 +29,6 @@ import { debounceTime, fromEvent } from 'rxjs';
 
 import { Consumption } from '../../../entities/consumption';
 import { ConsumptionResponse } from '../../../entities/consumption-response';
-import { PetrolStation } from '../../../entities/petrol-station';
 import { Severity } from '../../../entities/severity';
 import { Stop } from '../../../entities/stop';
 import { Vehicle } from '../../../entities/vehicle';
@@ -79,7 +78,6 @@ import { CommunicatorService } from '../../services/communicator.service';
 })
 export class AllConsumptionsViewComponent extends BaseComponent implements OnDestroy {
 	readonly vehicleId = input.required({ transform: numberAttribute });
-	readonly petrolStations = input<PetrolStation[]>([]);
 	readonly severities = input<Severity[]>([]);
 	readonly vehicle = input.required<Vehicle>();
 	readonly sortDescending = signal(true);
@@ -149,13 +147,6 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 
 	constructor() {
 		super('medium', 'large');
-
-		effect(() => {
-			this.petrolStations().forEach((petrolStation) => {
-				this.petrolStationLogosHolder.addPetrolStationLogo(petrolStation.id!, petrolStation.image);
-			});
-			untracked(() => this.petrolStationLogosHolder.allPetrolStations).set(this.petrolStations());
-		});
 
 		effect(() => {
 			this.communicator.severities = this.severities();
