@@ -54,6 +54,7 @@
 	@if (selectedVehicleId()) {
 		<button (click)="openEditVehicleDialog()" mat-menu-item type="button">Uredi vozilo</button>
 	}
+	<a [href]="environment.logoutUrl" mat-menu-item>Odjava</a>
 	<div disabled mat-menu-item>
 		<span>Verzija: {{ frontVersion }} / {{ backVersion.value() }}</span>
 	</div>
