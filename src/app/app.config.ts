@@ -1,6 +1,13 @@
 import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { ApplicationConfig, importProvidersFrom, inject, LOCALE_ID, provideAppInitializer, isDevMode } from '@angular/core';
+import {
+	ApplicationConfig,
+	importProvidersFrom,
+	inject,
+	isDevMode,
+	LOCALE_ID,
+	provideAppInitializer,
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
@@ -15,6 +22,7 @@ import {
 	withPreloading,
 	withRouterConfig,
 } from '@angular/router';
+import { provideServiceWorker } from '@angular/service-worker';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
@@ -25,7 +33,6 @@ import { environment } from '../environments/environment';
 import { routes } from './app.routing';
 import { PetrolStationLogosHolderService } from './petrol-stations/services/petrol-station-logos-holder.service';
 import { UserService } from './services/user.service';
-import { provideServiceWorker } from '@angular/service-worker';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -84,9 +91,10 @@ export const appConfig: ApplicationConfig = {
 			},
 		},
 		provideAnimations(),
-		provideHttpClient(withInterceptorsFromDi()), provideServiceWorker('ngsw-worker.js', {
-            enabled: !isDevMode(),
-            registrationStrategy: 'registerWhenStable:30000'
-          }),
+		provideHttpClient(withInterceptorsFromDi()),
+		provideServiceWorker('ngsw-worker.js', {
+			enabled: !isDevMode(),
+			registrationStrategy: 'registerWhenStable:30000',
+		}),
 	],
 };
