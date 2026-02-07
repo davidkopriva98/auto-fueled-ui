@@ -43,7 +43,7 @@
 		<a mat-button routerLink="/vehicle">Vozila</a>
 	}
 	<button [matMenuTriggerFor]="menu" mat-icon-button type="button">
-		<mat-icon>settings</mat-icon>
+		<mat-icon>more_vert</mat-icon>
 	</button>
 }
 <mat-menu #menu="matMenu">
@@ -54,6 +54,7 @@
 	@if (selectedVehicleId()) {
 		<button (click)="openEditVehicleDialog()" mat-menu-item type="button">Uredi vozilo</button>
 	}
+	<a [href]="environment.logoutUrl" mat-menu-item>Odjava</a>
 	<div disabled mat-menu-item>
 		<span>Verzija: {{ frontVersion }} / {{ backVersion.value() }}</span>
 	</div>

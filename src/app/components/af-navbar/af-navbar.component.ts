@@ -7,6 +7,7 @@ import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
 
 import packageJson from '../../../../package.json';
+import { environment } from '../../../environments/environment';
 import { InfoRestApiService } from '../../services/api/info-rest-api.service';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
@@ -47,6 +48,7 @@ export class AfNavbarComponent {
 	protected afNavbar = inject(AfNavbarService);
 	protected readonly frontVersion = packageJson.version;
 	protected navLocation = inject(Location);
+	protected readonly environment = environment;
 	private afDialog = inject(AfDialogService);
 	private infoApi = inject(InfoRestApiService);
 	protected readonly backVersion = httpResource.text(() => this.infoApi.getInfoUrl);
