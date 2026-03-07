@@ -4,11 +4,12 @@ import {
 	ChangeDetectionStrategy,
 	Component,
 	computed,
+	inject,
 	input,
 	ViewEncapsulation,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { RouterLink, UrlTree } from '@angular/router';
+import { Router, RouterLink, UrlTree } from '@angular/router';
 
 @Component({
 	selector: 'app-af-label-value',
@@ -20,7 +21,8 @@ import { RouterLink, UrlTree } from '@angular/router';
 	host: {
 		class: 'af-label-value',
 		'[style.gap]': 'gapStyle()',
-		'[routerLink]': 'link()',
+		'[class.is-clickable]': 'link() !== undefined',
+		'(click)': 'navigate()',
 	},
 })
 export class AfLabelValueComponent {
@@ -35,4 +37,18 @@ export class AfLabelValueComponent {
 	readonly gapStyle = computed(() => `var(--af-gap-${this.gap()})`);
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	readonly link = input<any[] | string | UrlTree | undefined>(undefined);
+
+	private router = inject(Router);
+	navigate() {
+		const url = this.link();
+		if (!url) {
+			return;
+		}
+
+		if (Array.isArray(url)) {
+			void this.router.navigate(url);
+		} else {
+			void this.router.navigateByUrl(url);
+		}
+	}
 }

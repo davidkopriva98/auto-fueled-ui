@@ -9,7 +9,7 @@
 
 <ng-template #stuff>
 	@if (iconName()) {
-		<mat-icon [style.color]="colourIcon()" [class.fill]="fillIcon()">{{ iconName() }}</mat-icon>
+		<mat-icon [class.fill]="fillIcon()" [style.color]="colourIcon()">{{ iconName() }}</mat-icon>
 	}
 	<div id="text">
 		@if (label()) {
