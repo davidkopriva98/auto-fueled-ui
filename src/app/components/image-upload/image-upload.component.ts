@@ -2,9 +2,9 @@ import { NgOptimizedImage } from '@angular/common';
 import { Component, computed, Input, input, signal } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { StoredFile } from 'src/app/entities/stored-file';
 
 import { DragAndDropDirective } from '../../directives/drag-and-drop.directive';
+import { StoredFile } from '../../entities/stored-file';
 
 @Component({
 	selector: 'app-image-upload',

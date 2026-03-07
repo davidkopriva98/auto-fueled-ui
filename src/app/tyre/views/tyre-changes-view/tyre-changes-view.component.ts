@@ -4,7 +4,6 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, numberAttr
 import { MatFabAnchor, MatFabButton, MatMiniFabAnchor, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
-import { isChristmasTime } from 'src/app/helpers/christmas-time';
 
 import { BaseComponent } from '../../../helpers/base-component';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
@@ -14,6 +13,7 @@ import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/
 import { TyreChangeCardComponent } from '../../components/tyre-change-card/tyre-change-card.component';
 import { TyreChange } from '../../entities/tyre-change';
 import { TyreChangeRestApiService } from '../../services/tyre-change-rest-api.service';
+import { isChristmasTime } from '../../../helpers/christmas-time';
 
 @Component({
 	selector: 'app-tyre-changes-view',
