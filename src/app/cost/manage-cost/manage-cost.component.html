@@ -2,8 +2,8 @@
 	@if (loading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
-		<form (ngSubmit)="saveCost()" [formGroup]="costForm" id="costForm">
-			<app-af-card display="flex" [padding]="innerCardPadding()">
+		<form #form (submit)="saveCost()" [formGroup]="costForm" id="form">
+			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<app-af-title [title]="strings().paragraph1" />
 				<mat-form-field>
 					<mat-label>{{ strings().nameLabel }}</mat-label>
@@ -15,39 +15,39 @@
 				</mat-form-field>
 			</app-af-card>
 
-			<app-af-card display="flex" [padding]="innerCardPadding()">
+			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<app-af-title [title]="strings().paragraph2" />
 				<app-input-date [datetimeFormControl]="costForm.controls.date" />
 			</app-af-card>
 
 			@if (onlyServices()) {
-				<app-af-card display="flex" [padding]="innerCardPadding()">
+				<app-af-card [padding]="innerCardPadding()" display="flex">
 					<app-af-title [title]="strings().paragraph3" />
 					<div class="service-items">
 						<mat-chip-listbox multiple>
 							@for (commonServiceItem of CommonServiceItemEnum | keyvalue; track commonServiceItem) {
 								<mat-chip-option
-									[selected]="selectedServiceItemNames.isSelected(commonServiceItem.key)"
-									(click)="selectedServiceItemNames.toggle(commonServiceItem.key)">
+									(click)="selectedServiceItemNames.toggle(commonServiceItem.key)"
+									[selected]="selectedServiceItemNames.isSelected(commonServiceItem.key)">
 									{{ commonServiceItem.key | translateServiceItemType }}
 								</mat-chip-option>
 							}
-							<mat-chip-option [selectable]="false" (click)="addEmptyServiceItem()"> Drugo</mat-chip-option>
+							<mat-chip-option (click)="addEmptyServiceItem()" [selectable]="false"> Drugo</mat-chip-option>
 						</mat-chip-listbox>
 						@for (item of serviceItems; track item) {
 							<app-manage-cost-service-item-card
-								[sendCostServiceItem]="getAllServiceItems"
 								(costService)="updateServiceItems($event)"
 								(delete)="deleteCostServiceItem($index)"
 								[existingCostServiceItem]="item.id ? item : undefined"
+								[sendCostServiceItem]="getAllServiceItems"
 								[type]="item.type" />
 						}
 					</div>
 				</app-af-card>
 			}
 
-			<app-af-card display="grid" id="costTypeAndPrice" [padding]="innerCardPadding()">
-				<app-af-title class="full-width" [title]="strings().paragraph4" />
+			<app-af-card [padding]="innerCardPadding()" display="grid" id="costTypeAndPrice">
+				<app-af-title [title]="strings().paragraph4" class="full-width" />
 				<mat-form-field>
 					<mat-label>Tip stroška</mat-label>
 					<mat-select formControlName="costType" required>
@@ -67,10 +67,10 @@
 				</mat-form-field>
 			</app-af-card>
 
-			<app-af-card display="flex" id="otherInfo" [padding]="innerCardPadding()">
-				<app-af-title showToggle (toggledChange)="showDetailInputs.set($event)" title="Ostale podrobnosti" />
+			<app-af-card [padding]="innerCardPadding()" display="flex" id="otherInfo">
+				<app-af-title (toggledChange)="showDetailInputs.set($event)" showToggle title="Ostale podrobnosti" />
 				@if (showDetailInputs()) {
-					<div class="details" @expand @collapse>
+					<div @collapse @expand class="details">
 						<mat-form-field>
 							<mat-label>Lokacija</mat-label>
 							<input #location formControlName="location" matInput placeholder="Petrol" />
@@ -113,10 +113,10 @@
 			</app-af-card>
 
 			@if (!onlyServices()) {
-				<app-af-card display="flex" id="refund" [padding]="innerCardPadding()">
-					<app-af-title showToggle (toggledChange)="showRefundInputs.set($event)" title="Vračilo kupnine" />
+				<app-af-card [padding]="innerCardPadding()" display="flex" id="refund">
+					<app-af-title (toggledChange)="showRefundInputs.set($event)" showToggle title="Vračilo kupnine" />
 					@if (showRefundInputs()) {
-						<div class="details" @expand @collapse>
+						<div @collapse @expand class="details">
 							<app-input-date [datetimeFormControl]="costForm.controls.refundDate" [setAsCurrent]="false" />
 							<mat-form-field>
 								<mat-label>Cena</mat-label>
@@ -128,13 +128,13 @@
 				</app-af-card>
 			}
 
-			<app-af-card display="flex" [padding]="innerCardPadding()">
-				<app-af-title showAdd (addClicked)="addCostItem()" title="Postavke" />
-				<app-af-grid padding="none" gridTemplateColumns="1fr">
+			<app-af-card [padding]="innerCardPadding()" display="flex">
+				<app-af-title (addClicked)="addCostItem()" showAdd title="Postavke" />
+				<app-af-grid gridTemplateColumns="1fr" padding="none">
 					@for (cost of costItems(); track cost) {
 						<app-cost-item-card
-							(edit)="editCostItem(cost, $index)"
 							(delete)="deleteCostItem($index)"
+							(edit)="editCostItem(cost, $index)"
 							[costItem]="cost" />
 					} @empty {
 						<span>Nobena postavka ni dodana</span>

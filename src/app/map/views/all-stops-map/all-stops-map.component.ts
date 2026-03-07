@@ -48,7 +48,7 @@ export class AllStopsMapComponent extends BaseComponent {
 	private getAllStops(id: number): void {
 		this.stopApi.getAllStops(id).subscribe({
 			next: (stops) => {
-				this.stops = stops;
+				this.stops = stops.filter((stop) => stop.longitude && stop.latitude);
 				setTimeout(() => this.loading.set(false), 500);
 			},
 			error: (err: HttpErrorResponse) => {

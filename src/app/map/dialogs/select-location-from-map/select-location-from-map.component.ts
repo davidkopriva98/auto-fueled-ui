@@ -25,7 +25,7 @@ export class SelectLocationFromMapComponent {
 
 	updateSelectedPoint(point?: LatLong) {
 		if (point) {
-			this.selectedLocation.set({ ...point, iconPath: '/assets/icons/pin-location-icon.svg', iconColour: '#000' });
+			this.selectedLocation.set({ ...point, iconPath: '/assets/icons/marker-green-100x100.png' });
 		} else {
 			this.selectedLocation.set(undefined);
 		}

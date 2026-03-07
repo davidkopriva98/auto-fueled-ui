@@ -179,7 +179,7 @@ export class OpenLayersMapComponent extends GenericMap {
 					// Cluster layer
 					if (clusterFeatures.length > 1) {
 						const extent = boundingExtent(clusterFeatures.map((r) => r.getGeometry()!.getExtent()));
-						this.map!.getView().fit(extent, { duration: 1000, padding: [50, 50, 50, 50] });
+						this.map!.getView().fit(extent, { duration: 500, padding: [300, 300, 300, 300] });
 					} else {
 						this.handlePointClick(clusterFeatures[0]);
 					}
@@ -228,7 +228,6 @@ export class OpenLayersMapComponent extends GenericMap {
 					feature = new Feature({
 						geometry: new Point(fromLonLat([point.longitude!, point.latitude!])),
 						iconPath: point.iconPath,
-						iconColour: point.iconColour,
 					});
 				}
 				// Not working because is set in cluster
@@ -239,8 +238,9 @@ export class OpenLayersMapComponent extends GenericMap {
 			if (pointsAreStops) {
 				iconStyle = new Style({
 					image: new Icon({
-						src: '/assets/icons/marker.png',
-						scale: 0.5,
+						src: '/assets/icons/location-gas-station-100x100.png',
+						scale: 0.4,
+						anchor: [0.5, 0.5],
 					}),
 				});
 			}
@@ -267,9 +267,8 @@ export class OpenLayersMapComponent extends GenericMap {
 							return new Style({
 								image: new Icon({
 									src: iconPath,
-									color: originalFeature.get('iconColour') as string,
-									scale: 0.3,
-									anchor: [0.5, 0.45],
+									scale: 0.4,
+									anchor: [0.5, 0.5],
 								}),
 							});
 						}
@@ -303,9 +302,8 @@ export class OpenLayersMapComponent extends GenericMap {
 						return new Style({
 							image: new Icon({
 								src: iconPath,
-								color: feature.get('iconColour') as string,
-								scale: 0.3,
-								anchor: [0.5, 0.45],
+								scale: 0.4,
+								anchor: [0.5, 0.5],
 							}),
 						});
 					}
@@ -384,7 +382,7 @@ export class OpenLayersMapComponent extends GenericMap {
 				for (let i = 1; i < this.routeLayers.length; i++) {
 					allRoutesExtent = boundingExtent([allRoutesExtent, this.routeLayers[i].getSource()!.getExtent()]);
 				}
-				this.map!.getView().fit(allRoutesExtent, { maxZoom: this.routeZoomMaxZoom() });
+				this.map!.getView().fit(allRoutesExtent, { maxZoom: this.routeZoomMaxZoom(), padding: [300, 300, 300, 300] });
 			}
 		}
 	}
