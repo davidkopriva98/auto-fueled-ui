@@ -1,6 +1,6 @@
 {
   "name": "auto-fueled-ui",
-  "version": "2026.2.0",
+  "version": "2026.3.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve -o --no-hmr",
