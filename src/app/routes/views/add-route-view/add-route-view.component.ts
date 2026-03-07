@@ -184,14 +184,13 @@ export class AddRouteViewComponent extends BaseComponent {
 	}
 
 	protected handleSelectedPoint(point: LatLong): void {
-		const iconPath = '/assets/icons/pin-location-icon.svg';
 		if (this.locationPointType() === 'start') {
 			this.locationPointType.set('end');
-			this.startPoint.set({ ...point, iconColour: '#8fc276', iconPath: iconPath });
+			this.startPoint.set({ ...point, iconPath: '/assets/icons/marker-green-100x100.png' });
 		} else if (this.locationPointType() === 'end') {
-			this.endPoint.set({ ...point, iconColour: '#574bc0', iconPath: iconPath });
+			this.endPoint.set({ ...point, iconPath: '/assets/icons/marker-blue-100x100.png' });
 		} else {
-			this.waypointPoint.set({ ...point, iconColour: '#ff5733', iconPath: iconPath });
+			this.waypointPoint.set({ ...point, iconPath: '/assets/icons/marker-red-100x100.png' });
 		}
 	}
 

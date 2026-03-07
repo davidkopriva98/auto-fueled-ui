@@ -8,7 +8,6 @@ import VectorLayer from 'ol/layer/Vector';
 import { fromLonLat } from 'ol/proj';
 import { OSM } from 'ol/source';
 import VectorSource from 'ol/source/Vector';
-import { Icon, Style } from 'ol/style';
 
 export class GenericMap {
 	readonly gpsDisabled = signal(false);
@@ -17,15 +16,6 @@ export class GenericMap {
 	protected initZoom = 10;
 	protected zone = inject(NgZone);
 	protected snackbar = inject(MatSnackBar);
-	protected targetIconStyle = new Style({
-		image: new Icon({
-			scale: 0.85,
-			anchor: [0.5, 0.5],
-			anchorXUnits: 'fraction',
-			anchorYUnits: 'fraction',
-			src: '/assets/icons/target.png',
-		}),
-	});
 	protected iconVectorSource?: VectorSource<Feature<Geometry>>;
 	protected initLayers: BaseLayer[] = [
 		new TileLayer({
