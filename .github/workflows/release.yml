@@ -109,3 +109,13 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Prune old GHCR images
+        uses: vlaurin/action-ghcr-prune@v0.6.0
+        with:
+          token: ${{ secrets.GHCR_PRUNE_TOKEN }}
+          user: ${{ github.actor }}
+          container: ${{ env.REPO_LOWER }}
+          keep-last: 3
+          prune-untagged: true
+
