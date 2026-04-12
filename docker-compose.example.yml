@@ -1,0 +1,6 @@
+services:
+  auto-fueled-ui:
+    image: ghcr.io/<your-github-username>/auto-fueled-ui:latest
+    ports:
+      - "80:80"
+    restart: always
