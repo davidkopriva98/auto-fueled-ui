@@ -24,16 +24,16 @@ jobs:
 
       - name: Rebase development into master
         run: |
-          # Ensure we have both branches
-          git fetch origin development:development
-          git fetch origin master:master
+          # Fetch the latest state of both branches from remote
+          git fetch origin development
+          git fetch origin master
           
-          git checkout master
-          # Rebase master onto development (this makes master follow development)
-          # If master had extra commits (like old version bumps), they will be re-applied on top.
-          # To avoid version bump duplicates, we could also use 'reset --hard' if master 
-          # is strictly a subset of development history + release commits.
-          # But we will stick to rebase as requested.
-          git rebase development
+          # Switch to master (creating it from origin/master if it doesn't exist locally)
+          git checkout master || git checkout -b master origin/master
           
+          # Rebase master onto the latest development
+          # This puts any unique master commits (like version bumps) on top of development
+          git rebase origin/development
+          
+          # Push the result back to master
           git push origin master --force-with-lease
