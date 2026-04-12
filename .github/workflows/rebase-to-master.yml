@@ -1,0 +1,39 @@
+name: Rebase Development to Master
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebase:
+    name: Rebase Development into Master
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Git
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Rebase development into master
+        run: |
+          # Ensure we have both branches
+          git fetch origin development:development
+          git fetch origin master:master
+          
+          git checkout master
+          # Rebase master onto development (this makes master follow development)
+          # If master had extra commits (like old version bumps), they will be re-applied on top.
+          # To avoid version bump duplicates, we could also use 'reset --hard' if master 
+          # is strictly a subset of development history + release commits.
+          # But we will stick to rebase as requested.
+          git rebase development
+          
+          git push origin master --force-with-lease
