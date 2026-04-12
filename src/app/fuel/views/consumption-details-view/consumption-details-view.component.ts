@@ -106,7 +106,10 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 					(this.consumption().ruralDriving ?? 0))
 			: undefined,
 	);
-	severities: Severity[] = [];
+	readonly severities = signal<Severity[]>([]);
+	readonly consumptionColour = computed(() => {
+		return ConsumptionIconColour.getColour(this.severities() ?? [], this.consumption(), this.previousConsumption());
+	});
 	readonly showMap = signal(false);
 	readonly hasFuelCost = computed(() => this.consumption().stopDtos.every((value) => value.pricePerLitre));
 	readonly showLocation = computed(
@@ -142,7 +145,7 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 	constructor() {
 		super('medium', 'large');
 
-		this.severities = this.communicator.severities;
+		this.severities.set(this.communicator.severities);
 
 		effect(() => {
 			if (this.consumption().motorwayDriving) {
