@@ -1,4 +1,4 @@
-import { inject,Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CookieService } from 'ngx-cookie-service';
 
 import { DefaultSortService } from './default-sort.service';
@@ -9,7 +9,6 @@ import { DefaultSortService } from './default-sort.service';
 export class CookieManagerService {
 	private cookie = inject(CookieService);
 	private defaultSort = inject(DefaultSortService);
-
 
 	private _favouriteVehicles: Set<number> = new Set<number>();
 

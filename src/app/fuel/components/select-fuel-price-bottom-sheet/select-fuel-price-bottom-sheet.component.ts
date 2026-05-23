@@ -14,9 +14,8 @@ import { FuelPrice } from '../../../entities/fuel-price';
 export class SelectFuelPriceBottomSheetComponent {
 	private _bottomSheetRef = inject<MatBottomSheetRef<SelectFuelPriceBottomSheetComponent>>(MatBottomSheetRef);
 	data = inject<{
-    prices: FuelPrice[];
-}>(MAT_BOTTOM_SHEET_DATA);
-
+		prices: FuelPrice[];
+	}>(MAT_BOTTOM_SHEET_DATA);
 
 	selectPrice(price: number): void {
 		this._bottomSheetRef.dismiss(price);

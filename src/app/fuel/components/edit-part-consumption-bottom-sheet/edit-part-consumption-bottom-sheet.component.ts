@@ -22,10 +22,9 @@ export class EditPartConsumptionBottomSheetComponent {
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private dialog = inject(MatDialog);
 	data = inject<{
-    consumptionId: number;
-    vehicleId: number;
-}>(MAT_BOTTOM_SHEET_DATA);
-
+		consumptionId: number;
+		vehicleId: number;
+	}>(MAT_BOTTOM_SHEET_DATA);
 
 	closeSheet(): void {
 		this.bottomSheetRef.dismiss();
