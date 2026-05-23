@@ -1,6 +1,8 @@
 <app-af-card (click)="download()" display="flex" matRipple neutral padding="medium">
 	<span>{{ fileName() | fileName }}</span>
-	<button (click)="$event.stopImmediatePropagation(); deleted.emit()" mat-icon-button type="button">
-		<mat-icon>delete</mat-icon>
-	</button>
+	@if (!disableDelete()) {
+		<button (click)="$event.stopImmediatePropagation(); deleted.emit()" mat-icon-button type="button">
+			<mat-icon>delete</mat-icon>
+		</button>
+	}
 </app-af-card>

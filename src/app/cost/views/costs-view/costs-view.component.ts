@@ -21,6 +21,7 @@ import { debounceTime, fromEvent, skip } from 'rxjs';
 
 import { BaseComponent } from '../../../helpers/base-component';
 import { isChristmasTime } from '../../../helpers/christmas-time';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
@@ -54,6 +55,7 @@ import { CostRestApiService } from '../../services/cost-rest-api.service';
 })
 export class CostsViewComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v) });
+	protected selectedVehicleService = inject(SelectedVehicleService);
 
 	readonly costs = signal<Cost[]>([]);
 

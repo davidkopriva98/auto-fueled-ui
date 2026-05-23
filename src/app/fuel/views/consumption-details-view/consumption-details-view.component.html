@@ -4,7 +4,11 @@
 			<mat-icon>west</mat-icon>
 			Nazaj
 		</a>
-		<button (click)="openConsumptionEditBottomSheet()" mat-icon-button type="button">
+		<button
+			[disabled]="selectedVehicleService.isArchived()"
+			(click)="openConsumptionEditBottomSheet()"
+			mat-icon-button
+			type="button">
 			<mat-icon>edit</mat-icon>
 		</button>
 	</div>

@@ -40,12 +40,12 @@
 		@media screen and (max-width: 599.98px) {
 			//grid-template-rows: repeat(5, 1.5em);
 			grid-template-areas:
-			'date date date date'
-			'logo logo litre cost'
-			'logo logo litre ppl'
-			'location location location country'
-			'latlon latlon latlon country'
-			'latlon latlon latlon country';
+				'date date date date'
+				'logo logo litre cost'
+				'logo logo litre ppl'
+				'location location location country'
+				'latlon latlon latlon country'
+				'latlon latlon latlon country';
 		}
 	}
 
@@ -56,7 +56,7 @@
 			'date date date'
 			'litre country cost'
 			'litre country ppl'
-			'location latlon latlon'
+			'location latlon latlon';
 	}
 
 	& > div {

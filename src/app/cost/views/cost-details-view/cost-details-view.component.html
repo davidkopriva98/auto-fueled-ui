@@ -6,12 +6,14 @@
 				Nazaj
 			</a>
 			<app-af-title [title]="cost()!.name" />
-			<a mat-icon-button routerLink="../../edit/cost/{{ cost()!.id }}">
-				<mat-icon>edit</mat-icon>
-			</a>
-			<button (click)="openAddFile()" mat-icon-button type="button">
-				<mat-icon>attachment</mat-icon>
-			</button>
+			@if (!selectedVehicleService.isArchived()) {
+				<a mat-icon-button routerLink="../../edit/cost/{{ cost()!.id }}">
+					<mat-icon>edit</mat-icon>
+				</a>
+				<button (click)="openAddFile()" mat-icon-button type="button">
+					<mat-icon>attachment</mat-icon>
+				</button>
+			}
 		</div>
 		<app-af-card display="flex" padding="medium">
 			<app-af-title [title]="strings().paragraph1" />
@@ -85,7 +87,10 @@
 				<app-af-title title="Datoteke" />
 				<app-af-grid gridAutoRows="1fr" gridTemplateColumns="1fr" padding="none">
 					@for (file of costFiles(); track $index) {
-						<app-file-card (deleted)="confirmDeleteFile(file.name)" [fileName]="file.name" />
+						<app-file-card
+							(deleted)="confirmDeleteFile(file.name)"
+							[disableDelete]="selectedVehicleService.isArchived()"
+							[fileName]="file.name" />
 					}
 				</app-af-grid>
 			</app-af-card>

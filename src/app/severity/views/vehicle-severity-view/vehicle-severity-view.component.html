@@ -63,12 +63,14 @@
 	}
 </app-af-grid>
 <div class="fixed-br">
-	@if (severities.length === 0) {
-		<button (click)="magicSeverity()" class="primary" id="autoSeverity" mat-mini-fab type="button">
-			<mat-icon>auto_fix_normal</mat-icon>
+	@if (!selectedVehicleService.isArchived()) {
+		@if (severities.length === 0) {
+			<button (click)="magicSeverity()" class="primary" id="autoSeverity" mat-mini-fab type="button">
+				<mat-icon>auto_fix_normal</mat-icon>
+			</button>
+		}
+		<button (click)="addNewColour()" class="primary" mat-fab type="button">
+			<mat-icon>add</mat-icon>
 		</button>
 	}
-	<button (click)="addNewColour()" class="primary" mat-fab type="button">
-		<mat-icon>add</mat-icon>
-	</button>
 </div>

@@ -12,13 +12,13 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 import { RouteToDrivingLocationsService } from '../../../map/services/route-to-driving-locations.service';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { hydrateRouteMap, updateRouteSummary } from '../../../routes/helpers/route-name-utils';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 import { InputDrivingLocationComponent } from '../../components/input-driving-location/input-driving-location.component';
 import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
 import { GenericEdit } from '../../helpers/generic-edit';
-import { hydrateRouteMap, updateRouteSummary } from '../../../routes/helpers/route-name-utils';
 
 @Component({
 	selector: 'app-edit-driving-data',

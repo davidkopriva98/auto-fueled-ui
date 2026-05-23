@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams, HttpResponse } from '@angular/common/http';
-import { inject,Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
@@ -12,7 +12,6 @@ import { CostDetailsResponse } from '../entities/cost-details-response';
 })
 export class CostRestApiService {
 	private http = inject(HttpClient);
-
 
 	getAllCosts(
 		vehicleId: number,

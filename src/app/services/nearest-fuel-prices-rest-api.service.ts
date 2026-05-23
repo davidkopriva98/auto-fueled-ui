@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { inject,Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { environment } from '../../environments/environment';
@@ -10,7 +10,6 @@ import { NearestFuelPrices } from '../entities/nearest-fuel-prices';
 })
 export class NearestFuelPricesRestApiService {
 	private http = inject(HttpClient);
-
 
 	getNearestFuelPrice(lat: number, lon: number, radius = 500): Observable<NearestFuelPrices[]> {
 		let params = new HttpParams();

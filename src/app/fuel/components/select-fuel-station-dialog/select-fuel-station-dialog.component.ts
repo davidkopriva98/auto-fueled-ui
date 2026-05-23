@@ -14,8 +14,8 @@ import { NearestFuelPrices } from '../../../entities/nearest-fuel-prices';
 })
 export class SelectFuelStationDialogComponent {
 	data = inject<{
-    nearestStations: NearestFuelPrices[];
-}>(MAT_DIALOG_DATA);
+		nearestStations: NearestFuelPrices[];
+	}>(MAT_DIALOG_DATA);
 
 	selectedStation?: NearestFuelPrices;
 }

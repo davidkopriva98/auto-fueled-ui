@@ -36,6 +36,7 @@ import { BaseComponent } from '../../../helpers/base-component';
 import { isChristmasTime } from '../../../helpers/christmas-time';
 import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
 import { LinkedRoutesOverlayComponent } from '../../../routes/overlays/linked-routes-overlay/linked-routes-overlay.component';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { AllConsumptionService } from '../../../services/all-consumption.service';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { DefaultSortService } from '../../../services/default-sort.service';
@@ -86,6 +87,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
 	protected petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
+	protected selectedVehicleService = inject(SelectedVehicleService);
 	protected areLinkedRoutesOpen = false;
 	protected areDanglingOpen = false;
 	private readonly pageSize = signal(15);

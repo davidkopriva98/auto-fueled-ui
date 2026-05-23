@@ -7,7 +7,7 @@
 		<mat-icon>west</mat-icon>
 	</button>
 }
-@if (!location()) {
+@if (!title()) {
 	<div id="logo">
 		<span>
 			@if (shortLogo()) {
@@ -25,8 +25,11 @@
 		</span>
 	</div>
 }
-<div>
-	<h3>{{ location() }}</h3>
+<div class="af-navbar-title-container">
+	<h3>{{ title() }}</h3>
+	@if (vehicle()?.archived) {
+		<span class="archived-label">Arhivirano vozilo</span>
+	}
 </div>
 <div class="spacer"></div>
 @if (saveButton()) {
@@ -47,12 +50,20 @@
 	</button>
 }
 <mat-menu #menu="matMenu">
+	<a mat-menu-item routerLink="/archived">Arhivirana vozila</a>
 	<a mat-menu-item routerLink="/petrol-station">Bencinske postaje</a>
 	<a mat-menu-item routerLink="/cost/type">Kategorije stroškov</a>
 	<a mat-menu-item routerLink="/routes">Shranjene poti</a>
 	<button (click)="openCreateNewVehicleDialog()" mat-menu-item type="button">Novo vozilo</button>
 	@if (selectedVehicleId()) {
 		<button (click)="openEditVehicleDialog()" mat-menu-item type="button">Uredi vozilo</button>
+		@if (vehicle()) {
+			@if (vehicle()!.archived) {
+				<button (click)="toggleArchive()" mat-menu-item type="button">Aktiviraj vozilo</button>
+			} @else {
+				<button (click)="toggleArchive()" mat-menu-item type="button">Arhiviraj vozilo</button>
+			}
+		}
 	}
 	<a [href]="environment.logoutUrl" mat-menu-item>Odjava</a>
 	<div disabled mat-menu-item>

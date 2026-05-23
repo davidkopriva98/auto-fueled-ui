@@ -19,6 +19,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { Severity } from '../../../entities/severity';
 import { BaseComponent } from '../../../helpers/base-component';
 import { smallerDialogMinWidth, smallerDialogWidth } from '../../../helpers/dialog-dimensions';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
@@ -52,6 +53,7 @@ import { SeverityRestApiService } from '../../services/severity-rest-api.service
 export class VehicleSeverityViewComponent extends BaseComponent {
 	readonly loading = signal(true);
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	protected selectedVehicleService = inject(SelectedVehicleService);
 
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
 

@@ -1,0 +1,32 @@
+# Gemini Memories
+
+## Features Added
+
+### Archived Vehicles View
+
+- Configured a new route `/archived` (with `/achived` redirect fallback) in [app.routing.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/app.routing.ts) that loads the [VehiclesViewComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/vehicle/views/vehicles-view/vehicles-view.component.ts) with `data: { archived: true }`.
+- Leveraged Angular component input bindings (`withComponentInputBinding`) to set an `archived` input signal dynamically on the component.
+- Configured the backend's `/api/vehicle` endpoint in [VehicleController.java](file:///C:/Users/David-PC/Projects/auto-fueled-service/src/main/java/si/davidkopriva/autofueledservice/vehicles/VehicleController.java) to return all vehicles regardless of their archived status.
+- Introduced a global [VehiclesStateService](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/vehicle/services/vehicles-state.service.ts) that fetches all vehicles and exposes computed signals (`activeVehicles` and `archivedVehicles`).
+- Updated dialog handling in [af-navbar.component.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-navbar/af-navbar.component.ts) to refresh the global vehicle list when a vehicle is created or edited.
+- Refactored [QuicklyLinkVehicleComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/routes/dialogs/quickly-link-vehicle/quickly-link-vehicle.component.ts) to use `VehiclesStateService` to show active vehicles instead of calling the basic vehicle list API.
+- Configured [AfNavbarComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-navbar/af-navbar.component.ts) to show a light gray, faded "*Arhivirano vozilo*" status label next to the vehicle title when the selected vehicle is archived.
+- Used this `archived` signal in [VehiclesViewComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/vehicle/views/vehicles-view/vehicles-view.component.ts) to select and filter the appropriate list on the client side.
+- Updated the navbar configuration in [vehicles-view.component.html](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/vehicle/views/vehicles-view/vehicles-view.component.html) and [af-navbar.component.html](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-navbar/af-navbar.component.html) to dynamically set headers/navigation items appropriate to the active vs archived state.
+- Set absolute links in [vehicle-card.component.html](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/vehicle/components/vehicle-card/vehicle-card.component.html) to allow correct routing to `/vehicle/:id` from the archived view.
+
+### Vehicle Archiving and Activating Actions
+
+- Added `archived?: boolean` property to the `Vehicle` interface in [vehicle.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/entities/vehicle.ts).
+- Added the `patchVehicleArchived` method to [vehicle-rest-api.service.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/vehicle/services/vehicle-rest-api.service.ts) to interface with the backend's `PATCH /api/vehicle/{id}/archived` endpoint.
+- Updated backend CORS allowed methods in [SecurityConfig.java](file:///C:/Users/David-PC/Projects/auto-fueled-service/src/main/java/si/davidkopriva/autofueledservice/security/SecurityConfig.java) to allow the `PATCH` method.
+- Updated [af-navbar.component.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-navbar/af-navbar.component.ts) to fetch the selected vehicle via a reactive `vehicleResource` and implemented `toggleArchive()` which executes the status patch, shows snackbar confirmation, and routes to `/` (for archive) or reloads the resource (for unarchive).
+- Added dynamic "Arhiviraj vozilo" / "Aktiviraj vozilo" buttons inside the navbar menu of [af-navbar.component.html](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-navbar/af-navbar.component.html) when a vehicle is selected.
+
+### Read-Only Mode for Archived Vehicles
+
+- Introduced [SelectedVehicleService](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/selected-vehicle/services/selected-vehicle.service.ts) to share the selected vehicle's archived status (`isArchived`) reactively via `httpResource`.
+- Provided the service in [SelectedVehicleViewComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component.ts) and synchronized the current `vehicleId`.
+- Used `selectedVehicleService.isArchived()` to hide the floating "Add" action buttons on Fuel logs, Cost & Service logs, Tyres, Tyre changes, and Severity settings views.
+- Used `selectedVehicleService.isArchived()` to disable edit, delete, and archive buttons on individual details views (e.g. Refuelings, Costs) and card actions (e.g. Tyre cards, Tyre change cards, and Severity colour cards).
+- Configured [FileCardComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/files/components/file-card/file-card.component.ts) to accept a `disableDelete` input signal, hiding the delete button if the vehicle is archived.

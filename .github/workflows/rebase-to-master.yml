@@ -28,14 +28,14 @@ jobs:
           # Fetch the latest state of both branches from remote
           git fetch origin development
           git fetch origin master
-          
+
           # Switch to master (creating it from origin/master if it doesn't exist locally)
           git checkout master || git checkout -b master origin/master
-          
+
           # Rebase master onto the latest development
           # This puts any unique master commits (like version bumps) on top of development
           git rebase origin/development
-          
+
           # Push the result back to master
           git push origin master --force-with-lease
 

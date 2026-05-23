@@ -6,6 +6,8 @@ import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
 import { BaseComponent } from '../../../helpers/base-component';
+import { isChristmasTime } from '../../../helpers/christmas-time';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
@@ -13,7 +15,6 @@ import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/
 import { TyreChangeCardComponent } from '../../components/tyre-change-card/tyre-change-card.component';
 import { TyreChange } from '../../entities/tyre-change';
 import { TyreChangeRestApiService } from '../../services/tyre-change-rest-api.service';
-import { isChristmasTime } from '../../../helpers/christmas-time';
 
 @Component({
 	selector: 'app-tyre-changes-view',
@@ -39,6 +40,7 @@ import { isChristmasTime } from '../../../helpers/christmas-time';
 })
 export class TyreChangesViewComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: numberAttribute });
+	protected selectedVehicleService = inject(SelectedVehicleService);
 
 	protected readonly isChristmasTime = isChristmasTime;
 	private tyreChangeApi = inject(TyreChangeRestApiService);

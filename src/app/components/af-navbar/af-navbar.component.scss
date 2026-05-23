@@ -27,8 +27,23 @@
 		}
 	}
 
+	.af-navbar-title-container {
+		display: flex;
+		flex-direction: row;
+		align-items: baseline;
+		flex-wrap: wrap;
+	}
+
 	h3 {
 		margin: 0;
+	}
+
+	.archived-label {
+		font-size: 0.85rem;
+		color: var(--mat-sys-outline, #8e8e93);
+		opacity: 0.6;
+		font-style: italic;
+		user-select: none;
 	}
 
 	& > *[mat-icon-button] {

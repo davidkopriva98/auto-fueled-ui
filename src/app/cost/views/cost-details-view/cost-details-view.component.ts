@@ -28,6 +28,7 @@ import { BaseComponent } from '../../../helpers/base-component';
 import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
 import { LatLong } from '../../../map/entities/lat-lon';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
@@ -68,6 +69,7 @@ import { CostRestApiService } from '../../services/cost-rest-api.service';
 })
 export class CostDetailsViewComponent extends BaseComponent {
 	vehicleId = input.required({ transform: (v) => numberAttribute(v, -1) });
+	protected selectedVehicleService = inject(SelectedVehicleService);
 	costId = input.required({ transform: (v) => numberAttribute(v, -1) });
 	subTitle = input.required<string>();
 	displayingService = input.required<boolean>();
