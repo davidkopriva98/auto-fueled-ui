@@ -1,5 +1,4 @@
-import { httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatDialogActions, MatDialogClose, MatDialogContent, MatDialogTitle } from '@angular/material/dialog';
@@ -7,7 +6,7 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatRadioButton, MatRadioGroup } from '@angular/material/radio';
 
 import { Vehicle } from '../../../entities/vehicle';
-import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-api.service';
+import { VehiclesStateService } from '../../../vehicle/services/vehicles-state.service';
 
 @Component({
 	selector: 'app-quickly-link-vehicle',
@@ -28,13 +27,7 @@ import { VehicleRestApiService } from '../../../vehicle/services/vehicle-rest-ap
 })
 export class QuicklyLinkVehicleComponent {
 	readonly selectedVehicle = signal<Vehicle | undefined>(undefined);
-	private vehiclesApi = inject(VehicleRestApiService);
-	private readonly vehicleResource = httpResource<Vehicle[]>(() => this.vehiclesApi.getAllBasicVehiclesUrl);
-	readonly isLoading = this.vehicleResource.isLoading;
-	protected readonly vehicles = computed<Vehicle[]>(() => {
-		if (this.vehicleResource.hasValue() && this.vehicleResource.value() && this.vehicleResource.statusCode() === 200) {
-			return this.vehicleResource.value();
-		}
-		return [];
-	});
+	private vehiclesStateService = inject(VehiclesStateService);
+	readonly isLoading = this.vehiclesStateService.isLoading;
+	protected readonly vehicles = this.vehiclesStateService.activeVehicles;
 }
