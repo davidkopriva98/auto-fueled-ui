@@ -82,9 +82,11 @@
 			<ng-template [ngTemplateOutlet]="addButton" />
 		</button>
 	} @else {-->
-	<button (click)="openBottomSheet()" class="primary" mat-fab type="button">
-		<ng-template [ngTemplateOutlet]="addButton" />
-	</button>
+	@if (!selectedVehicleService.isArchived()) {
+		<button (click)="openBottomSheet()" class="primary" mat-fab type="button">
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</button>
+	}
 	<!--}-->
 </div>
 <ng-template #addButton>

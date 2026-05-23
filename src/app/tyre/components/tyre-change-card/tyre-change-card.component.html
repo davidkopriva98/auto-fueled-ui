@@ -9,7 +9,10 @@
 	<app-af-label-value [value]="tyreChange().trip" iconName="roundabout_right" id="trip" label="Prevoženih" unit="km" />
 	<app-af-label-value [label]="tyreChange().location" iconName="share_location" id="location" />
 	<div id="actions">
-		<a mat-icon-button routerLink="../../edit/tyre/change/{{ tyreChange().id }}">
+		<a
+			[disabled]="selectedVehicleService.isArchived()"
+			mat-icon-button
+			routerLink="../../edit/tyre/change/{{ tyreChange().id }}">
 			<mat-icon>edit</mat-icon>
 		</a>
 		<button [disabled]="true" mat-icon-button type="button">

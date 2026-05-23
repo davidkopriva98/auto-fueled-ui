@@ -37,14 +37,16 @@
 		}
 	}
 </app-af-grid>
-@if (deviceSize.isHandset()) {
-	<button (click)="createNew()" class="fixed-br primary" mat-mini-fab type="button">
-		<ng-template [ngTemplateOutlet]="addButton" />
-	</button>
-} @else {
-	<button (click)="createNew()" class="fixed-br primary" mat-fab type="button">
-		<ng-template [ngTemplateOutlet]="addButton" />
-	</button>
+@if (!selectedVehicleService.isArchived()) {
+	@if (deviceSize.isHandset()) {
+		<button (click)="createNew()" class="fixed-br primary" mat-mini-fab type="button">
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</button>
+	} @else {
+		<button (click)="createNew()" class="fixed-br primary" mat-fab type="button">
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</button>
+	}
 }
 <ng-template #addButton>
 	@if (isChristmasTime()) {

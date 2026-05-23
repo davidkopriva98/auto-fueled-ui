@@ -27,14 +27,16 @@
 		}
 	}
 </app-af-grid>
-@if (deviceSize.isHandset()) {
-	<a class="fixed-br primary" mat-mini-fab routerLink="../../add/tyre/change">
-		<ng-template [ngTemplateOutlet]="addButton" />
-	</a>
-} @else {
-	<a class="fixed-br primary" mat-fab routerLink="../../add/tyre/change">
-		<ng-template [ngTemplateOutlet]="addButton" />
-	</a>
+@if (!selectedVehicleService.isArchived()) {
+	@if (deviceSize.isHandset()) {
+		<a class="fixed-br primary" mat-mini-fab routerLink="../../add/tyre/change">
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</a>
+	} @else {
+		<a class="fixed-br primary" mat-fab routerLink="../../add/tyre/change">
+			<ng-template [ngTemplateOutlet]="addButton" />
+		</a>
+	}
 }
 <ng-template #addButton>
 	@if (isChristmasTime()) {

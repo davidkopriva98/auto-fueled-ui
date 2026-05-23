@@ -17,13 +17,17 @@
 		<app-af-label-value iconName="task_alt" label="Trenutno na vozilu" />
 	}
 	<div id="actions">
-		<a mat-icon-button routerLink="../../edit/tyre/{{ tyre().id }}">
+		<a [disabled]="selectedVehicleService.isArchived()" mat-icon-button routerLink="../../edit/tyre/{{ tyre().id }}">
 			<mat-icon>edit</mat-icon>
 		</a>
 		<button [disabled]="true" mat-icon-button type="button">
 			<mat-icon>delete</mat-icon>
 		</button>
-		<button (click)="retireTyre()" [disabled]="tyre().onVehicle" mat-icon-button type="button">
+		<button
+			(click)="retireTyre()"
+			[disabled]="selectedVehicleService.isArchived() || tyre().onVehicle"
+			mat-icon-button
+			type="button">
 			@if (tyre().retired) {
 				<mat-icon>unarchive</mat-icon>
 			} @else {
