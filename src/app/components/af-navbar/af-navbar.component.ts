@@ -67,6 +67,14 @@ export class AfNavbarComponent {
 		return this.vehiclesStateService.allVehicles().find((v) => v.id === id);
 	});
 
+	protected readonly title = computed(() => {
+		const loc = this.location();
+		if (loc) return loc;
+		const veh = this.vehicle();
+		if (veh) return `${veh.make} ${veh.model}`;
+		return '';
+	});
+
 	toggleArchive(): void {
 		const vehicle = this.vehicle();
 		if (!vehicle) return;

@@ -7,7 +7,7 @@
 		<mat-icon>west</mat-icon>
 	</button>
 }
-@if (!location()) {
+@if (!title()) {
 	<div id="logo">
 		<span>
 			@if (shortLogo()) {
@@ -25,8 +25,11 @@
 		</span>
 	</div>
 }
-<div>
-	<h3>{{ location() }}</h3>
+<div class="af-navbar-title-container">
+	<h3>{{ title() }}</h3>
+	@if (vehicle()?.archived) {
+		<span class="archived-label">Arhivirano vozilo</span>
+	}
 </div>
 <div class="spacer"></div>
 @if (saveButton()) {
