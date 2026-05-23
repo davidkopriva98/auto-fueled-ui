@@ -11,6 +11,7 @@ import { Route } from '../../routes/entities/route';
 })
 export class VehicleRestApiService {
 	getAllVehiclesUrl = `${environment.apiUrl}/vehicle`;
+	getAllArchivedVehiclesUrl = `${environment.apiUrl}/vehicle/archived`;
 	getAllBasicVehiclesUrl = `${environment.apiUrl}/vehicle/basic`;
 	private http = inject(HttpClient);
 

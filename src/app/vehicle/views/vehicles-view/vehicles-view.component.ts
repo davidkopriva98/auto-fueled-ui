@@ -1,5 +1,5 @@
 import { HttpErrorResponse, httpResource } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
@@ -48,8 +48,11 @@ import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
+	readonly archived = input<boolean>(false);
 	private vehiclesApi = inject(VehicleRestApiService);
-	private readonly vehicleResource = httpResource<Vehicle[]>(() => this.vehiclesApi.getAllVehiclesUrl);
+	private readonly vehicleResource = httpResource<Vehicle[]>(() =>
+		this.archived() ? this.vehiclesApi.getAllArchivedVehiclesUrl : this.vehiclesApi.getAllVehiclesUrl,
+	);
 	readonly isLoading = this.vehicleResource.isLoading;
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);

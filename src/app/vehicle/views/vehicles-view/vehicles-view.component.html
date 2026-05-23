@@ -1,14 +1,18 @@
-<app-af-navbar vehiclesButton="false" />
+<app-af-navbar
+	[backToHome]="archived()"
+	[location]="archived() ? 'Arhivirana vozila' : undefined"
+	[shortLogo]="archived()"
+	[vehiclesButton]="archived()" />
 <app-af-card [margin]="cardMargin()" display="grid" flexOne neutral overflow="hidden" padding="none">
 	@if (isLoading()) {
 		<app-af-skeleton-grid-cards
 			@skeletonFadeOut
 			[gridTemplateColumns]="gridColumns()"
+			[padding]="gridPadding()"
 			applyMainGridArea
-			skeletonHeight="250"
-			squareLine
 			numOfBigLines="1"
-			[padding]="gridPadding()" />
+			skeletonHeight="250"
+			squareLine />
 	}
 	<app-af-grid
 		[gridTemplateColumns]="gridColumns()"
@@ -19,12 +23,12 @@
 			<app-vehicle-card (changedFavourite)="moveVehicle()" [vehicle]="vehicle" class="vehicle-card" />
 		} @empty {
 			<app-af-no-data
+				[subtitle]="archived() ? '' : 'Dodaj novo vozilo'"
+				[title]="archived() ? 'Ni arhiviranih vozil.' : 'Nobeno vozilo še ni dodano.'"
 				[unlimitedWidth]="!this.deviceSize.isHandset()"
 				imgHeight="512"
 				imgSrc="../../../../assets/car.png"
-				imgWidth="512"
-				subtitle="Dodaj novo vozilo"
-				title="Nobeno vozilo še ni dodano." />
+				imgWidth="512" />
 		}
 		@if (!isLoading() && displayError()) {
 			<app-af-no-data
