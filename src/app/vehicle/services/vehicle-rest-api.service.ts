@@ -37,6 +37,10 @@ export class VehicleRestApiService {
 		return this.http.put<Vehicle>(`${environment.apiUrl}/vehicle/${vehicle.id}`, vehicle);
 	}
 
+	patchVehicleArchived(id: number, archived: boolean): Observable<Vehicle> {
+		return this.http.patch<Vehicle>(`${environment.apiUrl}/vehicle/${id}/archived`, { archived });
+	}
+
 	getVehicleLinkedRoutes(id: number): Observable<HttpResponse<Route[]>> {
 		return this.http.get<Route[]>(`${environment.apiUrl}/vehicle/${id}/linked-routes`, { observe: 'response' });
 	}
