@@ -11,4 +11,5 @@ export interface Vehicle extends Metadata {
 	replaceImage?: boolean;
 	fuelType?: string;
 	severityDtos?: Severity[];
+	archived?: boolean;
 }
