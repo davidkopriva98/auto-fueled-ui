@@ -13,6 +13,13 @@ export const routes: Routes = [
 		loadChildren: () => import('./vehicle/vehicle.routing').then((r) => r.vehicleRoutes),
 	},
 	{
+		path: 'archived',
+		loadComponent: () =>
+			import('./vehicle/views/vehicles-view/vehicles-view.component').then((m) => m.VehiclesViewComponent),
+		title: 'Arhivirana vozila - Autofueled',
+		data: { archived: true },
+	},
+	{
 		path: 'vehicle/:vehicleId',
 		loadComponent: () =>
 			import('./selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component').then(
