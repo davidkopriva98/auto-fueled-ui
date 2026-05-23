@@ -17,6 +17,7 @@ import { FileNamePipe } from '../../pipes/file-name.pipe';
 })
 export class FileCardComponent {
 	readonly fileName = input.required<string>();
+	readonly disableDelete = input(false);
 	readonly deleted = output();
 
 	private filesApi = inject(FilesRestApiService);

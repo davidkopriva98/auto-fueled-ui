@@ -24,6 +24,7 @@ import { Severity } from '../../../entities/severity';
 import { BaseComponent } from '../../../helpers/base-component';
 import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
@@ -70,6 +71,7 @@ export class ConsumptionDetailsViewComponent extends BaseComponent {
 	readonly consumption = input.required<Consumption>();
 	readonly previousConsumption = input<number | undefined>(undefined);
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
+	protected selectedVehicleService = inject(SelectedVehicleService);
 	readonly consumptionId = input.required({ transform: (v) => numberAttribute(v) });
 
 	selectedDrivingModes: string[] = [];

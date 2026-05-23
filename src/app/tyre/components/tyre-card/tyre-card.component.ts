@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
@@ -44,6 +45,7 @@ export class TyreCardComponent extends AfMarginPaddingPropertiesDirective {
 
 	private tyreApi = inject(TyreRestApiService);
 	private snackbar = inject(MatSnackBar);
+	protected selectedVehicleService = inject(SelectedVehicleService);
 
 	retireTyre(): void {
 		this.tyreApi.updateTyre(this.tyre().vehicleId!, this.tyre().id!, this.tyre()).subscribe({

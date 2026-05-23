@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatDividerModule } from '@angular/material/divider';
@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
+import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
 import { AfMarginPaddingPropertiesDirective } from '../../../shared/directives/af-margin-padding-properties.directive';
@@ -29,6 +30,7 @@ import { TyreChange } from '../../entities/tyre-change';
 })
 export class TyreChangeCardComponent extends AfMarginPaddingPropertiesDirective {
 	readonly tyreChange = input.required<TyreChange>();
+	protected selectedVehicleService = inject(SelectedVehicleService);
 	readonly odd = input.required<boolean>();
 	readonly circlePosition = input<'left' | 'right' | undefined>(undefined);
 
