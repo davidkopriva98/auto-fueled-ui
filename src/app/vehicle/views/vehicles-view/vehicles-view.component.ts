@@ -1,4 +1,4 @@
-import { HttpErrorResponse, httpResource } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
@@ -19,7 +19,7 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { VehicleCardComponent } from '../../components/vehicle-card/vehicle-card.component';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehiclesStateService } from '../../services/vehicles-state.service';
 
 @Component({
 	selector: 'app-vehicles-view',
@@ -49,27 +49,24 @@ export class VehiclesViewComponent extends BaseComponent {
 	readonly displayError = signal<number | undefined>(undefined);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
 	readonly archived = input<boolean>(false);
-	private vehiclesApi = inject(VehicleRestApiService);
-	private readonly vehicleResource = httpResource<Vehicle[]>(() =>
-		this.archived() ? this.vehiclesApi.getAllArchivedVehiclesUrl : this.vehiclesApi.getAllVehiclesUrl,
-	);
-	readonly isLoading = this.vehicleResource.isLoading;
+	private vehiclesStateService = inject(VehiclesStateService);
+	readonly isLoading = this.vehiclesStateService.isLoading;
 	private snackbar = inject(MatSnackBar);
 	private cookie = inject(CookieManagerService);
 	private readonly favVehicles = signal(new Set<number>());
 	protected readonly vehicles = computed<Vehicle[]>(() => {
-		if (this.vehicleResource.hasValue() && this.vehicleResource.value() && this.vehicleResource.statusCode() === 200) {
-			return this.vehicleResource.value().sort((a, b) => {
-				if (this.favVehicles().has(a.id!) && !this.favVehicles().has(b.id!)) {
-					return -1;
-				} else if (!this.favVehicles().has(a.id!) && this.favVehicles().has(b.id!)) {
-					return 1;
-				} else {
-					return `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`);
-				}
-			});
-		}
-		return [];
+		const list = this.archived()
+			? this.vehiclesStateService.archivedVehicles()
+			: this.vehiclesStateService.activeVehicles();
+		return [...list].sort((a, b) => {
+			if (this.favVehicles().has(a.id!) && !this.favVehicles().has(b.id!)) {
+				return -1;
+			} else if (!this.favVehicles().has(a.id!) && this.favVehicles().has(b.id!)) {
+				return 1;
+			} else {
+				return `${a.make} ${a.model}`.localeCompare(`${b.make} ${b.model}`);
+			}
+		});
 	});
 
 	constructor() {
@@ -77,8 +74,8 @@ export class VehiclesViewComponent extends BaseComponent {
 		this.favVehicles.set(new Set(this.cookie.favouriteVehicles));
 
 		effect(() => {
-			if (this.vehicleResource.error()) {
-				const err = this.vehicleResource.error() as HttpErrorResponse;
+			if (this.vehiclesStateService.error()) {
+				const err = this.vehiclesStateService.error() as HttpErrorResponse;
 				console.error('Error while fetching vehicles', err);
 				this.snackbar.open(`Napaka (${err.status}) med pridobivanjem vozil.`, 'OK');
 				this.displayError.set(err.status);
