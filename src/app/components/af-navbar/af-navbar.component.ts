@@ -4,10 +4,12 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, inject, input, Vi
 import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
-import { RouterLink } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router, RouterLink } from '@angular/router';
 
 import packageJson from '../../../../package.json';
 import { environment } from '../../../environments/environment';
+import { Vehicle } from '../../entities/vehicle';
 import { InfoRestApiService } from '../../services/api/info-rest-api.service';
 import { DeviceSizeService } from '../../services/device-size.service';
 import { DesiredDialogWidth } from '../../shared/enums/desired-dialog-width';
@@ -15,6 +17,7 @@ import { AfDialogService } from '../../shared/services/af-dialog.service';
 import { AfNavbarService } from '../../shared/services/af-navbar.service';
 import { CreateVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/create-vehicle/create-vehicle.component';
 import { EditVehicleComponent } from '../../vehicle/dialogs/create-edit-vehicle/edit-vehicle/edit-vehicle.component';
+import { VehicleRestApiService } from '../../vehicle/services/vehicle-rest-api.service';
 
 @Component({
 	selector: 'app-af-navbar',
@@ -52,6 +55,34 @@ export class AfNavbarComponent {
 	private afDialog = inject(AfDialogService);
 	private infoApi = inject(InfoRestApiService);
 	protected readonly backVersion = httpResource.text(() => this.infoApi.getInfoUrl);
+	private vehicleApi = inject(VehicleRestApiService);
+	private router = inject(Router);
+	private snackbar = inject(MatSnackBar);
+
+	protected readonly vehicleResource = httpResource<Vehicle>(() =>
+		this.selectedVehicleId() ? this.vehicleApi.getVehicleUrl(this.selectedVehicleId()!) : undefined,
+	);
+
+	toggleArchive(): void {
+		const vehicle = this.vehicleResource.value();
+		if (!vehicle) return;
+
+		this.vehicleApi.patchVehicleArchived(vehicle.id!, !vehicle.archived).subscribe({
+			next: (updatedVehicle) => {
+				const isArchived = updatedVehicle.archived;
+				this.snackbar.open(isArchived ? 'Vozilo uspešno arhivirano.' : 'Vozilo uspešno aktivirano.', 'OK');
+				if (isArchived) {
+					void this.router.navigate(['/']);
+				} else {
+					this.vehicleResource.reload();
+				}
+			},
+			error: (err) => {
+				this.snackbar.open('Napaka pri posodabljanju vozila.', 'OK');
+				console.error(err);
+			},
+		});
+	}
 
 	openCreateNewVehicleDialog(): void {
 		this.afDialog.openDialog(CreateVehicleComponent, undefined, DesiredDialogWidth.EIGHTY);

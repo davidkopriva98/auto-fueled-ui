@@ -54,6 +54,13 @@
 	<button (click)="openCreateNewVehicleDialog()" mat-menu-item type="button">Novo vozilo</button>
 	@if (selectedVehicleId()) {
 		<button (click)="openEditVehicleDialog()" mat-menu-item type="button">Uredi vozilo</button>
+		@if (vehicleResource.value()) {
+			@if (vehicleResource.value()!.archived) {
+				<button (click)="toggleArchive()" mat-menu-item type="button">Aktiviraj vozilo</button>
+			} @else {
+				<button (click)="toggleArchive()" mat-menu-item type="button">Arhiviraj vozilo</button>
+			}
+		}
 	}
 	<a [href]="environment.logoutUrl" mat-menu-item>Odjava</a>
 	<div disabled mat-menu-item>
