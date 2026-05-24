@@ -1,5 +1,5 @@
 import { DecimalPipe, NgOptimizedImage, UpperCasePipe } from '@angular/common';
-import { booleanAttribute, Component, computed, effect, inject, input, signal, ViewEncapsulation } from '@angular/core';
+import { booleanAttribute, Component, computed, inject, input, signal, ViewEncapsulation } from '@angular/core';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -46,12 +46,6 @@ export class StopInsetComponent {
 		}
 		return 'var(--af-gap-large)';
 	});
-
-	constructor() {
-		effect(() => {
-			console.log(this.petrolStationLogo());
-		});
-	}
 
 	onImageError() {
 		this.imageFailedToLoad.set(true);
