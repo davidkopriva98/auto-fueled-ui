@@ -3,10 +3,18 @@ img,
 	justify-self: center;
 }
 
-img {
+/*img {
 	max-width: 100%;
 	height: auto;
 	width: auto;
+}*/
+
+.image-wrapper {
+	position: relative;
+
+	img {
+		object-fit: contain;
+	}
 }
 
 #data {
