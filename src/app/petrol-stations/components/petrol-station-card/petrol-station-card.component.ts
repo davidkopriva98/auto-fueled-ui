@@ -10,9 +10,7 @@ import { PetrolStation } from '../../../entities/petrol-station';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
-import {
-	EditPetrolStationComponent
-} from '../../dialogs/create-edit-petrol-station/edit-petrol-station/edit-petrol-station.component';
+import { EditPetrolStationComponent } from '../../dialogs/create-edit-petrol-station/edit-petrol-station/edit-petrol-station.component';
 
 @Component({
 	selector: 'app-petrol-station-card',
@@ -23,7 +21,7 @@ import {
 })
 export class PetrolStationCardComponent {
 	readonly petrolStation = input.required<PetrolStation>();
-	readonly petrolStationImage = computed(() => `petrol-station/${this.petrolStation().id}/image.png`);
+	readonly petrolStationImage = computed(() => `petrol-station/${this.petrolStation().id}/image`);
 	readonly petrolStationVersion = computed(() => getTime(parseISO(this.petrolStation().modifiedAt!)));
 	readonly imageFailedToLoad = signal(false);
 	readonly reload = output();

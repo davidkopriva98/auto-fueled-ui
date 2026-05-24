@@ -19,7 +19,7 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 })
 export class VehicleCardComponent {
 	readonly vehicle = input.required<Vehicle>();
-	readonly vehicleImage = computed(() => `vehicle/${this.vehicle().id}/image.png`);
+	readonly vehicleImage = computed(() => `vehicle/${this.vehicle().id}/image`);
 	readonly vehicleVersion = computed(() => getTime(parseISO(this.vehicle().modifiedAt!)));
 	readonly isFavourite = signal(false);
 	readonly changedFavourite = output<Vehicle>();

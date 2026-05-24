@@ -48,7 +48,7 @@ export class EditVehicleComponent extends CreateEditVehicleComponent {
 		this.edit.set(true);
 
 		if (this.vehicleId) {
-			this.vehicleImage.set(`vehicle/${this.vehicleId}/image.png`);
+			this.vehicleImage.set(`vehicle/${this.vehicleId}/image`);
 			this.vehicleApi.getVehicle(this.vehicleId, true).subscribe((vehicle) => {
 				this.oldVehicle = vehicle;
 				if (this.oldVehicle) {

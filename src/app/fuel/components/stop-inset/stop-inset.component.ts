@@ -36,7 +36,7 @@ import { AfLabelValueComponent } from '../../../shared/components/af-label-value
 export class StopInsetComponent {
 	readonly stop = input.required<Stop>();
 	readonly detailView = input(false, { transform: booleanAttribute });
-	readonly petrolStationLogo = computed(() => `petrol-station/${this.stop().petrolStationDto?.id}/image.png`);
+	readonly petrolStationLogo = computed(() => `petrol-station/${this.stop().petrolStationDto?.id}/image`);
 	readonly petrolStationVersion = computed(() => getTime(parseISO(this.stop().petrolStationDto?.modifiedAt ?? '')));
 	readonly imageFailedToLoad = signal(false);
 	private deviceSize = inject(DeviceSizeService);

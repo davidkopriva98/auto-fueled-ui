@@ -40,11 +40,8 @@ import { VehiclesStateService } from '../../services/vehicles-state.service';
 })
 export class VehicleAnalyticsComponent extends BaseComponent {
 	readonly statistics = signal<ConsumptionStatistics | undefined>(undefined);
-	readonly loading = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
 	readonly imageFailedToLoad = signal(false);
-	readonly vehicleImage = computed(() => `vehicle/${this.vehicle()!.id}/image.png`);
-	readonly vehicleVersion = computed(() => getTime(parseISO(this.vehicle()!.modifiedAt!)));
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private location = inject(Location);
@@ -58,6 +55,9 @@ export class VehicleAnalyticsComponent extends BaseComponent {
 		}
 		return vehicleResult;
 	});
+	readonly loading = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
+	readonly vehicleImage = computed(() => `vehicle/${this.vehicle()!.id}/image`);
+	readonly vehicleVersion = computed(() => getTime(parseISO(this.vehicle()!.modifiedAt!)));
 
 	constructor() {
 		super();

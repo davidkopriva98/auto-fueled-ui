@@ -20,9 +20,7 @@ import { map, Observable, startWith } from 'rxjs';
 import { Country } from '../../../entities/country';
 import { LocationCountryForm } from '../../../entities/location-country-form';
 import { PetrolStation } from '../../../entities/petrol-station';
-import {
-	SelectLocationFromMapComponent
-} from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
+import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
 import { LatLong } from '../../../map/entities/lat-lon';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
 import { PetrolStationsStateService } from '../../../petrol-stations/services/petrol-stations-state.service';
@@ -63,7 +61,7 @@ export class InputLocationComponent {
 	readonly petrolStation = signal<PetrolStation | undefined>(undefined);
 	readonly petrolStationLogo = computed(() => {
 		if (this.petrolStation()?.id) {
-			return `petrol-station/${this.petrolStation()?.id}/image.png`;
+			return `petrol-station/${this.petrolStation()?.id}/image`;
 		}
 		return undefined;
 	});
@@ -158,7 +156,7 @@ export class InputLocationComponent {
 
 	getPetrolStationLogo(petrolStation?: PetrolStation | string): string {
 		if (petrolStation && typeof petrolStation !== 'string' && petrolStation.id) {
-			return `petrol-station/${petrolStation.id}/image.png`;
+			return `petrol-station/${petrolStation.id}/image`;
 		}
 		return '';
 	}
