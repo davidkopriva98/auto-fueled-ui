@@ -8,7 +8,7 @@
 	</span>
 </div>
 <div mat-dialog-content>
-	<form (ngSubmit)="savePetrolStation()" [formGroup]="petrolStationForm" id="form">
+	<form (ngSubmit)="savePetrolStation()" [class.three]="edit()" [formGroup]="petrolStationForm" id="form">
 		<mat-form-field>
 			<mat-label>Podjetje</mat-label>
 			<input formControlName="brand" matInput placeholder="Petrol" />
