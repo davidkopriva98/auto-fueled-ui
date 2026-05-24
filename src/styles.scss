@@ -304,3 +304,7 @@ a.fixed-br {
 	box-shadow: 0 0 12px var(--highlight-color, var(--mat-sys-primary));
 	transition: box-shadow 0.3s ease-in-out;
 }
+
+.contain-image {
+	object-fit: contain;
+}

@@ -8,7 +8,7 @@
 	</span>
 </div>
 <div mat-dialog-content>
-	<form (ngSubmit)="savePetrolStation()" [formGroup]="petrolStationForm" id="form">
+	<form (ngSubmit)="savePetrolStation()" [class.three]="edit()" [formGroup]="petrolStationForm" id="form">
 		<mat-form-field>
 			<mat-label>Podjetje</mat-label>
 			<input formControlName="brand" matInput placeholder="Petrol" />
@@ -21,10 +21,13 @@
 				<mat-slide-toggle formControlName="replaceImage">Shrani novo sliko</mat-slide-toggle>
 			</div>
 		}
-		<app-image-upload [imageFormControl]="petrolStationForm.controls.newImage" [oldImage]="oldImage" />
+		<app-image-upload
+			[displayOldImage]="edit()"
+			[imageFormControl]="petrolStationForm.controls.newImage"
+			[oldImageToDisplay]="petrolStationLogo()" />
 	</form>
 </div>
 <div class="af-dialog-actions" mat-dialog-actions>
-	<button mat-button mat-dialog-close="false" type="button">Prekliči</button>
+	<button [mat-dialog-close]="false" mat-button type="button">Prekliči</button>
 	<button class="primary" form="form" mat-raised-button type="submit">Shrani</button>
 </div>

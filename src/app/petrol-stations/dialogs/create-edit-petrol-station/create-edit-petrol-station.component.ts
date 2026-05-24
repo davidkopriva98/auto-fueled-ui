@@ -17,7 +17,6 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
 import { PetrolStation } from '../../../entities/petrol-station';
 import { PetrolStationForm } from '../../../entities/petrol-station-form';
-import { StoredFile } from '../../../entities/stored-file';
 import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { UserService } from '../../../services/user.service';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
@@ -44,8 +43,8 @@ import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 	host: { class: 'af-dialog' },
 })
 export class CreateEditPetrolStationComponent {
-	oldImage?: StoredFile;
-	edit = signal(false);
+	readonly edit = signal(false);
+	readonly petrolStationLogo = signal('');
 
 	petrolStationForm = new FormGroup<PetrolStationForm>({
 		brand: new FormControl('', { nonNullable: true, validators: [Validators.required] }),

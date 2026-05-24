@@ -1,10 +1,9 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, computed, Input, input, signal } from '@angular/core';
+import { booleanAttribute, Component, Input, input, signal } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 
 import { DragAndDropDirective } from '../../directives/drag-and-drop.directive';
-import { StoredFile } from '../../entities/stored-file';
 
 @Component({
 	selector: 'app-image-upload',
@@ -14,10 +13,9 @@ import { StoredFile } from '../../entities/stored-file';
 })
 export class ImageUploadComponent {
 	@Input() imageFormControl?: FormControl<string | ArrayBuffer | undefined>;
-	readonly oldImage = input<StoredFile>();
+	readonly displayOldImage = input(false, { transform: booleanAttribute });
+	readonly oldImageToDisplay = input<string>();
 	readonly removeOldImage = signal(false);
-	readonly oldImgWidth = computed(() => this.oldImage()?.tags?.width);
-	readonly oldImgHeight = computed(() => this.oldImage()?.tags?.height);
 	readonly newImage = signal<string | ArrayBuffer | undefined>(undefined);
 
 	getImage(event: Event): void {

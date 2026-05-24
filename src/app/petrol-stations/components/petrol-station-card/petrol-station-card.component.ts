@@ -1,8 +1,9 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { getTime, parseISO } from 'date-fns';
 import { take } from 'rxjs';
 
 import { PetrolStation } from '../../../entities/petrol-station';
@@ -20,18 +21,25 @@ import { EditPetrolStationComponent } from '../../dialogs/create-edit-petrol-sta
 })
 export class PetrolStationCardComponent {
 	readonly petrolStation = input.required<PetrolStation>();
-	readonly imgWidth = computed(() => this.petrolStation().image?.tags?.width);
-	readonly imgHeight = computed(() => this.petrolStation().image?.tags?.height);
-
+	readonly petrolStationImage = computed(() => `petrol-station/${this.petrolStation().id}/image`);
+	readonly petrolStationVersion = computed(() => getTime(parseISO(this.petrolStation().modifiedAt!)));
+	readonly imageFailedToLoad = signal(false);
 	readonly reload = output();
-
 	private afDialog = inject(AfDialogService);
+
+	onImageError() {
+		this.imageFailedToLoad.set(true);
+	}
 
 	protected openEditDialog() {
 		this.afDialog
 			.openDialog(EditPetrolStationComponent, { data: this.petrolStation() }, DesiredDialogWidth.EIGHTY)
 			.afterClosed()
 			.pipe(take(1))
-			.subscribe(() => this.reload.emit());
+			.subscribe((status) => {
+				if (status) {
+					this.reload.emit();
+				}
+			});
 	}
 }

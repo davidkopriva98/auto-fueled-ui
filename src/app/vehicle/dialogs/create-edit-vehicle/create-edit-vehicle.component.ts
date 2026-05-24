@@ -17,7 +17,6 @@ import { MatSlideToggle } from '@angular/material/slide-toggle';
 
 import { ImageUploadComponent } from '../../../components/image-upload/image-upload.component';
 import { FuelType } from '../../../entities/fuel-type';
-import { StoredFile } from '../../../entities/stored-file';
 import { Vehicle } from '../../../entities/vehicle';
 import { VehicleForm } from '../../../entities/vehicle-form';
 import { UserService } from '../../../services/user.service';
@@ -45,7 +44,8 @@ import { UserService } from '../../../services/user.service';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CreateEditVehicleComponent {
-	oldImage?: StoredFile;
+	readonly edit = signal(false);
+	readonly vehicleImage = signal('');
 
 	readonly fuels: FuelType[] = [
 		{ code: 'petrol', name: 'Bencin' },
@@ -60,7 +60,6 @@ export class CreateEditVehicleComponent {
 		fuelType: new FormControl(null),
 	});
 	newVehicle?: Vehicle;
-	protected readonly edit = signal(false);
 	protected dialogRef = inject<MatDialogRef<CreateEditVehicleComponent>>(MatDialogRef);
 	private userService = inject(UserService);
 

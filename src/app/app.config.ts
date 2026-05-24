@@ -31,7 +31,6 @@ import { forkJoin } from 'rxjs';
 
 import { environment } from '../environments/environment';
 import { routes } from './app.routing';
-import { PetrolStationLogosHolderService } from './petrol-stations/services/petrol-station-logos-holder.service';
 import { UserService } from './services/user.service';
 
 export const appConfig: ApplicationConfig = {
@@ -53,8 +52,8 @@ export const appConfig: ApplicationConfig = {
 		),
 		provideAppInitializer(() => {
 			const userResult = inject(UserService).loadUser();
-			const prResult = inject(PetrolStationLogosHolderService).prefetchPetrolStations();
-			return forkJoin([userResult, prResult]);
+			//const prResult = inject(PetrolStationsStateService).prefetchPetrolStations();
+			return forkJoin([userResult /*, prResult*/]);
 		}),
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
 		{
@@ -79,13 +78,14 @@ export const appConfig: ApplicationConfig = {
 				if (config.loaderParams?.['assets']) {
 					return config.src;
 				} else {
-					let url = environment.cdnUrl;
-					if (config.width) {
-						url += `w_${config.width}/`;
-					} else {
-						url += `q_100/`;
+					const w = config.width ?? 0;
+					const h = config.height ?? 0;
+					const rs = (config.loaderParams?.['resizeType'] ?? 'fill') as string;
+
+					let url = `${environment.cdnUrl}rs:${rs}:${w}:${h}/plain/${environment.s3Url}${config.src}`;
+					if (config.loaderParams?.['version']) {
+						url += `?v=${config.loaderParams['version']}`;
 					}
-					url += `${environment.filesUrl}${config.src}`;
 					return url;
 				}
 			},

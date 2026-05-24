@@ -6,11 +6,12 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatButtonModule } from '@angular/material/button';
 import { MatOptionModule } from '@angular/material/core';
 import { MatDialogRef } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatFormFieldModule, MatPrefix } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { getTime, parseISO } from 'date-fns';
 import * as countries from 'i18n-iso-countries';
 import countryDataEn from 'i18n-iso-countries/langs/en.json';
 import countryDataSl from 'i18n-iso-countries/langs/sl.json';
@@ -22,9 +23,8 @@ import { PetrolStation } from '../../../entities/petrol-station';
 import { SelectLocationFromMapComponent } from '../../../map/dialogs/select-location-from-map/select-location-from-map.component';
 import { LatLong } from '../../../map/entities/lat-lon';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
-import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
+import { PetrolStationsStateService } from '../../../petrol-stations/services/petrol-stations-state.service';
 import { DeviceSizeService } from '../../../services/device-size.service';
-import { PetrolStationRestApiService } from '../../../services/petrol-station-rest-api.service';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
@@ -46,6 +46,7 @@ import { Gap } from '../../../shared/types/gap.type';
 		AsyncPipe,
 		AfGridComponent,
 		NgOptimizedImage,
+		MatPrefix,
 	],
 })
 export class InputLocationComponent {
@@ -53,15 +54,20 @@ export class InputLocationComponent {
 	readonly petrolStationFormControl = input.required<FormControl<PetrolStation | null>>();
 	readonly petrolStationNameFromPrice = input<string>();
 	readonly autoGetLocation = input(true);
-	petrolStations: PetrolStation[] = [];
 	filteredPetrolStations?: Observable<PetrolStation[]>;
 	countriesOfficial: Country[] = [];
 	filteredCountriesOfficial?: Observable<Country[]>;
 	loadingCountry = false;
-	readonly imgWidth = signal('0');
-	readonly imgHeight = signal('0');
+	readonly petrolStation = signal<PetrolStation | undefined>(undefined);
+	readonly petrolStationLogo = computed(() => {
+		if (this.petrolStation()?.id) {
+			return `petrol-station/${this.petrolStation()?.id}/image`;
+		}
+		return undefined;
+	});
+	readonly petrolStationVersion = computed(() => getTime(parseISO(this.petrolStation()?.modifiedAt ?? '')));
+	readonly imageFailedToLoad = signal(false);
 	protected isGpsDisabled = false;
-	private petrolStationApi = inject(PetrolStationRestApiService);
 	private snackbar = inject(MatSnackBar);
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
@@ -71,7 +77,7 @@ export class InputLocationComponent {
 	readonly gridColumnGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'large'));
 	readonly gridRowGap = computed<Gap>(() => (this.deviceSize.isHandset() ? 'none' : 'small'));
 	private mapDialogRef: MatDialogRef<SelectLocationFromMapComponent> | undefined;
-	private petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
+	private petrolStationsState = inject(PetrolStationsStateService);
 
 	constructor() {
 		countries.registerLocale(countryDataSl);
@@ -84,9 +90,9 @@ export class InputLocationComponent {
 			if (this.petrolStationNameFromPrice()) {
 				// TODO temp fix from wrong PS name from API -> MOL PAY&GO is really INA
 				const fixPSNameFromPrice = this.petrolStationNameFromPrice()!.replace('MOL PAY&GO', 'INA');
-				const correctStation = this.petrolStations.find((petrolStation) =>
-					fixPSNameFromPrice.toUpperCase().includes(petrolStation.brand!.toUpperCase()),
-				);
+				const correctStation = this.petrolStationsState
+					.allPetrolStations()
+					.find((petrolStation) => fixPSNameFromPrice.toUpperCase().includes(petrolStation.brand!.toUpperCase()));
 				if (correctStation) {
 					this.petrolStationFormControl().setValue(correctStation);
 				}
@@ -97,10 +103,8 @@ export class InputLocationComponent {
 			this.petrolStationFormControl()
 				.valueChanges.pipe(takeUntilDestroyed(this.destroy))
 				.subscribe((value) => {
-					if (value && value.image) {
-						this.imgHeight.set(value.image.tags!.height);
-						this.imgWidth.set(value.image.tags!.width);
-					}
+					this.petrolStation.set(value ?? undefined);
+					this.imageFailedToLoad.set(false);
 				});
 
 			this.filteredPetrolStations = this.petrolStationFormControl().valueChanges.pipe(
@@ -109,17 +113,11 @@ export class InputLocationComponent {
 				map((value) => {
 					// eslint-disable-next-line @typescript-eslint/no-base-to-string -- FIXME
 					const name = value?.toString();
-					return name ? this.petrolStationAutocompleteFilter(name) : this.petrolStations.slice();
+					return name
+						? this.petrolStationAutocompleteFilter(name)
+						: this.petrolStationsState.allPetrolStations().slice();
 				}),
 			);
-		});
-
-		effect(() => {
-			if (this.petrolStationLogosHolder.allPetrolStations().length === 0) {
-				untracked(() => this.getPetrolStations());
-			} else {
-				this.petrolStations = this.petrolStationLogosHolder.allPetrolStations();
-			}
 		});
 
 		effect(() => {
@@ -154,6 +152,17 @@ export class InputLocationComponent {
 
 	protected get countryCodeControl() {
 		return this.locationForm().controls.countryCode;
+	}
+
+	getPetrolStationLogo(petrolStation?: PetrolStation | string): string {
+		if (petrolStation && typeof petrolStation !== 'string' && petrolStation.id) {
+			return `petrol-station/${petrolStation.id}/image`;
+		}
+		return '';
+	}
+
+	onImageError() {
+		this.imageFailedToLoad.set(true);
 	}
 
 	openMapDialog(): void {
@@ -231,20 +240,22 @@ export class InputLocationComponent {
 		}
 	}
 
-	private getPetrolStations(): void {
+	/*private getPetrolStations(): void {
 		this.petrolStationApi.getAllPetrolStations(false).subscribe({
 			next: (response) => {
-				this.petrolStationLogosHolder.allPetrolStations.set(response);
+				this.petrolStationsState.allPetrolStations.set(response);
 			},
 		});
-	}
+	}*/
 
 	private petrolStationAutocompleteFilter(value?: string): PetrolStation[] {
 		if (value === undefined) {
-			return this.petrolStations;
+			return this.petrolStationsState.allPetrolStations();
 		}
 		const filterValue = value.toLowerCase();
-		return this.petrolStations.filter((option) => option.brand!.toLowerCase().includes(filterValue));
+		return this.petrolStationsState
+			.allPetrolStations()
+			.filter((option) => option.brand!.toLowerCase().includes(filterValue));
 	}
 
 	private countryAutocompleteFilter(value?: string): Country[] {

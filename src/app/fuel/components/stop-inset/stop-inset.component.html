@@ -5,13 +5,15 @@
 		id="datetime"
 		value="{{ stop().date | dateFns: 'd. MMM, yyyy HH:mm' }}" />
 }
-@if (stationLogo()) {
+@if (!imageFailedToLoad()) {
 	<div id="logo">
 		<img
-			[height]="imgHeight()"
-			[ngSrc]="stationLogo()!.url"
-			[width]="imgWidth()"
+			(error)="onImageError()"
+			[loaderParams]="{ version: petrolStationVersion() }"
+			[ngSrc]="petrolStationLogo()"
 			alt="Petrol station logo"
+			class="contain-image"
+			fill
 			sizes="10vw,20vw,30vw,40vw" />
 	</div>
 }

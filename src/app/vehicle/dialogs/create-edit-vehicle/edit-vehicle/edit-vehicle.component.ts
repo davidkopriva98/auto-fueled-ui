@@ -48,13 +48,14 @@ export class EditVehicleComponent extends CreateEditVehicleComponent {
 		this.edit.set(true);
 
 		if (this.vehicleId) {
+			this.vehicleImage.set(`vehicle/${this.vehicleId}/image`);
 			this.vehicleApi.getVehicle(this.vehicleId, true).subscribe((vehicle) => {
 				this.oldVehicle = vehicle;
 				if (this.oldVehicle) {
 					this.vehicleForm.controls.make.setValue(this.oldVehicle.make);
 					this.vehicleForm.controls.model.setValue(this.oldVehicle.model);
 					this.vehicleForm.controls.fuelType.setValue(this.oldVehicle.fuelType ?? null);
-					this.oldImage = this.oldVehicle.image;
+					//this.oldImage = this.oldVehicle.image;
 				} else {
 					this.dialogRef.close(false);
 				}

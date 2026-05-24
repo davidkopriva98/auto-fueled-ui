@@ -8,14 +8,14 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
+import { getTime, parseISO } from 'date-fns';
 
 import { ConsumptionStatistics } from '../../../entities/consumption-statistics';
-import { Vehicle } from '../../../entities/vehicle';
 import { BaseComponent } from '../../../helpers/base-component';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
-import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
+import { VehiclesStateService } from '../../services/vehicles-state.service';
 
 @Component({
 	selector: 'app-vehicle-analytics',
@@ -39,44 +39,42 @@ import { VehicleRestApiService } from '../../services/vehicle-rest-api.service';
 	host: { class: 'selected-vehicle-page selected-vehicle-page--flex' },
 })
 export class VehicleAnalyticsComponent extends BaseComponent {
-	readonly vehicle = signal<Vehicle | undefined>(undefined);
 	readonly statistics = signal<ConsumptionStatistics | undefined>(undefined);
-	readonly loading = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
-	readonly imgWidth = computed(() => this.vehicle()?.image?.tags?.width);
-	readonly imgHeight = computed(() => this.vehicle()?.image?.tags?.height);
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(2, 1fr)'));
+	readonly imageFailedToLoad = signal(false);
 	protected vehicleId = input.required({ transform: (value: string) => Number.parseInt(value) });
 	private consumptionApi = inject(ConsumptionRestApiService);
-	private vehicleApi = inject(VehicleRestApiService);
 	private location = inject(Location);
 	private snackbar = inject(MatSnackBar);
+	private vehiclesState = inject(VehiclesStateService);
+	readonly vehicle = computed(() => {
+		const vehicleResult = this.vehiclesState.allVehicles().find((v) => v.id === this.vehicleId());
+		if (vehicleResult === undefined) {
+			this.snackbar.open('Napaka med pridobivanjem podatkov o vozilu', 'OK');
+			this.location.back();
+		}
+		return vehicleResult;
+	});
+	readonly loading = computed(() => this.vehicle() == undefined || this.statistics() == undefined);
+	readonly vehicleImage = computed(() => `vehicle/${this.vehicle()!.id}/image`);
+	readonly vehicleVersion = computed(() => getTime(parseISO(this.vehicle()!.modifiedAt!)));
 
 	constructor() {
 		super();
 
 		effect(() => {
 			if (this.vehicleId() !== undefined) {
-				this.getVehicle();
+				this.getConsumptionStatistics();
 			}
 		});
 	}
 
-	private getVehicle(): void {
-		this.vehicleApi.getVehicle(this.vehicleId(), true).subscribe({
-			next: (value) => {
-				this.vehicle.set(value);
-				this.getConsumptionStatistics();
-			},
-			error: (err) => {
-				console.error('Error while fetching vehicle', err);
-				this.snackbar.open('Napaka med pridobivanjem podatkov o vozilu', 'OK');
-				this.location.back();
-			},
-		});
+	onImageError() {
+		this.imageFailedToLoad.set(true);
 	}
 
 	private getConsumptionStatistics(): void {
-		this.consumptionApi.getConsumptionStatistics(this.vehicle()!.id!).subscribe({
+		this.consumptionApi.getConsumptionStatistics(this.vehicleId()).subscribe({
 			next: (stats) => {
 				this.statistics.set(stats);
 			},

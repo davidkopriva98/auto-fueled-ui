@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, ou
 import { MatButtonModule } from '@angular/material/button';
 import { MatRippleModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
+import { getTime, parseISO } from 'date-fns';
 
 import { Vehicle } from '../../../entities/vehicle';
 import { isChristmasTime } from '../../../helpers/christmas-time';
@@ -18,10 +19,11 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 })
 export class VehicleCardComponent {
 	readonly vehicle = input.required<Vehicle>();
-	readonly imgWidth = computed(() => this.vehicle().image?.tags?.width);
-	readonly imgHeight = computed(() => this.vehicle().image?.tags?.height);
+	readonly vehicleImage = computed(() => `vehicle/${this.vehicle().id}/image`);
+	readonly vehicleVersion = computed(() => getTime(parseISO(this.vehicle().modifiedAt!)));
 	readonly isFavourite = signal(false);
 	readonly changedFavourite = output<Vehicle>();
+	readonly imageFailedToLoad = signal(false);
 	protected readonly isChristmasTime = isChristmasTime;
 	private cookie = inject(CookieManagerService);
 
@@ -29,6 +31,10 @@ export class VehicleCardComponent {
 		effect(() => {
 			this.isFavourite.set(this.cookie.favouriteVehicles.has(this.vehicle().id!));
 		});
+	}
+
+	onImageError() {
+		this.imageFailedToLoad.set(true);
 	}
 
 	toggleFavourite(): void {
