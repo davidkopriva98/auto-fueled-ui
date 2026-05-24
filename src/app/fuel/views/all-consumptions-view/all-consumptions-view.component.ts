@@ -15,7 +15,7 @@ import {
 	Signal,
 	signal,
 	untracked,
-	viewChild,
+	viewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-sheet';
@@ -34,8 +34,9 @@ import { Stop } from '../../../entities/stop';
 import { Vehicle } from '../../../entities/vehicle';
 import { BaseComponent } from '../../../helpers/base-component';
 import { isChristmasTime } from '../../../helpers/christmas-time';
-import { PetrolStationLogosHolderService } from '../../../petrol-stations/services/petrol-station-logos-holder.service';
-import { LinkedRoutesOverlayComponent } from '../../../routes/overlays/linked-routes-overlay/linked-routes-overlay.component';
+import {
+	LinkedRoutesOverlayComponent
+} from '../../../routes/overlays/linked-routes-overlay/linked-routes-overlay.component';
 import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { AllConsumptionService } from '../../../services/all-consumption.service';
 import { ConsumptionRestApiService } from '../../../services/consumption-rest-api.service';
@@ -44,8 +45,12 @@ import { StopRestApiService } from '../../../services/stop-rest-api.service';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
-import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
-import { AddStopConsumptionBottomSheetComponent } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
+import {
+	AfSkeletonSpecialGridCardsComponent
+} from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import {
+	AddStopConsumptionBottomSheetComponent
+} from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
 import { ConsumptionCardComponent } from '../../components/consumption-card/consumption-card.component';
 import { DanglingStopsOverlayComponent } from '../../overlays/dangling-stops-overlay/dangling-stops-overlay.component';
 import { CommunicatorService } from '../../services/communicator.service';
@@ -86,7 +91,6 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	protected internalScrollPosition = 0;
 	protected readonly isChristmasTime = isChristmasTime;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
-	protected petrolStationLogosHolder = inject(PetrolStationLogosHolderService);
 	protected selectedVehicleService = inject(SelectedVehicleService);
 	protected areLinkedRoutesOpen = false;
 	protected areDanglingOpen = false;
