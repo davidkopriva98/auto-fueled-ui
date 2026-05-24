@@ -79,13 +79,14 @@ export const appConfig: ApplicationConfig = {
 				if (config.loaderParams?.['assets']) {
 					return config.src;
 				} else {
-					let url = environment.cdnUrl;
-					if (config.width) {
-						url += `w_${config.width}/`;
-					} else {
-						url += `q_100/`;
+					const w = config.width ?? 0;
+					const h = config.height ?? 0;
+					const rs = (config.loaderParams?.['resizeType'] ?? 'fill') as string;
+
+					let url = `${environment.cdnUrl}rs:${rs}:${w}:${h}/plain/${environment.s3Url}${config.src}`;
+					if (config.loaderParams?.['version']) {
+						url += `?v=${config.loaderParams['version']}`;
 					}
-					url += `${environment.filesUrl}${config.src}`;
 					return url;
 				}
 			},
