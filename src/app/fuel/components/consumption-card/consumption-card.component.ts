@@ -9,7 +9,6 @@ import { roundTo } from 'round-to';
 import { AlertComponent } from '../../../components/alert/alert.component';
 import { Consumption } from '../../../entities/consumption';
 import { Severity } from '../../../entities/severity';
-import { StoredFile } from '../../../entities/stored-file';
 import { DateFnsPipe } from '../../../pipes/date-fns.pipe';
 import { AfCardWithDotComponent } from '../../../shared/components/af-card-with-dot/af-card-with-dot.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
@@ -42,7 +41,6 @@ export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective
 	readonly prevConsumption = input<number | undefined>(undefined);
 	readonly sortDescending = input(true);
 	readonly severity = input<Severity[] | undefined>(undefined);
-	readonly petrolStations = input<Map<number, StoredFile | undefined>>(new Map());
 	readonly circlePosition = input<'left' | 'right' | undefined>(undefined);
 
 	readonly paddingStyle = computed(() => `var(--af-gap-${this.padding()}`);
@@ -57,11 +55,7 @@ export class ConsumptionCardComponent extends AfMarginPaddingPropertiesDirective
 				return Date.parse(a.date) - Date.parse(b.date);
 			}
 		});
-		stops.forEach((stop) => {
-			if (stop.petrolStationDto && this.petrolStations().has(stop.petrolStationDto.id!)) {
-				stop.petrolStationDto.image = this.petrolStations().get(stop.petrolStationDto.id!);
-			}
-		});
+
 		consumption.stopDtos = stops;
 		return consumption;
 	});
