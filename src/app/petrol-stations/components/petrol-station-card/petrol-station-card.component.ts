@@ -38,6 +38,10 @@ export class PetrolStationCardComponent {
 			.openDialog(EditPetrolStationComponent, { data: this.petrolStation() }, DesiredDialogWidth.EIGHTY)
 			.afterClosed()
 			.pipe(take(1))
-			.subscribe(() => this.reload.emit());
+			.subscribe((status) => {
+				if (status) {
+					this.reload.emit();
+				}
+			});
 	}
 }
