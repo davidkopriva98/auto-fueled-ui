@@ -45,7 +45,7 @@ export class EditPetrolStationComponent extends CreateEditPetrolStationComponent
 
 		if (this.originalPetrolStation) {
 			this.petrolStationForm.controls.brand.setValue(this.originalPetrolStation.brand!);
-			this.oldImage = this.originalPetrolStation.image;
+			this.petrolStationLogo.set(`petrol-station/${this.originalPetrolStation.id}/image.png`);
 		} else {
 			this.dialogRef.close(false);
 		}
