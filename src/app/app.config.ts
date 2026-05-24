@@ -31,7 +31,6 @@ import { forkJoin } from 'rxjs';
 
 import { environment } from '../environments/environment';
 import { routes } from './app.routing';
-import { PetrolStationLogosHolderService } from './petrol-stations/services/petrol-station-logos-holder.service';
 import { UserService } from './services/user.service';
 
 export const appConfig: ApplicationConfig = {
@@ -53,8 +52,8 @@ export const appConfig: ApplicationConfig = {
 		),
 		provideAppInitializer(() => {
 			const userResult = inject(UserService).loadUser();
-			const prResult = inject(PetrolStationLogosHolderService).prefetchPetrolStations();
-			return forkJoin([userResult, prResult]);
+			//const prResult = inject(PetrolStationsStateService).prefetchPetrolStations();
+			return forkJoin([userResult /*, prResult*/]);
 		}),
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
 		{
