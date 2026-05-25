@@ -9,6 +9,7 @@ import { MatInput } from '@angular/material/input';
 import { MatSelect } from '@angular/material/select';
 import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { getTime, parseISO } from 'date-fns';
 
 import { ImageUploadComponent } from '../../../../components/image-upload/image-upload.component';
 import { Vehicle } from '../../../../entities/vehicle';
@@ -48,14 +49,13 @@ export class EditVehicleComponent extends CreateEditVehicleComponent {
 		this.edit.set(true);
 
 		if (this.vehicleId) {
-			this.vehicleImage.set(`vehicle/${this.vehicleId}/image`);
 			this.vehicleApi.getVehicle(this.vehicleId, true).subscribe((vehicle) => {
 				this.oldVehicle = vehicle;
+				this.vehicleImage.set(`vehicle/${this.vehicleId}/image?v=${getTime(parseISO(this.oldVehicle.modifiedAt!))}`);
 				if (this.oldVehicle) {
 					this.vehicleForm.controls.make.setValue(this.oldVehicle.make);
 					this.vehicleForm.controls.model.setValue(this.oldVehicle.model);
 					this.vehicleForm.controls.fuelType.setValue(this.oldVehicle.fuelType ?? null);
-					//this.oldImage = this.oldVehicle.image;
 				} else {
 					this.dialogRef.close(false);
 				}
