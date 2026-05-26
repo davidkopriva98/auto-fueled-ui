@@ -26,6 +26,8 @@ import { InputLocationComponent } from '../../components/input-location/input-lo
 import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-edit-vehicle-stop',
 	templateUrl: '../manage-vehicle-stop.component.html',
@@ -44,6 +46,7 @@ import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
 })
 export class EditVehicleStopComponent extends ManageVehicleStopComponent {
@@ -87,6 +90,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent {
 					.updateStopAndConsumption(this.vehicleId(), this.stopId(), this.consumptionId(), updateEntity)
 					.subscribe({
 						next: () => {
+							this.snackBar.open('Točenje uspešno posodobljeno.', 'OK');
 							this.location.back();
 						},
 						error: (err: HttpErrorResponse) => {

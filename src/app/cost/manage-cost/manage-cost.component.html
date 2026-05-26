@@ -2,7 +2,8 @@
 	@if (loading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
-		<form #form (submit)="saveCost()" [formGroup]="costForm" id="form">
+		<form #form (submit)="saveCost()" [formGroup]="costForm" id="form" style="position: relative;">
+			<app-af-loading-overlay [active]="saving()"></app-af-loading-overlay>
 			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<app-af-title [title]="strings().paragraph1" />
 				<mat-form-field>
@@ -143,11 +144,11 @@
 			</app-af-card>
 		</form>
 		@if (deviceSize.isHandset()) {
-			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit" [disabled]="saving()">
 				<mat-icon>save</mat-icon>
 			</button>
 		} @else {
-			<button class="fixed-br primary" form="form" mat-fab type="submit">
+			<button class="fixed-br primary" form="form" mat-fab type="submit" [disabled]="saving()">
 				<mat-icon>save</mat-icon>
 			</button>
 		}

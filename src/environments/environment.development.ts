@@ -5,4 +5,5 @@ export const environment = {
 	logoutUrl: 'http://localhost/logout',
 	s3Url: 's3://auto-fueled/',
 	nominatimUrl: 'https://nominatim.openstreetmap.org',
+	httpTimeoutMs: 15000,
 };

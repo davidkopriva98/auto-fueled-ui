@@ -20,6 +20,8 @@ import { CommonServiceItemEnum } from '../../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 import { ManageCostComponent } from '../manage-cost.component';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-edit-cost',
 	imports: [
@@ -50,6 +52,7 @@ import { ManageCostComponent } from '../manage-cost.component';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -73,6 +76,7 @@ export class EditCostComponent extends ManageCostComponent {
 	protected override saveCost() {
 		super.saveCost();
 		if (this.costForm.valid) {
+			this.saving.set(true);
 			this.newCost!.id = this.costId();
 			this.costApi.updateCost(this.vehicleId(), this.costId(), this.newCost!).subscribe({
 				next: () => {
@@ -83,6 +87,7 @@ export class EditCostComponent extends ManageCostComponent {
 				error: (err) => {
 					console.error(`Failed to update cost ${this.costId()}`, err);
 					this.snackbar.open('Napaka pri posodabljanju stroška!', 'OK');
+					this.saving.set(false);
 				},
 			});
 		}
@@ -128,6 +133,7 @@ export class EditCostComponent extends ManageCostComponent {
 			error: (err) => {
 				console.error('Failed to fetch cost', err);
 				this.snackbar.open('Napaka pri pridobivanju stroška!', 'OK');
+				this.loading.set(false);
 			},
 		});
 	}

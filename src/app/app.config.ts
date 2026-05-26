@@ -1,5 +1,5 @@
 import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
 import {
 	ApplicationConfig,
 	importProvidersFrom,
@@ -32,6 +32,7 @@ import { forkJoin } from 'rxjs';
 import { environment } from '../environments/environment';
 import { routes } from './app.routing';
 import { UserService } from './services/user.service';
+import { timeoutInterceptor } from './shared/interceptors/timeout.interceptor';
 
 export const appConfig: ApplicationConfig = {
 	providers: [
@@ -91,7 +92,7 @@ export const appConfig: ApplicationConfig = {
 			},
 		},
 		provideAnimations(),
-		provideHttpClient(withInterceptorsFromDi()),
+		provideHttpClient(withInterceptors([timeoutInterceptor]), withInterceptorsFromDi()),
 		provideServiceWorker('ngsw-worker.js', {
 			enabled: !isDevMode(),
 			registrationStrategy: 'registerWhenStable:30000',

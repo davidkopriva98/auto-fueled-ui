@@ -56,6 +56,8 @@ import { InputLitresComponent } from '../../components/input-litres/input-litres
 import { InputLocationComponent } from '../../components/input-location/input-location.component';
 import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-add-consumption',
 	templateUrl: './add-consumption-view.component.html',
@@ -82,8 +84,9 @@ import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-en
 		AfCardComponent,
 		AfTitleComponent,
 		AfLabelValueComponent,
+		AfLoadingOverlayComponent,
 	],
-	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'dataLoading()' },
 })
 export class AddConsumptionViewComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
@@ -157,13 +160,14 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			defaultValue: [],
 		},
 	);
-	readonly loading = computed(
+	readonly dataLoading = computed(
 		() =>
 			this.linkedRoutesResource.isLoading() ||
 			this.loadingLatest() ||
-			this.loadingDangling() ||
-			this.loadingLatest() ||
-			this.savingInProgress(),
+			this.loadingDangling(),
+	);
+	readonly loading = computed(
+		() => this.dataLoading() || this.savingInProgress(),
 	);
 
 	constructor() {
@@ -240,12 +244,14 @@ export class AddConsumptionViewComponent extends BaseComponent {
 
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId(), newConsumptionEntity).subscribe({
 				next: () => {
+					this.snackBar.open('Točenje uspešno shranjeno.', 'OK');
 					this.allConsumptionService.consumptions.delete(this.vehicleId());
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {
 					this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
 					console.warn(err);
+					this.savingInProgress.set(false);
 				},
 			});
 		} else {

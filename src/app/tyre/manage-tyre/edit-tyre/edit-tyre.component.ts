@@ -71,6 +71,7 @@ export class EditTyreComponent extends ManageTyreComponent {
 			entity.createdBy = this.originalTyre!.createdBy;
 			this.tyreApi.updateTyre(this.vehicleId(), this.tyreId(), entity).subscribe({
 				next: () => {
+					this.snackbar.open('Pnevmatika uspešno posodobljena.', 'OK');
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {

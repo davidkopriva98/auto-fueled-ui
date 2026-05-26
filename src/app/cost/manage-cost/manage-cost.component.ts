@@ -55,6 +55,8 @@ import { CommonServiceItemEnum } from '../helpers/common-service-item.enum';
 import { TranslateServiceItemTypePipe } from '../pipes/translate-service-item-type.pipe';
 import { CostRestApiService } from '../services/cost-rest-api.service';
 
+import { AfLoadingOverlayComponent } from '../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-manage-cost',
 	imports: [
@@ -85,6 +87,7 @@ import { CostRestApiService } from '../services/cost-rest-api.service';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
 	templateUrl: './manage-cost.component.html',
 	styleUrl: './manage-cost.component.scss',
@@ -124,6 +127,7 @@ export class ManageCostComponent extends BaseComponent {
 		}
 	});
 	protected loading = signal(false);
+	protected saving = signal(false);
 	protected location = inject(Location);
 	protected costApi = inject(CostRestApiService);
 	protected userService = inject(UserService);

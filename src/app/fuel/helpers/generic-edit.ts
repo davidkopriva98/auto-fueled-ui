@@ -23,7 +23,8 @@ export class GenericEdit extends BaseComponent {
 	readonly loadingData = signal(true);
 	readonly savingInProgress = signal(false);
 	readonly hasErrors = signal(false);
-	readonly loading = computed(() => this.loadingData() || this.savingInProgress() || this.hasErrors());
+	readonly dataLoading = computed(() => this.loadingData() || this.hasErrors());
+	readonly loading = computed(() => this.dataLoading() || this.savingInProgress());
 	consumptionForm = new FormGroup<ConsumptionForm>({
 		trip: new FormControl(null),
 		start: new FormControl(null),

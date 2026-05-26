@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
 
 import { QuickCreateSeverityForm } from '../../../entities/quick-create-severity-form';
@@ -21,6 +22,7 @@ import { SeverityRestApiService } from '../../services/severity-rest-api.service
 		MatFormFieldModule,
 		MatInputModule,
 		MatButtonModule,
+		MatSnackBarModule,
 	],
 })
 export class QuickCreateSeverityDialogComponent {
@@ -34,6 +36,7 @@ export class QuickCreateSeverityDialogComponent {
 	public data = inject<{ title: string; vehicleId: number }>(MAT_DIALOG_DATA);
 	private severityApi = inject(SeverityRestApiService);
 	private dialogRef = inject<MatDialogRef<QuickCreateSeverityDialogComponent>>(MatDialogRef);
+	private snackBar = inject(MatSnackBar);
 
 	saveColours(): void {
 		if (this.severityForm.valid) {
@@ -54,10 +57,12 @@ export class QuickCreateSeverityDialogComponent {
 				if (severities.length > 0) {
 					this.createColour(severities.pop()!, severities);
 				} else {
+					this.snackBar.open('Barvna lestvica uspešno ustvarjena.', 'OK');
 					this.dialogRef.close(true);
 				}
 			},
 			error: (err) => {
+				this.snackBar.open('Napaka pri shranjevanju barvne lestvice.', 'OK');
 				console.error('Error while saving severity', err);
 				this.dialogRef.close(false);
 			},
