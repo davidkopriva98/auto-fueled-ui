@@ -1,0 +1,8 @@
+@if (active()) {
+	<div class="af-loading-overlay__backdrop">
+		<mat-spinner></mat-spinner>
+		@if (message()) {
+			<span class="af-loading-overlay__message">{{ message() }}</span>
+		}
+	</div>
+}
