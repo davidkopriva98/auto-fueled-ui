@@ -244,6 +244,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 
 			this.consumptionRestApi.saveNewConsumption(this.vehicleId(), newConsumptionEntity).subscribe({
 				next: () => {
+					this.snackBar.open('Točenje uspešno shranjeno.', 'OK');
 					this.allConsumptionService.consumptions.delete(this.vehicleId());
 					this.location.back();
 				},

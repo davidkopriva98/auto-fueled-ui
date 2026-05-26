@@ -57,6 +57,7 @@ export class EditPetrolStationComponent extends CreateEditPetrolStationComponent
 			this.newPetrolStation!.createdBy = this.originalPetrolStation.createdBy! ?? this.userService.user!.email;
 			this.petrolStationApi.updatePetrolStation(this.originalPetrolStation.id!, this.newPetrolStation!).subscribe({
 				next: () => {
+					this.snackBar.open('Bencinska postaja uspešno posodobljena.', 'OK');
 					this.dialogRef.close(true);
 				},
 				error: (err) => {

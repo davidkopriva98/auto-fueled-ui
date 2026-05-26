@@ -53,6 +53,7 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 				this.savingInProgress.set(true);
 				this.stopApi.saveStop(this.vehicleId(), this.stop).subscribe({
 					next: () => {
+						this.snackBar.open('Točenje uspešno shranjeno.', 'OK');
 						this.location.back();
 					},
 					error: (err: HttpErrorResponse) => {

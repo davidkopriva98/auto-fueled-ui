@@ -5,6 +5,8 @@ import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatError, MatFormField, MatHint, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 import { ManageCostItemDialogComponent } from '../../../cost/dialog/manage-cost-item-dialog/manage-cost-item-dialog.component';
 import { CostTypeForm } from '../../entities/cost-type-form';
 import { CostTypeRestApiService } from '../../services/cost-type-rest-api.service';
@@ -24,6 +26,7 @@ export class CreateEditCostTypeDialogComponent {
 	});
 	protected costTypeApi = inject(CostTypeRestApiService);
 	protected matDialog = inject<MatDialogRef<ManageCostItemDialogComponent>>(MatDialogRef);
+	protected snackBar = inject(MatSnackBar);
 
 	protected saveCostType(): void {
 		this.costTypeForm.markAllAsTouched();

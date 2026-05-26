@@ -70,8 +70,12 @@ export class CostTypesViewComponent extends BaseComponent {
 	protected deleteCostType(id: number): void {
 		this.costTypeApi.deleteCostType(id).subscribe({
 			next: () => {
-				console.log('Cost type deleted.');
+				this.snackbar.open('Tip stroška uspešno izbrisan.', 'OK');
 				this.costTypesResource.reload();
+			},
+			error: (err: HttpErrorResponse) => {
+				this.snackbar.open(`Napaka pri brisanju tipa stroška (${err.status})`, 'OK');
+				console.error('Error while deleting cost type', err);
 			},
 		});
 	}

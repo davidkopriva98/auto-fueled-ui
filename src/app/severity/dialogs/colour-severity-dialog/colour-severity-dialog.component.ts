@@ -4,6 +4,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MtxColorpickerModule } from '@ng-matero/extensions/colorpicker';
 
 import { Severity } from '../../../entities/severity';
@@ -21,6 +22,7 @@ import { SeverityRestApiService } from '../../services/severity-rest-api.service
 		MatFormFieldModule,
 		MatInputModule,
 		MatButtonModule,
+		MatSnackBarModule,
 	],
 })
 export class ColourSeverityDialogComponent {
@@ -33,6 +35,7 @@ export class ColourSeverityDialogComponent {
 	private readonly oldColourSeverity?: Severity;
 	private severityApi = inject(SeverityRestApiService);
 	private dialogRef = inject<MatDialogRef<ColourSeverityDialogComponent>>(MatDialogRef);
+	private snackBar = inject(MatSnackBar);
 
 	constructor() {
 		if (this.data.severity) {
@@ -59,9 +62,11 @@ export class ColourSeverityDialogComponent {
 		if (severity) {
 			this.severityApi.postSeverity(this.data.vehicleId, severity).subscribe({
 				next: () => {
+					this.snackBar.open('Barva uspešno ustvarjena.', 'OK');
 					this.dialogRef.close(true);
 				},
 				error: (err) => {
+					this.snackBar.open('Napaka pri shranjevanju barve.', 'OK');
 					console.error('Error while saving severity', err);
 					this.dialogRef.close(false);
 				},
@@ -75,9 +80,11 @@ export class ColourSeverityDialogComponent {
 		if (severity) {
 			this.severityApi.updateSeverity(this.data.vehicleId, severity).subscribe({
 				next: () => {
+					this.snackBar.open('Barva uspešno posodobljena.', 'OK');
 					this.dialogRef.close(true);
 				},
 				error: (err) => {
+					this.snackBar.open('Napaka pri posodabljanju barve.', 'OK');
 					console.error('Error while updating severity', err);
 					this.dialogRef.close(false);
 				},

@@ -45,6 +45,7 @@ export class CreateVehicleComponent extends CreateEditVehicleComponent {
 			super.createVehicleEntity();
 			this.vehicleApi.createVehicle(this.newVehicle!).subscribe({
 				next: () => {
+					this.snackBar.open('Vozilo uspešno ustvarjeno.', 'OK');
 					this.dialogRef.close(true);
 				},
 				error: (err) => {

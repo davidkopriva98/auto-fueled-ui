@@ -61,6 +61,7 @@ export class AddTyreComponent extends ManageTyreComponent {
 			const entity = this.createTyreEntity();
 			this.tyreApi.createTyre(this.vehicleId(), entity).subscribe({
 				next: () => {
+					this.snackbar.open('Pnevmatika uspešno shranjena.', 'OK');
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {

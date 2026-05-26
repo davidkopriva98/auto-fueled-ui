@@ -25,6 +25,7 @@ import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-
 import { MatSuffix } from '@angular/material/form-field';
 import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { firstValueFrom } from 'rxjs';
 
 import { BaseComponent } from '../../../helpers/base-component';
@@ -60,6 +61,7 @@ import { RoutesRestApiService } from '../../services/routes-rest-api.service';
 		ReactiveFormsModule,
 		AfDrivingLocationsComponent,
 		MatSuffix,
+		MatSnackBarModule,
 	],
 	templateUrl: './add-route-view.component.html',
 	styleUrl: './add-route-view.component.scss',
@@ -68,6 +70,7 @@ import { RoutesRestApiService } from '../../services/routes-rest-api.service';
 })
 export class AddRouteViewComponent extends BaseComponent {
 	readonly temporary = input(NaN, { transform: numberAttribute });
+	private snackBar = inject(MatSnackBar);
 	readonly step = signal<AddRouteStep>(AddRouteStep.START_FINISH_SELECT);
 	readonly loading = computed(() => false);
 	readonly locationPointType = signal('start');
@@ -151,13 +154,23 @@ export class AddRouteViewComponent extends BaseComponent {
 		if (isNaN(this.temporary())) {
 			this.routesApiService.createRoute(newRoute).subscribe({
 				next: () => {
+					this.snackBar.open('Pot uspešno ustvarjena.', 'OK');
 					this.location.back();
+				},
+				error: (err) => {
+					this.snackBar.open('Napaka pri shranjevanju poti.', 'OK');
+					console.error('Error while saving route', err);
 				},
 			});
 		} else {
 			this.routesApiService.createTemporaryRoute(this.temporary(), newRoute).subscribe({
 				next: () => {
+					this.snackBar.open('Pot uspešno ustvarjena.', 'OK');
 					this.location.back();
+				},
+				error: (err) => {
+					this.snackBar.open('Napaka pri shranjevanju poti.', 'OK');
+					console.error('Error while saving temporary route', err);
 				},
 			});
 		}

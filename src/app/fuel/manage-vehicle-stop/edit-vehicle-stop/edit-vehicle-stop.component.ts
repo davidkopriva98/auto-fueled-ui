@@ -90,6 +90,7 @@ export class EditVehicleStopComponent extends ManageVehicleStopComponent {
 					.updateStopAndConsumption(this.vehicleId(), this.stopId(), this.consumptionId(), updateEntity)
 					.subscribe({
 						next: () => {
+							this.snackBar.open('Točenje uspešno posodobljeno.', 'OK');
 							this.location.back();
 						},
 						error: (err: HttpErrorResponse) => {

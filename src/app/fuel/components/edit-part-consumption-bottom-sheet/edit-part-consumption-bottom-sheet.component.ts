@@ -4,6 +4,7 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 import { MatLineModule } from '@angular/material/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatListModule } from '@angular/material/list';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 
 import { ConfirmDialogComponent } from '../../../components/confirm-dialog/confirm-dialog.component';
@@ -14,13 +15,14 @@ import { SelectStopToEditDialogComponent } from '../../dialog/select-stop-to-edi
 	selector: 'app-edit-part-consumption-bottom-sheet',
 	templateUrl: './edit-part-consumption-bottom-sheet.component.html',
 	styleUrls: ['./edit-part-consumption-bottom-sheet.component.scss'],
-	imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule],
+	imports: [MatListModule, RouterLink, MatLineModule, MatDialogModule, MatSnackBarModule],
 })
 export class EditPartConsumptionBottomSheetComponent {
 	private bottomSheetRef = inject<MatBottomSheetRef<EditPartConsumptionBottomSheetComponent>>(MatBottomSheetRef);
 	private location = inject(Location);
 	private consumptionApi = inject(ConsumptionRestApiService);
 	private dialog = inject(MatDialog);
+	private snackbar = inject(MatSnackBar);
 	data = inject<{
 		consumptionId: number;
 		vehicleId: number;
@@ -51,8 +53,16 @@ export class EditPartConsumptionBottomSheetComponent {
 		});
 		dialogEntity.afterClosed().subscribe((result) => {
 			if (result === true) {
-				this.consumptionApi.deleteConsumption(this.data.vehicleId, this.data.consumptionId).subscribe();
-				this.location.back();
+				this.consumptionApi.deleteConsumption(this.data.vehicleId, this.data.consumptionId).subscribe({
+					next: () => {
+						this.snackbar.open('Točenje uspešno izbrisano.', 'OK');
+						this.location.back();
+					},
+					error: (err) => {
+						this.snackbar.open('Napaka pri brisanju točenja.', 'OK');
+						console.error('Error while deleting consumption', err);
+					},
+				});
 			}
 		});
 	}

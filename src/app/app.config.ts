@@ -1,13 +1,12 @@
 import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
 import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
-import { timeoutInterceptor } from './shared/interceptors/timeout.interceptor';
 import {
 	ApplicationConfig,
 	importProvidersFrom,
 	inject,
 	isDevMode,
 	LOCALE_ID,
-	provideAppInitializer
+	provideAppInitializer,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
@@ -21,7 +20,7 @@ import {
 	withComponentInputBinding,
 	withHashLocation,
 	withPreloading,
-	withRouterConfig
+	withRouterConfig,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
@@ -33,6 +32,7 @@ import { forkJoin } from 'rxjs';
 import { environment } from '../environments/environment';
 import { routes } from './app.routing';
 import { UserService } from './services/user.service';
+import { timeoutInterceptor } from './shared/interceptors/timeout.interceptor';
 
 export const appConfig: ApplicationConfig = {
 	providers: [

@@ -72,6 +72,7 @@ export class EditVehicleComponent extends CreateEditVehicleComponent {
 			this.newVehicle!.createdBy = this.oldVehicle!.createdBy;
 			this.vehicleApi.updateVehicle(this.newVehicle!).subscribe({
 				next: () => {
+					this.snackBar.open('Vozilo uspešno posodobljeno.', 'OK');
 					this.dialogRef.close(true);
 				},
 				error: (err) => {

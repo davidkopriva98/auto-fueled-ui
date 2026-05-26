@@ -66,6 +66,7 @@ export class AddTyreChangeComponent extends ManageTyreChangeComponent implements
 			const entity = this.createTyreChangeEntity();
 			this.tyreChangeApi.createTyreChange(this.vehicleId(), entity).subscribe({
 				next: () => {
+					this.snackbar.open('Menjava pnevmatik uspešno shranjena.', 'OK');
 					this.location.back();
 				},
 				error: (err: HttpErrorResponse) => {

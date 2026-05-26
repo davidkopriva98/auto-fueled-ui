@@ -36,6 +36,7 @@ export class CreatePetrolStationComponent extends CreateEditPetrolStationCompone
 			super.createPetrolStation();
 			this.petrolStationApi.createPetrolStation(this.newPetrolStation!).subscribe({
 				next: () => {
+					this.snackBar.open('Bencinska postaja uspešno ustvarjena.', 'OK');
 					this.dialogRef.close(true);
 				},
 				error: (err: HttpErrorResponse) => {
