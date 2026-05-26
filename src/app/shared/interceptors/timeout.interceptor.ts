@@ -1,8 +1,10 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpEvent, HttpHandlerFn, HttpRequest } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { timeout } from 'rxjs/operators';
+
 import { environment } from '../../../environments/environment';
 
-export const timeoutInterceptor: HttpInterceptorFn = (req, next) => {
+export function timeoutInterceptor(req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> {
 	const customTimeout = req.headers.get('X-Timeout');
 	const timeoutMs = customTimeout ? Number(customTimeout) : (environment.httpTimeoutMs ?? 15000);
 
@@ -12,4 +14,4 @@ export const timeoutInterceptor: HttpInterceptorFn = (req, next) => {
 	}
 
 	return next(clonedReq).pipe(timeout(timeoutMs));
-};
+}

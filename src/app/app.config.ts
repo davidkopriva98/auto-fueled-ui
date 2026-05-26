@@ -1,12 +1,13 @@
 import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
+import { timeoutInterceptor } from './shared/interceptors/timeout.interceptor';
 import {
 	ApplicationConfig,
 	importProvidersFrom,
 	inject,
 	isDevMode,
 	LOCALE_ID,
-	provideAppInitializer,
+	provideAppInitializer
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
@@ -20,7 +21,7 @@ import {
 	withComponentInputBinding,
 	withHashLocation,
 	withPreloading,
-	withRouterConfig,
+	withRouterConfig
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
@@ -91,7 +92,7 @@ export const appConfig: ApplicationConfig = {
 			},
 		},
 		provideAnimations(),
-		provideHttpClient(withInterceptorsFromDi()),
+		provideHttpClient(withInterceptors([timeoutInterceptor]), withInterceptorsFromDi()),
 		provideServiceWorker('ngsw-worker.js', {
 			enabled: !isDevMode(),
 			registrationStrategy: 'registerWhenStable:30000',
