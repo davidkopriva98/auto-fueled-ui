@@ -16,6 +16,8 @@ import { InputLitresComponent } from '../../components/input-litres/input-litres
 import { InputLocationComponent } from '../../components/input-location/input-location.component';
 import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-add-vehicle-stop',
 	templateUrl: '../manage-vehicle-stop.component.html',
@@ -34,6 +36,7 @@ import { ManageVehicleStopComponent } from '../manage-vehicle-stop.component';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
 })
 export class AddVehicleStopComponent extends ManageVehicleStopComponent {
@@ -55,6 +58,7 @@ export class AddVehicleStopComponent extends ManageVehicleStopComponent {
 					error: (err: HttpErrorResponse) => {
 						this.snackBar.open(`Napaka pri shranjevanju (${err.status})`, 'OK');
 						console.warn(err);
+						this.savingInProgress.set(false);
 					},
 				});
 			}

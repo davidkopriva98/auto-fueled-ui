@@ -19,6 +19,8 @@ import { ManageCostServiceItemCardComponent } from '../../components/manage-cost
 import { TranslateServiceItemTypePipe } from '../../pipes/translate-service-item-type.pipe';
 import { ManageCostComponent } from '../manage-cost.component';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-add-cost',
 	imports: [
@@ -49,6 +51,7 @@ import { ManageCostComponent } from '../manage-cost.component';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
 	templateUrl: '../manage-cost.component.html',
 	styleUrl: '../manage-cost.component.scss',
@@ -62,6 +65,7 @@ export class AddCostComponent extends ManageCostComponent {
 	protected override saveCost() {
 		super.saveCost();
 		if (this.costForm.valid) {
+			this.saving.set(true);
 			this.costApi.createNewCost(this.vehicleId(), this.newCost!).subscribe({
 				next: () => {
 					console.debug('Successfully created');
@@ -71,6 +75,7 @@ export class AddCostComponent extends ManageCostComponent {
 				error: (err) => {
 					console.error('Failed to create new cost', err);
 					this.snackbar.open('Napaka pri ustvarjanju novega stroška!', 'OK');
+					this.saving.set(false);
 				},
 			});
 		}

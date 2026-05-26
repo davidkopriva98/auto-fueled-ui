@@ -1,9 +1,10 @@
 <app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
 	<h2 class="no-margin">Urejanje lokacije vožnje</h2>
-	@if (loading()) {
+	@if (dataLoading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
-		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form">
+		<form (submit)="save()" [formGroup]="consumptionForm!" class="data" id="form" style="position: relative;">
+			<app-af-loading-overlay [active]="savingInProgress()"></app-af-loading-overlay>
 			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<div id="header">
 					Urejanje podatkov o načinu in lokaciji vožnje za porabo z naslednjimi podatki:
@@ -53,11 +54,11 @@
 			</app-af-card>
 		</form>
 		@if (deviceSize.isHandset()) {
-			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit" [disabled]="savingInProgress()">
 				<mat-icon>save</mat-icon>
 			</button>
 		} @else {
-			<button class="fixed-br primary" form="form" mat-fab type="submit">
+			<button class="fixed-br primary" form="form" mat-fab type="submit" [disabled]="savingInProgress()">
 				<mat-icon>save</mat-icon>
 			</button>
 		}

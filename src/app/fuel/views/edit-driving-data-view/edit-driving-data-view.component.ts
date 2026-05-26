@@ -20,6 +20,8 @@ import { InputDrivingLocationComponent } from '../../components/input-driving-lo
 import { InputDrivingModeComponent } from '../../components/input-driving-mode/input-driving-mode.component';
 import { GenericEdit } from '../../helpers/generic-edit';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-edit-driving-data',
 	templateUrl: './edit-driving-data-view.component.html',
@@ -41,8 +43,9 @@ import { GenericEdit } from '../../helpers/generic-edit';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
-	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'dataLoading()' },
 })
 export class EditDrivingDataViewComponent extends GenericEdit {
 	selectedDrivingModes: string[] = [];

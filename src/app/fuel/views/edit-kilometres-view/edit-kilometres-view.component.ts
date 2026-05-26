@@ -17,6 +17,8 @@ import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.comp
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 import { GenericEdit } from '../../helpers/generic-edit';
 
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-edit-kilometres',
 	templateUrl: './edit-kilometres-view.component.html',
@@ -36,8 +38,9 @@ import { GenericEdit } from '../../helpers/generic-edit';
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
-	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'dataLoading()' },
 })
 export class EditKilometresViewComponent extends GenericEdit {
 	readonly showAdvancedSettings = signal(false);

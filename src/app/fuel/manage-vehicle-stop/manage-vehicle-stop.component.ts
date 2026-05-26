@@ -27,6 +27,8 @@ import { Gap } from '../../shared/types/gap.type';
 import { InputLitresComponent } from '../components/input-litres/input-litres.component';
 import { InputLocationComponent } from '../components/input-location/input-location.component';
 
+import { AfLoadingOverlayComponent } from '../../shared/components/af-loading-overlay/af-loading-overlay.component';
+
 @Component({
 	selector: 'app-manage-vehicle-stop',
 	templateUrl: './manage-vehicle-stop.component.html',
@@ -45,16 +47,18 @@ import { InputLocationComponent } from '../components/input-location/input-locat
 		MatProgressSpinner,
 		AfCardComponent,
 		AfTitleComponent,
+		AfLoadingOverlayComponent,
 	],
 	providers: [],
-	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'loading()' },
+	host: { class: 'selected-vehicle-page', '[class.selected-vehicle-page--flex]': 'dataLoading()' },
 })
 export class ManageVehicleStopComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	readonly loadingData = signal(false);
 	readonly savingInProgress = signal(false);
-	readonly loading = computed(() => this.loadingData() || this.savingInProgress());
+	readonly dataLoading = computed(() => this.loadingData());
+	readonly loading = computed(() => this.dataLoading() || this.savingInProgress());
 	readonly subtitle = signal<string | undefined>(undefined);
 
 	autoGetLocation = true;

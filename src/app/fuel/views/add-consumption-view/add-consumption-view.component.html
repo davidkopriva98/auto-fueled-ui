@@ -1,8 +1,9 @@
 <app-af-grid [padding]="gridPadding()" applyMainGridArea gridAutoRows="auto" gridTemplateColumns="1fr">
-	@if (loading()) {
+	@if (dataLoading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
-		<form #form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form">
+		<form #form (submit)="saveConsumption()" [formGroup]="consumptionStopForm" id="form" style="position: relative;">
+			<app-af-loading-overlay [active]="savingInProgress()"></app-af-loading-overlay>
 			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<app-af-title title="Datum in čas tankanja" />
 				<app-input-date [datetimeFormControl]="consumptionStopForm.controls.date" />
@@ -131,11 +132,11 @@
 			</app-af-card>
 		</form>
 		@if (deviceSize.isHandset()) {
-			<button class="fixed-br primary" form="form" mat-mini-fab type="submit">
+			<button class="fixed-br primary" form="form" mat-mini-fab type="submit" [disabled]="savingInProgress()">
 				<mat-icon>save</mat-icon>
 			</button>
 		} @else {
-			<button class="fixed-br primary" form="form" mat-fab type="submit">
+			<button class="fixed-br primary" form="form" mat-fab type="submit" [disabled]="savingInProgress()">
 				<mat-icon>save</mat-icon>
 			</button>
 		}
