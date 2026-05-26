@@ -5,8 +5,8 @@
 			Nazaj
 		</a>
 		<button
-			[disabled]="selectedVehicleService.isArchived()"
 			(click)="openConsumptionEditBottomSheet()"
+			[disabled]="selectedVehicleService.isArchived()"
 			mat-icon-button
 			type="button">
 			<mat-icon>edit</mat-icon>
@@ -52,19 +52,21 @@
 				}
 			</app-af-grid>
 		</app-af-card>
-		<app-af-card display="flex" padding="medium">
-			<app-af-grid gridAutoRows="1fr" gridTemplateColumns="repeat(2, 1fr)" padding="none">
-				<app-af-title title="Poraba" />
-				<app-af-label-value
-					[colourIcon]="consumptionColour()"
-					fillIcon
-					gap="half-ch"
-					iconName="water_drop"
-					id="consumption"
-					unit="l/100km"
-					value="{{ consumption().consumption | number: '1.2' }}" />
-			</app-af-grid>
-		</app-af-card>
+		@if (!consumption().firstFuel) {
+			<app-af-card display="flex" padding="medium">
+				<app-af-grid gridAutoRows="1fr" gridTemplateColumns="repeat(2, 1fr)" padding="none">
+					<app-af-title title="Poraba" />
+					<app-af-label-value
+						[colourIcon]="consumptionColour()"
+						fillIcon
+						gap="half-ch"
+						iconName="water_drop"
+						id="consumption"
+						unit="l/100km"
+						value="{{ consumption().consumption | number: '1.2' }}" />
+				</app-af-grid>
+			</app-af-card>
+		}
 		<app-af-card display="flex" padding="medium">
 			<app-af-title title="Litri" />
 			<app-af-grid [gridTemplateColumns]="numOfColumns()" gridAutoRows="auto" padding="none">

@@ -12,6 +12,7 @@ a#link {
 
 #banner {
 	padding-bottom: var(--af-gap-small);
+	grid-column: 1/4;
 }
 
 .consumption-card {

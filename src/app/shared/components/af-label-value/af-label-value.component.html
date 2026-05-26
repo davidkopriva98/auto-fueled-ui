@@ -15,7 +15,7 @@
 		@if (label()) {
 			<span>{{ label() }}</span>
 		}
-		@if (value()) {
+		@if (value() !== undefined) {
 			<span>{{ value() }}</span>
 		}
 		@if (unit()) {
