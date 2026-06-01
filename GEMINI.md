@@ -51,3 +51,6 @@
 - **Severities**: Added success/error snackbars to [ColourSeverityDialogComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/severity/dialogs/colour-severity-dialog/colour-severity-dialog.component.ts) and [QuickCreateSeverityDialogComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/severity/dialogs/quick-create-severity-dialog/quick-create-severity-dialog.component.ts).
 - **Routes**: Added success/error snackbars to [AddRouteViewComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/routes/views/add-route-view/add-route-view.component.ts).
 
+### PWA Icon Path Fixes
+
+- Corrected the icon source paths in [manifest.webmanifest](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/public/manifest.webmanifest) to point to the `icons/` subdirectory where the maskable icons are stored, resolving 404 errors during PWA icon fetching on Android devices.
