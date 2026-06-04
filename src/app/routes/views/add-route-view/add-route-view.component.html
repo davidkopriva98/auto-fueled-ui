@@ -1,12 +1,125 @@
 <app-af-grid
+	[gridTemplateRows]="deviceSize.isTablet() || deviceSize.isHandset() ? '3fr 1fr' : '1fr'"
 	[padding]="gridPadding()"
 	applyMainGridArea
-	gridAutoRows="auto"
 	gridTemplateColumns="1fr"
-	gridTemplateRows="1fr auto">
+	id="main">
 	@if (loading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
+		@if (step() !== AddRouteStep.ROUTE_DETAILS) {
+			<app-af-card
+				[level]="deviceSize.isTablet() || deviceSize.isHandset() ? 0 : 1"
+				display="flex"
+				gap="inherit"
+				id="details-card">
+				<h3 class="no-margin" id="main-title">
+					@switch (step()) {
+						@case (AddRouteStep.START_FINISH_SELECT) {
+							Vnesi točke
+						}
+						@case (AddRouteStep.ROUTE_SELECT) {
+							Izberi pot
+						}
+					}
+				</h3>
+				@if (step() === AddRouteStep.START_FINISH_SELECT) {
+					<div class="point-info">
+						<span class="mode">Start:</span>
+						@if (startPoint()) {
+							<span>Lat: {{ startPoint()!.latitude }}</span>
+							<span>Lon: {{ startPoint()!.longitude }}</span>
+						} @else {
+							<span class="mode"> ni nastavljen</span>
+						}
+						<button
+							(click)="startPoint.set(undefined)"
+							[disabled]="startPoint() === undefined"
+							class="mode"
+							mat-icon-button
+							type="button">
+							<mat-icon>close</mat-icon>
+						</button>
+					</div>
+					<div class="point-info">
+						<span class="mode">Cilj:</span>
+						@if (endPoint()) {
+							<span>Lat: {{ endPoint()!.latitude }}</span>
+							<span>Lon: {{ endPoint()!.longitude }}</span>
+						} @else {
+							<span class="mode"> ni nastavljen</span>
+						}
+						<button
+							(click)="endPoint.set(undefined)"
+							[disabled]="endPoint() === undefined"
+							class="mode"
+							mat-icon-button
+							type="button">
+							<mat-icon>close</mat-icon>
+						</button>
+					</div>
+					@if (waypointPoint().length > 0) {
+						@for (waypoint of waypointPoint(); track waypoint) {
+							<div class="point-info">
+								<span class="mode">Vmesna ({{ $index + 1 }}):</span>
+								<span>Lat: {{ waypoint!.latitude }}</span>
+								<span>Lon: {{ waypoint!.longitude }}</span>
+								<button (click)="removeWaypoint($index)" class="mode" mat-icon-button type="button">
+									<mat-icon>close</mat-icon>
+								</button>
+							</div>
+						}
+					}
+					<p class="align-text">
+						<mat-slide-toggle [(ngModel)]="allowMotorways">Dovoli avtoceste</mat-slide-toggle>
+					</p>
+				} @else if (step() === AddRouteStep.ROUTE_SELECT) {
+					<mat-tab-group (selectedIndexChange)="selectedRouteIndex.set($event)" [selectedIndex]="selectedRouteIndex()">
+						@for (route of routes(); track route) {
+							<mat-tab label="Pot {{ $index + 1 }}"></mat-tab>
+						}
+					</mat-tab-group>
+					<div class="select-route-wrapper">
+						@if (selectedRoute()) {
+							@if (selectedRoute()!.distances.cityKm) {
+								<div class="driven">
+									<img
+										[loaderParams]="{ assets: true }"
+										alt="City image"
+										height="256"
+										ngSrc="assets/icons/city.png"
+										width="256" />
+									<span>{{ selectedRoute()!.distances.cityKm | number: '1.0-0' }}km</span>
+								</div>
+							}
+							@if (selectedRoute()!.distances.ruralKm) {
+								<div class="driven">
+									<img
+										[loaderParams]="{ assets: true }"
+										alt="Rural image"
+										height="256"
+										ngSrc="assets/icons/hills.png"
+										width="256" />
+									<span>{{ selectedRoute()!.distances.ruralKm | number: '1.0-0' }}km</span>
+								</div>
+							}
+							@if (selectedRoute()!.distances.motorwayKm) {
+								<div class="driven">
+									<img
+										[loaderParams]="{ assets: true }"
+										alt="Motorway image"
+										height="256"
+										ngSrc="assets/icons/motorway.png"
+										width="256" />
+									<span>{{ selectedRoute()!.distances.motorwayKm | number: '1.0-0' }}km</span>
+								</div>
+							}
+						}
+					</div>
+				}
+				<ng-container *ngTemplateOutlet="reusableButtons"></ng-container>
+			</app-af-card>
+		}
 		<app-open-layers-map
 			(clickedPoint)="handleSelectedPoint($event)"
 			[class.hide-mobile]="deviceSize.isHandset() && step() === AddRouteStep.ROUTE_DETAILS"
@@ -17,6 +130,7 @@
 			zoomToRoutes />
 		@if (step() === AddRouteStep.ROUTE_DETAILS) {
 			<form (ngSubmit)="saveRoute()" [formGroup]="routeForm" id="form">
+				<h3 class="no-margin">Izbrana pot</h3>
 				<div id="inputs">
 					<mat-form-field>
 						<mat-label>Opis poti</mat-label>
@@ -63,89 +177,42 @@
 					</mat-form-field>
 				</div>
 				<app-af-driving-locations [formGroup]="routeForm" />
+				<ng-container *ngTemplateOutlet="reusableButtons"></ng-container>
 			</form>
 		}
-		<div class="footer-actions">
-			@if (step() === AddRouteStep.START_FINISH_SELECT) {
-				<span>Izberi način točke</span>
-				<div class="button-wrapper">
-					<mat-button-toggle-group [(ngModel)]="locationPointType" aria-label="Location point type" name="pointType">
-						<mat-button-toggle value="start">Start</mat-button-toggle>
-						<mat-button-toggle value="end">Cilj</mat-button-toggle>
-						<mat-button-toggle value="waypoint">Vmesna točka</mat-button-toggle>
-					</mat-button-toggle-group>
-				</div>
-				<div class="m-left">
-					<button (click)="getRoutes()" class="primary" mat-raised-button type="button">Izračunaj pot</button>
-				</div>
-			} @else if (step() === AddRouteStep.ROUTE_SELECT) {
-				<mat-button-toggle-group [(value)]="selectedRoute" aria-label="Selected route" name="selectedRoute">
-					@for (route of routes(); track route) {
-						<mat-button-toggle [value]="route">Pot {{ $index + 1 }}</mat-button-toggle>
-					}
-				</mat-button-toggle-group>
-				<div class="select-route-wrapper">
-					@if (selectedRoute()) {
-						@if (selectedRoute()!.distances.cityKm) {
-							<div class="driven">
-								<img
-									[loaderParams]="{ assets: true }"
-									alt="City image"
-									height="256"
-									ngSrc="assets/icons/city.png"
-									width="256" />
-								<span>{{ selectedRoute()!.distances.cityKm | number: '1.0-0' }}km</span>
-							</div>
-						}
-						@if (selectedRoute()!.distances.ruralKm) {
-							<div class="driven">
-								<img
-									[loaderParams]="{ assets: true }"
-									alt="Rural image"
-									height="256"
-									ngSrc="assets/icons/hills.png"
-									width="256" />
-								<span>{{ selectedRoute()!.distances.ruralKm | number: '1.0-0' }}km</span>
-							</div>
-						}
-						@if (selectedRoute()!.distances.motorwayKm) {
-							<div class="driven">
-								<img
-									[loaderParams]="{ assets: true }"
-									alt="Motorway image"
-									height="256"
-									ngSrc="assets/icons/motorway.png"
-									width="256" />
-								<span>{{ selectedRoute()!.distances.motorwayKm | number: '1.0-0' }}km</span>
-							</div>
-						}
-					}
-				</div>
-				<div class="m-left">
-					<button
-						(click)="this.step.set(AddRouteStep.START_FINISH_SELECT)"
-						class="primary"
-						mat-raised-button
-						type="button">
-						Nazaj
-					</button>
-					<button
-						(click)="proceedToRouteDetailsStep()"
-						[disabled]="selectedRoute() === undefined"
-						class="primary"
-						mat-raised-button
-						type="button">
-						Naprej
-					</button>
-				</div>
-			} @else {
-				<button (click)="step.set(AddRouteStep.ROUTE_SELECT)" class="primary" mat-raised-button type="button">
-					Nazaj
-				</button>
-			}
-		</div>
 	}
 </app-af-grid>
+<ng-template #reusableButtons>
+	<div id="buttons-wrapper">
+		@if (step() === AddRouteStep.START_FINISH_SELECT) {
+			<button
+				(click)="getRoutes()"
+				[disabled]="startPoint() === undefined || endPoint() === undefined"
+				class="primary"
+				mat-raised-button
+				type="button">
+				Izračunaj pot
+			</button>
+		} @else if (step() === AddRouteStep.ROUTE_SELECT) {
+			<button (click)="this.step.set(AddRouteStep.START_FINISH_SELECT)" class="primary" mat-raised-button type="button">
+				Nazaj
+			</button>
+			<button
+				(click)="proceedToRouteDetailsStep()"
+				[disabled]="selectedRoute() === undefined"
+				class="primary"
+				mat-raised-button
+				type="button">
+				Naprej
+			</button>
+		} @else {
+			<button (click)="step.set(AddRouteStep.ROUTE_SELECT)" class="primary" mat-raised-button type="button">
+				Nazaj
+			</button>
+			<button (click)="saveRoute()" class="primary" mat-raised-button type="button">Shrani</button>
+		}
+	</div>
+</ng-template>
 <img
 	[loaderParams]="{ assets: true }"
 	alt="Icon preload"
