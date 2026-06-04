@@ -6,4 +6,5 @@ export const environment = {
 	s3Url: 's3://auto-fueled/',
 	nominatimUrl: 'https://nominatim.openstreetmap.org',
 	httpTimeoutMs: 15000,
+	tileSource: 'http://localhost/map-tiles/{z}/{x}/{y}.png',
 };
