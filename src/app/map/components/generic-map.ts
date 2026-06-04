@@ -9,6 +9,8 @@ import { fromLonLat } from 'ol/proj';
 import { OSM } from 'ol/source';
 import VectorSource from 'ol/source/Vector';
 
+import { environment } from '../../../environments/environment';
+
 export class GenericMap {
 	readonly gpsDisabled = signal(false);
 	protected map?: Map;
@@ -19,7 +21,7 @@ export class GenericMap {
 	protected iconVectorSource?: VectorSource<Feature<Geometry>>;
 	protected initLayers: BaseLayer[] = [
 		new TileLayer({
-			source: new OSM(),
+			source: new OSM({ url: environment.tileSource }),
 		}),
 	];
 	protected mapLoaded = signal(false);

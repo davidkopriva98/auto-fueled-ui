@@ -1,4 +1,4 @@
-import { DecimalPipe, Location, NgOptimizedImage } from '@angular/common';
+import { DecimalPipe, Location, NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import {
 	ChangeDetectionStrategy,
 	Component,
@@ -20,19 +20,24 @@ import {
 	ValidationErrors,
 	Validators,
 } from '@angular/forms';
-import { MatButton } from '@angular/material/button';
-import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatSuffix } from '@angular/material/form-field';
+import { MatIcon } from '@angular/material/icon';
 import { MatError, MatFormField, MatHint, MatInput, MatLabel } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatSlideToggle } from '@angular/material/slide-toggle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { firstValueFrom } from 'rxjs';
 
 import { BaseComponent } from '../../../helpers/base-component';
+import { MapPointLocationTypeBottomSheetComponent } from '../../../map/components/map-point-location-type-bottom-sheet/map-point-location-type-bottom-sheet.component';
 import { OpenLayersMapComponent } from '../../../map/components/open-layers-map/open-layers-map.component';
 import { GhRoute } from '../../../map/entities/gh-route';
 import { LatLong } from '../../../map/entities/lat-lon';
 import { MapRestApiService } from '../../../map/services/map-rest-api.service';
+import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfDrivingLocationsComponent } from '../../../shared/components/af-driving-locations/af-driving-locations.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
@@ -46,8 +51,6 @@ import { RoutesRestApiService } from '../../services/routes-rest-api.service';
 	imports: [
 		AfGridComponent,
 		MatProgressSpinner,
-		MatButtonToggleGroup,
-		MatButtonToggle,
 		FormsModule,
 		OpenLayersMapComponent,
 		MatButton,
@@ -62,6 +65,13 @@ import { RoutesRestApiService } from '../../services/routes-rest-api.service';
 		AfDrivingLocationsComponent,
 		MatSuffix,
 		MatSnackBarModule,
+		MatIconButton,
+		MatIcon,
+		MatSlideToggle,
+		AfCardComponent,
+		MatTabGroup,
+		MatTab,
+		NgTemplateOutlet,
 	],
 	templateUrl: './add-route-view.component.html',
 	styleUrl: './add-route-view.component.scss',
@@ -70,13 +80,13 @@ import { RoutesRestApiService } from '../../services/routes-rest-api.service';
 })
 export class AddRouteViewComponent extends BaseComponent {
 	readonly temporary = input(NaN, { transform: numberAttribute });
-	private snackBar = inject(MatSnackBar);
 	readonly step = signal<AddRouteStep>(AddRouteStep.START_FINISH_SELECT);
 	readonly loading = computed(() => false);
 	readonly locationPointType = signal('start');
 	readonly startPoint = signal<LatLong | undefined>(undefined);
 	readonly endPoint = signal<LatLong | undefined>(undefined);
-	readonly waypointPoint = signal<LatLong | undefined>(undefined);
+	readonly allowMotorways = signal(true);
+	readonly waypointPoint = signal<LatLong[]>([]);
 	readonly points = computed<LatLong[]>(() => {
 		const points: LatLong[] = [];
 		if (this.startPoint()) {
@@ -85,13 +95,14 @@ export class AddRouteViewComponent extends BaseComponent {
 		if (this.endPoint()) {
 			points.push(this.endPoint()!);
 		}
-		if (this.waypointPoint()) {
-			points.push(this.waypointPoint()!);
+		if (this.waypointPoint().length > 0) {
+			points.push(...this.waypointPoint());
 		}
 		return points;
 	});
 	readonly routes = signal<GhRoute[]>([]);
-	readonly selectedRoute = signal<GhRoute | undefined>(undefined);
+	readonly selectedRouteIndex = signal(0);
+	readonly selectedRoute = computed(() => this.routes()[this.selectedRouteIndex()]);
 	routeForm = new FormGroup<RouteForm>(
 		{
 			startLocation: new FormControl<string>('', {
@@ -115,10 +126,12 @@ export class AddRouteViewComponent extends BaseComponent {
 		{ validators: this.distanceValidator },
 	);
 	protected readonly AddRouteStep = AddRouteStep;
+	private snackBar = inject(MatSnackBar);
 	private afNavbar = inject(AfNavbarService);
 	private location = inject(Location);
 	private mapApiService = inject(MapRestApiService);
 	private routesApiService = inject(RoutesRestApiService);
+	private bottomSheet = inject(MatBottomSheet);
 
 	constructor() {
 		super('medium', 'large');
@@ -131,7 +144,7 @@ export class AddRouteViewComponent extends BaseComponent {
 	}
 
 	getRoutes(): void {
-		this.mapApiService.getDirections(this.startPoint()!, this.endPoint()!, this.waypointPoint()).subscribe({
+		this.mapApiService.getDirections(this.startPoint()!, this.endPoint()!, false, this.waypointPoint()).subscribe({
 			next: (value) => {
 				this.routes.set(value.body ?? []);
 				this.step.set(AddRouteStep.ROUTE_SELECT);
@@ -178,10 +191,10 @@ export class AddRouteViewComponent extends BaseComponent {
 
 	async proceedToRouteDetailsStep(): Promise<void> {
 		if (this.selectedRoute()) {
-			this.routeForm.controls.totalDistance.setValue(Math.round(this.selectedRoute()!.distance));
-			this.routeForm.controls.cityDriving.setValue(Math.round(this.selectedRoute()!.distances.cityKm));
-			this.routeForm.controls.ruralDriving.setValue(Math.round(this.selectedRoute()!.distances.ruralKm));
-			this.routeForm.controls.motorwayDriving.setValue(Math.round(this.selectedRoute()!.distances.motorwayKm));
+			this.routeForm.controls.totalDistance.setValue(Math.round(this.selectedRoute().distance));
+			this.routeForm.controls.cityDriving.setValue(Math.round(this.selectedRoute().distances.cityKm));
+			this.routeForm.controls.ruralDriving.setValue(Math.round(this.selectedRoute().distances.ruralKm));
+			this.routeForm.controls.motorwayDriving.setValue(Math.round(this.selectedRoute().distances.motorwayKm));
 
 			if (this.startPoint()) {
 				const startCity = await this.getCityNameFromCoords(this.startPoint()!);
@@ -197,14 +210,32 @@ export class AddRouteViewComponent extends BaseComponent {
 	}
 
 	protected handleSelectedPoint(point: LatLong): void {
-		if (this.locationPointType() === 'start') {
-			this.locationPointType.set('end');
-			this.startPoint.set({ ...point, iconPath: '/assets/icons/marker-green-100x100.png' });
-		} else if (this.locationPointType() === 'end') {
-			this.endPoint.set({ ...point, iconPath: '/assets/icons/marker-blue-100x100.png' });
-		} else {
-			this.waypointPoint.set({ ...point, iconPath: '/assets/icons/marker-red-100x100.png' });
-		}
+		this.bottomSheet
+			.open(MapPointLocationTypeBottomSheetComponent, {
+				restoreFocus: false,
+				autoFocus: 'dialog',
+			})
+			.afterDismissed()
+			.subscribe((status) => {
+				if (status === 'start') {
+					this.locationPointType.set('end');
+					this.startPoint.set({ ...point, iconPath: '/assets/icons/marker-green-100x100.png' });
+				} else if (status === 'end') {
+					this.endPoint.set({ ...point, iconPath: '/assets/icons/marker-blue-100x100.png' });
+				} else if (status === 'waypoint') {
+					this.waypointPoint.set([
+						...this.waypointPoint(),
+						{ ...point, iconPath: '/assets/icons/marker-red-100x100.png' },
+					]);
+				}
+			});
+	}
+
+	protected removeWaypoint(index: number): void {
+		this.waypointPoint.update((old) => {
+			old.splice(index, 1);
+			return [...old];
+		});
 	}
 
 	private async getCityNameFromCoords(point: LatLong): Promise<string> {
