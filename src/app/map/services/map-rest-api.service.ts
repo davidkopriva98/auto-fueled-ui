@@ -32,15 +32,26 @@ export class MapRestApiService {
 		});
 	}
 
-	getDirections(from: LatLong, to: LatLong, waypoint?: LatLong): Observable<HttpResponse<GhRoute[]>> {
+	getDirections(
+		from: LatLong,
+		to: LatLong,
+		omitMotorways: boolean,
+		waypoints?: LatLong[],
+	): Observable<HttpResponse<GhRoute[]>> {
 		let params = new HttpParams()
 			.set('fromLat', from.latitude!)
 			.set('fromLon', from.longitude!)
 			.set('toLat', to.latitude!)
 			.set('toLon', to.longitude!);
 
-		if (waypoint) {
-			params = params.set('waypointLat', waypoint.latitude!).set('waypointLon', waypoint.longitude!);
+		if (waypoints && waypoints.length > 0) {
+			params = params.set(
+				'waypoints',
+				waypoints?.map((waypoint) => `${waypoint.latitude};${waypoint.longitude}`).join(','),
+			);
+		}
+		if (omitMotorways) {
+			params = params.set('omitMotorway', 'true');
 		}
 
 		return this.http.get<GhRoute[]>(`${environment.apiUrl}/map/directions`, { params: params, observe: 'response' });
