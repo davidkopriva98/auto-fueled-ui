@@ -94,7 +94,9 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Lowercase repo name
-        run: echo "REPO_LOWER=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+        run: |
+          echo "REPO_LOWER=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+          echo "CONTAINER_NAME=$(echo ${{ github.repository }} | cut -d'/' -f2 | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
       - name: Extract metadata for Docker
         id: meta
@@ -120,7 +122,7 @@ jobs:
         uses: vlaurin/action-ghcr-prune@v0.6.0
         with:
           token: ${{ secrets.GHCR_PRUNE_TOKEN }}
-          user: ${{ github.actor }}
-          container: ${{ env.REPO_LOWER }}
+          user: ${{ github.repository_owner }}
+          container: ${{ env.CONTAINER_NAME }}
           keep-last: 3
           prune-untagged: true
