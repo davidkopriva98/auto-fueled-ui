@@ -278,7 +278,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			}
 		} else {
 			const end = this.consumptionStopForm.controls.end.value;
-			if (start && end) {
+			if (start != null && end != null) {
 				this.consumptionStopForm.controls.trip.setValue(end - start);
 			}
 		}
