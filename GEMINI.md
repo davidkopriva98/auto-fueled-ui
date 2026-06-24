@@ -54,3 +54,9 @@
 ### PWA Icon Path Fixes
 
 - Corrected the icon source paths in [manifest.webmanifest](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/public/manifest.webmanifest) to point to the `icons/` subdirectory where the maskable icons are stored, resolving 404 errors during PWA icon fetching on Android devices.
+
+### GitHub Actions Release Pruning Fix
+
+- Fixed the `vlaurin/action-ghcr-prune` workflow step in [release.yml](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/.github/workflows/release.yml) to correctly extract the repository name without the owner prefix as `CONTAINER_NAME` and pass it to the `container` input.
+- Configured the prune step to use `${{ github.repository_owner }}` as the `user` input for more robust package management.
+
