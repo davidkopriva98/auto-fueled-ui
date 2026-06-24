@@ -47,6 +47,7 @@ import { UserService } from '../../../services/user.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfLabelValueComponent } from '../../../shared/components/af-label-value/af-label-value.component';
+import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
 import { AfTitleComponent } from '../../../shared/components/af-title/af-title.component';
 import { AfNavbarService } from '../../../shared/services/af-navbar.service';
 import { Gap } from '../../../shared/types/gap.type';
@@ -55,8 +56,6 @@ import { InputDrivingModeComponent } from '../../components/input-driving-mode/i
 import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
 import { InputLocationComponent } from '../../components/input-location/input-location.component';
 import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
-
-import { AfLoadingOverlayComponent } from '../../../shared/components/af-loading-overlay/af-loading-overlay.component';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -161,14 +160,9 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		},
 	);
 	readonly dataLoading = computed(
-		() =>
-			this.linkedRoutesResource.isLoading() ||
-			this.loadingLatest() ||
-			this.loadingDangling(),
+		() => this.linkedRoutesResource.isLoading() || this.loadingLatest() || this.loadingDangling(),
 	);
-	readonly loading = computed(
-		() => this.dataLoading() || this.savingInProgress(),
-	);
+	readonly loading = computed(() => this.dataLoading() || this.savingInProgress());
 
 	constructor() {
 		super('medium', 'large');
@@ -278,7 +272,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			}
 		} else {
 			const end = this.consumptionStopForm.controls.end.value;
-			if (start && end) {
+			if (start != null && end != null) {
 				this.consumptionStopForm.controls.trip.setValue(end - start);
 			}
 		}
