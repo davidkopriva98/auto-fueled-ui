@@ -60,3 +60,8 @@
 - Fixed the `vlaurin/action-ghcr-prune` workflow step in [release.yml](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/.github/workflows/release.yml) to correctly extract the repository name without the owner prefix as `CONTAINER_NAME` and pass it to the `container` input.
 - Configured the prune step to use `${{ github.repository_owner }}` as the `user` input for more robust package management.
 
+### Edit Driving Data Spinner Fix
+
+- Fixed an endless loading spinner bug in [generic-edit.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/fuel/helpers/generic-edit.ts) by removing the `hasErrors()` signal check from the `dataLoading` computed signal. This prevents form validation errors (like negative numbers from the DB or mismatched kilometer sums) from prematurely unmounting the form and replacing it with a spinner overlay, allowing users to see and correct invalid values.
+
+
