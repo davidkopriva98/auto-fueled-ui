@@ -70,7 +70,17 @@
 			</button>
 		}
 		<button (click)="addNewColour()" class="primary" mat-fab type="button">
-			<mat-icon>add</mat-icon>
+			@if (isChristmasTime()) {
+				<img
+					[loaderParams]="{ assets: true }"
+					alt="Add"
+					height="32"
+					ngSrc="../../../../assets/icons/santa-claus-sled.png"
+					priority=""
+					width="32" />
+			} @else {
+				<mat-icon>add</mat-icon>
+			}
 		</button>
 	}
 </div>

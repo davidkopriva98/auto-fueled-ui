@@ -1,4 +1,4 @@
-import { Location } from '@angular/common';
+import { Location, NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { HttpErrorResponse, httpResource } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { MatFabButton, MatMiniFabButton } from '@angular/material/button';
@@ -13,6 +13,7 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { CostTypeRowComponent } from '../../components/cost-type-row/cost-type-row.component';
 import { CreateCostTypeDialogComponent } from '../../dialogs/create-edit-cost-type-dialog/create-cost-type-dialog/create-cost-type-dialog.component';
@@ -32,6 +33,8 @@ import { CostTypeRestApiService } from '../../services/cost-type-rest-api.servic
 		AfSkeletonGridCardsComponent,
 		AfNoDataComponent,
 		MatMiniFabButton,
+		NgOptimizedImage,
+		NgTemplateOutlet,
 	],
 	templateUrl: './cost-types-view.component.html',
 	styleUrl: './cost-types-view.component.scss',
@@ -53,6 +56,7 @@ export class CostTypesViewComponent extends BaseComponent {
 		return [];
 	});
 	readonly isLoading = this.costTypesResource.isLoading;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 
 	constructor() {
 		super();

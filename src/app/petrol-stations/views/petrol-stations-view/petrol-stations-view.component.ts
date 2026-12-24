@@ -1,3 +1,4 @@
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,6 +14,7 @@ import { AfCardComponent } from '../../../shared/components/af-card/af-card.comp
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
 import { DesiredDialogWidth } from '../../../shared/enums/desired-dialog-width';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { PetrolStationCardComponent } from '../../components/petrol-station-card/petrol-station-card.component';
 import { CreatePetrolStationComponent } from '../../dialogs/create-edit-petrol-station/create-petrol-station/create-petrol-station.component';
@@ -34,6 +36,8 @@ import { PetrolStationsStateService } from '../../services/petrol-stations-state
 		AfCardComponent,
 		AfGridComponent,
 		AfSkeletonGridCardsComponent,
+		NgOptimizedImage,
+		NgTemplateOutlet,
 	],
 	host: { class: 'page-column' },
 	animations: [skeletonFadeOut],
@@ -43,6 +47,7 @@ export class PetrolStationsViewComponent extends BaseComponent {
 	private petrolStationsState = inject(PetrolStationsStateService);
 	readonly isLoading = this.petrolStationsState.isLoading;
 	readonly petrolStations = this.petrolStationsState.allPetrolStations;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	private afDialog = inject(AfDialogService);
 
 	constructor() {
