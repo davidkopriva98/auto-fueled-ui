@@ -1,6 +1,4 @@
-@if (isChristmasTime()) {
-	<div id="fairly-lights" aria-hidden="true"></div>
-}
+<app-christmas-lights class="christmas-lights-overlay" />
 <mat-sidenav-container
 	[class.no-corners]="!deviceSize.isMaxMedium()"
 	[hasBackdrop]="deviceSize.isMaxMedium()"
@@ -15,6 +13,7 @@
 		<app-af-sidenav />
 	</mat-sidenav>
 	<mat-sidenav-content class="af-sidenav-content">
+		<app-holiday-bottom-snow />
 		<router-outlet />
 	</mat-sidenav-content>
 </mat-sidenav-container>

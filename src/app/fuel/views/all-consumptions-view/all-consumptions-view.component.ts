@@ -33,7 +33,6 @@ import { Severity } from '../../../entities/severity';
 import { Stop } from '../../../entities/stop';
 import { Vehicle } from '../../../entities/vehicle';
 import { BaseComponent } from '../../../helpers/base-component';
-import { isChristmasTime } from '../../../helpers/christmas-time';
 import {
 	LinkedRoutesOverlayComponent
 } from '../../../routes/overlays/linked-routes-overlay/linked-routes-overlay.component';
@@ -48,6 +47,7 @@ import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-d
 import {
 	AfSkeletonSpecialGridCardsComponent
 } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import {
 	AddStopConsumptionBottomSheetComponent
 } from '../../components/add-stop-consumption-bottom-sheet/add-stop-consumption-bottom-sheet.component';
@@ -89,7 +89,7 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	readonly sortDescending = signal(true);
 	readonly consumptions = signal<Consumption[]>([]);
 	protected internalScrollPosition = 0;
-	protected readonly isChristmasTime = isChristmasTime;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	protected consumptionGrid = viewChild(AfGridComponent, { read: ElementRef });
 	protected selectedVehicleService = inject(SelectedVehicleService);
 	protected areLinkedRoutesOpen = false;
