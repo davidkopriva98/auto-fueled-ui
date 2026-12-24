@@ -1,15 +1,19 @@
+:host {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 100;
+}
+
 .af-loading-overlay__backdrop {
 	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
+	inset: 0;
+	pointer-events: auto;
 	background-color: var(--af-overlay-background, rgba(255, 255, 255, 0.65));
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	z-index: 100;
 	border-radius: var(--af-border-radius, 12px);
 	gap: var(--af-gap-medium, 12px);
 	backdrop-filter: blur(2.5px);

@@ -1,0 +1,162 @@
+<div class="af-sidenav-wrapper">
+	@let showMinimizedMode = !deviceSize.isMaxMedium() && this.sidenavService.isClose();
+	<div [class.af-sidenav-header-minimized]="showMinimizedMode" class="af-sidenav-header">
+		@if (showMinimizedMode) {
+			<a (click)="sidenavService.open()" class="af-sidenav-logo af-sidenav-logo__center" routerLink="/vehicle">
+				<span class="af-sidenav-logo__accent">a</span>
+				<span class="af-sidenav-logo__no-colour">f</span>
+			</a>
+		} @else {
+			<a (click)="onNavigate()" class="af-sidenav-logo" routerLink="/vehicle">
+				<span class="af-sidenav-logo__accent">auto</span>
+				<span class="af-sidenav-logo__no-colour">fueled</span>
+			</a>
+		}
+		@if (!showMinimizedMode) {
+			<button (click)="sidenavService.close()" aria-label="Zapri meni" mat-icon-button type="button">
+				<mat-icon>left_panel_close</mat-icon>
+			</button>
+		} @else {
+			<div class="af-sidenav-open-button-wrapper">
+				<button (click)="sidenavService.open()" aria-label="Odpri meni" mat-icon-button type="button">
+					<mat-icon>left_panel_open</mat-icon>
+				</button>
+			</div>
+		}
+	</div>
+	<mat-nav-list class="af-sidenav-nav-list">
+		<a
+			(click)="onNavigate()"
+			[class.af-icon-only-list]="showMinimizedMode"
+			mat-list-item
+			routerLink="/vehicle"
+			routerLinkActive="af-nav-item--active">
+			<mat-icon matListItemIcon>directions_car</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Vozila</span>
+			}
+		</a>
+
+		<a
+			(click)="onNavigate()"
+			[class.af-icon-only-list]="showMinimizedMode"
+			mat-list-item
+			routerLink="/archived"
+			routerLinkActive="af-nav-item--active">
+			<mat-icon matListItemIcon>archive</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Arhivirana vozila</span>
+			}
+		</a>
+
+		<a
+			(click)="onNavigate()"
+			[class.af-icon-only-list]="showMinimizedMode"
+			mat-list-item
+			routerLink="/petrol-station"
+			routerLinkActive="af-nav-item--active">
+			<mat-icon matListItemIcon>local_gas_station</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Bencinske postaje</span>
+			}
+		</a>
+
+		<a
+			(click)="onNavigate()"
+			[class.af-icon-only-list]="showMinimizedMode"
+			mat-list-item
+			routerLink="/cost/type"
+			routerLinkActive="af-nav-item--active">
+			<mat-icon matListItemIcon>payments</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Kategorije stroškov</span>
+			}
+		</a>
+
+		<a
+			(click)="onNavigate()"
+			[class.af-icon-only-list]="showMinimizedMode"
+			mat-list-item
+			routerLink="/routes"
+			routerLinkActive="af-nav-item--active">
+			<mat-icon matListItemIcon>alt_route</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Shranjene poti</span>
+			}
+		</a>
+	</mat-nav-list>
+
+	<div class="spacer"></div>
+
+	<mat-divider />
+	<div class="af-sidenav-footer">
+		@if (selectedVehicle() !== undefined) {
+			<div [class.selected-vehicle-row--minimized]="showMinimizedMode" class="selected-vehicle-row">
+				<div class="image-wrapper">
+					<img
+						[loaderParams]="{ version: vehicleVersion() }"
+						[ngSrc]="vehicleImage()!"
+						alt="Car picture."
+						fill
+						placeholder
+						priority
+						sizes="5vw,10vw,15vw,20vw" />
+				</div>
+				@if (!showMinimizedMode) {
+					<div class="selected-vehicle-info">
+						<span class="selected-vehicle-name">{{ selectedVehicle()!.make }} {{ selectedVehicle()!.model }}</span>
+						@if (selectedVehicle()!.archived) {
+							<span class="archived-label">Arhivirano vozilo</span>
+						}
+					</div>
+				}
+			</div>
+			<a
+				(click)="openEditVehicleDialog()"
+				[class.af-icon-only-list]="showMinimizedMode"
+				class="af-nav-item"
+				mat-list-item
+				type="button">
+				<mat-icon matListItemIcon>edit</mat-icon>
+				@if (!showMinimizedMode) {
+					<span matListItemTitle>Uredi vozilo</span>
+				}
+			</a>
+			<a
+				(click)="toggleArchive()"
+				[class.af-icon-only-list]="showMinimizedMode"
+				class="af-nav-item"
+				mat-list-item
+				type="button">
+				<mat-icon matListItemIcon>{{ selectedVehicle()!.archived ? 'unarchive' : 'archive' }}</mat-icon>
+				@if (!showMinimizedMode) {
+					<span matListItemTitle>{{ selectedVehicle()!.archived ? 'Aktiviraj vozilo' : 'Arhiviraj vozilo' }}</span>
+				}
+			</a>
+			<mat-divider />
+		}
+		<a
+			(click)="openCreateNewVehicleDialog()"
+			[class.af-icon-only-list]="showMinimizedMode"
+			class="af-nav-item"
+			mat-list-item
+			type="button">
+			<mat-icon matListItemIcon>add_circle_outline</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Novo vozilo</span>
+			}
+		</a>
+		<a [class.af-icon-only-list]="showMinimizedMode" [href]="environment.logoutUrl" class="af-nav-logout" mat-list-item>
+			<mat-icon matListItemIcon>logout</mat-icon>
+			@if (!showMinimizedMode) {
+				<span matListItemTitle>Odjava</span>
+			}
+		</a>
+
+		@if (!showMinimizedMode) {
+			<div class="af-sidenav-version">
+				<span>Verzija: {{ frontVersion }} / {{ backVersion.value() }}</span>
+			</div>
+		}
+	</div>
+</div>

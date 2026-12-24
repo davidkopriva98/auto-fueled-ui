@@ -25,8 +25,8 @@
 
 ### Read-Only Mode for Archived Vehicles
 
-- Introduced [SelectedVehicleService](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/selected-vehicle/services/selected-vehicle.service.ts) to share the selected vehicle's archived status (`isArchived`) reactively via `httpResource`.
-- Provided the service in [SelectedVehicleViewComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component.ts) and synchronized the current `vehicleId`.
+- Introduced [SelectedVehicleService](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/selected-vehicle/services/selected-vehicle.service.ts) (`providedIn: 'root'`) to share the selected vehicle (`vehicle`) and its archived status (`isArchived`) reactively across the application (including [AfSidenavComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-sidenav/af-sidenav.component.ts)).
+- Synchronized the current `vehicleId` in [SelectedVehicleViewComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component.ts) and reset it to `null` when the view is destroyed.
 - Used `selectedVehicleService.isArchived()` to hide the floating "Add" action buttons on Fuel logs, Cost & Service logs, Tyres, Tyre changes, and Severity settings views.
 - Used `selectedVehicleService.isArchived()` to disable edit, delete, and archive buttons on individual details views (e.g. Refuelings, Costs) and card actions (e.g. Tyre cards, Tyre change cards, and Severity colour cards).
 - Configured [FileCardComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/files/components/file-card/file-card.component.ts) to accept a `disableDelete` input signal, hiding the delete button if the vehicle is archived.
@@ -63,5 +63,23 @@
 ### Edit Driving Data Spinner Fix
 
 - Fixed an endless loading spinner bug in [generic-edit.ts](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/fuel/helpers/generic-edit.ts) by removing the `hasErrors()` signal check from the `dataLoading` computed signal. This prevents form validation errors (like negative numbers from the DB or mismatched kilometer sums) from prematurely unmounting the form and replacing it with a spinner overlay, allowing users to see and correct invalid values.
+
+### Responsive Navigation Sidenav
+
+- Created [AfSidenavService](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/shared/services/af-sidenav.service.ts) managing reactive open/close state (`isOpen` / `isClose`) for both mobile/tablet overlay and desktop collapsible sidebar.
+- Implemented [AfSidenavComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-sidenav/af-sidenav.component.ts) with Material 3 styling displaying global application navigation:
+  - Vehicles (`/vehicle`)
+  - Archived vehicles (`/archived`)
+  - Petrol stations (`/petrol-station`)
+  - Cost categories (`/cost/type`)
+  - Saved routes (`/routes`)
+  - Selected vehicle preview row (with thumbnail, minimized-mode layout, and `"Arhivirano vozilo"` indicator) plus contextual **"Uredi vozilo"** (`EditVehicleComponent`) and **"Arhiviraj vozilo" / "Aktiviraj vozilo"** actions
+  - Quick action to open "Novo vozilo" dialog (`CreateVehicleComponent`)
+  - Logout action (`environment.logoutUrl`)
+  - Application frontend and backend version indicators
+- Integrated `<mat-sidenav-container>` into [AppComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/app.component.html) and [app.component.scss](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/app.component.scss) supporting responsive `mode="side"` on desktop and `mode="over"` with backdrop sync (`(closed)="deviceSize.isMaxMedium() && sidenavService.close()"`) on mobile/tablet devices.
+- Restored the seasonal Christmas fairy lights overlay (`#fairly-lights` using `isChristmasTime()`) in [AppComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/app.component.html) across all screen sizes without blocking pointer events.
+- Updated [AfNavbarComponent](file:///C:/Users/David-PC/Projects/temp/auto-fueled-ui/src/app/components/af-navbar/af-navbar.component.html) to hide on PC (`!isMaxMedium()`), show a hamburger menu button on mobile/tablet non-form views to toggle the sidenav drawer, display the selected vehicle as a subtitle under the page title on create/edit views, and removed legacy menu code and debug effects.
+
 
 

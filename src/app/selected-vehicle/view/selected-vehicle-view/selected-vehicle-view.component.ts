@@ -13,7 +13,6 @@ import { SelectedVehicleService } from '../../services/selected-vehicle.service'
 	templateUrl: './selected-vehicle-view.component.html',
 	styleUrl: './selected-vehicle-view.component.scss',
 	changeDetection: ChangeDetectionStrategy.OnPush,
-	providers: [SelectedVehicleService],
 	host: { class: 'page-column' },
 })
 export class SelectedVehicleViewComponent extends SelectedVehiclePropertiesDirective {
@@ -24,6 +23,9 @@ export class SelectedVehicleViewComponent extends SelectedVehiclePropertiesDirec
 		super();
 		effect(() => {
 			this.selectedVehicleService.vehicleId.set(this.vehicleId());
+		});
+		this.destroy.onDestroy(() => {
+			this.selectedVehicleService.vehicleId.set(null);
 		});
 	}
 }

@@ -10,6 +10,8 @@
 @use '../mixins/af-typography.mixins' as af-typography;
 @use '../mixins/mat-form-field.mixins' as mat-form-field;
 @use '../mixins/mat-badge.mixins' as mat-badge;
+@use '../mixins/mat-sidenav.mixins' as mat-sidenav;
+@use '../mixins/mat-list.mixins' as mat-list;
 
 html {
 	background-color: var(--mat-sys-surface-container);
@@ -36,4 +38,6 @@ html {
 	@include af-typography.apply-typography();
 	@include mat-form-field.overrides();
 	@include mat-badge.overrides();
+	@include mat-sidenav.overrides();
+	@include mat-list.overrides();
 }

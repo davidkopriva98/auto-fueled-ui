@@ -17,6 +17,10 @@
 		}
 	}
 
+	&--hide {
+		display: none;
+	}
+
 	div#logo {
 		display: flex;
 
@@ -29,9 +33,25 @@
 
 	.af-navbar-title-container {
 		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.af-navbar-title-row {
+		display: flex;
 		flex-direction: row;
 		align-items: baseline;
 		flex-wrap: wrap;
+		gap: var(--af-gap-small);
+	}
+
+	.af-navbar-subtitle {
+		font-size: 0.78rem;
+		line-height: 1.2;
+		color: var(--mat-sys-on-surface-variant, #6e6e73);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	h3 {

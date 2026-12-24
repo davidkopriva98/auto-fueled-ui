@@ -1,0 +1,29 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -sidenav-style();
+}
+
+@mixin -sidenav-style() {
+	.af-sidenav {
+		@include mat.sidenav-overrides((
+			container-background-color: var(--mat-sys-surface-container-lowest)
+		));
+	}
+
+	.af-sidenav.no-corners, .af-sidenav-container.no-corners {
+		@include mat.sidenav-overrides((
+			container-shape: 0
+		))
+	}
+
+	.af-sidenav-collapse {
+		@include mat.sidenav-overrides((
+			container-width: calc(56px + var(--af-gap-small) + var(--af-gap-small) + 1px )
+		));
+
+		.mdc-list-item__content {
+			display: none;
+		}
+	}
+}
