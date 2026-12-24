@@ -31,10 +31,23 @@
 </app-af-card>
 @if (deviceSize.isHandset()) {
 	<button (click)="addCostType()" class="fixed-br primary" mat-mini-fab type="button">
-		<mat-icon>add</mat-icon>
+		<ng-container *ngTemplateOutlet="addButton" />
 	</button>
 } @else {
 	<button (click)="addCostType()" class="fixed-br primary" mat-fab type="button">
-		<mat-icon>add</mat-icon>
+		<ng-container *ngTemplateOutlet="addButton" />
 	</button>
 }
+<ng-template #addButton>
+	@if (isChristmasTime()) {
+		<img
+			[loaderParams]="{ assets: true }"
+			alt="Add"
+			height="32"
+			ngSrc="../../../../assets/icons/santa-claus-sled.png"
+			priority=""
+			width="32" />
+	} @else {
+		<mat-icon>add</mat-icon>
+	}
+</ng-template>

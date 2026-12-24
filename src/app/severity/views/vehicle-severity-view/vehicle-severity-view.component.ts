@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
 	ChangeDetectionStrategy,
@@ -24,6 +25,7 @@ import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations'
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import { AfDialogService } from '../../../shared/services/af-dialog.service';
 import { ColourCardComponent } from '../../components/colour-card/colour-card.component';
 import { ColourSeverityDialogComponent } from '../../dialogs/colour-severity-dialog/colour-severity-dialog.component';
@@ -46,6 +48,7 @@ import { SeverityRestApiService } from '../../services/severity-rest-api.service
 		AfGridComponent,
 		AfSkeletonGridCardsComponent,
 		AfNoDataComponent,
+		NgOptimizedImage,
 	],
 	animations: [skeletonFadeOut],
 	host: { class: 'selected-vehicle-page page-column' },
@@ -62,6 +65,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 
 	protected snackbar = inject(MatSnackBar);
 	protected severityApi = inject(SeverityRestApiService);
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	private afDialog = inject(AfDialogService);
 
 	constructor() {
