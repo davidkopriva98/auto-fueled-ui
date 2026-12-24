@@ -1,1 +1,20 @@
-<router-outlet />
+@if (isChristmasTime()) {
+	<div id="fairly-lights" aria-hidden="true"></div>
+}
+<mat-sidenav-container
+	[class.no-corners]="!deviceSize.isMaxMedium()"
+	[hasBackdrop]="deviceSize.isMaxMedium()"
+	class="af-sidenav-container">
+	<mat-sidenav
+		#drawer
+		(closed)="deviceSize.isMaxMedium() && sidenavService.close()"
+		[class.af-sidenav-collapse]="!deviceSize.isMaxMedium() && this.sidenavService.isClose()"
+		[mode]="deviceSize.isMaxMedium() ? 'over' : 'side'"
+		[opened]="!deviceSize.isMaxMedium() || sidenavService.isOpen()"
+		class="af-sidenav">
+		<app-af-sidenav />
+	</mat-sidenav>
+	<mat-sidenav-content class="af-sidenav-content">
+		<router-outlet />
+	</mat-sidenav-content>
+</mat-sidenav-container>

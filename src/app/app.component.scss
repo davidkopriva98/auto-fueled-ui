@@ -1,23 +1,46 @@
 :host {
-	display: grid;
-	grid-template-rows: auto 1fr;
+	display: flex;
+	flex-direction: column;
 	height: 100dvh;
 	overflow: hidden;
 }
 
-.content-wrapper {
+.af-sidenav-container {
+	height: 100%;
+	width: 100%;
+}
+
+app-af-sidenav {
+	height: 100%;
+	display: flex;
+}
+
+.af-sidenav {
+	//width: 260px;
+	//border-right: 1px solid var(--mat-sys-outline-variant, rgba(0, 0, 0, 0.12));
 	overflow: hidden;
-	flex: 1;
-	display: flex;
-	flex-direction: column;
+
+	@media (max-width: 1279.98px) {
+		//width: 280px;
+		//max-width: 80vw;
+	}
 }
 
-.mat-drawer-content {
-	display: flex;
-	flex-direction: column;
-	flex: 1;
+.af-sidenav-content {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	height: 100%;
+	overflow: hidden;
 }
 
-app-footer {
-	padding: 0.5rem;
+#fairly-lights {
+	width: 100%;
+	position: fixed;
+	top: -5px;
+	left: 0;
+	height: 35px;
+	background-image: url('/assets/fairly-lights.gif');
+	background-size: contain;
+	pointer-events: none;
+	z-index: 1000;
 }

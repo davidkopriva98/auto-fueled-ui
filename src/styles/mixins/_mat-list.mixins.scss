@@ -1,0 +1,14 @@
+@use '@angular/material' as mat;
+
+@mixin overrides() {
+	@include -list-style();
+}
+
+@mixin -list-style() {
+	.af-icon-only-list {
+		@include mat.list-overrides((
+			/*list-item-leading-icon-start-space: 0,*/
+			list-item-leading-icon-end-space: 0,
+		));
+	}
+}

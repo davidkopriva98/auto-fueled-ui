@@ -8,6 +8,7 @@ import { shareReplay } from 'rxjs/operators';
 	providedIn: 'root',
 })
 export class DeviceSizeService {
+	readonly dialogMaxWidth = computed(() => (this.isHandset() ? '100vw' : '80vw'));
 	private breakpointObserver = inject(BreakpointObserver);
 	readonly isHandset = toSignal(
 		this.breakpointObserver.observe(Breakpoints.HandsetPortrait).pipe(
@@ -16,9 +17,16 @@ export class DeviceSizeService {
 			shareReplay(),
 		),
 	);
-	readonly dialogMaxWidth = computed(() => (this.isHandset() ? '100vw' : '80vw'));
 	readonly isTablet = toSignal(
 		this.breakpointObserver.observe(Breakpoints.Tablet).pipe(
+			takeUntilDestroyed(),
+			map((result) => result.matches),
+			shareReplay(),
+		),
+	);
+
+	readonly isMaxMedium = toSignal(
+		this.breakpointObserver.observe([Breakpoints.XSmall, Breakpoints.Small, Breakpoints.Medium]).pipe(
 			takeUntilDestroyed(),
 			map((result) => result.matches),
 			shareReplay(),
