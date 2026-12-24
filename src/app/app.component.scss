@@ -31,16 +31,17 @@ app-af-sidenav {
 	grid-template-rows: auto 1fr;
 	height: 100%;
 	overflow: hidden;
+
+	& > *:not(app-holiday-bottom-snow) {
+		position: relative;
+		z-index: 1;
+	}
 }
 
-#fairly-lights {
-	width: 100%;
+.christmas-lights-overlay {
 	position: fixed;
-	top: -5px;
+	top: 0;
 	left: 0;
-	height: 35px;
-	background-image: url('/assets/fairly-lights.gif');
-	background-size: contain;
-	pointer-events: none;
+	right: 0;
 	z-index: 1000;
 }

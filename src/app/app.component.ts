@@ -14,23 +14,29 @@ import {
 } from '@angular/router';
 
 import { AfSidenavComponent } from './components/af-sidenav/af-sidenav.component';
-import { isChristmasTime } from './helpers/christmas-time';
 import { CookieManagerService } from './services/cookie-manager.service';
 import { DeviceSizeService } from './services/device-size.service';
 import { NavigationStatusService } from './services/navigation-status.service';
+import { ChristmasLightsComponent } from './shared/holiday/christmas-lights/christmas-lights.component';
+import { HolidayBottomSnowComponent } from './shared/holiday/holiday-bottom-snow/holiday-bottom-snow.component';
 import { AfSidenavService } from './shared/services/af-sidenav.service';
 
 @Component({
 	selector: 'app-root',
 	templateUrl: './app.component.html',
 	styleUrls: ['./app.component.scss'],
-	imports: [RouterOutlet, MatSidenavModule, AfSidenavComponent],
+	imports: [
+		RouterOutlet,
+		MatSidenavModule,
+		AfSidenavComponent,
+		ChristmasLightsComponent,
+		HolidayBottomSnowComponent,
+	],
 })
 export class AppComponent implements OnInit {
 	title = 'auto-fueled-ui';
 	protected deviceSize = inject(DeviceSizeService);
 	protected sidenavService = inject(AfSidenavService);
-	protected readonly isChristmasTime = isChristmasTime;
 	private cookieService = inject(CookieManagerService);
 	private router = inject(Router);
 	private navigationStatus = inject(NavigationStatusService);
