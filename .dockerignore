@@ -1,7 +1,11 @@
 /.angular
-/.vscode
+/.agents
+/.gemini
 /.git
 /.idea
-
-/node_modules
+/.vscode
+/dist
 /e2e
+/node_modules
+/scripts
+*.md

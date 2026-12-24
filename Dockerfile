@@ -1,14 +1,12 @@
 FROM node:24-alpine AS build
-# Set the working directory
 WORKDIR /app
-# Copy application
-COPY . .
-# Install dependencies
-RUN npm install -g @angular/cli
+
+COPY package.json package-lock.json ./
 RUN npm ci
-RUN ng build -c development
-# Serve the app using Nginx
-FROM nginx:1.29.4-alpine
-# Copy the rest of the application code
+
+COPY . .
+RUN npx ng build -c development
+
+FROM nginx:alpine-slim
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /app/dist/auto-fueled-ui/browser/ /usr/share/nginx/html
