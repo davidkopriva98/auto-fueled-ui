@@ -6,9 +6,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { getTime, parseISO } from 'date-fns';
 
 import { Vehicle } from '../../../entities/vehicle';
-import { isChristmasTime } from '../../../helpers/christmas-time';
 import { CookieManagerService } from '../../../services/cookie-manager.service';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 
 @Component({
 	selector: 'app-vehicle-card',
@@ -24,7 +24,7 @@ export class VehicleCardComponent {
 	readonly isFavourite = signal(false);
 	readonly changedFavourite = output<Vehicle>();
 	readonly imageFailedToLoad = signal(false);
-	protected readonly isChristmasTime = isChristmasTime;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	private cookie = inject(CookieManagerService);
 
 	constructor() {

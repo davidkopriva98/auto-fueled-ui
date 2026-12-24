@@ -7,11 +7,11 @@ import { RouterLink } from '@angular/router';
 
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { BaseComponent } from '../../../helpers/base-component';
-import { isChristmasTime } from '../../../helpers/christmas-time';
 import { skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfCardComponent } from '../../../shared/components/af-card/af-card.component';
 import { AfSkeletonCardComponent } from '../../../shared/components/skeletons/af-skeleton-card/af-skeleton-card.component';
 import { AfSkeletonGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-grid-cards/af-skeleton-grid-cards.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import { RouteLocationFilterComponent } from '../../components/route-location-filter/route-location-filter.component';
 import { RoutesGridComponent } from '../../components/routes-grid/routes-grid.component';
 import { SelectedRouteMapComponent } from '../../components/selected-route-map/selected-route-map.component';
@@ -57,7 +57,7 @@ export class RoutesViewComponent extends BaseComponent {
 	readonly areRoutesLoading = signal(true);
 	readonly areRouteLocationsLoading = signal(true);
 	readonly isLoading = computed(() => this.areRoutesLoading() || this.areRouteLocationsLoading());
-	protected readonly isChristmasTime = isChristmasTime;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	protected readonly isNaN = isNaN;
 
 	constructor() {

@@ -20,12 +20,12 @@ import { Router } from '@angular/router';
 import { debounceTime, fromEvent, skip } from 'rxjs';
 
 import { BaseComponent } from '../../../helpers/base-component';
-import { isChristmasTime } from '../../../helpers/christmas-time';
 import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import { BottomCostSearchFilterTypeComponent } from '../../components/bottom-cost-search-filter-type/bottom-cost-search-filter-type.component';
 import { CostCardComponent } from '../../components/cost-card/cost-card.component';
 import { AllCostsResponse } from '../../entities/all-costs-response';
@@ -67,7 +67,7 @@ export class CostsViewComponent extends BaseComponent {
 	protected clearSearchFilter = signal(false);
 	protected onlyServices = input<boolean>(false);
 
-	protected readonly isChristmasTime = isChristmasTime;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	protected allCostsFilters = inject(AllCostsFiltersService);
 	protected internalScrollPosition = 0;
 	private costApi = inject(CostRestApiService);

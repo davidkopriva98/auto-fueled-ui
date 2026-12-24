@@ -6,12 +6,12 @@ import { MatIcon } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
 import { BaseComponent } from '../../../helpers/base-component';
-import { isChristmasTime } from '../../../helpers/christmas-time';
 import { SelectedVehicleService } from '../../../selected-vehicle/services/selected-vehicle.service';
 import { skeletonFadeIn, skeletonFadeOut } from '../../../shared/animations/skeleton.animations';
 import { AfGridComponent } from '../../../shared/components/af-grid/af-grid.component';
 import { AfNoDataComponent } from '../../../shared/components/af-no-data/af-no-data.component';
 import { AfSkeletonSpecialGridCardsComponent } from '../../../shared/components/skeletons/af-skeleton-special-grid-cards/af-skeleton-special-grid-cards.component';
+import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 import { TyreCardComponent } from '../../components/tyre-card/tyre-card.component';
 import { TyreResponse } from '../../entities/tyre-response';
 import { TyreRestApiService } from '../../services/tyre-rest-api.service';
@@ -40,7 +40,7 @@ import { TyreRestApiService } from '../../services/tyre-rest-api.service';
 })
 export class TyresViewComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: numberAttribute });
-	protected readonly isChristmasTime = isChristmasTime;
+	protected readonly isChristmasTime = isTwinkleLightsActive;
 	protected selectedVehicleService = inject(SelectedVehicleService);
 	private tyreApi = inject(TyreRestApiService);
 	private readonly tyresResource = httpResource<TyreResponse>(() => this.tyreApi.getTyresUrl(this.vehicleId()));
