@@ -1,15 +1,23 @@
 name: Rebase Development to Master
 
 on:
+  pull_request:
+    types: [closed]
+    branches:
+      - development
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
+
+concurrency:
+  group: rebase-to-master
+  cancel-in-progress: false
 
 jobs:
   rebase:
     name: Rebase Development into Master
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -38,9 +46,3 @@ jobs:
 
           # Push the result back to master
           git push origin master --force-with-lease
-
-      - name: Trigger Release Workflow
-        run: |
-          gh workflow run release.yml --ref master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -53,18 +53,20 @@ This project uses **Calendar Versioning (CalVer)** in the format `YYYY.M.MICRO`.
 
 #### How to release:
 
+Merging a PR into `development` automatically rebases `development` into `master` via the **Rebase Development to Master** workflow.
+
+When you are ready to cut a release:
+
 1. Go to the **Actions** tab in GitHub.
-2. Select the **Rebase Development to Master** workflow.
+2. Select the **CalVer Release and Docker Build** workflow.
 3. Click **Run workflow**.
 
 This will:
 
-- Rebase the `development` branch into `master`.
-- Automatically trigger the **CalVer Release and Docker Build** workflow on `master`.
-- Update `version` in `package.json` (CalVer).
-- Create a GitHub Release with notes (includes PR titles).
+- Calculate and bump `version` in `package.json` (CalVer) and sync `master` back to `development`.
 - Build and push a production Docker image to **GitHub Container Registry (GHCR)**.
-- Push the version bump back to `development` to keep branches in sync.
+- Create a GitHub Release with notes (includes PR titles) after the Docker image succeeds.
+- Prune old GHCR images.
 
 ---
 
