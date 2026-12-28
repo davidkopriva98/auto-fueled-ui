@@ -1,9 +1,6 @@
 name: CalVer Release and Docker Build
 
 on:
-  push:
-    branches:
-      - master
   workflow_dispatch:
     inputs:
       bump_type:
@@ -15,17 +12,20 @@ on:
           - auto
           - force_reset
 
-permissions:
-  contents: write
-  packages: write
-
 jobs:
-  release:
+  version:
+    name: Calculate & Bump Version
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      new_version: ${{ steps.calver.outputs.version }}
+      commit_sha: ${{ steps.commit.outputs.sha }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
         with:
+          ref: master
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -62,6 +62,7 @@ jobs:
           npm version $NEW_VERSION --no-git-tag-version
 
       - name: Commit and Push Version Update
+        id: commit
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -70,18 +71,20 @@ jobs:
           git push origin master
           # Also update development so next rebase is clean
           git push origin master:development
+          echo "sha=$(git rev-parse HEAD)" >> $GITHUB_OUTPUT
 
-      - name: Create GitHub Release
-        id: create_release
-        uses: softprops/action-gh-release@v2
+  docker:
+    name: Build & Push Docker Image
+    needs: version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
         with:
-          tag_name: v${{ env.NEW_VERSION }}
-          name: Release ${{ env.NEW_VERSION }}
-          draft: false
-          prerelease: false
-          generate_release_notes: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ref: ${{ needs.version.outputs.commit_sha }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -94,9 +97,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Lowercase repo name
-        run: |
-          echo "REPO_LOWER=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
-          echo "CONTAINER_NAME=$(echo ${{ github.repository }} | cut -d'/' -f2 | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
+        run: echo "REPO_LOWER=$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
       - name: Extract metadata for Docker
         id: meta
@@ -105,7 +106,7 @@ jobs:
           images: ghcr.io/${{ env.REPO_LOWER }}
           tags: |
             type=raw,value=latest
-            type=raw,value=${{ env.NEW_VERSION }}
+            type=raw,value=${{ needs.version.outputs.new_version }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
@@ -117,6 +118,35 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  release:
+    name: Create GitHub Release
+    needs: [version, docker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ needs.version.outputs.new_version }}
+          target_commitish: ${{ needs.version.outputs.commit_sha }}
+          name: Release ${{ needs.version.outputs.new_version }}
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  prune:
+    name: Prune Old GHCR Images
+    needs: docker
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+    steps:
+      - name: Lowercase package name
+        run: echo "CONTAINER_NAME=$(echo ${{ github.event.repository.name }} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
 
       - name: Prune old GHCR images
         uses: vlaurin/action-ghcr-prune@v0.6.0
