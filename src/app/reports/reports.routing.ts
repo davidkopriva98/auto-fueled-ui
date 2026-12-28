@@ -18,3 +18,13 @@ export const reportsChildRoutes: Routes = [
 		resolve: { stops: vehicleStopResolver },
 	},
 ];
+
+export const reportsRoutes: Routes = [
+	{
+		path: '',
+		loadComponent: () =>
+			import('./charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
+		title: 'Grafi - Autofueled',
+		children: reportsChildRoutes,
+	},
+];

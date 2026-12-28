@@ -1,10 +1,6 @@
-import { Route, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 
 import { vehicleStopResolver } from '../reports/resolvers/vehicle-stop.resolver';
-import { AddTyreComponent } from './manage-tyre/add-tyre/add-tyre.component';
-import { EditTyreComponent } from './manage-tyre/edit-tyre/edit-tyre.component';
-import { AddTyreChangeComponent } from './manage-tyre-change/add-tyre-change/add-tyre-change.component';
-import { EditTyreChangeComponent } from './manage-tyre-change/edit-tyre-change/edit-tyre-change.component';
 import { tyresResolver } from './resolvers/tyres.resolver';
 
 export const tyresChildRoutes: Routes = [
@@ -22,10 +18,22 @@ export const tyresChildRoutes: Routes = [
 	},
 ];
 
-export const createTyresRoute: Route[] = [
+export const tyreRoutes: Routes = [
 	{
-		path: 'tyre',
-		component: AddTyreComponent,
+		path: '',
+		loadComponent: () =>
+			import('./views/tyre-navigation-view/tyre-navigation-view.component').then(
+				(m) => m.TyreNavigationViewComponent,
+			),
+		title: 'Pnevmatike - Autofueled',
+		children: tyresChildRoutes,
+	},
+];
+
+export const createTyresRoutes: Routes = [
+	{
+		path: '',
+		loadComponent: () => import('./manage-tyre/add-tyre/add-tyre.component').then((m) => m.AddTyreComponent),
 		title: 'Nova pnevmatika - Autofueled',
 		data: {
 			title: 'Dodaj novo pnevmatiko',
@@ -35,8 +43,11 @@ export const createTyresRoute: Route[] = [
 		},
 	},
 	{
-		path: 'tyre/change',
-		component: AddTyreChangeComponent,
+		path: 'change',
+		loadComponent: () =>
+			import('./manage-tyre-change/add-tyre-change/add-tyre-change.component').then(
+				(m) => m.AddTyreChangeComponent,
+			),
 		title: 'Nova menjava pnevmatik - Autofueled',
 		data: {
 			title: 'Dodaj novo menjavo pnevmatik',
@@ -47,10 +58,10 @@ export const createTyresRoute: Route[] = [
 	},
 ];
 
-export const editTyresRoute: Route[] = [
+export const editTyresRoutes: Routes = [
 	{
-		path: 'tyre/:tyreId',
-		component: EditTyreComponent,
+		path: ':tyreId',
+		loadComponent: () => import('./manage-tyre/edit-tyre/edit-tyre.component').then((m) => m.EditTyreComponent),
 		title: 'Urejanje pnevmatika - Autofueled',
 		data: {
 			title: 'Urejanje pnevmatiko',
@@ -60,8 +71,11 @@ export const editTyresRoute: Route[] = [
 		},
 	},
 	{
-		path: 'tyre/change/:tyreChangeId',
-		component: EditTyreChangeComponent,
+		path: 'change/:tyreChangeId',
+		loadComponent: () =>
+			import('./manage-tyre-change/edit-tyre-change/edit-tyre-change.component').then(
+				(m) => m.EditTyreChangeComponent,
+			),
 		title: 'Urejanje menjave pnevmatik - Autofueled',
 		data: {
 			title: 'Urejanje menjave pnevmatik',

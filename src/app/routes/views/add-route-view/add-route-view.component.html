@@ -120,14 +120,18 @@
 				<ng-container *ngTemplateOutlet="reusableButtons"></ng-container>
 			</app-af-card>
 		}
-		<app-open-layers-map
-			(clickedPoint)="handleSelectedPoint($event)"
-			[class.hide-mobile]="deviceSize.isHandset() && step() === AddRouteStep.ROUTE_DETAILS"
-			[enableNewPointClick]="step() === AddRouteStep.START_FINISH_SELECT"
-			[points]="points()"
-			[routes]="routes()"
-			[selectedRoutes]="selectedRoute() ? [selectedRoute()!] : []"
-			zoomToRoutes />
+		@defer (on immediate) {
+			<app-open-layers-map
+				(clickedPoint)="handleSelectedPoint($event)"
+				[class.hide-mobile]="deviceSize.isHandset() && step() === AddRouteStep.ROUTE_DETAILS"
+				[enableNewPointClick]="step() === AddRouteStep.START_FINISH_SELECT"
+				[points]="points()"
+				[routes]="routes()"
+				[selectedRoutes]="selectedRoute() ? [selectedRoute()!] : []"
+				zoomToRoutes />
+		} @loading (minimum 150ms) {
+			<mat-spinner class="centre-spinner" />
+		}
 		@if (step() === AddRouteStep.ROUTE_DETAILS) {
 			<form (ngSubmit)="saveRoute()" [formGroup]="routeForm" id="form">
 				<h3 class="no-margin">Izbrana pot</h3>

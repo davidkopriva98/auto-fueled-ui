@@ -2,15 +2,19 @@
 	@if (loading()) {
 		<mat-spinner class="centre-spinner" />
 	} @else {
-		<app-open-layers-map [points]="stops" enableExistingPointClick zoomToPoints />
-		@if (displayError) {
+		@defer (on immediate) {
+			<app-open-layers-map [points]="stops()" enableExistingPointClick zoomToPoints />
+		} @loading (minimum 150ms) {
+			<mat-spinner class="centre-spinner" />
+		}
+		@if (displayError()) {
 			<app-af-no-data
 				[unlimitedWidth]="!this.deviceSize.isHandset()"
 				imgHeight="512"
 				imgSrc="../../../../assets/not-found.png"
 				imgWidth="512"
 				subtitle="Poskusite osvežiti stran čez nekaj trenutkov."
-				title="Napaka {{ displayError }}" />
+				title="Napaka {{ displayError() }}" />
 		}
 	}
 </app-af-grid>

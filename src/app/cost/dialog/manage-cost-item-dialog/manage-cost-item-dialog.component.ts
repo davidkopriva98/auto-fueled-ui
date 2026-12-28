@@ -60,8 +60,8 @@ export class ManageCostItemDialogComponent {
 					price: this.costItemForm.value.price!,
 					quantity: this.costItemForm.value.quantity!,
 					sumPrice: this.costItemForm.value.sumPrice!,
-					createdBy: this.userService.user!.email,
-					modifiedBy: this.userService.user!.email,
+					createdBy: this.userService.userEmail,
+					modifiedBy: this.userService.userEmail,
 				};
 				this.matDialog.close(costItem);
 			}

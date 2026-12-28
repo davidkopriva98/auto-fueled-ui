@@ -1,6 +1,6 @@
 import { registerLocaleData } from '@angular/common';
 import sl from '@angular/common/locales/sl';
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconRegistry } from '@angular/material/icon';
 import { MatSidenavModule } from '@angular/material/sidenav';
@@ -17,6 +17,7 @@ import { AfSidenavComponent } from './components/af-sidenav/af-sidenav.component
 import { CookieManagerService } from './services/cookie-manager.service';
 import { DeviceSizeService } from './services/device-size.service';
 import { NavigationStatusService } from './services/navigation-status.service';
+import { UserService } from './services/user.service';
 import { ChristmasLightsComponent } from './shared/holiday/christmas-lights/christmas-lights.component';
 import { HolidayBottomSnowComponent } from './shared/holiday/holiday-bottom-snow/holiday-bottom-snow.component';
 import { AfSidenavService } from './shared/services/af-sidenav.service';
@@ -32,6 +33,7 @@ import { AfSidenavService } from './shared/services/af-sidenav.service';
 		ChristmasLightsComponent,
 		HolidayBottomSnowComponent,
 	],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent implements OnInit {
 	title = 'auto-fueled-ui';
@@ -41,6 +43,7 @@ export class AppComponent implements OnInit {
 	private router = inject(Router);
 	private navigationStatus = inject(NavigationStatusService);
 	private iconRegistry = inject(MatIconRegistry);
+	private userService = inject(UserService);
 
 	constructor() {
 		this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
@@ -61,6 +64,7 @@ export class AppComponent implements OnInit {
 		registerLocaleData(sl);
 
 		this.cookieService.init();
+		this.userService.loadUser().subscribe();
 	}
 
 	/*onAttach(component: unknown): void {

@@ -76,8 +76,8 @@ export class CreateEditPetrolStationComponent {
 			newImage: this.petrolStationForm.controls.newImage.value,
 			replaceImage: this.petrolStationForm.controls.replaceImage.value,
 			brand: this.petrolStationForm.controls.brand.value,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 }

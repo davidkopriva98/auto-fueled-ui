@@ -226,8 +226,8 @@ export class ManageTyreChangeComponent extends BaseComponent {
 			tyreChangeDetails: this.tyreChangeDetails(),
 			trip: this.tyreChangeForm.value.odo! - (this.previousKilometres() ?? 0),
 			odo: this.tyreChangeForm.value.odo!,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 }

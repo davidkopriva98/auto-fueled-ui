@@ -1,4 +1,4 @@
-import { enableProdMode, provideZoneChangeDetection } from '@angular/core';
+import { enableProdMode } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 
 import { AppComponent } from './app/app.component';
@@ -9,10 +9,7 @@ if (environment.production) {
 	enableProdMode();
 }
 
-bootstrapApplication(AppComponent, {
-	...appConfig,
-	providers: [provideZoneChangeDetection(), ...appConfig.providers],
-}).catch((err) => {
+bootstrapApplication(AppComponent, appConfig).catch((err) => {
 	console.error('Session not authenticated.', err);
 	/* TODO add bootstrapApplication with empty page - check other project */
 });

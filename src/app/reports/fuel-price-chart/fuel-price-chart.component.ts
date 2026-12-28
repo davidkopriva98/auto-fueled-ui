@@ -1,10 +1,9 @@
 import {
 	AfterViewInit,
+	ChangeDetectionStrategy,
 	Component,
 	ElementRef,
-	inject,
 	Input,
-	NgZone,
 	OnDestroy,
 	OnInit,
 	ViewChild,
@@ -14,19 +13,20 @@ import { format } from 'date-fns';
 import { sl } from 'date-fns/locale';
 
 import { Stop } from '../../entities/stop';
+import { registerChartPlugins } from '../register-chart-plugins';
 
 @Component({
 	selector: 'app-fuel-price-chart',
 	imports: [],
 	templateUrl: './fuel-price-chart.component.html',
 	styleUrls: ['./fuel-price-chart.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('pricePerLitreChart') pricePerLitreChart?: ElementRef<HTMLCanvasElement>;
 
 	@Input() stops: Stop[] = [];
 	@Input() vehicleId!: number;
-	protected ngZone = inject(NgZone);
 	private chart?: Chart<'line', number[], string>;
 
 	ngOnInit(): void {
@@ -35,9 +35,8 @@ export class FuelPriceChartComponent implements OnInit, OnDestroy, AfterViewInit
 	}
 
 	ngAfterViewInit(): void {
-		this.ngZone.runOutsideAngular(() => {
-			this.initChart();
-		});
+		registerChartPlugins();
+		this.initChart();
 	}
 
 	ngOnDestroy(): void {

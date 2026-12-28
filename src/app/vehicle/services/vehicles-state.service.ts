@@ -14,7 +14,9 @@ export class VehiclesStateService {
 	private readonly vehiclesResource = httpResource<Vehicle[]>(() => this.vehiclesApi.getAllVehiclesUrl);
 	readonly isLoading = this.vehiclesResource.isLoading;
 	readonly error = this.vehiclesResource.error;
-	readonly allVehicles = computed(() => this.vehiclesResource.value() ?? []);
+	readonly allVehicles = computed(() =>
+		this.vehiclesResource.hasValue() ? this.vehiclesResource.value() : [],
+	);
 
 	refresh(): void {
 		this.vehiclesResource.reload();

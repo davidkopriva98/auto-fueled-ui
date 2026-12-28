@@ -14,6 +14,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatAnchor, MatButton, MatIconAnchor, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 
@@ -59,6 +60,7 @@ import { CostRestApiService } from '../../services/cost-rest-api.service';
 		AfTitleComponent,
 		MatIconAnchor,
 		MatButton,
+		MatProgressSpinner,
 	],
 	templateUrl: './cost-details-view.component.html',
 	styleUrl: './cost-details-view.component.scss',

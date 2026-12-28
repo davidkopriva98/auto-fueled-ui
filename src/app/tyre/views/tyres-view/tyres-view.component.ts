@@ -46,14 +46,14 @@ export class TyresViewComponent extends BaseComponent {
 	private readonly tyresResource = httpResource<TyreResponse>(() => this.tyreApi.getTyresUrl(this.vehicleId()));
 	readonly isLoading = this.tyresResource.isLoading;
 	readonly activeTyres = computed(() => {
-		if (!this.tyresResource.isLoading() && this.tyresResource.value()) {
-			return this.tyresResource.value()!.active;
+		if (this.tyresResource.hasValue()) {
+			return this.tyresResource.value().active;
 		}
 		return [];
 	});
 	readonly retiredTyres = computed(() => {
-		if (!this.tyresResource.isLoading() && this.tyresResource.value()) {
-			return this.tyresResource.value()!.retired;
+		if (this.tyresResource.hasValue()) {
+			return this.tyresResource.value().retired;
 		}
 		return [];
 	});

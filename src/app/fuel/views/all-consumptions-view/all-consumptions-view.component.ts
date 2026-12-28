@@ -149,7 +149,9 @@ export class AllConsumptionsViewComponent extends BaseComponent implements OnDes
 	readonly isLoading: Signal<boolean> = computed(
 		() => (this.consumptionResource.isLoading() && this.firstLoading()) || this.danglingStopsResource.isLoading(),
 	);
-	private readonly consumptionCount = computed(() => this.consumptionResource.value()?.allCount ?? 0);
+	private readonly consumptionCount = computed(() =>
+		this.consumptionResource.hasValue() ? (this.consumptionResource.value().allCount ?? 0) : 0,
+	);
 
 	constructor() {
 		super('medium', 'large');

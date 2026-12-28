@@ -71,7 +71,7 @@ export class GenericEdit extends BaseComponent {
 		const updatedConsumption = this.convertTypes.convertFormGroupToConsumption(
 			this.consumptionForm,
 			this.consumption(),
-			this.userService.user!.email,
+			this.userService.userEmail,
 		);
 		this.consumptionApi.updateConsumption(this.vehicleId(), updatedConsumption).subscribe({
 			next: () => {

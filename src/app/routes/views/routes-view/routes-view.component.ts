@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, input, numberAttribute, s
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFabButton, MatIconButton, MatMiniFabButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
 
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
@@ -36,6 +37,7 @@ import { Route } from '../../entities/route';
 		SelectedRouteMapComponent,
 		RouteLocationFilterComponent,
 		MatIconButton,
+		MatProgressSpinner,
 	],
 	templateUrl: './routes-view.component.html',
 	styleUrl: './routes-view.component.scss',

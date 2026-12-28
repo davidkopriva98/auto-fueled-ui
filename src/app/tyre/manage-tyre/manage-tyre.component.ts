@@ -108,8 +108,8 @@ export class ManageTyreComponent extends BaseComponent {
 			position: this.tyreForm.value.position!.join(','),
 			onVehicle: this.tyreForm.value.onVehicle!,
 			distanceDriven: this.tyreForm.controls.distanceDriven.value!,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 }

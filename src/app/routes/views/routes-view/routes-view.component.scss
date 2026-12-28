@@ -3,6 +3,12 @@
 	--af-card-grid-template-rows: auto 1fr;
 }
 
+.filter-skeleton {
+	grid-area: filter;
+	position: relative;
+	z-index: 3;
+}
+
 div#location-filter {
 	display: flex;
 	gap: var(--af-gap-medium);

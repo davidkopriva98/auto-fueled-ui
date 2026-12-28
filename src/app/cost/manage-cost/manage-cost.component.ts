@@ -278,8 +278,8 @@ export class ManageCostComponent extends BaseComponent {
 				odo: this.costForm.value.odo ?? undefined,
 				location: this.costForm.value.location ?? undefined,
 				sumPrice: this.costForm.value.sumPrice ?? undefined,
-				createdBy: this.userService.user!.email,
-				modifiedBy: this.userService.user!.email,
+				createdBy: this.userService.userEmail,
+				modifiedBy: this.userService.userEmail,
 				refundAmount: this.costForm.value.refundAmount ?? undefined,
 				refundDate:
 					this.costForm.value.refundDate == null

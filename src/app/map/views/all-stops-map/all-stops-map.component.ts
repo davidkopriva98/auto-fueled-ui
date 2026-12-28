@@ -31,9 +31,9 @@ import { OpenLayersMapComponent } from '../../components/open-layers-map/open-la
 export class AllStopsMapComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
-	stops: Stop[] = [];
+	readonly stops = signal<Stop[]>([]);
 	readonly loading = signal(true);
-	displayError?: number;
+	readonly displayError = signal<number | undefined>(undefined);
 
 	private stopApi = inject(StopRestApiService);
 	private snackbar = inject(MatSnackBar);
@@ -48,14 +48,14 @@ export class AllStopsMapComponent extends BaseComponent {
 	private getAllStops(id: number): void {
 		this.stopApi.getAllStops(id).subscribe({
 			next: (stops) => {
-				this.stops = stops.filter((stop) => stop.longitude && stop.latitude);
+				this.stops.set(stops.filter((stop) => stop.longitude && stop.latitude));
 				setTimeout(() => this.loading.set(false), 500);
 			},
 			error: (err: HttpErrorResponse) => {
 				console.error('Error while fetching all vehicle stops', err);
 				this.snackbar.open(`Napaka (${err.status}) med pridobivanjem vseh točenj goriva.`, 'OK');
 				this.loading.set(false);
-				this.displayError = err.status;
+				this.displayError.set(err.status);
 			},
 		});
 	}
