@@ -1,55 +1,110 @@
 import { Routes } from '@angular/router';
 
-import { costRoutes, createCostRoute, editCostRoute } from '../cost/cost.routing';
-import { createFuelRoutes, editFuelRoutes, fuelRoutes } from '../fuel/fuel.routing';
-import { reportsChildRoutes } from '../reports/reports.routing';
-import { createServiceRoute, editServiceRoute, serviceRoutes } from '../service/service.routing';
-import { createTyresRoute, editTyresRoute, tyresChildRoutes } from '../tyre/tyre.routing';
-
-export const selectedVehicleChildRoutes: Routes = [
-	{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
-	...fuelRoutes,
-	...costRoutes,
-	...serviceRoutes,
+export const selectedVehicleRoutes: Routes = [
 	{
-		path: 'analytics',
+		path: '',
 		loadComponent: () =>
-			import('../vehicle/views/vehicle-analytics/vehicle-analytics.component').then((c) => c.VehicleAnalyticsComponent),
-		title: 'Statistika vozila - Autofueled',
-	},
-	{
-		path: 'map',
-		loadChildren: () => import('../map/map.routing').then((r) => r.mapRoutes),
-	},
-	{
-		path: 'chart',
-		loadComponent: () =>
-			import('../reports/charts-navigation/charts-navigation.component').then((m) => m.ChartsNavigationComponent),
-		title: 'Grafi - Autofueled',
-		children: reportsChildRoutes,
-	},
-	{
-		path: 'tyre',
-		loadComponent: () =>
-			import('../tyre/views/tyre-navigation-view/tyre-navigation-view.component').then(
-				(m) => m.TyreNavigationViewComponent,
+			import('./view/selected-vehicle-view/selected-vehicle-view.component').then(
+				(m) => m.SelectedVehicleViewComponent,
 			),
-		title: 'Pnevmatike - Autofueled',
-		children: tyresChildRoutes,
-	},
-	{
-		path: 'severity',
-		loadComponent: () =>
-			import('../severity/views/vehicle-severity-view/vehicle-severity-view.component').then(
-				(m) => m.VehicleSeverityViewComponent,
-			),
+		children: [
+			{ path: '', pathMatch: 'full', redirectTo: 'fuel' },
+			{
+				path: 'fuel',
+				data: { preload: true },
+				loadChildren: () => import('../fuel/fuel.routing').then((r) => r.fuelRoutes),
+			},
+			{
+				path: 'cost',
+				loadChildren: () => import('../cost/cost.routing').then((r) => r.costRoutes),
+			},
+			{
+				path: 'service',
+				loadChildren: () => import('../service/service.routing').then((r) => r.serviceRoutes),
+			},
+			{
+				path: 'analytics',
+				loadComponent: () =>
+					import('../vehicle/views/vehicle-analytics/vehicle-analytics.component').then(
+						(c) => c.VehicleAnalyticsComponent,
+					),
+				title: 'Statistika vozila - Autofueled',
+			},
+			{
+				path: 'map',
+				loadChildren: () => import('../map/map.routing').then((r) => r.mapRoutes),
+			},
+			{
+				path: 'chart',
+				loadChildren: () => import('../reports/reports.routing').then((r) => r.reportsRoutes),
+			},
+			{
+				path: 'tyre',
+				loadChildren: () => import('../tyre/tyre.routing').then((r) => r.tyreRoutes),
+			},
+			{
+				path: 'severity',
+				loadComponent: () =>
+					import('../severity/views/vehicle-severity-view/vehicle-severity-view.component').then(
+						(m) => m.VehicleSeverityViewComponent,
+					),
+			},
+		],
 	},
 ];
 
-export const createToVehicleRoutes: Routes = [
-	...createFuelRoutes,
-	createCostRoute,
-	createServiceRoute,
-	...createTyresRoute,
+export const createVehicleItemRoutes: Routes = [
+	{
+		path: '',
+		loadComponent: () =>
+			import('./view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(
+				(m) => m.CreateEditToVehicleViewComponent,
+			),
+		children: [
+			{
+				path: 'fuel',
+				loadChildren: () => import('../fuel/fuel.routing').then((r) => r.createFuelRoutes),
+			},
+			{
+				path: 'cost',
+				loadChildren: () => import('../cost/cost.routing').then((r) => r.createCostRoutes),
+			},
+			{
+				path: 'service',
+				loadChildren: () => import('../service/service.routing').then((r) => r.createServiceRoutes),
+			},
+			{
+				path: 'tyre',
+				loadChildren: () => import('../tyre/tyre.routing').then((r) => r.createTyresRoutes),
+			},
+		],
+	},
 ];
-export const editToVehicleRoutes: Routes = [...editFuelRoutes, editCostRoute, editServiceRoute, ...editTyresRoute];
+
+export const editVehicleItemRoutes: Routes = [
+	{
+		path: '',
+		loadComponent: () =>
+			import('./view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(
+				(m) => m.CreateEditToVehicleViewComponent,
+			),
+		children: [
+			{
+				path: 'fuel',
+				loadChildren: () => import('../fuel/fuel.routing').then((r) => r.editFuelRoutes),
+			},
+			{
+				path: 'cost',
+				loadChildren: () => import('../cost/cost.routing').then((r) => r.editCostRoutes),
+			},
+			{
+				path: 'service',
+				loadChildren: () => import('../service/service.routing').then((r) => r.editServiceRoutes),
+			},
+			{
+				path: 'tyre',
+				loadChildren: () => import('../tyre/tyre.routing').then((r) => r.editTyresRoutes),
+			},
+		],
+	},
+];

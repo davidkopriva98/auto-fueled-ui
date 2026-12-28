@@ -60,7 +60,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 
 	readonly gridColumns = computed(() => (this.deviceSize.isHandset() ? '1fr' : 'repeat(3, 1fr)'));
 
-	severities: Severity[] = [];
+	readonly severities = signal<Severity[]>([]);
 	skeletonSeverities = new Array(20);
 
 	protected snackbar = inject(MatSnackBar);
@@ -137,7 +137,7 @@ export class VehicleSeverityViewComponent extends BaseComponent {
 	private getAllSeverities(): void {
 		this.severityApi.getSeverities(this.vehicleId()).subscribe({
 			next: (value) => {
-				this.severities = value;
+				this.severities.set(value);
 				setTimeout(() => {
 					this.loading.set(false);
 				}, 300);

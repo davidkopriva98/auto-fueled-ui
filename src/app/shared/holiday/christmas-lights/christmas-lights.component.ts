@@ -6,7 +6,6 @@ import {
 	effect,
 	ElementRef,
 	inject,
-	NgZone,
 	PLATFORM_ID,
 	signal,
 	viewChild,
@@ -54,7 +53,6 @@ interface CachedBulb {
 export class ChristmasLightsComponent {
 	protected readonly active = signal(isTwinkleLightsActive());
 	private readonly canvasRef = viewChild<ElementRef<HTMLCanvasElement>>('canvas');
-	private readonly ngZone = inject(NgZone);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly platformId = inject(PLATFORM_ID);
 
@@ -91,17 +89,15 @@ export class ChristmasLightsComponent {
 		const onVisibilityChange = (): void => {
 			const nextActive = isTwinkleLightsActive();
 			if (nextActive !== this.active()) {
-				this.ngZone.run(() => this.active.set(nextActive));
+				this.active.set(nextActive);
 			}
 			this.darkTheme = isDarkTheme();
 			this.syncAnimationState();
 		};
 
-		this.ngZone.runOutsideAngular(() => {
-			reducedMotionQuery?.addEventListener('change', onReducedMotionChange);
-			darkSchemeQuery?.addEventListener('change', onColorSchemeChange);
-			document.addEventListener('visibilitychange', onVisibilityChange);
-		});
+		reducedMotionQuery?.addEventListener('change', onReducedMotionChange);
+		darkSchemeQuery?.addEventListener('change', onColorSchemeChange);
+		document.addEventListener('visibilitychange', onVisibilityChange);
 
 		effect(() => {
 			const canvas = this.canvasRef()?.nativeElement;
@@ -126,34 +122,32 @@ export class ChristmasLightsComponent {
 			return;
 		}
 
-		this.ngZone.runOutsideAngular(() => {
-			const updateSize = (): void => {
-				const rect = canvas.getBoundingClientRect();
-				const cssWidth = Math.max(0, rect.width);
-				const cssHeight = Math.max(0, rect.height || LIGHTS_CANVAS_HEIGHT);
-				if (cssWidth === 0 || cssHeight === 0) {
-					return;
-				}
-				const dpr = window.devicePixelRatio || 1;
-				canvas.width = Math.round(cssWidth * dpr);
-				canvas.height = Math.round(cssHeight * dpr);
-				this.ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-				this.width = cssWidth;
-				this.height = cssHeight;
-				this.rebuildGeometry();
-				this.renderCurrentState();
-			};
-
-			updateSize();
-
-			if (typeof ResizeObserver !== 'undefined') {
-				this.resizeObserver = new ResizeObserver(() => updateSize());
-				this.resizeObserver.observe(canvas);
+		const updateSize = (): void => {
+			const rect = canvas.getBoundingClientRect();
+			const cssWidth = Math.max(0, rect.width);
+			const cssHeight = Math.max(0, rect.height || LIGHTS_CANVAS_HEIGHT);
+			if (cssWidth === 0 || cssHeight === 0) {
+				return;
 			}
+			const dpr = window.devicePixelRatio || 1;
+			canvas.width = Math.round(cssWidth * dpr);
+			canvas.height = Math.round(cssHeight * dpr);
+			this.ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+			this.width = cssWidth;
+			this.height = cssHeight;
+			this.rebuildGeometry();
+			this.renderCurrentState();
+		};
 
-			this.startTimeMs = performance.now();
-			this.syncAnimationState();
-		});
+		updateSize();
+
+		if (typeof ResizeObserver !== 'undefined') {
+			this.resizeObserver = new ResizeObserver(() => updateSize());
+			this.resizeObserver.observe(canvas);
+		}
+
+		this.startTimeMs = performance.now();
+		this.syncAnimationState();
 	}
 
 	private cleanupCanvas(): void {
@@ -204,18 +198,16 @@ export class ChristmasLightsComponent {
 			return;
 		}
 
-		this.ngZone.runOutsideAngular(() => {
-			const tick = (now: number): void => {
-				if (document.hidden || !this.ctx || !this.active()) {
-					this.rafId = null;
-					return;
-				}
-				const timeSec = (now - this.startTimeMs) / 1000;
-				this.drawFrame(timeSec);
-				this.rafId = requestAnimationFrame(tick);
-			};
+		const tick = (now: number): void => {
+			if (document.hidden || !this.ctx || !this.active()) {
+				this.rafId = null;
+				return;
+			}
+			const timeSec = (now - this.startTimeMs) / 1000;
+			this.drawFrame(timeSec);
 			this.rafId = requestAnimationFrame(tick);
-		});
+		};
+		this.rafId = requestAnimationFrame(tick);
 	}
 
 	private stopLoop(): void {

@@ -25,7 +25,11 @@
 				selectMultiple
 				title="Seznam shranjenih poti" />
 			@if (showMap()) {
-				<app-selected-route-map [selectedRoutes]="selectedRoutes()" />
+				@defer (when showMap()) {
+					<app-selected-route-map [selectedRoutes]="selectedRoutes()" />
+				} @loading (minimum 150ms) {
+					<mat-spinner />
+				}
 			}
 		</div>
 	</div>

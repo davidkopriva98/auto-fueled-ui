@@ -155,7 +155,7 @@
 
 		@if (!showMinimizedMode) {
 			<div class="af-sidenav-version">
-				<span>Verzija: {{ frontVersion }} / {{ backVersion.value() }}</span>
+				<span>Verzija: {{ frontVersion }} / {{ backVersion.hasValue() ? backVersion.value() : '' }}</span>
 			</div>
 		}
 	</div>

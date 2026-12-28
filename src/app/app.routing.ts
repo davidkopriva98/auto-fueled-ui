@@ -1,15 +1,10 @@
 import { Routes } from '@angular/router';
 
-import {
-	createToVehicleRoutes,
-	editToVehicleRoutes,
-	selectedVehicleChildRoutes,
-} from './selected-vehicle/selected-vehicle.routing';
-
 export const routes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'vehicle' },
 	{
 		path: 'vehicle',
+		data: { preload: true },
 		loadChildren: () => import('./vehicle/vehicle.routing').then((r) => r.vehicleRoutes),
 	},
 	{
@@ -20,28 +15,19 @@ export const routes: Routes = [
 		data: { archived: true },
 	},
 	{
-		path: 'vehicle/:vehicleId',
-		loadComponent: () =>
-			import('./selected-vehicle/view/selected-vehicle-view/selected-vehicle-view.component').then(
-				(m) => m.SelectedVehicleViewComponent,
-			),
-		children: selectedVehicleChildRoutes,
-	},
-	{
 		path: 'vehicle/:vehicleId/add',
-		loadComponent: () =>
-			import('./selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(
-				(m) => m.CreateEditToVehicleViewComponent,
-			),
-		children: createToVehicleRoutes,
+		loadChildren: () =>
+			import('./selected-vehicle/selected-vehicle.routing').then((r) => r.createVehicleItemRoutes),
 	},
 	{
 		path: 'vehicle/:vehicleId/edit',
-		loadComponent: () =>
-			import('./selected-vehicle/view/create-edit-to-vehicle-view/create-edit-to-vehicle-view.component').then(
-				(m) => m.CreateEditToVehicleViewComponent,
-			),
-		children: editToVehicleRoutes,
+		loadChildren: () =>
+			import('./selected-vehicle/selected-vehicle.routing').then((r) => r.editVehicleItemRoutes),
+	},
+	{
+		path: 'vehicle/:vehicleId',
+		data: { preload: true },
+		loadChildren: () => import('./selected-vehicle/selected-vehicle.routing').then((r) => r.selectedVehicleRoutes),
 	},
 	{
 		path: 'petrol-station',

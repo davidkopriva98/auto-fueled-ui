@@ -1,10 +1,10 @@
 import {
 	AfterViewInit,
+	ChangeDetectionStrategy,
 	Component,
 	ElementRef,
 	inject,
 	Input,
-	NgZone,
 	OnDestroy,
 	OnInit,
 	ViewChild,
@@ -17,12 +17,14 @@ import { sl } from 'date-fns/locale';
 
 import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 import { Severity } from '../../entities/severity';
+import { registerChartPlugins } from '../register-chart-plugins';
 
 @Component({
 	selector: 'app-consumption-chart',
 	imports: [MatSnackBarModule],
 	templateUrl: './consumption-chart.component.html',
 	styleUrls: ['./consumption-chart.component.scss'],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewInit {
 	@ViewChild('consumptionChart') consumptionChart?: ElementRef<HTMLCanvasElement>;
@@ -30,7 +32,6 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 	@Input() consumptions: ConsumptionBareBone[] = [];
 	@Input() severities: Severity[] = [];
 	@Input() vehicleId!: number;
-	protected ngZone = inject(NgZone);
 	protected snackbar = inject(MatSnackBar);
 	protected router = inject(Router);
 	private chart?: Chart<'line', number[], string>;
@@ -41,9 +42,8 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 	}
 
 	ngAfterViewInit(): void {
-		this.ngZone.runOutsideAngular(() => {
-			this.initChart();
-		});
+		registerChartPlugins();
+		this.initChart();
 	}
 
 	ngOnDestroy(): void {
@@ -56,18 +56,16 @@ export class ConsumptionChartComponent implements OnInit, OnDestroy, AfterViewIn
 
 			const cons = this.consumptions[index];
 			if (cons) {
-				this.ngZone.run(() => {
-					this.snackbar
-						.open(
-							`Poraba: ${cons.consumption}, dne: ${format(new Date(cons.date), 'eee MMM yyyy', { locale: sl })}`,
-							'Odpri',
-							{ duration: 4000 },
-						)
-						.onAction()
-						.subscribe(() => {
-							void this.router.navigate([`/vehicle/${this.vehicleId}/fuel/${cons.id}`]);
-						});
-				});
+				this.snackbar
+					.open(
+						`Poraba: ${cons.consumption}, dne: ${format(new Date(cons.date), 'eee MMM yyyy', { locale: sl })}`,
+						'Odpri',
+						{ duration: 4000 },
+					)
+					.onAction()
+					.subscribe(() => {
+						void this.router.navigate([`/vehicle/${this.vehicleId}/fuel/${cons.id}`]);
+					});
 			}
 		}
 	};

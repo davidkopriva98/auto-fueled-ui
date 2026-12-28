@@ -1,5 +1,15 @@
 import { AsyncPipe, NgOptimizedImage } from '@angular/common';
-import { Component, computed, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
+import {
+	ChangeDetectionStrategy,
+	Component,
+	computed,
+	DestroyRef,
+	effect,
+	inject,
+	input,
+	signal,
+	untracked,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
@@ -48,6 +58,7 @@ import { Gap } from '../../../shared/types/gap.type';
 		NgOptimizedImage,
 		MatPrefix,
 	],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class InputLocationComponent {
 	readonly locationForm = input.required<FormGroup<LocationCountryForm>>();
@@ -57,7 +68,7 @@ export class InputLocationComponent {
 	filteredPetrolStations?: Observable<PetrolStation[]>;
 	countriesOfficial: Country[] = [];
 	filteredCountriesOfficial?: Observable<Country[]>;
-	loadingCountry = false;
+	readonly loadingCountry = signal(false);
 	readonly petrolStation = signal<PetrolStation | undefined>(undefined);
 	readonly petrolStationLogo = computed(() => {
 		if (this.petrolStation()?.id) {
@@ -67,7 +78,7 @@ export class InputLocationComponent {
 	});
 	readonly petrolStationVersion = computed(() => getTime(parseISO(this.petrolStation()?.modifiedAt ?? '')));
 	readonly imageFailedToLoad = signal(false);
-	protected isGpsDisabled = false;
+	protected readonly isGpsDisabled = signal(false);
 	private snackbar = inject(MatSnackBar);
 	private destroy = inject(DestroyRef);
 	private mapApi = inject(MapRestApiService);
@@ -181,7 +192,7 @@ export class InputLocationComponent {
 	}
 
 	getCountryFromLocation(lat: number, lon: number): void {
-		this.loadingCountry = true;
+		this.loadingCountry.set(true);
 		this.countryCodeControl.setValue(null);
 		this.locationControl.setValue(null);
 
@@ -192,11 +203,11 @@ export class InputLocationComponent {
 					country: response.body!.address.country,
 				});
 				this.locationControl.setValue(response.body!.name);
-				this.loadingCountry = false;
+				this.loadingCountry.set(false);
 			},
 			error: (err) => {
 				console.error('Could not get country from GPS location.', err);
-				this.loadingCountry = false;
+				this.loadingCountry.set(false);
 				this.snackbar.open('Avtomatsko pridobivanje države in mesta ni uspelo.', 'OK');
 			},
 		});
@@ -204,7 +215,7 @@ export class InputLocationComponent {
 
 	getLocation(): void {
 		if (navigator.geolocation) {
-			this.isGpsDisabled = false;
+			this.isGpsDisabled.set(false);
 			navigator.geolocation.getCurrentPosition(
 				(position) => {
 					const longitude = position.coords.longitude;
@@ -214,13 +225,13 @@ export class InputLocationComponent {
 					this.getCountryFromLocation(latitude, longitude);
 				},
 				(error) => {
-					this.isGpsDisabled = true;
+					this.isGpsDisabled.set(true);
 					console.warn('Error geolocation', error);
 					this.snackbar.open('Pridobivanje GPS lokacije ni uspelo.', 'OK');
 				},
 			);
 		} else {
-			this.isGpsDisabled = true;
+			this.isGpsDisabled.set(true);
 			console.warn('No support for geolocation');
 			this.snackbar.open('Ni podpore za GPS.', 'OK');
 		}

@@ -122,7 +122,11 @@
 				<app-af-title (toggledChange)="showMap.set($event)" showToggle title="Zemljevid" />
 				@if (showMap()) {
 					<div @fadeSlideInOut class="no-overflow" id="map">
-						<app-open-layers-map [points]="consumption().stopDtos" zoomToPoints />
+						@defer (when showMap()) {
+							<app-open-layers-map [points]="consumption().stopDtos" zoomToPoints />
+						} @loading (minimum 150ms) {
+							<mat-spinner class="centre-spinner" />
+						}
 					</div>
 				}
 			</app-af-card>

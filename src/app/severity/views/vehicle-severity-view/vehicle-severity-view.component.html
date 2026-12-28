@@ -2,7 +2,7 @@
 <div [class.no-overflow]="loading()" class="main-view">
 	@if (!loading()) {
 		<div @list class="list list__severity">
-			@for (severity of severities; track severity.id) {
+			@for (severity of severities(); track severity.id) {
 				<app-colour-card
 					(onDelete)="deleteColour(severity.id!)"
 					(onEdit)="editColour(severity)"
@@ -48,7 +48,7 @@
 	[padding]="gridPadding()"
 	applyMainGridArea
 	gridAutoRows="min-content">
-	@for (severity of severities; track severity.id) {
+	@for (severity of severities(); track severity.id) {
 		<app-colour-card
 			(deleteClicked)="deleteColour(severity.id!)"
 			(editClicked)="editColour(severity)"
@@ -64,7 +64,7 @@
 </app-af-grid>
 <div class="fixed-br">
 	@if (!selectedVehicleService.isArchived()) {
-		@if (severities.length === 0) {
+		@if (severities().length === 0) {
 			<button (click)="magicSeverity()" class="primary" id="autoSeverity" mat-mini-fab type="button">
 				<mat-icon>auto_fix_normal</mat-icon>
 			</button>

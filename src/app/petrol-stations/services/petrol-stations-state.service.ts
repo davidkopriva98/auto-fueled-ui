@@ -12,7 +12,9 @@ export class PetrolStationsStateService {
 	private readonly petrolStationsResource = httpResource<PetrolStation[]>(
 		() => this.petrolStationApi.getAllPetrolStationsUrl,
 	);
-	readonly allPetrolStations = computed(() => this.petrolStationsResource.value() ?? []);
+	readonly allPetrolStations = computed(() =>
+		this.petrolStationsResource.hasValue() ? this.petrolStationsResource.value() : [],
+	);
 	readonly isLoading = this.petrolStationsResource.isLoading;
 	readonly error = this.petrolStationsResource.error;
 

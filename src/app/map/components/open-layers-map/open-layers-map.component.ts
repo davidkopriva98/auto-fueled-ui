@@ -1,6 +1,7 @@
 import {
 	afterRenderEffect,
 	booleanAttribute,
+	ChangeDetectionStrategy,
 	Component,
 	effect,
 	inject,
@@ -36,6 +37,7 @@ import { GenericMap } from '../generic-map';
 	providers: [DateFnsPipe],
 	standalone: true,
 	imports: [MatProgressSpinner],
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OpenLayersMapComponent extends GenericMap {
 	readonly points = input<(LatLong | Stop)[]>([]);
@@ -86,10 +88,8 @@ export class OpenLayersMapComponent extends GenericMap {
 
 		afterRenderEffect(() => {
 			untracked(() => {
-				this.zone.runOutsideAngular(() => {
-					this.calculateCentre();
-					this.initMap();
-				});
+				this.calculateCentre();
+				this.initMap();
 			});
 		});
 
@@ -322,20 +322,18 @@ export class OpenLayersMapComponent extends GenericMap {
 
 	private handlePointClick(feature: Feature) {
 		const properties = feature.getProperties();
-		this.zone.run(() => {
-			this.snackbar
-				.open(
-					`${properties['petrolStationBrand']}, ${this.date.transform(
-						properties['date'] as Date,
-						'd.M.yy',
-					)} ob ${this.date.transform(properties['date'] as Date, 'HH:mm')}`,
-					'ODPRI',
-				)
-				.onAction()
-				.subscribe(() => {
-					void this.router.navigate(['/vehicle', properties['vehicleId'], 'fuel', properties['consumptionId']]);
-				});
-		});
+		this.snackbar
+			.open(
+				`${properties['petrolStationBrand']}, ${this.date.transform(
+					properties['date'] as Date,
+					'd.M.yy',
+				)} ob ${this.date.transform(properties['date'] as Date, 'HH:mm')}`,
+				'ODPRI',
+			)
+			.onAction()
+			.subscribe(() => {
+				void this.router.navigate(['/vehicle', properties['vehicleId'], 'fuel', properties['consumptionId']]);
+			});
 	}
 
 	private createPathStyle(selected: boolean): Style {

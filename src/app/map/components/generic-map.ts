@@ -1,4 +1,4 @@
-import { inject, NgZone, signal } from '@angular/core';
+import { inject, signal } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Feature, Map, MapBrowserEvent, View } from 'ol';
 import { Geometry } from 'ol/geom';
@@ -16,7 +16,6 @@ export class GenericMap {
 	protected map?: Map;
 	protected centre = [14.5286193, 46.0432608];
 	protected initZoom = 10;
-	protected zone = inject(NgZone);
 	protected snackbar = inject(MatSnackBar);
 	protected iconVectorSource?: VectorSource<Feature<Geometry>>;
 	protected initLayers: BaseLayer[] = [

@@ -127,7 +127,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	firstFuelling = false;
 	previousFuel?: Consumption;
 	readonly petrolStationFromPrice = signal<string | undefined>(undefined);
-	disableOnlinePrice = false;
+	readonly disableOnlinePrice = signal(false);
 	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected danglingStops: Stop[] = [];
 	protected sumLitres?: number;
@@ -143,8 +143,8 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	private vehicleApi = inject(VehicleRestApiService);
 	private allConsumptionService = inject(AllConsumptionService);
 	private afNavbar = inject(AfNavbarService);
-	private readonly currentLatitude = signal<number | undefined>(undefined);
-	private readonly currentLongitude = signal<number | undefined>(undefined);
+	protected readonly currentLatitude = signal<number | undefined>(undefined);
+	protected readonly currentLongitude = signal<number | undefined>(undefined);
 	private usedLatitude?: number;
 	private usedLongitude?: number;
 	readonly disableFindPetrolStationButton = computed(() => {
@@ -173,7 +173,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		});
 
 		effect(() => {
-			if (this.linkedRoutesResource.hasValue() || !this.linkedRoutesResource.isLoading()) {
+			if (this.linkedRoutesResource.hasValue()) {
 				let rural = 0;
 				let city = 0;
 				let motorway = 0;
@@ -206,7 +206,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 		this.afNavbar.saveButtonClicked.pipe(takeUntilDestroyed()).subscribe(() => this.saveConsumption());
 
 		this.consumptionStopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
-			this.disableOnlinePrice = !isSameHour(this.consumptionStopForm.controls.date.value, new Date());
+			this.disableOnlinePrice.set(!isSameHour(this.consumptionStopForm.controls.date.value, new Date()));
 		});
 
 		effect(() => {
@@ -353,8 +353,8 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			totalPrice: this.consumptionStopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.consumptionStopForm.controls.countryCode.value?.countryCode ?? undefined,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 
@@ -401,8 +401,8 @@ export class AddConsumptionViewComponent extends BaseComponent {
 			sumTotalPrice: sumTotalPrice,
 			tripKilometres: this.consumptionStopForm.value.trip ?? undefined,
 			firstFuel: this.consumptionStopForm.value.firstFuel,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 }

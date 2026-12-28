@@ -6,7 +6,7 @@ import { consumptionResolver } from './resolvers/consumption.resolver';
 
 export const fuelRoutes: Routes = [
 	{
-		path: 'fuel',
+		path: '',
 		loadComponent: () =>
 			import('./views/all-consumptions-view/all-consumptions-view.component').then(
 				(m) => m.AllConsumptionsViewComponent,
@@ -18,7 +18,7 @@ export const fuelRoutes: Routes = [
 		},
 	},
 	{
-		path: 'fuel/:consumptionId',
+		path: ':consumptionId',
 		loadComponent: () =>
 			import('./views/consumption-details-view/consumption-details-view.component').then(
 				(m) => m.ConsumptionDetailsViewComponent,
@@ -32,13 +32,13 @@ export const fuelRoutes: Routes = [
 
 export const createFuelRoutes: Routes = [
 	{
-		path: 'fuel/full',
+		path: 'full',
 		loadComponent: () =>
 			import('./views/add-consumption-view/add-consumption-view.component').then((m) => m.AddConsumptionViewComponent),
 		title: 'Dodajanje porabe - Autofueled',
 	},
 	{
-		path: 'fuel/partial',
+		path: 'partial',
 		loadComponent: () =>
 			import('./manage-vehicle-stop/add-vehicle-stop/add-vehicle-stop.component').then(
 				(m) => m.AddVehicleStopComponent,
@@ -49,7 +49,7 @@ export const createFuelRoutes: Routes = [
 
 export const editFuelRoutes: Routes = [
 	{
-		path: 'fuel/:consumptionId/distance',
+		path: ':consumptionId/distance',
 		loadComponent: () =>
 			import('./views/edit-kilometres-view/edit-kilometres-view.component').then((m) => m.EditKilometresViewComponent),
 		title: 'Urejanje kilometrov',
@@ -58,7 +58,7 @@ export const editFuelRoutes: Routes = [
 		},
 	},
 	{
-		path: 'fuel/:consumptionId/driving',
+		path: ':consumptionId/driving',
 		loadComponent: () =>
 			import('./views/edit-driving-data-view/edit-driving-data-view.component').then(
 				(m) => m.EditDrivingDataViewComponent,
@@ -69,7 +69,7 @@ export const editFuelRoutes: Routes = [
 		},
 	},
 	{
-		path: 'fuel/:consumptionId/stop/:stopId',
+		path: ':consumptionId/stop/:stopId',
 		loadComponent: () =>
 			import('./manage-vehicle-stop/edit-vehicle-stop/edit-vehicle-stop.component').then(
 				(m) => m.EditVehicleStopComponent,

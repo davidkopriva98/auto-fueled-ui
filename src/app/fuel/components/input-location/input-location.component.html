@@ -24,8 +24,8 @@
 			<input [formControl]="locationControl" matInput />
 			<mat-icon matIconPrefix>where_to_vote</mat-icon>
 		</mat-form-field>
-		<button (click)="getLocation()" [disabled]="isGpsDisabled" mat-icon-button type="button">
-			@if (isGpsDisabled) {
+		<button (click)="getLocation()" [disabled]="isGpsDisabled()" mat-icon-button type="button">
+			@if (isGpsDisabled()) {
 				<mat-icon>gps_not_fixed</mat-icon>
 			} @else {
 				<mat-icon>gps_fixed</mat-icon>
@@ -76,7 +76,7 @@
 	<mat-form-field>
 		<mat-label>Država</mat-label>
 		<input [formControl]="countryCodeControl" [matAutocomplete]="auto1" matInput type="text" />
-		@if (!loadingCountry) {
+		@if (!loadingCountry()) {
 			<button
 				(click)="countryCodeControl.setValue(null); $event.stopPropagation()"
 				mat-icon-button

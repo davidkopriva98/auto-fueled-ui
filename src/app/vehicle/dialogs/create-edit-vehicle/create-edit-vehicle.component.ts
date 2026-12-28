@@ -81,8 +81,8 @@ export class CreateEditVehicleComponent {
 			make: this.vehicleForm.controls.make.value.trim(),
 			model: this.vehicleForm.controls.model.value.trim(),
 			fuelType: this.vehicleForm.controls.fuelType.value ?? undefined,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 }

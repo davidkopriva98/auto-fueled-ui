@@ -54,7 +54,7 @@ export class EditPetrolStationComponent extends CreateEditPetrolStationComponent
 	override savePetrolStation() {
 		if (this.petrolStationForm.valid) {
 			super.createPetrolStation();
-			this.newPetrolStation!.createdBy = this.originalPetrolStation.createdBy! ?? this.userService.user!.email;
+			this.newPetrolStation!.createdBy = this.originalPetrolStation.createdBy! ?? this.userService.userEmail;
 			this.petrolStationApi.updatePetrolStation(this.originalPetrolStation.id!, this.newPetrolStation!).subscribe({
 				next: () => {
 					this.snackBar.open('Bencinska postaja uspešno posodobljena.', 'OK');

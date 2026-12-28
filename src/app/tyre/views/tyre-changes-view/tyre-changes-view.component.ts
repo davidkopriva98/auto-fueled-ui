@@ -49,8 +49,8 @@ export class TyreChangesViewComponent extends BaseComponent {
 	);
 	readonly isLoading = this.tyreChangesResource.isLoading;
 	readonly tyreChanges = computed(() => {
-		if (!this.tyreChangesResource.isLoading() && this.tyreChangesResource.value()) {
-			return this.tyreChangesResource.value()!;
+		if (this.tyreChangesResource.hasValue()) {
+			return this.tyreChangesResource.value();
 		}
 		return [];
 	});

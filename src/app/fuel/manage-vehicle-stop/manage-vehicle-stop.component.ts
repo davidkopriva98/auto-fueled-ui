@@ -77,7 +77,9 @@ export class ManageVehicleStopComponent extends BaseComponent {
 
 	readonly petrolStationNameFromPrice = signal<string | undefined>(undefined);
 
-	disableOnlinePrice = false;
+	readonly disableOnlinePrice = signal(false);
+	readonly currentLatitude = signal<number | undefined>(undefined);
+	readonly currentLongitude = signal<number | undefined>(undefined);
 	readonly innerCardPadding = computed<Gap>(() => (this.deviceSize.isHandset() ? 'small' : 'medium'));
 	protected snackBar = inject(MatSnackBar);
 	protected location = inject(Location);
@@ -99,10 +101,12 @@ export class ManageVehicleStopComponent extends BaseComponent {
 		this.stopForm.controls.date.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
 			this.checkIfOnlinePriceAllowed();
 		});
-		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+		this.stopForm.controls.lat.valueChanges.pipe(takeUntilDestroyed()).subscribe((val) => {
+			this.currentLatitude.set(val ?? undefined);
 			this.checkIfOnlinePriceAllowed();
 		});
-		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed()).subscribe(() => {
+		this.stopForm.controls.lon.valueChanges.pipe(takeUntilDestroyed()).subscribe((val) => {
+			this.currentLongitude.set(val ?? undefined);
 			this.checkIfOnlinePriceAllowed();
 		});
 	}
@@ -126,15 +130,16 @@ export class ManageVehicleStopComponent extends BaseComponent {
 			totalPrice: this.stopForm.controls.totalPrice.value ?? undefined,
 			petrolStationDto: petrolStation,
 			countryCode: this.stopForm.controls.countryCode.value?.countryCode ?? undefined,
-			createdBy: this.userService.user!.email,
-			modifiedBy: this.userService.user!.email,
+			createdBy: this.userService.userEmail,
+			modifiedBy: this.userService.userEmail,
 		};
 	}
 
 	protected checkIfOnlinePriceAllowed(): void {
-		this.disableOnlinePrice =
+		this.disableOnlinePrice.set(
 			!isSameHour(this.stopForm.controls.date.value!, new Date()) &&
-			this.stopForm.value.lat != null &&
-			this.stopForm.value.lon != null;
+				this.stopForm.value.lat != null &&
+				this.stopForm.value.lon != null,
+		);
 	}
 }

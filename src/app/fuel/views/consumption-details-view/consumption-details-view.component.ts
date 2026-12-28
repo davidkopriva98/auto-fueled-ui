@@ -13,6 +13,7 @@ import { MatBottomSheet, MatBottomSheetModule } from '@angular/material/bottom-s
 import { MatAnchor, MatButton, MatIconButton } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { RouterLink } from '@angular/router';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
@@ -63,6 +64,7 @@ import { CommunicatorService } from '../../services/communicator.service';
 		MatIconButton,
 		MatAnchor,
 		MatButton,
+		MatProgressSpinner,
 	],
 	host: { class: 'selected-vehicle-page' },
 })
