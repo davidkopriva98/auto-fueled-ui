@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, ou
 import { MatButtonModule } from '@angular/material/button';
 import { MatRippleModule } from '@angular/material/core';
 import { MatIconModule } from '@angular/material/icon';
-import { getTime, parseISO } from 'date-fns';
 
 import { Vehicle } from '../../../entities/vehicle';
 import { CookieManagerService } from '../../../services/cookie-manager.service';
@@ -19,8 +18,9 @@ import { isTwinkleLightsActive } from '../../../shared/holiday/holiday-season';
 })
 export class VehicleCardComponent {
 	readonly vehicle = input.required<Vehicle>();
+	readonly priority = input(false);
 	readonly vehicleImage = computed(() => `vehicle/${this.vehicle().id}/image`);
-	readonly vehicleVersion = computed(() => getTime(parseISO(this.vehicle().modifiedAt!)));
+	readonly vehicleVersion = computed(() => Date.parse(this.vehicle().modifiedAt ?? ''));
 	readonly isFavourite = signal(false);
 	readonly changedFavourite = output<Vehicle>();
 	readonly imageFailedToLoad = signal(false);

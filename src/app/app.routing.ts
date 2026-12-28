@@ -1,16 +1,17 @@
 import { Routes } from '@angular/router';
 
+import { vehicleRoutes } from './vehicle/vehicle.routing';
+import { VehiclesViewComponent } from './vehicle/views/vehicles-view/vehicles-view.component';
+
 export const routes: Routes = [
 	{ path: '', pathMatch: 'full', redirectTo: 'vehicle' },
 	{
 		path: 'vehicle',
-		data: { preload: true },
-		loadChildren: () => import('./vehicle/vehicle.routing').then((r) => r.vehicleRoutes),
+		children: vehicleRoutes,
 	},
 	{
 		path: 'archived',
-		loadComponent: () =>
-			import('./vehicle/views/vehicles-view/vehicles-view.component').then((m) => m.VehiclesViewComponent),
+		component: VehiclesViewComponent,
 		title: 'Arhivirana vozila - Autofueled',
 		data: { archived: true },
 	},

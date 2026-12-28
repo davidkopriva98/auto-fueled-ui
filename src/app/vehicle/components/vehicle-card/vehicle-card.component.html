@@ -1,20 +1,30 @@
-<app-af-card class="vehicle" display="grid" link="/vehicle/{{ vehicle().id }}" matRipple padding="medium">
+<app-af-card
+	[linkLabel]="vehicle().make + ' ' + vehicle().model"
+	class="vehicle"
+	display="grid"
+	link="/vehicle/{{ vehicle().id }}"
+	matRipple
+	padding="medium">
 	@if (!imageFailedToLoad()) {
 		<div class="image-wrapper">
 			<img
 				(error)="onImageError()"
 				[loaderParams]="{ version: vehicleVersion() }"
 				[ngSrc]="vehicleImage()"
+				[priority]="priority()"
 				alt="Car picture."
 				fill
-				placeholder
-				priority
-				sizes="30vw,40vw,50vw,80vw,90vw,100vw" />
+				sizes="(max-width: 599px) 92vw, 30vw" />
 		</div>
 	}
 	<span id="name">{{ vehicle().make }} {{ vehicle().model }}</span>
 </app-af-card>
-<button (click)="toggleFavourite()" id="favourite-button" mat-icon-button type="button">
+<button
+	(click)="toggleFavourite()"
+	[attr.aria-label]="isFavourite() ? 'Odstrani iz priljubljenih' : 'Dodaj med priljubljene'"
+	id="favourite-button"
+	mat-icon-button
+	type="button">
 	<mat-icon [class.fill]="isFavourite()">star</mat-icon>
 	@if (isChristmasTime()) {
 		<img

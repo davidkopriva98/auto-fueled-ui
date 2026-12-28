@@ -1,13 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
-import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
-import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 
 import { AfNavbarComponent } from '../../../components/af-navbar/af-navbar.component';
 import { Vehicle } from '../../../entities/vehicle';
@@ -28,14 +21,7 @@ import { VehiclesStateService } from '../../services/vehicles-state.service';
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	animations: [skeletonFadeOut],
 	imports: [
-		MatSidenavModule,
-		MatMenuModule,
-		MatIconModule,
-		MatDividerModule,
-		MtxLoaderModule,
-		MatButtonModule,
 		MatSnackBarModule,
-		MatBottomSheetModule,
 		AfNavbarComponent,
 		AfGridComponent,
 		AfCardComponent,

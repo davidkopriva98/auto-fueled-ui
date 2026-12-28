@@ -20,15 +20,21 @@
 		applyMainGridArea
 		gridAutoRows="min-content">
 		@for (vehicle of vehicles(); track vehicle.id) {
-			<app-vehicle-card (changedFavourite)="moveVehicle()" [vehicle]="vehicle" class="vehicle-card" />
+			<app-vehicle-card
+				(changedFavourite)="moveVehicle()"
+				[priority]="$index < 6"
+				[vehicle]="vehicle"
+				class="vehicle-card" />
 		} @empty {
-			<app-af-no-data
-				[subtitle]="archived() ? '' : 'Dodaj novo vozilo'"
-				[title]="archived() ? 'Ni arhiviranih vozil.' : 'Nobeno vozilo še ni dodano.'"
-				[unlimitedWidth]="!this.deviceSize.isHandset()"
-				imgHeight="512"
-				imgSrc="../../../../assets/car.png"
-				imgWidth="512" />
+			@if (!isLoading() && !displayError()) {
+				<app-af-no-data
+					[subtitle]="archived() ? '' : 'Dodaj novo vozilo'"
+					[title]="archived() ? 'Ni arhiviranih vozil.' : 'Nobeno vozilo še ni dodano.'"
+					[unlimitedWidth]="!this.deviceSize.isHandset()"
+					imgHeight="512"
+					imgSrc="../../../../assets/car.png"
+					imgWidth="512" />
+			}
 		}
 		@if (!isLoading() && displayError()) {
 			<app-af-no-data

@@ -24,7 +24,6 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { debounceTime, fromEvent } from 'rxjs';
 
 import { Consumption } from '../../../entities/consumption';
@@ -67,7 +66,6 @@ import { CommunicatorService } from '../../services/communicator.service';
 		MatIconModule,
 		MatDividerModule,
 		MatButtonModule,
-		MtxLoaderModule,
 		NgOptimizedImage,
 		MatBottomSheetModule,
 		AfGridComponent,

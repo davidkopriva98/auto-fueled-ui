@@ -1,23 +1,37 @@
-:host {
+@use 'ol/ol.css';
+
+app-open-layers-map {
 	display: block;
 	height: 100%;
 	width: 100%;
 	overflow: hidden;
 	position: relative;
-}
 
-mat-spinner {
-	position: absolute;
-	z-index: 1;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
-}
+	mat-spinner {
+		position: absolute;
+		z-index: 1;
+		left: 50%;
+		top: 50%;
+		transform: translate(-50%, -50%);
+	}
 
-div#olm {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	width: 100%;
-	z-index: 2;
+	div#olm {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		width: 100%;
+		z-index: 2;
+	}
+
+	.ol-zoom {
+		left: unset;
+		top: unset;
+		bottom: 2rem;
+		right: 0.5em;
+	}
+
+	.ol-attribution {
+		top: 0;
+		bottom: unset !important;
+	}
 }

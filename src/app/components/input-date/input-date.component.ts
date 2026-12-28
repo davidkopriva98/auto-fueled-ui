@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
+import { provideDateFnsDatetimeAdapter } from '@ng-matero/extensions-date-fns-adapter';
 import { getDate, getHours, getMinutes, getMonth, getYear, set } from 'date-fns';
 
 import { DeviceSizeService } from '../../services/device-size.service';
@@ -15,6 +16,7 @@ import { Gap } from '../../shared/types/gap.type';
 	templateUrl: './input-date.component.html',
 	styleUrls: ['./input-date.component.scss'],
 	imports: [MatFormFieldModule, MtxDatetimepickerModule, MatInputModule, ReactiveFormsModule, AfGridComponent],
+	providers: [provideDateFnsDatetimeAdapter()],
 })
 export class InputDateComponent {
 	readonly datetimeFormControl = input.required<FormControl<Date | null>>();
