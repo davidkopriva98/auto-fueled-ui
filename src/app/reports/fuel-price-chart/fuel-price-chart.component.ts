@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { Chart } from 'chart.js/auto';
 import { format } from 'date-fns';
-import { sl } from 'date-fns/locale';
+import sl from 'date-fns/locale/sl';
 
 import { Stop } from '../../entities/stop';
 import { registerChartPlugins } from '../register-chart-plugins';

@@ -13,7 +13,7 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 import { ActiveElement, Chart, ChartEvent } from 'chart.js/auto';
 import { format } from 'date-fns';
-import { sl } from 'date-fns/locale';
+import sl from 'date-fns/locale/sl';
 
 import { ConsumptionBareBone } from '../../entities/consumption-bare-bone';
 import { Severity } from '../../entities/severity';

@@ -95,6 +95,21 @@
 	flex-direction: column;
 	gap: var(--af-gap-extra-small);
 
+	button.af-nav-item {
+		appearance: none;
+		background: transparent;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		text-align: left;
+		width: 100%;
+
+		&:hover {
+			background-color: var(--mat-sys-surface-container-high);
+		}
+	}
+
 	.af-nav-logout {
 		mat-icon {
 			color: var(--mat-sys-error);
@@ -108,7 +123,7 @@
 	.af-sidenav-version {
 		padding: var(--af-gap-extra-small) var(--af-gap-medium);
 		font-size: 0.75rem;
-		color: var(--mat-sys-outline);
+		color: var(--mat-sys-on-surface-variant);
 		text-align: center;
 	}
 }

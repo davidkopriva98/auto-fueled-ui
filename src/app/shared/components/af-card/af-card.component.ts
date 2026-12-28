@@ -24,4 +24,5 @@ import { AfCardPropertiesDirective } from '../../directives/af-card-properties.d
 export class AfCardComponent extends AfCardPropertiesDirective {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	readonly link = input<any[] | string | UrlTree | null | undefined>();
+	readonly linkLabel = input<string | undefined>();
 }

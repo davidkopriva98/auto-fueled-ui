@@ -1,18 +1,10 @@
-import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig, NgOptimizedImage } from '@angular/common';
+import { IMAGE_CONFIG, IMAGE_LOADER, ImageLoaderConfig } from '@angular/common';
 import { provideHttpClient, withInterceptors, withInterceptorsFromDi } from '@angular/common/http';
-import {
-	ApplicationConfig,
-	importProvidersFrom,
-	isDevMode,
-	LOCALE_ID,
-	provideZonelessChangeDetection,
-} from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ApplicationConfig, isDevMode, LOCALE_ID, provideZonelessChangeDetection } from '@angular/core';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
-import { BrowserModule } from '@angular/platform-browser';
-import { provideAnimations } from '@angular/platform-browser/animations';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import {
 	provideRouter,
 	withComponentInputBinding,
@@ -20,10 +12,7 @@ import {
 	withRouterConfig,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
-import { MtxDatetimepickerModule } from '@ng-matero/extensions/datetimepicker';
-import { MtxLoaderModule } from '@ng-matero/extensions/loader';
-import { MtxDateFnsDatetimeModule } from '@ng-matero/extensions-date-fns-adapter';
-import { sl } from 'date-fns/locale';
+import sl from 'date-fns/locale/sl';
 
 import { environment } from '../environments/environment';
 import { routes } from './app.routing';
@@ -38,14 +27,6 @@ export const appConfig: ApplicationConfig = {
 			withPreloading(SelectivePreloadingStrategy),
 			withRouterConfig({ paramsInheritanceStrategy: 'always' }),
 			withComponentInputBinding(),
-		),
-		importProvidersFrom(
-			BrowserModule,
-			ReactiveFormsModule,
-			MtxDatetimepickerModule,
-			MtxDateFnsDatetimeModule,
-			MtxLoaderModule,
-			NgOptimizedImage,
 		),
 		{ provide: LOCALE_ID, useValue: 'sl-SI' },
 		{
@@ -63,7 +44,10 @@ export const appConfig: ApplicationConfig = {
 				panelClass: 'af-dialog-panel',
 			},
 		},
-		{ provide: IMAGE_CONFIG, useValue: { placeholderResolution: 50 } },
+		{
+			provide: IMAGE_CONFIG,
+			useValue: { placeholderResolution: 50, breakpoints: [64, 128, 256, 384, 480, 640, 828, 1080] },
+		},
 		{
 			provide: IMAGE_LOADER,
 			useValue: (config: ImageLoaderConfig) => {
@@ -74,7 +58,7 @@ export const appConfig: ApplicationConfig = {
 					const h = config.height ?? 0;
 					const rs = (config.loaderParams?.['resizeType'] ?? 'fill') as string;
 
-					let url = `${environment.cdnUrl}rs:${rs}:${w}:${h}/plain/${environment.s3Url}${config.src}`;
+					let url = `${environment.cdnUrl}rs:${rs}:${w}:${h}/q:80/f:webp/plain/${environment.s3Url}${config.src}`;
 					if (config.loaderParams?.['version']) {
 						url += `?v=${config.loaderParams['version']}`;
 					}
@@ -82,7 +66,7 @@ export const appConfig: ApplicationConfig = {
 				}
 			},
 		},
-		provideAnimations(),
+		provideAnimationsAsync(),
 		provideHttpClient(withInterceptors([timeoutInterceptor]), withInterceptorsFromDi()),
 		provideServiceWorker('ngsw-worker.js', {
 			enabled: !isDevMode(),

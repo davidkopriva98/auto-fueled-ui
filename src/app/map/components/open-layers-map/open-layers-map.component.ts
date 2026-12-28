@@ -9,6 +9,7 @@ import {
 	numberAttribute,
 	output,
 	untracked,
+	ViewEncapsulation,
 } from '@angular/core';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { Router } from '@angular/router';
@@ -38,6 +39,7 @@ import { GenericMap } from '../generic-map';
 	standalone: true,
 	imports: [MatProgressSpinner],
 	changeDetection: ChangeDetectionStrategy.OnPush,
+	encapsulation: ViewEncapsulation.None,
 })
 export class OpenLayersMapComponent extends GenericMap {
 	readonly points = input<(LatLong | Stop)[]>([]);

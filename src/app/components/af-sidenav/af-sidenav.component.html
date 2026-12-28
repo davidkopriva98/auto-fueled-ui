@@ -100,7 +100,7 @@
 						fill
 						placeholder
 						priority
-						sizes="5vw,10vw,15vw,20vw" />
+						sizes="64px" />
 				</div>
 				@if (!showMinimizedMode) {
 					<div class="selected-vehicle-info">
@@ -111,7 +111,7 @@
 					</div>
 				}
 			</div>
-			<a
+			<button
 				(click)="openEditVehicleDialog()"
 				[class.af-icon-only-list]="showMinimizedMode"
 				class="af-nav-item"
@@ -121,8 +121,8 @@
 				@if (!showMinimizedMode) {
 					<span matListItemTitle>Uredi vozilo</span>
 				}
-			</a>
-			<a
+			</button>
+			<button
 				(click)="toggleArchive()"
 				[class.af-icon-only-list]="showMinimizedMode"
 				class="af-nav-item"
@@ -132,10 +132,10 @@
 				@if (!showMinimizedMode) {
 					<span matListItemTitle>{{ selectedVehicle()!.archived ? 'Aktiviraj vozilo' : 'Arhiviraj vozilo' }}</span>
 				}
-			</a>
+			</button>
 			<mat-divider />
 		}
-		<a
+		<button
 			(click)="openCreateNewVehicleDialog()"
 			[class.af-icon-only-list]="showMinimizedMode"
 			class="af-nav-item"
@@ -145,7 +145,7 @@
 			@if (!showMinimizedMode) {
 				<span matListItemTitle>Novo vozilo</span>
 			}
-		</a>
+		</button>
 		<a [class.af-icon-only-list]="showMinimizedMode" [href]="environment.logoutUrl" class="af-nav-logout" mat-list-item>
 			<mat-icon matListItemIcon>logout</mat-icon>
 			@if (!showMinimizedMode) {

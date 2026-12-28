@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { format } from 'date-fns';
-import { sl } from 'date-fns/locale';
+import sl from 'date-fns/locale/sl';
 
 @Pipe({
 	name: 'dateFns',

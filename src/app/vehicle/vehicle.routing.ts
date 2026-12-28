@@ -1,10 +1,12 @@
 import { Routes } from '@angular/router';
 
+import { VehiclesViewComponent } from './views/vehicles-view/vehicles-view.component';
+
 export const vehicleRoutes: Routes = [
 	{
 		path: '',
 		pathMatch: 'full',
-		loadComponent: () => import('./views/vehicles-view/vehicles-view.component').then((m) => m.VehiclesViewComponent),
+		component: VehiclesViewComponent,
 		title: 'Vozila - Autofueled',
 	},
 	{

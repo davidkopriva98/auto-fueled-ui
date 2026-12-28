@@ -1,5 +1,3 @@
-@use 'ol/ol.css';
-
 @use 'styles/af-properties' as af-properties;
 
 @include af-properties.af();
@@ -286,18 +284,6 @@ a.fixed-br {
 
 .pointer {
 	cursor: pointer;
-}
-
-.ol-zoom {
-	left: unset;
-	top: unset;
-	bottom: 2rem;
-	right: 0.5em;
-}
-
-.ol-attribution {
-	top: 0;
-	bottom: unset !important;
 }
 
 .highlight {

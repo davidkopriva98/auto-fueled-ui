@@ -1,9 +1,9 @@
 import { registerLocaleData } from '@angular/common';
 import sl from '@angular/common/locales/sl';
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, inject, OnInit, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { MatIconRegistry } from '@angular/material/icon';
-import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatSidenavContainer, MatSidenavModule } from '@angular/material/sidenav';
 import {
 	NavigationCancel,
 	NavigationEnd,
@@ -43,9 +43,15 @@ export class AppComponent implements OnInit {
 	private router = inject(Router);
 	private navigationStatus = inject(NavigationStatusService);
 	private iconRegistry = inject(MatIconRegistry);
+	private readonly sidenavContainer = viewChild(MatSidenavContainer);
 	private userService = inject(UserService);
 
 	constructor() {
+		afterRenderEffect(() => {
+			this.sidenavService.isOpen();
+			this.deviceSize.isMaxMedium();
+			this.sidenavContainer()?.updateContentMargins();
+		});
 		this.iconRegistry.setDefaultFontSetClass('material-symbols-outlined');
 		this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
 			if (event instanceof NavigationStart) {
