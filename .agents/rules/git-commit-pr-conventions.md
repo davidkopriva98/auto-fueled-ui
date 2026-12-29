@@ -10,6 +10,7 @@ Follow these rules whenever committing changes or opening pull requests. Commit 
 ## Workflow & Consent
 
 - **Never commit without explicit user consent.** Always wait for the user to approve before running `git commit`.
+- **Commit each file separately.** Stage and commit one file per commit with a focused message describing that file's change (never bundle multiple files into one commit unless the user explicitly asks to).
 - **Before opening a pull request, always present 3 PR title options** (following the Pull Request Titles format below) and wait for the user to pick one before creating the PR.
 
 ## Commit Messages
