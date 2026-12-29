@@ -1,0 +1,20 @@
+<div class="europe-layout">
+	<div class="map-wrap">
+		<canvas #canvas></canvas>
+		@if (loadFailed()) {
+			<div class="map-error">Zemljevida ni bilo mogoče naložiti.</div>
+		}
+	</div>
+	<div class="country-list">
+		<div class="country-summary">{{ countries().length }} držav</div>
+		<div class="country-rows">
+			@for (c of rankedCountries(); track c.countryCode) {
+				<div class="country-row">
+					<span [style.background-color]="colorForCount(c.stopCount)" class="country-dot"></span>
+					<span class="country-name">{{ getCountryName(c.countryCode) }}</span>
+					<span class="country-meta">{{ c.stopCount }}× · {{ c.totalLitres | number: '1.0-0' }} l</span>
+				</div>
+			}
+		</div>
+	</div>
+</div>
