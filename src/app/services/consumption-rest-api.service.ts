@@ -6,7 +6,6 @@ import { environment } from '../../environments/environment';
 import { Consumption } from '../entities/consumption';
 import { ConsumptionBareBone } from '../entities/consumption-bare-bone';
 import { ConsumptionResponse } from '../entities/consumption-response';
-import { ConsumptionStatistics } from '../entities/consumption-statistics';
 import { CreateConsumption } from '../entities/create-consumption';
 import { ConsumptionAndStopEntity } from '../fuel/entities/consumption-and-stop-entity';
 
@@ -18,10 +17,6 @@ export class ConsumptionRestApiService {
 
 	getConsumptionById(vehicleId: number, consumptionId: number): Observable<Consumption> {
 		return this.http.get<Consumption>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/${consumptionId}`);
-	}
-
-	getConsumptionStatistics(vehicleId: number): Observable<ConsumptionStatistics> {
-		return this.http.get<ConsumptionStatistics>(`${environment.apiUrl}/vehicle/${vehicleId}/consumption/statistics`);
 	}
 
 	getAllConsumptionsByVehicleIdUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/consumption`;
