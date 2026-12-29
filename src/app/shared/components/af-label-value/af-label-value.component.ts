@@ -9,7 +9,7 @@ import {
 	ViewEncapsulation,
 } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
-import { Router, RouterLink, UrlTree } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink, UrlTree } from '@angular/router';
 
 @Component({
 	selector: 'app-af-label-value',
@@ -39,6 +39,7 @@ export class AfLabelValueComponent {
 	readonly link = input<any[] | string | UrlTree | undefined>(undefined);
 
 	private router = inject(Router);
+	private route = inject(ActivatedRoute);
 	navigate() {
 		const url = this.link();
 		if (!url) {
@@ -46,7 +47,7 @@ export class AfLabelValueComponent {
 		}
 
 		if (Array.isArray(url)) {
-			void this.router.navigate(url);
+			void this.router.navigate(url, { relativeTo: this.route });
 		} else {
 			void this.router.navigateByUrl(url);
 		}
