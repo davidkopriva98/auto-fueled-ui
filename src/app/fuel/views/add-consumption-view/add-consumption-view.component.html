@@ -14,7 +14,13 @@
 					@if (enterTripKilometres) {
 						<mat-form-field>
 							<mat-label>Trip kilometri</mat-label>
-							<input (keyup)="calculateKilometres()" formControlName="trip" matInput required type="number" />
+							<input
+								#kilometresInput
+								(keyup)="calculateKilometres()"
+								formControlName="trip"
+								matInput
+								required
+								type="number" />
 							<span matSuffix>&nbsp; km&nbsp;</span>
 							<mat-icon matIconPrefix>route</mat-icon>
 							@if (previousFuel) {
@@ -24,7 +30,13 @@
 					} @else {
 						<mat-form-field>
 							<mat-label>Končni kilometri</mat-label>
-							<input (keyup)="calculateKilometres()" formControlName="end" matInput required type="number" />
+							<input
+								#kilometresInput
+								(keyup)="calculateKilometres()"
+								formControlName="end"
+								matInput
+								required
+								type="number" />
 							<span matSuffix>&nbsp; km&nbsp;</span>
 							<mat-icon matIconPrefix>sports_score</mat-icon>
 							@if (previousFuel) {
@@ -68,6 +80,7 @@
 			<app-af-card [padding]="innerCardPadding()" display="flex">
 				<app-af-title title="Lokacija" />
 				<app-input-location
+					[autoGetLocation]="autoGetLocation()"
 					[locationForm]="$any(consumptionStopForm)"
 					[petrolStationFormControl]="consumptionStopForm.controls.petrolStation"
 					[petrolStationNameFromPrice]="petrolStationFromPrice()" />

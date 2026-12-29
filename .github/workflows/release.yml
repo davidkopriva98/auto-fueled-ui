@@ -11,6 +11,11 @@ on:
         options:
           - auto
           - force_reset
+      custom_version:
+        description: 'Optional custom version override (e.g. 2027.1.1); leave blank for CalVer'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   version:
@@ -36,24 +41,39 @@ jobs:
 
       - name: Calculate New Version (CalVer)
         id: calver
+        env:
+          CUSTOM_VERSION: ${{ github.event.inputs.custom_version }}
+          BUMP_TYPE: ${{ github.event.inputs.bump_type || 'auto' }}
         run: |
-          # Format: YYYY.M.MICRO
-          YEAR=$(date +'%Y')
-          MONTH=$(date +'%m' | sed 's/^0//') # Remove leading zero
+          TRIMMED_CUSTOM=$(echo "$CUSTOM_VERSION" | xargs)
+          TRIMMED_CUSTOM="${TRIMMED_CUSTOM#v}"
 
-          # Read current version from package.json
-          CURRENT_VERSION=$(node -p "require('./package.json').version")
-          IFS='.' read -r C_YEAR C_MONTH C_MICRO <<< "$CURRENT_VERSION"
-
-          if [[ "$YEAR" == "$C_YEAR" && "$MONTH" == "$C_MONTH" && "${{ github.event.inputs.bump_type || 'auto' }}" != "force_reset" ]]; then
-            # Same month, increment MICRO
-            NEW_MICRO=$((C_MICRO + 1))
+          if [[ -n "$TRIMMED_CUSTOM" ]]; then
+            if [[ ! "$TRIMMED_CUSTOM" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "Invalid custom_version '$TRIMMED_CUSTOM'. Expected format: YYYY.M.MICRO (e.g. 2027.1.1)."
+              exit 1
+            fi
+            NEW_VERSION="$TRIMMED_CUSTOM"
           else
-            # New month or forced reset, reset MICRO to 1
-            NEW_MICRO=1
+            # Format: YYYY.M.MICRO
+            YEAR=$(date +'%Y')
+            MONTH=$(date +'%m' | sed 's/^0//') # Remove leading zero
+
+            # Read current version from package.json
+            CURRENT_VERSION=$(node -p "require('./package.json').version")
+            IFS='.' read -r C_YEAR C_MONTH C_MICRO <<< "$CURRENT_VERSION"
+
+            if [[ "$YEAR" == "$C_YEAR" && "$MONTH" == "$C_MONTH" && "$BUMP_TYPE" != "force_reset" ]]; then
+              # Same month, increment MICRO
+              NEW_MICRO=$((C_MICRO + 1))
+            else
+              # New month or forced reset, reset MICRO to 1
+              NEW_MICRO=1
+            fi
+
+            NEW_VERSION="$YEAR.$MONTH.$NEW_MICRO"
           fi
 
-          NEW_VERSION="$YEAR.$MONTH.$NEW_MICRO"
           echo "NEW_VERSION=$NEW_VERSION" >> $GITHUB_ENV
           echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
 

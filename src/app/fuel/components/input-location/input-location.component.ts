@@ -111,6 +111,7 @@ export class InputLocationComponent {
 		});
 
 		effect(() => {
+			this.petrolStation.set(this.petrolStationFormControl().value ?? undefined);
 			this.petrolStationFormControl()
 				.valueChanges.pipe(takeUntilDestroyed(this.destroy))
 				.subscribe((value) => {

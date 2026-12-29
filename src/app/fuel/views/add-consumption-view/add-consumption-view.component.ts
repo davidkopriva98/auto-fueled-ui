@@ -24,6 +24,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 import { MtxLoaderModule } from '@ng-matero/extensions/loader';
 import { format, isSameHour } from 'date-fns';
 import { roundTo } from 'round-to';
@@ -56,6 +57,8 @@ import { InputDrivingModeComponent } from '../../components/input-driving-mode/i
 import { InputLitresComponent } from '../../components/input-litres/input-litres.component';
 import { InputLocationComponent } from '../../components/input-location/input-location.component';
 import { ConsumptionAndStopEntity } from '../../entities/consumption-and-stop-entity';
+import { ReceiptOcrResponse } from '../../entities/receipt-ocr-response';
+import { applyReceiptDraftToControls, readReceiptDraftFromNavigation } from '../../helpers/receipt-draft';
 
 @Component({
 	selector: 'app-add-consumption',
@@ -91,10 +94,14 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	readonly vehicleId = input.required({ transform: (v: string) => numberAttribute(v, -1) });
 
 	readonly form = viewChild<ElementRef<HTMLFormElement>>('form');
+	readonly kilometresInput = viewChild<ElementRef<HTMLInputElement>>('kilometresInput');
 
 	enterTripKilometres = false;
 	readonly showAdvancedSettings = signal(false);
 	readonly showDrivingDetails = signal(false);
+	readonly autoGetLocation = signal(true);
+	private readonly hasReceiptDraft = signal(false);
+	private focusedAfterReceipt = false;
 
 	readonly loadingDangling = signal(true);
 	readonly loadingLatest = signal(true);
@@ -137,6 +144,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 	private consumptionRestApi = inject(ConsumptionRestApiService);
 	private stopRestApi = inject(StopRestApiService);
 	private location = inject(Location);
+	private router = inject(Router);
 	private snackBar = inject(MatSnackBar);
 	private userService = inject(UserService);
 	private calcConsumptionService = inject(CalculateConsumptionService);
@@ -166,6 +174,22 @@ export class AddConsumptionViewComponent extends BaseComponent {
 
 	constructor() {
 		super('medium', 'large');
+
+		const receiptDraft = readReceiptDraftFromNavigation(this.router);
+		if (receiptDraft) {
+			this.hasReceiptDraft.set(true);
+			this.applyReceiptDraft(receiptDraft);
+		}
+
+		effect(() => {
+			if (this.hasReceiptDraft() && !this.dataLoading() && !this.focusedAfterReceipt) {
+				const inputEl = this.kilometresInput()?.nativeElement;
+				if (inputEl) {
+					this.focusedAfterReceipt = true;
+					setTimeout(() => inputEl.focus());
+				}
+			}
+		});
 
 		effect(() => {
 			this.getDanglingStops(this.vehicleId());
@@ -327,6 +351,7 @@ export class AddConsumptionViewComponent extends BaseComponent {
 					this.sumDanglingLitres = 0;
 				}
 				this.sumLitres = this.sumDanglingLitres;
+				this.calculateConsumption();
 				setTimeout(() => this.loadingDangling.set(false));
 			},
 			error: (err: HttpErrorResponse) => {
@@ -335,6 +360,28 @@ export class AddConsumptionViewComponent extends BaseComponent {
 				this.location.back();
 			},
 		});
+	}
+
+	private applyReceiptDraft(draft: ReceiptOcrResponse): void {
+		const { parsedDate, hasLocation } = applyReceiptDraftToControls(this.consumptionStopForm.controls, draft);
+		if (parsedDate) {
+			this.disableOnlinePrice.set(!isSameHour(parsedDate, new Date()));
+		}
+		if (draft.latitude != null) {
+			this.currentLatitude.set(draft.latitude);
+		}
+		if (draft.longitude != null) {
+			this.currentLongitude.set(draft.longitude);
+		}
+		if (hasLocation) {
+			this.autoGetLocation.set(false);
+		}
+
+		this.calculateConsumption();
+
+		if (draft.warnings?.length) {
+			this.snackBar.open(draft.warnings.join(' '), 'OK', { duration: 8000 });
+		}
 	}
 
 	private createStopEntity(): void {
