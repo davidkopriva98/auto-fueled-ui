@@ -1,0 +1,24 @@
+<div [class.doughnut-layout--large]="size() === 'large'" class="doughnut-layout">
+	<div [class.canvas-wrap--large]="size() === 'large'" class="canvas-wrap">
+		<canvas #canvas></canvas>
+		@if (centerValue() !== '' || centerLabel() !== '') {
+			<div class="center-text">
+				<span [class.center-value--large]="size() === 'large'" class="center-value">{{ centerValue() }}</span>
+				@if (centerLabel()) {
+					<span class="center-label">{{ centerLabel() }}</span>
+				}
+			</div>
+		}
+	</div>
+	<div class="legend-list">
+		@for (seg of segments(); track seg.label) {
+			<div class="legend-row">
+				<span [style.background-color]="seg.color" class="legend-dot"></span>
+				<span class="legend-name">{{ seg.label }}</span>
+				@if (seg.meta) {
+					<span class="legend-meta">{{ seg.meta }}</span>
+				}
+			</div>
+		}
+	</div>
+</div>
