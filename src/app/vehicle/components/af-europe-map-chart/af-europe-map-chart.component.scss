@@ -1,0 +1,91 @@
+.europe-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr);
+	gap: var(--af-gap-large);
+	align-items: center;
+}
+
+.map-wrap {
+	position: relative;
+	width: 100%;
+	height: 460px;
+	min-height: 340px;
+}
+
+.map-error {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 0.85rem;
+	color: var(--mat-sys-on-surface-variant);
+}
+
+.country-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-height: 460px;
+}
+
+.country-summary {
+	font-size: 0.76rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--mat-sys-on-surface-variant);
+}
+
+.country-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
+.country-row {
+	display: grid;
+	grid-template-columns: 10px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	border-radius: 10px;
+	background: var(--mat-sys-surface-container-lowest);
+	font-size: 0.84rem;
+}
+
+.country-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.country-name {
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.country-meta {
+	font-size: 0.76rem;
+	color: var(--mat-sys-on-surface-variant);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+	.europe-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.map-wrap {
+		height: 340px;
+	}
+
+	.country-list {
+		max-height: none;
+	}
+}

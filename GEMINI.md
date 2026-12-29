@@ -116,5 +116,16 @@
   - Extracted shared `src/app/fuel/helpers/receipt-draft.ts` (`readReceiptDraftFromNavigation`, `applyReceiptDraftToControls`) used by both `AddConsumptionViewComponent` and `AddVehicleStopComponent` to pre-fill form fields, disable GPS auto-overwrite when the receipt supplies a location, and show warnings via `MatSnackBar`. `AddConsumptionViewComponent` additionally focuses the kilometres input once loaded and recalculates `sumLitres` after loading dangling stops.
   - Updated `InputLocationComponent` to initialize the `petrolStation` signal immediately from the form control value so pre-filled stations display their logo right away.
 
+### Vehicle Statistics Dashboard Overhaul
+
+- **Backend (`auto-fueled-service`)**:
+  - Added `CostRepository.findCostEntitiesByVehicleId(long vehicleId)`.
+  - Added `statistics` package (`VehicleStatisticsController` exposing cached `GET /api/vehicle/{vehicleId}/statistics?period=all|12m|YYYY`, `VehicleStatisticsService`, `VehicleStatisticsDto`) plus `VehicleStatisticsServiceTest`.
+  - Removed the legacy `GET /api/vehicle/{vehicleId}/consumption/statistics` endpoint along with `ConsumptionStatisticsDto`, `SimpleConsumptionService.getStatistics(...)`, `ConsumptionRepository.findByVehicleIdOrderByConsumptionDesc(...)`, `ConsumptionRestApiService.getConsumptionStatistics(...)`, and `src/app/entities/consumption-statistics.ts`.
+  - Added `"vehicleStatistics"` cache eviction to mutating endpoints in `ConsumptionController`, `StopController`, `CostController`, `TyreController`, and `TyreChangeController`.
+- **Frontend (`auto-fueled-ui`)**:
+  - Added single-interface statistics entity files under `src/app/vehicle/entities/` (`vehicle-statistics.ts` and nested stat interfaces) and `VehicleRestApiService.vehicleStatisticsUrl(vehicleId, period)`.
+  - Redesigned `VehicleAnalyticsComponent` using `httpResource` (with `.hasValue()` guards), a full-width hero card with 4 white `<app-af-card neutral>` KPI tiles, period filter chips (`Vse`, `Zadnjih 12 mes.`, dynamic years), a balanced 3×2 grid covering fuel records, TCO (with `@defer` Chart.js doughnut via `AfDoughnutChartComponent` when >1 category), fuel prices, petrol stations (Chart.js doughnut with `Ostalo`), driving conditions & seasonal impact, and activity + mounted tyre sets, plus a dedicated full-width **Države tankanja** card using `@defer (on viewport)` `AfEuropeMapChartComponent` (`chartjs-chart-geo` choropleth map backed by local clipped `src/assets/maps/europe.geo.json`).
+
 
 

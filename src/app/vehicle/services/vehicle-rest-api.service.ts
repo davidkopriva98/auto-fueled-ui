@@ -35,4 +35,7 @@ export class VehicleRestApiService {
 	}
 
 	vehicleLinkedRoutesUrl = (vehicleId: number) => `${environment.apiUrl}/vehicle/${vehicleId}/linked-routes`;
+
+	vehicleStatisticsUrl = (vehicleId: number, period: string) =>
+		`${environment.apiUrl}/vehicle/${vehicleId}/statistics?period=${encodeURIComponent(period)}`;
 }

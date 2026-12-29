@@ -1,48 +1,452 @@
-@if (loading()) {
+@if (isLoading()) {
 	<mat-spinner class="centre-spinner" />
-} @else {
-	<app-af-grid [gridTemplateColumns]="gridColumns()" applyMainGridArea>
-		@if (!imageFailedToLoad()) {
-			<div class="image-wrapper">
-				<img
-					(error)="onImageError()"
-					[loaderParams]="{ version: vehicleVersion() }"
-					[ngSrc]="vehicleImage()"
-					alt="Car picture."
-					fill
-					placeholder
-					priority
-					sizes="(max-width: 599px) 92vw, 45vw" />
+} @else if (hasError()) {
+	<app-af-no-data
+		[unlimitedWidth]="!deviceSize.isHandset()"
+		imgHeight="512"
+		imgSrc="/assets/not-found.png"
+		imgWidth="512"
+		subtitle="Poskusite ponovno kasneje."
+		title="Napaka pri nalaganju statistike vozila." />
+} @else if (stats(); as s) {
+	<app-af-grid [padding]="gridPadding()" applyMainGridArea gap="medium" gridAutoRows="auto" gridTemplateColumns="1fr">
+		<div class="stats-container">
+			<!-- Hero card -->
+			<app-af-card class="hero-card" display="flex" padding="medium">
+				<div class="hero-layout">
+					<div class="hero-vehicle">
+						@if (!imageFailedToLoad() && vehicle()) {
+							<div class="hero-image">
+								<img
+									(error)="onImageError()"
+									[loaderParams]="{ version: vehicleVersion(), resizeType: 'fit' }"
+									[ngSrc]="vehicleImage()"
+									alt="{{ vehicle()!.make }} {{ vehicle()!.model }}"
+									height="120"
+									priority
+									width="200" />
+							</div>
+						}
+						<div class="hero-meta">
+							@if (vehicle(); as v) {
+								<h2 class="hero-title">{{ v.make }} {{ v.model }}</h2>
+								<div class="hero-pills">
+									@if (fuelTypeLabel()) {
+										<span class="pill">{{ fuelTypeLabel() }}</span>
+									}
+									@if (v.archived) {
+										<span class="pill pill--muted">Arhivirano vozilo</span>
+									}
+								</div>
+							}
+							@if (s.currentOdometer !== undefined) {
+								<div class="hero-sub">
+									<mat-icon>speed</mat-icon>
+									<span>{{ s.currentOdometer | number: '1.0-0' }} km</span>
+								</div>
+							}
+							@if (s.firstRecordDate && s.lastRecordDate) {
+								<div class="hero-sub">
+									<mat-icon>date_range</mat-icon>
+									<span
+										>{{ s.firstRecordDate | date: 'dd.MM.yyyy' }} – {{ s.lastRecordDate | date: 'dd.MM.yyyy' }}</span
+									>
+								</div>
+							}
+						</div>
+					</div>
+
+					<div class="kpi-grid">
+						<app-af-card class="kpi-tile" display="flex" gap="none" neutral padding="medium">
+							<span class="kpi-label">Povprečna poraba</span>
+							<span class="kpi-value">
+								{{ s.fuel?.weightedAverage !== undefined ? (s.fuel!.weightedAverage | number: '1.2-2') : '–' }}
+								<small>l/100km</small>
+							</span>
+							@if (s.fuel?.recentDelta !== undefined) {
+								<span
+									[class.delta--bad]="s.fuel!.recentDelta! > 0.05"
+									[class.delta--good]="s.fuel!.recentDelta! <= -0.05"
+									class="delta-badge">
+									{{ formatDelta(s.fuel!.recentDelta) }} (zadnjih 5)
+								</span>
+							}
+						</app-af-card>
+						<app-af-card class="kpi-tile" display="flex" gap="none" neutral padding="medium">
+							<span class="kpi-label">Prevoženi kilometri</span>
+							<span class="kpi-value">
+								{{ s.trackedKilometres !== undefined ? (s.trackedKilometres | number: '1.0-0') : '–' }}
+								<small>km</small>
+							</span>
+							@if (s.activity?.avgKmPerMonth !== undefined) {
+								<span class="kpi-hint">~{{ s.activity!.avgKmPerMonth | number: '1.0-0' }} km/mesec</span>
+							}
+						</app-af-card>
+						<app-af-card class="kpi-tile" display="flex" gap="none" neutral padding="medium">
+							<span class="kpi-label">Strošek na km</span>
+							<span class="kpi-value">
+								{{ s.costs?.costPerKm !== undefined ? (s.costs!.costPerKm | number: '1.2-2') : '–' }}
+								<small>€/km</small>
+							</span>
+							@if (s.costs?.totalCost !== undefined) {
+								<span class="kpi-hint">Skupaj {{ s.costs!.totalCost | number: '1.0-0' }} €</span>
+							}
+						</app-af-card>
+						<app-af-card class="kpi-tile" display="flex" gap="none" neutral padding="medium">
+							<span class="kpi-label">Tankanja</span>
+							<span class="kpi-value">
+								{{ s.fuel?.fullRefuelCount ?? 0 }}
+								<small>polnih</small>
+							</span>
+							@if ((s.fuel?.totalStopCount ?? 0) > (s.fuel?.fullRefuelCount ?? 0)) {
+								<span class="kpi-hint">{{ s.fuel!.totalStopCount }} vseh postankov</span>
+							}
+						</app-af-card>
+					</div>
+				</div>
+			</app-af-card>
+
+			<!-- Period filter chips -->
+			<div class="period-bar">
+				<mat-chip-listbox (change)="selectPeriod($event.value)" [value]="selectedPeriod()" aria-label="Časovno obdobje">
+					<mat-chip-option value="all">Vse</mat-chip-option>
+					<mat-chip-option value="12m">Zadnjih 12 mes.</mat-chip-option>
+					@for (year of s.availableYears; track year) {
+						<mat-chip-option [value]="`${year}`">{{ year }}</mat-chip-option>
+					}
+				</mat-chip-listbox>
+				@if (isRefreshing()) {
+					<mat-spinner diameter="20" />
+				}
 			</div>
-		}
-		<div id="data">
-			<app-af-label-value
-				iconName="water_drop"
-				label="Povprečna poraba goriva:"
-				unit="l/100km"
-				value="{{ (statistics()!.average | number: '1.2-2') ?? '??' }}" />
-			<app-af-label-value
-				iconName="vertical_align_center"
-				label="Mediana:"
-				unit="l/100km"
-				value="{{ (statistics()!.median | number: '1.2-2') ?? '??' }}" />
-			<app-af-label-value
-				[link]="['..', 'fuel', statistics()!.maxId]"
-				fillIcon
-				iconName="circle"
-				label="Najvišja poraba goriva:"
-				unit="l/100km"
-				value="{{ (statistics()!.max | number: '1.2-2') ?? '??' }}" />
-			<app-af-label-value
-				[link]="['..', 'fuel', statistics()!.minId]"
-				iconName="circle"
-				label="Najnižja poraba goriva:"
-				unit="l/100km"
-				value="{{ (statistics()!.min | number: '1.2-2') ?? '??' }}" />
-			<app-af-label-value
-				iconName="local_gas_station"
-				label="Število tankanj:"
-				value="{{ statistics()!.numOfStops ?? '??' }}" />
+
+			@if (!s.hasData) {
+				<app-af-no-data
+					[unlimitedWidth]="!deviceSize.isHandset()"
+					imgHeight="512"
+					imgSrc="/assets/gas-station.png"
+					imgWidth="512"
+					subtitle="Izberite drugo časovno obdobje ali dodajte prvo tankanje."
+					title="Ni podatkov za izbrano obdobje." />
+			} @else {
+				<div class="stats-bento">
+					<!-- Card 1: Fuel records -->
+					@if (s.fuel; as f) {
+						@if (f.weightedAverage !== undefined || f.fullRefuelCount > 0) {
+							<app-af-card display="flex" gap="small" padding="medium">
+								<app-af-title title="Rekordi porabe" />
+								<app-af-label-value
+									iconName="vertical_align_center"
+									label="Mediana:"
+									unit="l/100km"
+									value="{{ f.median !== undefined ? (f.median | number: '1.2-2') : '–' }}" />
+								@if (f.min !== undefined) {
+									<app-af-label-value
+										[link]="f.minId ? ['/vehicle', vehicleId(), 'fuel', f.minId] : undefined"
+										iconName="circle"
+										label="Najnižja poraba:"
+										unit="l/100km"
+										value="{{ f.min | number: '1.2-2' }}" />
+								}
+								@if (f.max !== undefined) {
+									<app-af-label-value
+										[link]="f.maxId ? ['/vehicle', vehicleId(), 'fuel', f.maxId] : undefined"
+										fillIcon
+										iconName="circle"
+										label="Najvišja poraba:"
+										unit="l/100km"
+										value="{{ f.max | number: '1.2-2' }}" />
+								}
+								@if (f.longestRangeKm !== undefined) {
+									<app-af-label-value
+										[link]="f.longestRangeId ? ['/vehicle', vehicleId(), 'fuel', f.longestRangeId] : undefined"
+										iconName="route"
+										label="Najdaljši doseg:"
+										unit="km"
+										value="{{ f.longestRangeKm | number: '1.0-0' }}" />
+								}
+								@if (f.avgKmPerTank !== undefined) {
+									<app-af-label-value
+										iconName="straighten"
+										label="Povprečno na tank:"
+										unit="km"
+										value="{{ f.avgKmPerTank | number: '1.0-0' }}" />
+								}
+							</app-af-card>
+						}
+					}
+
+					<!-- Card 2: Total cost of ownership -->
+					@if (s.costs; as c) {
+						<app-af-card display="flex" gap="small" padding="medium">
+							<app-af-title title="Stroški lastništva (TCO)" />
+							@if (c.costPer100Km !== undefined) {
+								<app-af-label-value
+									iconName="payments"
+									label="Skupaj na 100 km:"
+									unit="€/100km"
+									value="{{ c.costPer100Km | number: '1.2-2' }}" />
+							} @else {
+								<app-af-label-value
+									iconName="euro"
+									label="Skupni strošek:"
+									unit="€"
+									value="{{ c.totalCost | number: '1.2-2' }}" />
+							}
+							@if (c.categories.length > 1 && c.fuelCostPer100Km !== undefined) {
+								<app-af-label-value
+									iconName="local_gas_station"
+									label="Samo gorivo:"
+									unit="€/100km"
+									value="{{ c.fuelCostPer100Km | number: '1.2-2' }}" />
+							}
+							<app-af-label-value
+								iconName="calendar_month"
+								label="Mesečno / letno:"
+								value="{{ `${(c.avgMonthlyCost | number: '1.0-0')} € / ${(c.avgYearlyCost | number: '1.0-0')} €` }}" />
+
+							@if (c.categories.length > 1) {
+								@defer {
+									<app-af-doughnut-chart
+										[centerLabel]="'skupaj'"
+										[centerValue]="`${(c.totalCost | number: '1.0-0')} €`"
+										[segments]="tcoSegments()" />
+								} @placeholder {
+									<div class="chart-placeholder"><mat-spinner diameter="24" /></div>
+								}
+							} @else {
+								<span class="muted fs-xs">Ostali stroški še niso zabeleženi.</span>
+							}
+						</app-af-card>
+					}
+
+					<!-- Card 3: Fuel prices -->
+					@if (s.fuelPrices; as fp) {
+						<app-af-card display="flex" gap="small" padding="medium">
+							<app-af-title title="Cene goriva" />
+							<app-af-label-value
+								iconName="local_gas_station"
+								label="Natočeno gorivo:"
+								unit="l"
+								value="{{ fp.totalLitres | number: '1.1-1' }}" />
+							@if (fp.avgPricePerLitre !== undefined) {
+								<app-af-label-value
+									iconName="sell"
+									label="Povprečna cena:"
+									unit="€/l"
+									value="{{ fp.avgPricePerLitre | number: '1.3-3' }}" />
+							}
+							@if (fp.minPricePerLitre !== undefined) {
+								<app-af-label-value
+									[link]="fp.minPriceConsumptionId ? ['/vehicle', vehicleId(), 'fuel', fp.minPriceConsumptionId] : undefined"
+									iconName="arrow_downward"
+									label="Najnižja cena:"
+									unit="€/l"
+									value="{{ fp.minPricePerLitre | number: '1.3-3' }}" />
+							}
+							@if (fp.maxPricePerLitre !== undefined) {
+								<app-af-label-value
+									[link]="fp.maxPriceConsumptionId ? ['/vehicle', vehicleId(), 'fuel', fp.maxPriceConsumptionId] : undefined"
+									iconName="arrow_upward"
+									label="Najvišja cena:"
+									unit="€/l"
+									value="{{ fp.maxPricePerLitre | number: '1.3-3' }}" />
+							}
+						</app-af-card>
+					}
+
+					<!-- Card 4: Top petrol stations doughnut -->
+					@if (stationSegments().length > 0) {
+						<app-af-card display="flex" gap="small" padding="medium">
+							<app-af-title title="Najpogostejše črpalke" />
+							@defer {
+								<app-af-doughnut-chart
+									[centerLabel]="'postankov'"
+									[centerValue]="stationTotalStops()"
+									[segments]="stationSegments()"
+									size="large" />
+							} @placeholder {
+								<div class="chart-placeholder"><mat-spinner diameter="24" /></div>
+							}
+						</app-af-card>
+					}
+
+					<!-- Card 5: Driving conditions & seasonal impact -->
+					@if (s.drivingImpact; as di) {
+						<app-af-card display="flex" gap="small" padding="medium">
+							<app-af-title title="Vpliv vožnje in sezon" />
+
+							@if (hasRoadSplit()) {
+								<div class="section-label">Razdelitev cest</div>
+								<div class="stacked-bar">
+									@if (di.cityPercent) {
+										<div [style.width.%]="di.cityPercent" class="stacked-segment seg-city"></div>
+									}
+									@if (di.ruralPercent) {
+										<div [style.width.%]="di.ruralPercent" class="stacked-segment seg-rural"></div>
+									}
+									@if (di.motorwayPercent) {
+										<div [style.width.%]="di.motorwayPercent" class="stacked-segment seg-motorway"></div>
+									}
+								</div>
+								<div class="stack-list">
+									<div class="legend-row">
+										<span class="legend-dot seg-city"></span>
+										<span>Mesto</span>
+										<span class="fw-500 tabular">{{ di.cityKm ?? 0 | number: '1.0-0' }} km</span>
+										<span class="muted legend-pct tabular">{{ di.cityPercent ?? 0 | number: '1.0-0' }} %</span>
+									</div>
+									<div class="legend-row">
+										<span class="legend-dot seg-rural"></span>
+										<span>Primestna</span>
+										<span class="fw-500 tabular">{{ di.ruralKm ?? 0 | number: '1.0-0' }} km</span>
+										<span class="muted legend-pct tabular">{{ di.ruralPercent ?? 0 | number: '1.0-0' }} %</span>
+									</div>
+									<div class="legend-row">
+										<span class="legend-dot seg-motorway"></span>
+										<span>Avtocesta</span>
+										<span class="fw-500 tabular">{{ di.motorwayKm ?? 0 | number: '1.0-0' }} km</span>
+										<span class="muted legend-pct tabular">{{ di.motorwayPercent ?? 0 | number: '1.0-0' }} %</span>
+									</div>
+								</div>
+							}
+
+							@if (hasDrivingModes()) {
+								<div class="section-label">Način vožnje</div>
+								<div class="mini-grid">
+									@if (di.ecoAvg !== undefined) {
+										<div class="soft-box col">
+											<span class="muted fs-xs">Eko ({{ di.ecoCount }}×)</span>
+											<span class="fw-600 tabular">{{ di.ecoAvg | number: '1.2-2' }} l/100km</span>
+										</div>
+									}
+									@if (di.normalAvg !== undefined) {
+										<div class="soft-box col">
+											<span class="muted fs-xs">Normalna ({{ di.normalCount }}×)</span>
+											<span class="fw-600 tabular">{{ di.normalAvg | number: '1.2-2' }} l/100km</span>
+										</div>
+									}
+									@if (di.spiritedAvg !== undefined) {
+										<div class="soft-box col">
+											<span class="muted fs-xs">Dinamična ({{ di.spiritedCount }}×)</span>
+											<span class="fw-600 tabular">{{ di.spiritedAvg | number: '1.2-2' }} l/100km</span>
+										</div>
+									}
+								</div>
+							}
+
+							@if (di.roofBoxAvg !== undefined && di.roofBoxCount) {
+								<div class="soft-box row-between fs-sm">
+									<span>Strešni kovček ({{ di.roofBoxCount }}×)</span>
+									<span class="tabular">
+										{{ di.roofBoxAvg | number: '1.2-2' }}
+										@if (di.withoutRoofBoxAvg !== undefined) {
+											<span
+												[class.delta--bad]="di.roofBoxAvg - di.withoutRoofBoxAvg > 0.05"
+												[class.delta--good]="di.roofBoxAvg - di.withoutRoofBoxAvg <= -0.05"
+												class="delta-badge">
+												{{ formatDelta(di.roofBoxAvg - di.withoutRoofBoxAvg) }}
+											</span>
+										}
+									</span>
+								</div>
+							}
+
+							@if (di.queuesAvg !== undefined && di.queuesCount) {
+								<div class="soft-box row-between fs-sm">
+									<span>Zastoji ({{ di.queuesCount }}×)</span>
+									<span class="tabular">
+										{{ di.queuesAvg | number: '1.2-2' }}
+										@if (di.withoutQueuesAvg !== undefined) {
+											<span
+												[class.delta--bad]="di.queuesAvg - di.withoutQueuesAvg > 0.05"
+												[class.delta--good]="di.queuesAvg - di.withoutQueuesAvg <= -0.05"
+												class="delta-badge">
+												{{ formatDelta(di.queuesAvg - di.withoutQueuesAvg) }}
+											</span>
+										}
+									</span>
+								</div>
+							}
+
+							@if (hasSeasons()) {
+								<div class="section-label">Sezoni</div>
+								<div class="mini-grid">
+									@if (di.winterAvg !== undefined) {
+										<div class="soft-box col">
+											<span class="muted fs-xs">Zima (nov–mar, {{ di.winterCount }}×)</span>
+											<span class="fw-600 tabular">{{ di.winterAvg | number: '1.2-2' }} l/100km</span>
+										</div>
+									}
+									@if (di.summerAvg !== undefined) {
+										<div class="soft-box col">
+											<span class="muted fs-xs">Poletje (apr–okt, {{ di.summerCount }}×)</span>
+											<span class="fw-600 tabular">{{ di.summerAvg | number: '1.2-2' }} l/100km</span>
+										</div>
+									}
+								</div>
+							}
+						</app-af-card>
+					}
+
+					<!-- Card 6: Activity & active tyres -->
+					@if (s.activity || s.activeTyres.length > 0) {
+						<app-af-card display="flex" gap="small" padding="medium">
+							<app-af-title title="Aktivnost in gume" />
+							@if (s.activity; as act) {
+								@if (act.projectedKmPerYear !== undefined) {
+									<app-af-label-value
+										iconName="event_repeat"
+										label="Ocenjeno letno:"
+										unit="km"
+										value="{{ act.projectedKmPerYear | number: '1.0-0' }}" />
+								}
+								@if (act.avgDaysBetweenRefuels !== undefined) {
+									<app-af-label-value
+										iconName="schedule"
+										label="Med tankanji:"
+										unit="dni"
+										value="{{ act.avgDaysBetweenRefuels | number: '1.0-1' }}" />
+								}
+								@if (!vehicle()?.archived && act.daysSinceLastRefuel !== undefined) {
+									<app-af-label-value
+										iconName="history"
+										label="Zadnje tankanje pred:"
+										unit="dni"
+										value="{{ act.daysSinceLastRefuel }}" />
+								}
+							}
+
+							@if (s.activeTyres.length > 0) {
+								<div class="section-label">Montirane gume</div>
+								<div class="stack-list">
+									@for (tyre of s.activeTyres; track tyre.make + tyre.model + tyre.size + tyre.type) {
+										<a [routerLink]="['/vehicle', vehicleId(), 'tyre']" class="soft-box row-between tyre-row">
+											<div class="col">
+												<span class="fs-sm fw-500">{{ tyre.tyreCount }}× {{ tyre.make }} {{ tyre.model }}</span>
+												<span class="muted fs-xs">{{ tyre.size }} · {{ tyreTypeLabel(tyre.type) }}</span>
+											</div>
+											<span class="pill tabular">{{ tyre.distanceDriven | number: '1.0-0' }} km</span>
+										</a>
+									}
+								</div>
+							}
+						</app-af-card>
+					}
+
+					<!-- Card 7: Dedicated full-width Europe map card -->
+					@if (s.fuelPrices && s.fuelPrices.countries.length > 0) {
+						<app-af-card class="full-span-card" display="flex" gap="small" padding="medium">
+							<app-af-title title="Države tankanja" />
+							@defer (on viewport) {
+								<app-af-europe-map-chart [countries]="s.fuelPrices.countries" />
+							} @placeholder {
+								<div class="map-placeholder"><mat-spinner diameter="28" /></div>
+							}
+						</app-af-card>
+					}
+				</div>
+			}
 		</div>
 	</app-af-grid>
 }
