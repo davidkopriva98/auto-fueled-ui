@@ -1,0 +1,94 @@
+:host {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	width: 100%;
+}
+
+.doughnut-layout {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--af-gap-medium);
+	width: 100%;
+}
+
+.canvas-wrap {
+	position: relative;
+	width: 148px;
+	height: 148px;
+	flex-shrink: 0;
+	margin: 0 auto;
+}
+
+.canvas-wrap--large {
+	width: 196px;
+	height: 196px;
+}
+
+.center-text {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	pointer-events: none;
+	text-align: center;
+	padding: 0 18px;
+}
+
+.center-value {
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.15;
+	font-variant-numeric: tabular-nums;
+}
+
+.center-value--large {
+	font-size: 1.25rem;
+}
+
+.center-label {
+	font-size: 0.72rem;
+	color: var(--mat-sys-on-surface-variant);
+}
+
+.legend-list {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1;
+	min-width: 190px;
+}
+
+.legend-row {
+	display: grid;
+	grid-template-columns: 10px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 10px;
+	border-radius: 10px;
+	background: var(--mat-sys-surface-container-lowest);
+	font-size: 0.84rem;
+}
+
+.legend-dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+}
+
+.legend-name {
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.legend-meta {
+	font-size: 0.76rem;
+	color: var(--mat-sys-on-surface-variant);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
