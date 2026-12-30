@@ -97,6 +97,6 @@ _Note: The default `GITHUB_TOKEN` does not have permissions to delete packages, 
 
 ## 📄 License
 
-Copyright (c) 2023-2026 David Kopriva. **All Rights Reserved.**
+Copyright (c) 2023-2026 David Koprivec. **All Rights Reserved.**
 
 Published solely for portfolio review, demonstration, and evaluation purposes. See [`LICENSE`](LICENSE) for details.
