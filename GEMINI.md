@@ -127,5 +127,10 @@
   - Added single-interface statistics entity files under `src/app/vehicle/entities/` (`vehicle-statistics.ts` and nested stat interfaces) and `VehicleRestApiService.vehicleStatisticsUrl(vehicleId, period)`.
   - Redesigned `VehicleAnalyticsComponent` using `httpResource` (with `.hasValue()` guards), a full-width hero card with 4 white `<app-af-card neutral>` KPI tiles, period filter chips (`Vse`, `Zadnjih 12 mes.`, dynamic years), a balanced 3×2 grid covering fuel records, TCO (with `@defer` Chart.js doughnut via `AfDoughnutChartComponent` when >1 category), fuel prices, petrol stations (Chart.js doughnut with `Ostalo`), driving conditions & seasonal impact, and activity + mounted tyre sets, plus a dedicated full-width **Države tankanja** card using `@defer (on viewport)` `AfEuropeMapChartComponent` (`chartjs-chart-geo` choropleth map backed by local clipped `src/assets/maps/europe.geo.json`).
 
+### Public Portfolio Cleanup
+
+- Replaced the hardcoded production `logoutUrl` in [environment.ts](file:///C:/Users/David-PC/Projects/auto-fueled-ui/src/environments/environment.ts) with the relative path `'/logout'` (redirected to Authelia by Nginx) so no personal domain is exposed in the frontend bundle.
+- Added an All Rights Reserved viewing-only `LICENSE` file and refreshed [README.md](file:///C:/Users/David-PC/Projects/auto-fueled-ui/README.md) to reflect the current Angular 21 zoneless architecture.
+
 
 

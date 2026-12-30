@@ -1,6 +1,6 @@
 export const environment = {
 	production: true,
-	logoutUrl: 'https://auth.miki-polde-otto.xyz/logout',
+	logoutUrl: '/logout',
 	apiUrl: '/api',
 	cdnUrl: '/images/insecure/',
 	s3Url: 's3://auto-fueled/',
